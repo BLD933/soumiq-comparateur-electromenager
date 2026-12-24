@@ -1,0 +1,345 @@
+{
+  "generated_at_utc": "2026-12-15T09:05:17Z",
+  "snapshots": {
+    "run13": {
+      "database": "data/processed/catalog_expanded_run13.sqlite",
+      "sha256": "f7fe97c34f107d8e0c336a7ae47fba13a140bae29c8085a33f7f89fad639f569",
+      "catalog": "data/processed/run13_catalog",
+      "historical_gate": "passed",
+      "historical_groups": 121,
+      "strict_declarations": 120,
+      "by_category": {
+        "dishwasher": {
+          "available": 137,
+          "two_compatible_retailers": 45,
+          "unpriced": 52,
+          "priced_only": 1
+        },
+        "oven": {
+          "available": 130,
+          "two_compatible_retailers": 48,
+          "unpriced": 70,
+          "priced_only": 8
+        },
+        "refrigerator": {
+          "unpriced": 187,
+          "available": 371,
+          "two_compatible_retailers": 73,
+          "priced_only": 5
+        },
+        "washing machine": {
+          "available": 351,
+          "unpriced": 101,
+          "two_compatible_retailers": 58
+        }
+      },
+      "available_keys": 989,
+      "strict_keys": 224,
+      "gap_to_500_if_independently_confirmed": 276
+    },
+    "frozen_core": {
+      "database": "data/processed/acquisition_500_run13_20261215/stage2.sqlite",
+      "sha256": "2886088d24b24a1ac69a280f6bea1a0bd7a6d69b4937e4427c9cbce502d09f38",
+      "catalog": "data/processed/acquisition_500_run13_20261215/stage2_core",
+      "historical_gate": "passed",
+      "historical_groups": 121,
+      "strict_declarations": 120,
+      "by_category": {
+        "dishwasher": {
+          "available": 137,
+          "two_compatible_retailers": 47,
+          "unpriced": 52,
+          "priced_only": 1
+        },
+        "oven": {
+          "available": 130,
+          "two_compatible_retailers": 51,
+          "unpriced": 70,
+          "priced_only": 8
+        },
+        "refrigerator": {
+          "unpriced": 187,
+          "available": 372,
+          "two_compatible_retailers": 91,
+          "priced_only": 5
+        },
+        "washing machine": {
+          "available": 352,
+          "two_compatible_retailers": 81,
+          "unpriced": 100
+        }
+      },
+      "available_keys": 991,
+      "strict_keys": 270,
+      "gap_to_500_if_independently_confirmed": 230
+    },
+    "frozen_expanded": {
+      "database": "data/processed/acquisition_500_run13_20261215/stage2.sqlite",
+      "sha256": "2886088d24b24a1ac69a280f6bea1a0bd7a6d69b4937e4427c9cbce502d09f38",
+      "catalog": "data/processed/acquisition_500_run13_20261215/stage2_primary",
+      "historical_gate": "invalid confirmation data/processed/matching_review_needed_20261211/confirmed_annotations_merged.csv:12: pair must contain two distinct eligible retailer listings",
+      "historical_groups": 0,
+      "strict_declarations": 0,
+      "by_category": {
+        "dishwasher": {
+          "available": 136,
+          "two_compatible_retailers": 47,
+          "unpriced": 52,
+          "priced_only": 1
+        },
+        "freezer": {
+          "unpriced": 2,
+          "available": 22,
+          "priced_only": 1,
+          "two_compatible_retailers": 2
+        },
+        "oven": {
+          "available": 141,
+          "two_compatible_retailers": 52,
+          "unpriced": 75,
+          "priced_only": 8
+        },
+        "refrigerator": {
+          "unpriced": 190,
+          "available": 373,
+          "two_compatible_retailers": 86,
+          "priced_only": 5
+        },
+        "washing machine": {
+          "available": 357,
+          "two_compatible_retailers": 81,
+          "unpriced": 100
+        },
+        "air conditioner": {
+          "available": 20,
+          "two_compatible_retailers": 5
+        },
+        "cooktop": {
+          "available": 12,
+          "two_compatible_retailers": 2,
+          "unpriced": 2
+        },
+        "microwave": {
+          "available": 17,
+          "two_compatible_retailers": 9,
+          "unpriced": 1
+        },
+        "air fryer": {
+          "unpriced": 1,
+          "available": 4,
+          "two_compatible_retailers": 2
+        },
+        "blender": {
+          "available": 7,
+          "unpriced": 1
+        },
+        "coffee machine": {
+          "available": 4,
+          "two_compatible_retailers": 1,
+          "unpriced": 1
+        },
+        "vacuum cleaner": {
+          "available": 14,
+          "two_compatible_retailers": 7,
+          "unpriced": 3
+        }
+      },
+      "available_keys": 1107,
+      "strict_keys": 294,
+      "gap_to_500_if_independently_confirmed": 206
+    },
+    "supplement_core": {
+      "database": "data/processed/overall_coverage_20261215/supplement.sqlite",
+      "sha256": "9ffa78ca1377fbfcce33555ecb3cb50bfed556e2752dce490e435606cb4d511d",
+      "catalog": "data/processed/overall_coverage_20261215/primary_core",
+      "historical_gate": "passed",
+      "historical_groups": 121,
+      "strict_declarations": 120,
+      "by_category": {
+        "dishwasher": {
+          "available": 137,
+          "two_compatible_retailers": 48,
+          "unpriced": 52,
+          "priced_only": 1
+        },
+        "oven": {
+          "available": 130,
+          "two_compatible_retailers": 51,
+          "unpriced": 70,
+          "priced_only": 8
+        },
+        "refrigerator": {
+          "unpriced": 187,
+          "available": 372,
+          "two_compatible_retailers": 92,
+          "priced_only": 5
+        },
+        "washing machine": {
+          "available": 352,
+          "two_compatible_retailers": 84,
+          "unpriced": 100
+        }
+      },
+      "available_keys": 991,
+      "strict_keys": 275,
+      "gap_to_500_if_independently_confirmed": 225
+    },
+    "supplement_expanded": {
+      "database": "data/processed/overall_coverage_20261215/supplement.sqlite",
+      "sha256": "9ffa78ca1377fbfcce33555ecb3cb50bfed556e2752dce490e435606cb4d511d",
+      "catalog": "data/processed/overall_coverage_20261215/primary_expanded",
+      "historical_gate": "invalid confirmation data/processed/matching_review_needed_20261211/confirmed_annotations_merged.csv:12: pair must contain two distinct eligible retailer listings",
+      "historical_groups": 0,
+      "strict_declarations": 0,
+      "by_category": {
+        "dishwasher": {
+          "available": 136,
+          "two_compatible_retailers": 48,
+          "unpriced": 52,
+          "priced_only": 1
+        },
+        "freezer": {
+          "unpriced": 2,
+          "available": 22,
+          "priced_only": 1,
+          "two_compatible_retailers": 2
+        },
+        "oven": {
+          "available": 141,
+          "two_compatible_retailers": 52,
+          "unpriced": 75,
+          "priced_only": 8
+        },
+        "refrigerator": {
+          "unpriced": 190,
+          "available": 373,
+          "two_compatible_retailers": 87,
+          "priced_only": 5
+        },
+        "washing machine": {
+          "available": 357,
+          "two_compatible_retailers": 84,
+          "unpriced": 100
+        },
+        "air conditioner": {
+          "available": 20,
+          "two_compatible_retailers": 5
+        },
+        "cooktop": {
+          "available": 12,
+          "two_compatible_retailers": 2,
+          "unpriced": 2
+        },
+        "microwave": {
+          "available": 17,
+          "two_compatible_retailers": 9,
+          "unpriced": 1
+        },
+        "air fryer": {
+          "unpriced": 1,
+          "available": 4,
+          "two_compatible_retailers": 2
+        },
+        "blender": {
+          "available": 7,
+          "unpriced": 1
+        },
+        "coffee machine": {
+          "available": 4,
+          "two_compatible_retailers": 1,
+          "unpriced": 1
+        },
+        "vacuum cleaner": {
+          "available": 14,
+          "two_compatible_retailers": 7,
+          "unpriced": 3
+        }
+      },
+      "available_keys": 1107,
+      "strict_keys": 299,
+      "gap_to_500_if_independently_confirmed": 201
+    }
+  },
+  "incremental": {
+    "core": {
+      "frozen_strict": 270,
+      "primary_accepted": 19,
+      "usable": 7,
+      "gained": [
+        [
+          "bosch",
+          "washing machine",
+          "wau28phsma"
+        ],
+        [
+          "haier",
+          "refrigerator",
+          "hbqw5719e"
+        ],
+        [
+          "haier",
+          "washing machine",
+          "hw80b14939s8"
+        ],
+        [
+          "haier",
+          "washing machine",
+          "hw90b14939s8"
+        ],
+        [
+          "whirlpool",
+          "dishwasher",
+          "wsfe2b19x"
+        ]
+      ],
+      "lost": [],
+      "new_distinct_strict": 5,
+      "total_strict": 275,
+      "incremental_blank_pairs": 5
+    },
+    "expanded": {
+      "frozen_strict": 294,
+      "primary_accepted": 20,
+      "usable": 7,
+      "gained": [
+        [
+          "bosch",
+          "washing machine",
+          "wau28phsma"
+        ],
+        [
+          "haier",
+          "refrigerator",
+          "hbqw5719e"
+        ],
+        [
+          "haier",
+          "washing machine",
+          "hw80b14939s8"
+        ],
+        [
+          "haier",
+          "washing machine",
+          "hw90b14939s8"
+        ],
+        [
+          "whirlpool",
+          "dishwasher",
+          "wsfe2b19x"
+        ]
+      ],
+      "lost": [],
+      "new_distinct_strict": 5,
+      "total_strict": 299,
+      "incremental_blank_pairs": 5
+    }
+  },
+  "primary_only": "No last-known fallback. Prices are integer MAD cents and observed on differing dates. Available requires available status plus positive price.",
+  "counting": "Per snapshot, de-duplicate complete normalized brand/category/full valid reference with no brand conflict. Retailer numbers refer to distinct retailers. All references are provisional. Strict needs a compatible available pair at distinct retailers. Two-member subgroups are checked on every pair.",
+  "definitions": "One_retailer and multiple_retailers count eligible sources, not necessarily in stock. Available, priced_only (positive but none available), and unpriced are disjoint. One usable retailer, incompatible retailers and strict partition available. Avoid summing scopes or snapshots.",
+  "authorization": "Configured user-reported permission, not independently reviewed written authorization. Source and live policy gates in preceding acquisition; no paused or systematic tax-exclusive hosts requested.",
+  "new_human_confirmations": 0,
+  "frozen_queues_changed": false,
+  "application_default_changed": false,
+  "prior_manifest_hash": "e6060f950f80cd7663f0544e0ad131c4cc9b3931aadf5b011ec65a7b4ebeba10"
+}

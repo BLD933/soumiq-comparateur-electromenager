@@ -1,0 +1,17 @@
+{
+  "retailer_id": "digitronics",
+  "source_url": "https://digitronics.ma/",
+  "run_at_utc": "2026-12-12T02:40:43Z",
+  "selected_listings": 10,
+  "http_requests": 10,
+  "attempted_listings": 10,
+  "successful_parses": 10,
+  "failed_listings": 0,
+  "skipped_listings": 0,
+  "request_status": "success",
+  "error": null,
+  "observed_date_range_this_run": [
+    "2026-12-12",
+    "2026-12-12"
+  ]
+}

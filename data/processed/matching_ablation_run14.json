@@ -1,0 +1,231 @@
+{
+  "provenance": {
+    "confirmation": "data/processed/matching_review_needed_20261211/confirmed_annotations_merged_run14_v2.csv",
+    "report": "data/processed/training_run14_v2_14/report.json",
+    "scoped_listings": "data/processed/matching_review_run11/scoped_listings.csv",
+    "method": "reference_equal rule baseline + stored test predictions sliced by ref_eq/char_jaccard; no retraining",
+    "limitation": "ref-unequal test slice contains 0 positives by construction; recall on different-reference positives unmeasured"
+  },
+  "pairs": 1218,
+  "pos": 1018,
+  "neg": 200,
+  "pos_ref_eq": 1018,
+  "neg_ref_eq": 76,
+  "pairs_missing_a_reference": 0,
+  "full_rule_ref_eq": {
+    "n": 1218,
+    "pos": 1018,
+    "neg": 200,
+    "TP": 1018,
+    "FP": 76,
+    "FN": 0,
+    "TN": 124,
+    "precision": 0.9305,
+    "recall": 1.0,
+    "F1": 0.964,
+    "balanced_acc": 0.81
+  },
+  "models": {
+    "tfidf_cosine": {
+      "test_rule_ref_eq": {
+        "n": 285,
+        "pos": 262,
+        "neg": 23,
+        "TP": 262,
+        "FP": 13,
+        "FN": 0,
+        "TN": 10,
+        "precision": 0.9527,
+        "recall": 1.0,
+        "F1": 0.9758,
+        "balanced_acc": 0.7174
+      },
+      "test_model_overall": {
+        "n": 285,
+        "pos": 262,
+        "neg": 23,
+        "TP": 259,
+        "FP": 23,
+        "FN": 3,
+        "TN": 0,
+        "precision": 0.9184,
+        "recall": 0.9885,
+        "F1": 0.9522,
+        "balanced_acc": 0.4943
+      },
+      "test_model_ref_unequal": {
+        "n": 10,
+        "pos": 0,
+        "neg": 10,
+        "TP": 0,
+        "FP": 10,
+        "FN": 0,
+        "TN": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "F1": 0.0,
+        "balanced_acc": 0.0
+      },
+      "test_model_ref_equal": {
+        "n": 275,
+        "pos": 262,
+        "neg": 13,
+        "TP": 259,
+        "FP": 13,
+        "FN": 3,
+        "TN": 0,
+        "precision": 0.9522,
+        "recall": 0.9885,
+        "F1": 0.97,
+        "balanced_acc": 0.4943
+      },
+      "test_model_hard_ref_unequal_char_lt_05": {
+        "n": 8,
+        "pos": 0,
+        "neg": 8,
+        "TP": 0,
+        "FP": 8,
+        "FN": 0,
+        "TN": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "F1": 0.0,
+        "balanced_acc": 0.0
+      }
+    },
+    "logistic_regression": {
+      "test_rule_ref_eq": {
+        "n": 285,
+        "pos": 262,
+        "neg": 23,
+        "TP": 262,
+        "FP": 13,
+        "FN": 0,
+        "TN": 10,
+        "precision": 0.9527,
+        "recall": 1.0,
+        "F1": 0.9758,
+        "balanced_acc": 0.7174
+      },
+      "test_model_overall": {
+        "n": 285,
+        "pos": 262,
+        "neg": 23,
+        "TP": 262,
+        "FP": 0,
+        "FN": 0,
+        "TN": 23,
+        "precision": 1.0,
+        "recall": 1.0,
+        "F1": 1.0,
+        "balanced_acc": 1.0
+      },
+      "test_model_ref_unequal": {
+        "n": 10,
+        "pos": 0,
+        "neg": 10,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "TN": 10,
+        "precision": 0.0,
+        "recall": 0.0,
+        "F1": 0.0,
+        "balanced_acc": 0.5
+      },
+      "test_model_ref_equal": {
+        "n": 275,
+        "pos": 262,
+        "neg": 13,
+        "TP": 262,
+        "FP": 0,
+        "FN": 0,
+        "TN": 13,
+        "precision": 1.0,
+        "recall": 1.0,
+        "F1": 1.0,
+        "balanced_acc": 1.0
+      },
+      "test_model_hard_ref_unequal_char_lt_05": {
+        "n": 8,
+        "pos": 0,
+        "neg": 8,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "TN": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "F1": 0.0,
+        "balanced_acc": 0.5
+      }
+    },
+    "hist_gradient_boosting": {
+      "test_rule_ref_eq": {
+        "n": 285,
+        "pos": 262,
+        "neg": 23,
+        "TP": 262,
+        "FP": 13,
+        "FN": 0,
+        "TN": 10,
+        "precision": 0.9527,
+        "recall": 1.0,
+        "F1": 0.9758,
+        "balanced_acc": 0.7174
+      },
+      "test_model_overall": {
+        "n": 285,
+        "pos": 262,
+        "neg": 23,
+        "TP": 262,
+        "FP": 0,
+        "FN": 0,
+        "TN": 23,
+        "precision": 1.0,
+        "recall": 1.0,
+        "F1": 1.0,
+        "balanced_acc": 1.0
+      },
+      "test_model_ref_unequal": {
+        "n": 10,
+        "pos": 0,
+        "neg": 10,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "TN": 10,
+        "precision": 0.0,
+        "recall": 0.0,
+        "F1": 0.0,
+        "balanced_acc": 0.5
+      },
+      "test_model_ref_equal": {
+        "n": 275,
+        "pos": 262,
+        "neg": 13,
+        "TP": 262,
+        "FP": 0,
+        "FN": 0,
+        "TN": 13,
+        "precision": 1.0,
+        "recall": 1.0,
+        "F1": 1.0,
+        "balanced_acc": 1.0
+      },
+      "test_model_hard_ref_unequal_char_lt_05": {
+        "n": 8,
+        "pos": 0,
+        "neg": 8,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "TN": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "F1": 0.0,
+        "balanced_acc": 0.5
+      }
+    }
+  }
+}

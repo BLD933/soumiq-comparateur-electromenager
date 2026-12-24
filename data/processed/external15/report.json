@@ -1,0 +1,115 @@
+{
+  "status": "trained",
+  "reason": null,
+  "target": "any_daily_minimum_at_most_90pct_of_baseline_within_15_days",
+  "horizon_days": 15,
+  "drop_fraction": 0.1,
+  "selected_model": "rf_et_lr_soft_vote_reg",
+  "selected_threshold": 0.21000000000000002,
+  "panel": {
+    "path": "data/processed/external15/panel.csv",
+    "sha256": "8bbfa181f504b04ba5f983f38c1e7b2502d2152861c3d562a4161ed6bebb8c5f",
+    "rows": 16395,
+    "products": 19,
+    "countries": [
+      "Maroc"
+    ],
+    "currencies": [
+      "EUR",
+      "GBP",
+      "USD"
+    ],
+    "date_min": "2018-05-03",
+    "date_max": "2026-11-01",
+    "valid_rows": 16395,
+    "daily_minimum_rows": 16395
+  },
+  "labels": {
+    "complete_windows": 15997,
+    "positives": 2448,
+    "negatives": 13549,
+    "prevalence": 0.153028692879915,
+    "positive_products": 18
+  },
+  "splits": {
+    "test_start": "2026-03-03",
+    "calibration_start": "2025-06-22",
+    "test": {
+      "n": 4484
+    }
+  },
+  "holdout_metrics": {
+    "n": 4498,
+    "positives": 774,
+    "prevalence": 0.17207647843485993,
+    "accuracy": 0.7912405513561583,
+    "average_precision": 0.39399394388273923,
+    "roc_auc": 0.7564609891284135,
+    "precision": 0.40963855421686746,
+    "recall": 0.48320413436692505,
+    "f1": 0.44339063426200354,
+    "brier": 0.12215874161313524,
+    "confusion": {
+      "TP": 374,
+      "FP": 539,
+      "FN": 400,
+      "TN": 3185
+    }
+  },
+  "numeric_features": [
+    "price_vs_mean7",
+    "price_vs_min7",
+    "price_vs_max7",
+    "price_vs_mean14",
+    "volatility7",
+    "momentum_1d",
+    "momentum_7d",
+    "days_since_last_change",
+    "prev_drop_depth_15",
+    "change_freq_7",
+    "n_obs_7",
+    "weekday_sin",
+    "weekday_cos",
+    "month_sin",
+    "month_cos",
+    "price_vs_mean30",
+    "price_vs_min30",
+    "price_vs_max30",
+    "volatility30",
+    "momentum_14d",
+    "trend30",
+    "price_vs_ewma21",
+    "price_vs_alltime_min",
+    "price_vs_alltime_max",
+    "range_position_alltime",
+    "last_change_pct",
+    "max_down_15"
+  ],
+  "categorical_features": [
+    "country",
+    "category"
+  ],
+  "allowed_appliance_categories": [
+    "refrigerator",
+    "dishwasher",
+    "microwave",
+    "toaster oven",
+    "coffee maker",
+    "air fryer",
+    "blender",
+    "pressure cooker",
+    "stand mixer",
+    "robot vacuum",
+    "cordless vacuum",
+    "humidifier",
+    "space heater"
+  ],
+  "scope_note": "Historical household-appliance price subset.",
+  "artifacts": {
+    "model": "models/external15_price_drop_v5.joblib",
+    "model_sha256": "55073f4f13caf1057b47b8ebf86dd92e2e1bdcc34f74a2b6bade08dd52d3c1d6",
+    "replay": "data/processed/external15/replay.csv",
+    "replay_sha256": "95abeca330de9db9ff5cb46d3343f393d6b29ce88023fe5332926b733ebf2168",
+    "report": "data/processed/external15/report.json"
+  }
+}

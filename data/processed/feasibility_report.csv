@@ -1,0 +1,18 @@
+source,category,listing_count,distinct_product_reference_count,matched_cross_store_candidate_count,observation_date_range,valid_daily_coverage_count,failed_check_count,history_provenance_status,observed_date_count,observed_dates_utc
+Electro Bousfiha,refrigerators_washing_machines_dishwashers_ovens,6,,0,2026-12-01 to 2026-12-04,,1,6 fresh checks: 5 parsed and 1 connection failure; mixed raw scope; user-reported school permission; no verified historical export,4,2026-12-01|2026-12-02|2026-12-03|2026-12-04
+Tangerois,refrigerators_washing_machines_dishwashers_ovens,7,,0,2026-12-01 to 2026-12-04,,0,7 fresh checks parsed; mixed raw scope; user-reported school permission; no verified historical export,4,2026-12-01|2026-12-02|2026-12-03|2026-12-04
+Biougnach,refrigerators_washing_machines_dishwashers_ovens,0,0,0,unknown,0,0,Not selected; no observations; previously inspected brochure site rather than an online product catalogue,0,
+SWITCH Electro,refrigerators_washing_machines_dishwashers_ovens,81,,4,2026-12-01 to 2026-12-04,,1,81 fresh checks: 80 parsed and 1 HTTP 404; existing canonical assignments unchanged; explicit model references not audited,3,2026-12-01|2026-12-03|2026-12-04
+Electroplus,refrigerators_washing_machines_dishwashers_ovens,60,,2,2026-12-01 to 2026-12-04,,0,60 fresh checks parsed; existing canonical assignments unchanged; explicit model references not audited,3,2026-12-01|2026-12-03|2026-12-04
+ElectroKoban,refrigerators_washing_machines_dishwashers_ovens,27,,0,2026-12-02 to 2026-12-04,,0,27 fresh checks parsed; mixed raw scope includes small appliances; no verified historical export,3,2026-12-02|2026-12-03|2026-12-04
+Electromall,refrigerators_washing_machines_dishwashers_ovens,50,,2,2026-12-02 to 2026-12-04,,1,50 fresh checks: 49 parsed and 1 category URL rejected as a product; existing canonical assignments unchanged,2,2026-12-02|2026-12-04
+Leprix,refrigerators_washing_machines_dishwashers_ovens,129,,0,2026-12-01 to 2026-12-04,,0,129 fresh comparator aggregates parsed; availability unknown; not retailer-specific stock or historical price observations,2,2026-12-01|2026-12-04
+Goldvision,refrigerators_washing_machines_dishwashers_ovens,0,0,0,unknown,0,0,Not selected; no observations; previously inspected catalogue had limited appliance scope,0,
+Aswak Assalam,refrigerators_washing_machines_dishwashers_ovens,0,0,0,unknown,0,0,Not selected; no observations; catalogue scope requires assessment,0,
+Carrefour Maroc,refrigerators_washing_machines_dishwashers_ovens,0,0,0,unknown,0,0,Not selected; no observations; previously inspected brochure site rather than an online product catalogue,0,
+Electroplanet,refrigerators_washing_machines_dishwashers_ovens,0,0,0,unknown,0,0,Disabled after prior HTTP 403 access check; no product observations; no request made in this refresh,0,
+Jumia,refrigerators_washing_machines_dishwashers_ovens,0,0,0,unknown,0,0,Disabled after prior HTTP 403 access check; no product observations; no request made in this refresh,0,
+Marjane,refrigerators_washing_machines_dishwashers_ovens,0,0,0,unknown,0,0,Disabled after prior HTTP 403 access check; no product observations; no request made in this refresh,0,
+Cosmos Electro,refrigerators_washing_machines_dishwashers_ovens,0,0,0,unknown,0,0,Disabled after prior unreachable access check; no product observations; no request made in this refresh,0,
+ChofPrix sample,air_fryers,0,0,0,unknown,0,0,Prior manually inspected offers only; excluded from the database pending reuse permission,0,
+ComptoirElectro,refrigerators_washing_machines_dishwashers_ovens,0,0,0,unknown,0,0,Adapter exists but selected=false; user reported permission email sent on 2026-12-03; response pending; no request made in this refresh,0,

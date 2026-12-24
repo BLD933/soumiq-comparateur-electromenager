@@ -1,0 +1,15 @@
+{
+  "retailer_id": "jumia",
+  "source_url": "https://www.jumia.ma/",
+  "run_at_utc": "2026-12-18T01:56:04Z",
+  "mode": "dedicated_discovery",
+  "max_per_category": 5,
+  "panel_listings": 0,
+  "panel_listings_refreshed_by_discovery": 0,
+  "listing_count": 15,
+  "observation_count": 15,
+  "successful_parses": 15,
+  "attempted_listings": 15,
+  "request_status": "partial",
+  "error": "https://www.jumia.ma/generic-base-mobile-pour-machine-a-laver-seche-linge-refrigerateur-lave-vaisselle-65527875.html: title does not match category dishwashers: Base mobile pour machine à laver, sèche-linge, réfrigérateur, lave-vaisselle; https://www.jumia.ma/finish-lave-vaisselle-sel-2-kg-65673243.html: title does not match category dishwashers: Finish Lave Vaisselle Sel 2 Kg; https://www.jumia.ma/finish-sel-regenerant-lave-vaisselle-2kg-65880683.html: title does not match category dishwashers: Finish Sel régénérant - lave vaisselle - 2Kg; https://www.jumia.ma/ibili-natura-copper-65-litres-diametre-28-cm-fonte-aluminium-revetement-antiadhesif-renforce-couvercle-verre-ventile-tous-feux-dont-induction-compatible-four-et-lave-vaisselle-46341097.html: title does not match category dishwashers: Ibili NATURA COPPER 6,5 Litres Diamètre 28 cm, Fonte Aluminium, Revêtement Antiadhésif Renforcé, Couvercle Verre Ventilé, Tous Feux dont Induction; https://www.jumia.ma/cms-sel-lave-vaisselle-regenerant-anti-calcaire-premium-2kg-bleu-47046689.html: title does not match category dishwashers: Cms SEL LAVE VAISSELLE RÉGÉNÉRANT ANTI-CALCAIRE PREMIUM 2KG BLEU"
+}

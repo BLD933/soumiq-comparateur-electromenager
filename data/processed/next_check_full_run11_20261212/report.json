@@ -1,0 +1,247 @@
+{
+  "status": "exploratory_not_validated",
+  "protocol_version": "course_tp2_tp3_grouped_v1",
+  "rule_version": "listing_next_check_10pct_3d_v1",
+  "target": "same listing, first next recorded valid check within 3 days, price <=90% of baseline -> 1",
+  "brief_target_deviation": "Not the brief 15-day cross-retailer market-minimum target; zero supported 15-day outcomes exist in snapshot.",
+  "database_path": "data/processed/catalog_expanded_run11.sqlite",
+  "model_path": "models/next_check_full_run11.joblib",
+  "selected_family": "logistic_regression",
+  "selection_rule": "best train-partition grouped-CV F1 after RandomizedSearchCV; ties by average precision, then balanced accuracy; test not used for selection",
+  "counts": {
+    "labeled": 416,
+    "positive": 34,
+    "negative": 382,
+    "train_rows": 337,
+    "train_positive": 28,
+    "test_rows": 79,
+    "test_positive": 6,
+    "distinct_listings": 351,
+    "train_test_listing_overlap": 0
+  },
+  "dates": {
+    "baseline_labeled_min": "2026-12-01",
+    "baseline_labeled_max": "2026-12-11"
+  },
+  "holdout": {
+    "method": "StratifiedGroupKFold(5, shuffle, seed=42) fold 0 by listing_id",
+    "test_listing_count": 70
+  },
+  "cv_on_train_untuned": {
+    "dummy_prior": {
+      "accuracy": 0.9165706670573639,
+      "accuracy_std": 0.021733005679307936,
+      "balanced_accuracy": 0.5,
+      "balanced_accuracy_std": 0.0,
+      "f1": 0.0,
+      "f1_std": 0.0,
+      "average_precision": 0.08342933294263599,
+      "average_precision_std": 0.021733005679307946,
+      "roc_auc": 0.5,
+      "roc_auc_std": 0.0,
+      "brier": 0.07672812857569507,
+      "brier_std": 0.01834425816985181
+    },
+    "logistic_regression": {
+      "accuracy": 0.9580429391071832,
+      "accuracy_std": 0.01859491266832383,
+      "balanced_accuracy": 0.7541666666666667,
+      "balanced_accuracy_std": 0.05614960175974339,
+      "f1": 0.6667099567099568,
+      "f1_std": 0.09847323084514438,
+      "average_precision": 0.76350900116144,
+      "average_precision_std": 0.11327057301976477,
+      "roc_auc": 0.9403411741176152,
+      "roc_auc_std": 0.0512533115639724,
+      "brier": 0.04019954542182122,
+      "brier_std": 0.015308182781458641,
+      "tuned_best_cv_f1": 0.6667099567099568,
+      "best_params": {
+        "model__C": 0.6251373574521749,
+        "model__class_weight": null
+      }
+    },
+    "random_forest": {
+      "accuracy": 0.9224593922192884,
+      "accuracy_std": 0.030005219103481112,
+      "balanced_accuracy": 0.7348216715338156,
+      "balanced_accuracy_std": 0.06346643762811584,
+      "f1": 0.5283682983682984,
+      "f1_std": 0.15253085411113138,
+      "average_precision": 0.7199740259740259,
+      "average_precision_std": 0.09012395040093239,
+      "roc_auc": 0.9315474974549165,
+      "roc_auc_std": 0.05230853522887538,
+      "brier": 0.052559629887657965,
+      "brier_std": 0.018323205888154802,
+      "tuned_best_cv_f1": 0.630995670995671,
+      "best_params": {
+        "model__class_weight": null,
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 8
+      }
+    },
+    "hist_gradient_boosting": {
+      "accuracy": 0.9342396085420097,
+      "accuracy_std": 0.02130430637994058,
+      "balanced_accuracy": 0.7229053043359732,
+      "balanced_accuracy_std": 0.05773325106912723,
+      "f1": 0.5377777777777778,
+      "f1_std": 0.1334443981866883,
+      "average_precision": 0.6609508668719195,
+      "average_precision_std": 0.09983889909274195,
+      "roc_auc": 0.9024833184624805,
+      "roc_auc_std": 0.06998030958747387,
+      "brier": 0.04976073011485762,
+      "brier_std": 0.016320861204661613,
+      "tuned_best_cv_f1": 0.6413131313131313,
+      "best_params": {
+        "model__l2_regularization": 0.40137830238462535,
+        "model__learning_rate": 0.03416117764127045,
+        "model__max_leaf_nodes": 30,
+        "model__min_samples_leaf": 34
+      }
+    }
+  },
+  "test_metrics_once": {
+    "accuracy": 0.9367088607594937,
+    "balanced_accuracy": 0.5833333333333334,
+    "f1": 0.2857142857142857,
+    "precision_at_0.5": 1.0,
+    "recall_at_0.5": 0.16666666666666666,
+    "average_precision": 0.6483516483516484,
+    "roc_auc": 0.954337899543379,
+    "brier": 0.0447070139075516
+  },
+  "test_confusion_matrix": [
+    [
+      73,
+      0
+    ],
+    [
+      5,
+      1
+    ]
+  ],
+  "test_confusion_matrix_row_normalized": [
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.8333333333333334,
+      0.16666666666666666
+    ]
+  ],
+  "test_classification_report": {
+    "0": {
+      "precision": 0.9358974358974359,
+      "recall": 1.0,
+      "f1-score": 0.9668874172185431,
+      "support": 73.0
+    },
+    "1": {
+      "precision": 1.0,
+      "recall": 0.16666666666666666,
+      "f1-score": 0.2857142857142857,
+      "support": 6.0
+    },
+    "accuracy": 0.9367088607594937,
+    "macro avg": {
+      "precision": 0.967948717948718,
+      "recall": 0.5833333333333334,
+      "f1-score": 0.6263008514664143,
+      "support": 79.0
+    },
+    "weighted avg": {
+      "precision": 0.9407659850697825,
+      "recall": 0.9367088607594937,
+      "f1-score": 0.9151527490030297,
+      "support": 79.0
+    }
+  },
+  "permutation_importance_test_f1": [
+    {
+      "feature": "price_vs_prior_min_pct",
+      "importance_mean": 0.00714285714285714,
+      "importance_std": 0.01428571428571428
+    },
+    {
+      "feature": "n_prior_checks",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "n_prior_valid",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "prev_gap_days",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "days_since_last_change",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "promotion_flag_latest",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "category",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "log_price",
+      "importance_mean": -0.04285714285714286,
+      "importance_std": 0.08571428571428572
+    },
+    {
+      "feature": "retailer_id",
+      "importance_mean": -0.04365079365079365,
+      "importance_std": 0.09609403725501783
+    },
+    {
+      "feature": "days_since_first_seen",
+      "importance_mean": -0.21428571428571433,
+      "importance_std": 2.7755575615628914e-17
+    },
+    {
+      "feature": "prev_change_pct",
+      "importance_mean": -0.21428571428571433,
+      "importance_std": 2.7755575615628914e-17
+    },
+    {
+      "feature": "price_vs_prior_mean_pct",
+      "importance_mean": -0.21428571428571433,
+      "importance_std": 2.7755575615628914e-17
+    }
+  ],
+  "features": [
+    "log_price",
+    "n_prior_checks",
+    "n_prior_valid",
+    "days_since_first_seen",
+    "prev_gap_days",
+    "prev_change_pct",
+    "price_vs_prior_mean_pct",
+    "price_vs_prior_min_pct",
+    "days_since_last_change",
+    "promotion_flag_latest",
+    "retailer_id",
+    "category"
+  ],
+  "limitations": [
+    "Exploratory only: 34 positives total, tiny grouped test fold; metrics unstable, support no buy/wait recommendation.",
+    "No temporal holdout: labeled baselines span only a few December 2026 dates.",
+    "Same-listing next-check target, not the original 15-day cross-retailer market-minimum target.",
+    "promotion_flag_latest is effectively uninformative (missing in snapshot); permutation importance on a tiny test fold is noisy.",
+    "Prices used as recorded in MAD cents; no tax/shipping/promotion normalization.",
+    "Deployed artifact refit on 100% labeled rows with the CV-selected configuration; test metrics describe the train-fit twin, opened once."
+  ]
+}

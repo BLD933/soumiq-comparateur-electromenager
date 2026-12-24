@@ -1,0 +1,85 @@
+{
+  "db": "data/processed/acquisition_500_run13_20261215/stage2.sqlite",
+  "sha256": "2886088d24b24a1ac69a280f6bea1a0bd7a6d69b4937e4427c9cbce502d09f38",
+  "primary": "data/processed/acquisition_500_run13_20261215/stage2_core",
+  "scope": "core",
+  "categories": [
+    "refrigerator",
+    "dishwasher",
+    "oven",
+    "washing_machine"
+  ],
+  "primary_counts": {
+    "accepted": 2349,
+    "available": 1534,
+    "positive_priced": 1550,
+    "quarantine": 588,
+    "raw": 3356,
+    "scoped": 2937,
+    "unavailable": 799,
+    "unknown": 16,
+    "usable": 1534
+  },
+  "overlap_dir": "data/processed/acquisition_500_run13_20261215/stage2_core_overlap",
+  "merged_declarations_gate": "passed",
+  "failure": "",
+  "accepted_complete_file_groups": 121,
+  "prior_strict_declarations_passing_gate": 120,
+  "prior_strict_memberships_still_eligible_diagnostic": 120,
+  "strict_statuses": {
+    "existing_declaration_no_duplicate_review": 120,
+    "prior_review_opportunity": 104,
+    "incremental_review_opportunity": 46
+  },
+  "strict_ceiling": 270,
+  "clean_parent_strict": 237,
+  "strict_only_via_compatible_subset": 33,
+  "priced_ceiling": 272,
+  "core_strict": 270,
+  "additional_strict": 0,
+  "strict_by_category": {
+    "oven": 51,
+    "washing machine": 81,
+    "refrigerator": 91,
+    "dishwasher": 47
+  },
+  "retained_vs_run13": 224,
+  "gained_vs_run13": 46,
+  "gained_with_collected_member": 46,
+  "gained_from_singletons": 30,
+  "lost_vs_run13": 0,
+  "lost_keys": [],
+  "delta_vs_run13": 46,
+  "gained_vs_stage1_expanded": 42,
+  "lost_vs_stage1_expanded": 13,
+  "prior_review_reconciliation": {
+    "same_members": 104
+  },
+  "new_human_confirmations": 0,
+  "gap_if_all_strict_confirmed": 230,
+  "gap_if_only_core_confirmed": 230,
+  "review_identities_excluding_preserved_memberships": 150,
+  "prior_declarations_not_carried_over": false,
+  "review_spanning_pairs": 206,
+  "review_all_pairs": 270,
+  "annotation_columns": [
+    "label",
+    "variant_mismatch",
+    "canonical_group_id",
+    "reviewer",
+    "review_status",
+    "confirmation_basis",
+    "reviewed_at_utc",
+    "review_notes"
+  ],
+  "notes": "Provisional, not authenticated. No historical declaration imported into staging. Review a copy of spanning OR exhaustive, not both. All selected pairs including same-retailer duplicates are checked. A failed file gate requires independent reconciliation of preserved historical memberships as well. Never add snapshots or scopes.",
+  "incremental_spanning_pairs": 61,
+  "groups_by_parent_status": {
+    "clean": 130,
+    "conflicting": 20
+  },
+  "incremental_statuses": {
+    "clean": 42,
+    "conflicting": 4
+  }
+}

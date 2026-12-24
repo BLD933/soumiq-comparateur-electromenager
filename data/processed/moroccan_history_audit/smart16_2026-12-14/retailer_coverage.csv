@@ -1,0 +1,11 @@
+retailer_id,panel_listings,schedule_path,gate_error,listings_in_db,listings_ever_valid,listings_never_valid,listings_valid_on_window_end,max_longest_valid_run_days,listings_with_full_16day_run,last_observation_date,invalid_price_days_total,unknown_days_total,collection_failed_days_total,missing_days_total,earliest_completion_if_perfect_daily_from_next_day
+digitronics,270,deferred,access_status=blocked_http_403,270,82,188,0,2,0,2026-12-13,0,205,3,538,2026-12-30
+electro_bousfiha,10,primary,,10,10,0,0,4,0,2026-12-14,0,0,3,60,2026-12-30
+electroclub,207,dedicated_discovery,,207,111,96,0,2,0,2026-12-14,154,0,0,414,2026-12-30
+electromall,123,primary,,123,123,0,0,3,0,2026-12-14,0,3,3,639,2026-12-30
+electromax,68,primary,,68,68,0,0,2,0,2026-12-13,10,0,30,68,2026-12-30
+electroplace,30,primary,,30,30,0,0,3,0,2026-12-14,1,0,0,30,2026-12-30
+electroplus,20,primary,,20,20,0,0,2,0,2026-12-13,0,0,0,180,2026-12-30
+goldvision,20,dedicated_discovery,,20,20,0,0,3,0,2026-12-13,0,0,0,20,2026-12-30
+switch_electro,40,primary,,40,40,0,0,2,0,2026-12-13,0,0,0,390,2026-12-30
+tangerois,20,primary,,20,20,0,0,4,0,2026-12-14,0,0,0,155,2026-12-30

@@ -1,0 +1,1502 @@
+{
+  "started_at_utc": "2026-12-15T08:24:05Z",
+  "finished_at_utc": "2026-12-15T08:30:05Z",
+  "source_db": "data/processed/acquisition_500_run13_20261215/stage1.sqlite",
+  "output_db": "data/processed/acquisition_500_run13_20261215/stage2.sqlite",
+  "canonical_assignments_created": 0,
+  "historical_outcomes_created": 0,
+  "allowed_categories": [
+    "air_conditioner",
+    "air_fryer",
+    "blender",
+    "coffee_machine",
+    "cooktop",
+    "dishwasher",
+    "freezer",
+    "iron",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "vacuum_cleaner",
+    "washing_machine"
+  ],
+  "rejected_seeds": [],
+  "retailers": [
+    {
+      "retailer_id": "electro_bousfiha",
+      "status": "partial",
+      "counts": {
+        "accepted": 9,
+        "collection_failed": 17,
+        "scope_excluded": 1
+      },
+      "discovered_seeds": 27,
+      "stopped_on_access_response": false,
+      "stopped_on_connection_failures": false,
+      "outcomes": [
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/combine/8443-refrigerateur-beko-combine-301l-a-inox.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082406_867a46609de646fdb725a61770992dd7.html",
+          "observed_at_utc": "2026-12-15T08:24:06.061489Z",
+          "status": "accepted",
+          "listing_id": "seed_73bf7469f5e2d69559a2",
+          "resolved_url": "https://electrobousfiha.com/combine/8443-refrigerateur-beko-combine-301l-a-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/combine/23143-refrigerateur-bosch-combine-60cm-inox.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082409_1910325bfb244bb398a16a2acd8fdf67.html",
+          "observed_at_utc": "2026-12-15T08:24:09.135643Z",
+          "status": "accepted",
+          "listing_id": "seed_e962d1e19dd9cf9e3b20",
+          "resolved_url": "https://electrobousfiha.com/combine/23143-refrigerateur-bosch-combine-60cm-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/encastrable/9280-refrigerateur-candy-combine-encastrable-blanc-342-l-nofrost.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082412_bb6e0de6b9984bdf9ea0c8d9bfa7b7b9.html",
+          "observed_at_utc": "2026-12-15T08:24:12.425011Z",
+          "status": "accepted",
+          "listing_id": "seed_55374a5bb2b2f71a4603",
+          "resolved_url": "https://electrobousfiha.com/encastrable/9280-refrigerateur-candy-combine-encastrable-blanc-342-l-nofrost.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/combine/9119-refrigerateur-haier-combine-encastrable-2d-381l-70cm-serie6.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082415_888eee7daa7943d790997c7221fb1f50.html",
+          "observed_at_utc": "2026-12-15T08:24:15.210409Z",
+          "status": "accepted",
+          "listing_id": "seed_aedbb8d86eebf2b781b5",
+          "resolved_url": "https://electrobousfiha.com/combine/9119-refrigerateur-haier-combine-encastrable-2d-381l-70cm-serie6.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/side-by-side/7597-refrigerateur-samsung-side-by-side-564-l-net.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082418_3509263b82fe4a9aa9de4879c09164f7.html",
+          "observed_at_utc": "2026-12-15T08:24:18.257032Z",
+          "status": "accepted",
+          "listing_id": "seed_60b2e531d3f4075fa5a6",
+          "resolved_url": "https://electrobousfiha.com/side-by-side/7597-refrigerateur-samsung-side-by-side-564-l-net.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/combine/7263-refrigerateur-schneider-326-l.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082421_ca48389e968f402d9637f16100e25340.html",
+          "observed_at_utc": "2026-12-15T08:24:21.399952Z",
+          "status": "accepted",
+          "listing_id": "seed_d58e9dbf3f810f4e651e",
+          "resolved_url": "https://electrobousfiha.com/combine/7263-refrigerateur-schneider-326-l.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/machine-a-laver-automatique-/7778-machine-a-laver-schneider-7kg-1200-trs-inverter-gris.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082424_28efa853394c4300a744a17fc4045076.html",
+          "observed_at_utc": "2026-12-15T08:24:24.397550Z",
+          "status": "accepted",
+          "listing_id": "seed_951a1983252c16238a30",
+          "resolved_url": "https://electrobousfiha.com/machine-a-laver-automatique-/7778-machine-a-laver-schneider-7kg-1200-trs-inverter-gris.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/combine/9112-refrigerateur-candy-combine-279-l-net-55cm-nfrost-inox.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082427_e6d2aedcb0084bd39262de121d1f6e1a.html",
+          "observed_at_utc": "2026-12-15T08:24:27.547804Z",
+          "status": "accepted",
+          "listing_id": "seed_8a877c58c910c02adf7f",
+          "resolved_url": "https://electrobousfiha.com/combine/9112-refrigerateur-candy-combine-279-l-net-55cm-nfrost-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/mini-bar-table-top-/7272-refrigerateur-schneider-table-top-91l-rouge.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082430_06d11f286f6c463da91a78206e1d260d.html",
+          "observed_at_utc": "2026-12-15T08:24:30.383392Z",
+          "status": "accepted",
+          "listing_id": "seed_f28cd657d5fe9cf6ea18",
+          "resolved_url": "https://electrobousfiha.com/mini-bar-table-top-/7272-refrigerateur-schneider-table-top-91l-rouge.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/aspirateur-sans-fil/8055-aspirateur-aeg-balai-05l-autonomie-40min-tungsten-gris.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082433_fe6a6a48ddd14d25b8b0c2fa299d573b.html",
+          "observed_at_utc": "2026-12-15T08:24:33.575501Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/fer-a-repasser-/7188-fer-vapeur-braun-freestyle3-2400-w-bleu.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082436_fd100358144647ddb1faa487242fb4d5.html",
+          "observed_at_utc": "2026-12-15T08:24:36.550894Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/fer-a-repasser-/7196-fer-vapeur-braun-freestyle5-2700-w-vert.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082439_6b666465c7ac47deaa90ca8195be4a8d.html",
+          "observed_at_utc": "2026-12-15T08:24:39.751634Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/fer-a-repasser-/7194-fer-a-repasser-braun-texstyle1-1900w-orangeblanc.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082442_a2464faebc8b4e4680f62c5bfb4935bf.html",
+          "observed_at_utc": "2026-12-15T08:24:42.700061Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/machine-a-laver-automatique-/20888-machine-a-laver-lg-8kg-1200t-noir.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082445_ee19875f3127482c9c00d4716a8d3c43.html",
+          "observed_at_utc": "2026-12-15T08:24:45.813505Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/machine-a-laver-automatique-/7742-mal-midea-hublot-titanium-10kg-1400t.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082448_b15159c159014447b5f514bbe976849c.html",
+          "observed_at_utc": "2026-12-15T08:24:48.857166Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/blender/24073-blender-moulinex-blendeo-15l-450w-2v-1acc-blanc.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082451_590519b3cdb24f06a5bfee9d9a6f8a12.html",
+          "observed_at_utc": "2026-12-15T08:24:51.937067Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/cafetiere-et-expresso/1486-cafetiere-nespresso-citiz-c113-rouge.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082454_b1031e91badc4defb9855e8f9936c577.html",
+          "observed_at_utc": "2026-12-15T08:24:54.861203Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/cafetiere-et-expresso/897-cafetiere-nespresso-citiz-milk-d123-noir.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082457_f65431e900064f55b8d73efa9168ac15.html",
+          "observed_at_utc": "2026-12-15T08:24:57.795071Z",
+          "status": "collection_failed",
+          "error": "ValueError: no unambiguous primary product offer"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/cafetiere-et-expresso/6994-cafetiere-nespresso-gran-lattissima-mch-wht-f541-blanc.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082501_f9d6644149014ea08a535ce9955a1d31.html",
+          "observed_at_utc": "2026-12-15T08:25:01.079507Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/cafetiere-et-expresso/5163-cafetiere-nespresso-vrtuo-pop-gcv2-xe-rouge.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082504_8b9e45838c6249e2aa4a48f49524ec07.html",
+          "observed_at_utc": "2026-12-15T08:25:04.068273Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/machine-a-laver-automatique-/20303-machine-a-laver-samsung-8kg-ecobubble-1200t-slim-noir.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082507_376c6439ae8843bb86265e21543ab094.html",
+          "observed_at_utc": "2026-12-15T08:25:07.247470Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/machine-a-laver-automatique-/7779-machine-a-laver-schneider-8kg-1400t.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082510_cbd6f0d74fed4a1f9b1b73080daec74a.html",
+          "observed_at_utc": "2026-12-15T08:25:10.237267Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/aspirateur/23711-aspirateur-solac-turbobat-digital-flex-296v.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082513_c71009a295ed42e39cbe6325ce9aa6ab.html",
+          "observed_at_utc": "2026-12-15T08:25:13.360066Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/four-encastrable-/8005-four-whirlpool-electrique-multifonction-6eme-sens-inox.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082516_2c73433b40024760bd87efa24184d8c8.html",
+          "observed_at_utc": "2026-12-15T08:25:16.261314Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/mixeur-/7618-mixeur-plongeant-braun-multiquick-1-mini-hachoir-fouet-450-w-bla.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082519_cc7cb141096a4741a8e5eecd11d123d9.html",
+          "observed_at_utc": "2026-12-15T08:25:19.263871Z",
+          "status": "scope_excluded",
+          "scope_reason": "bundle",
+          "raw_title": "MIXEUR PLONGEANT BRAUN MULTIQUICK 1 + MINI HACHOIR + FOUET"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/friteuse-airfryer-/7138-air-fryer-schneider-dual-4l4l-noir.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082522_81c3a184d28f49078b13511a77eafe07.html",
+          "observed_at_utc": "2026-12-15T08:25:22.431112Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/airfryer/23122-air-fryer-schneider-dual-12l-6l6l-3000w.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electro_bousfiha/2026-12-15/082525_ba01df8c364b4d01b56a20493bd9cd7d.html",
+          "observed_at_utc": "2026-12-15T08:25:25.373836Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        }
+      ]
+    },
+    {
+      "retailer_id": "electromall",
+      "status": "partial",
+      "counts": {
+        "accepted": 25,
+        "collection_failed": 11,
+        "scope_excluded": 1
+      },
+      "discovered_seeds": 37,
+      "stopped_on_access_response": false,
+      "stopped_on_connection_failures": false,
+      "outcomes": [
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-beko-bcna300e3w-combine-encastrable-blanc/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082405_f936ae4e3c274e3187e583631fd560e3.html",
+          "observed_at_utc": "2026-12-15T08:24:05.504330Z",
+          "status": "accepted",
+          "listing_id": "seed_81032f3f2df32da526b4",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-beko-bcna300e3w-combine-encastrable-blanc/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/candy-combine-inox-355-cncq2t618exma/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082409_7f61663d07224d43b34fab07c07d5882.html",
+          "observed_at_utc": "2026-12-15T08:24:09.135167Z",
+          "status": "accepted",
+          "listing_id": "seed_63aee36bdacada64dc3f",
+          "resolved_url": "https://electromall.ma/produit/candy-combine-inox-355-cncq2t618exma/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/candy-pro-wash-7kg-ey27sb7g-s/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082412_eac6747b16d44bd6ad196527b68778b3.html",
+          "observed_at_utc": "2026-12-15T08:24:12.227702Z",
+          "status": "accepted",
+          "listing_id": "seed_b15fb90abeac3ea0f695",
+          "resolved_url": "https://electromall.ma/produit/candy-pro-wash-7kg-ey27sb7g-s/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-combine-no-frost-2/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082415_c51e00a6056741d483cc7ab02018e8b3.html",
+          "observed_at_utc": "2026-12-15T08:24:15.279653Z",
+          "status": "accepted",
+          "listing_id": "seed_1e742bb1bd09f9f03a6c",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-combine-no-frost-2/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-whirlpool-wtms551251xna-2-portes-250l/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082418_60a2f672d61743a4b757eba2c0617bda.html",
+          "observed_at_utc": "2026-12-15T08:24:18.293045Z",
+          "status": "accepted",
+          "listing_id": "seed_556b9a764f8a12ce3f05",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-whirlpool-wtms551251xna-2-portes-250l/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-whirlpool-wbms-551272-xna-combine-inox-250l-technologie-lessfrost-classe-a/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082421_1a061afdf4f44888b37297d24040fcd2.html",
+          "observed_at_utc": "2026-12-15T08:24:21.323372Z",
+          "status": "accepted",
+          "listing_id": "seed_5096bb46c5727473eb64",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-whirlpool-wbms-551272-xna-combine-inox-250l-technologie-lessfrost-classe-a/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/mixeur-plongeant-clevermixx-bosch-msm24100/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082423_7e76516c45534e45a7dadbd139473e64.html",
+          "observed_at_utc": "2026-12-15T08:24:23.697108Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/climatiseur-split-mural-daiko-12000-btu-acw12qinv410bk/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082426_fad9a55215c44de98aac2fa0ab9f4759.html",
+          "observed_at_utc": "2026-12-15T08:24:26.713637Z",
+          "status": "accepted",
+          "listing_id": "seed_a376120476c1f4586148",
+          "resolved_url": "https://electromall.ma/produit/climatiseur-split-mural-daiko-12000-btu-acw12qinv410bk/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/machine-a-laver-105kg-1400tr-inox-lg/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082430_5fdfa856838547a1ab30b958e6fe93e6.html",
+          "observed_at_utc": "2026-12-15T08:24:30.503819Z",
+          "status": "accepted",
+          "listing_id": "seed_4c295c3ea8404e3f431e",
+          "resolved_url": "https://electromall.ma/produit/machine-a-laver-105kg-1400tr-inox-lg/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/aspirateur-aeg-balai-0-5lautonomie-45min-cx7-2-s360/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082433_c7fc19d8221143d4bddfa0f876a510d6.html",
+          "observed_at_utc": "2026-12-15T08:24:33.533736Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/micro-ondes-arthur-martin-amm20k22b-20-l-800-w-5-niveaux-de-puissance/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082436_9cbd51a500f84b979ab905bc72a5a6cd.html",
+          "observed_at_utc": "2026-12-15T08:24:36.582013Z",
+          "status": "accepted",
+          "listing_id": "seed_bb48bab4a94bd5c3a83d",
+          "resolved_url": "https://electromall.ma/produit/micro-ondes-arthur-martin-amm20k22b-20-l-800-w-5-niveaux-de-puissance/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/climatiseur-beko-behpe090-i-9000-btu-blanc/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082439_ef4ca1a73bed46ec98e14678704bc220.html",
+          "observed_at_utc": "2026-12-15T08:24:39.600990Z",
+          "status": "accepted",
+          "listing_id": "seed_eb1415ce6b1757c25c54",
+          "resolved_url": "https://electromall.ma/produit/climatiseur-beko-behpe090-i-9000-btu-blanc/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/climatiseur-beko-behpe180-i-18000-btu-inverter-blanc/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082442_2fa75f4cce3b4696a83543cdcfc9c7d4.html",
+          "observed_at_utc": "2026-12-15T08:24:42.725940Z",
+          "status": "accepted",
+          "listing_id": "seed_641ad9b73e003bc63af1",
+          "resolved_url": "https://electromall.ma/produit/climatiseur-beko-behpe180-i-18000-btu-inverter-blanc/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/fer-a-repasser-braun-texstyle1-1900w-b-si1009or/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082445_6f6011b3ed1b4560ba0dee452a0e8de3.html",
+          "observed_at_utc": "2026-12-15T08:24:45.883711Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/climatiseur-lg-9000-d10awh-i-btu-dual-inverter-avec-sans-installation/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082448_6262e99fc260475aae450aaabfe25fff.html",
+          "observed_at_utc": "2026-12-15T08:24:48.062718Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/climatiseur-lg-12000-btu-d13ajh-i-dual-inverter-2/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082451_93eaca7c92c24c49b9c523f98bb23974.html",
+          "observed_at_utc": "2026-12-15T08:24:51.148946Z",
+          "status": "accepted",
+          "listing_id": "seed_db5cd2899b8a7e730dc4",
+          "resolved_url": "https://electromall.ma/produit/climatiseur-lg-12000-btu-d13ajh-i-dual-inverter-2/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/climatiseur-lg-18000-btu-dual-inverter-d19akh-i-2/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082455_2b130cda8bcd471e92a2791c96f4515d.html",
+          "observed_at_utc": "2026-12-15T08:24:55.172286Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/climatiseur-lg-24000-btu-normal-dual-cool-inverter-d24akh-i/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082457_a3b64f77acff44b3a693ae56291e3ea7.html",
+          "observed_at_utc": "2026-12-15T08:24:57.937003Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/congelateur-schneider-cfs650-520l-gris/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082500_f4ef5adfd5294902a374e20eb09adfcd.html",
+          "observed_at_utc": "2026-12-15T08:25:00.972030Z",
+          "status": "accepted",
+          "listing_id": "seed_bd06e95d870f862ca714",
+          "resolved_url": "https://electromall.ma/produit/congelateur-schneider-cfs650-520l-gris/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/congelateur-siera-chs190ss-chd190ss-70l/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082504_86a4107699824e82b8bfe6cd4c70a9b6.html",
+          "observed_at_utc": "2026-12-15T08:25:04.018307Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/clim-tcl-tac-09chsd-zg11i-i-9000-btu-inverter/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082507_f8f0290f79f245c48ed51ea0b3fded7f.html",
+          "observed_at_utc": "2026-12-15T08:25:07.300985Z",
+          "status": "scope_excluded",
+          "scope_reason": "category_unresolved",
+          "raw_title": "CLIM TCL TAC-09CHSD/ZG11I-I 9000 BTU INVERTER"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/mini-refrigerateur-whirlpool-wtt-551112-bna-table-top-114-l-noir-classe-a/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082510_d748ec9b45d242e681ad5796a6d343d8.html",
+          "observed_at_utc": "2026-12-15T08:25:10.092411Z",
+          "status": "accepted",
+          "listing_id": "seed_4ba649aed704bafe5c5b",
+          "resolved_url": "https://electromall.ma/produit/mini-refrigerateur-whirlpool-wtt-551112-bna-table-top-114-l-noir-classe-a/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/cafetiere-bosch-1100w-1-25l-rouge-tka6a044/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082513_f2c5e244b7ec4643be897c7e3436e950.html",
+          "observed_at_utc": "2026-12-15T08:25:13.204007Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/aspirateur-rowenta-ro4b63ea/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082515_be2d192232ab426b898fd86a16c0b3b2.html",
+          "observed_at_utc": "2026-12-15T08:25:15.512581Z",
+          "status": "accepted",
+          "listing_id": "seed_1917ed5e77c7f3ae21bb",
+          "resolved_url": "https://electromall.ma/produit/aspirateur-rowenta-ro4b63ea/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/aspirateur-rowenta-ro7c71ea/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082518_d184096f541e45dca493c462230170ae.html",
+          "observed_at_utc": "2026-12-15T08:25:18.563575Z",
+          "status": "accepted",
+          "listing_id": "seed_1886497f9b500847a788",
+          "resolved_url": "https://electromall.ma/produit/aspirateur-rowenta-ro7c71ea/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/aspirateur-samsung-1-5l-1800w-vc18m2120sb/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082522_49acd01f19db490388e94710074596cd.html",
+          "observed_at_utc": "2026-12-15T08:25:22.322484Z",
+          "status": "accepted",
+          "listing_id": "seed_277ee0e9d04fa3983f05",
+          "resolved_url": "https://electromall.ma/produit/aspirateur-samsung-1-5l-1800w-vc18m2120sb/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/vs20c8524tb-aspirateur-samsung-jet-85/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082525_9c6230d5e88e43478078f8c367cdea75.html",
+          "observed_at_utc": "2026-12-15T08:25:25.373621Z",
+          "status": "accepted",
+          "listing_id": "seed_80e5c498acb8f97bd9dd",
+          "resolved_url": "https://electromall.ma/produit/vs20c8524tb-aspirateur-samsung-jet-85/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/micro-onde-schneider-sch-25bls-25l-noir/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082527_389322b315fa47d1ae10df4cf761d73a.html",
+          "observed_at_utc": "2026-12-15T08:25:27.701139Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/aspirateur-schneider-vbc3a-sch-balai-600w-avec-fil/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082531_bd8764e1f6fe4c12ac02fb2ab44eac5c.html",
+          "observed_at_utc": "2026-12-15T08:25:31.479807Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/aspirateur-balai-hvca221b-taurus-homeland-ideal/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082534_2b0d842149f6428d8de9084ceeb148f4.html",
+          "observed_at_utc": "2026-12-15T08:25:34.562929Z",
+          "status": "accepted",
+          "listing_id": "seed_37140cdc714698f1cfc4",
+          "resolved_url": "https://electromall.ma/produit/aspirateur-balai-hvca221b-taurus-homeland-ideal/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/friteuse-tefal-ey245810-easy-fry-max-digitale-5l/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082537_05ee8b7349cb432ba8896c0ce9c5ba0f.html",
+          "observed_at_utc": "2026-12-15T08:25:37.572597Z",
+          "status": "accepted",
+          "listing_id": "seed_cd34bb022970f261b93c",
+          "resolved_url": "https://electromall.ma/produit/friteuse-tefal-ey245810-easy-fry-max-digitale-5l/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/friteuse-tefal-ey942he0-dual-easy-fry-xxl-11l-ey942he0/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082540_4da257c5c2f642a88a48a8cbe24bc475.html",
+          "observed_at_utc": "2026-12-15T08:25:40.838546Z",
+          "status": "accepted",
+          "listing_id": "seed_351eba4e7ae1d68063af",
+          "resolved_url": "https://electromall.ma/produit/friteuse-tefal-ey942he0-dual-easy-fry-xxl-11l-ey942he0/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/congelateur-vertical-whirlpool-wuff-602292-xma/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082543_0609ace2ccd145a3abdaf09f98a63abc.html",
+          "observed_at_utc": "2026-12-15T08:25:43.668898Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/micro-ondes-posable-whirlpool-couleur-blanche-mwp-101-w/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082546_97fcb750b6d74f79a3aeb77958620d46.html",
+          "observed_at_utc": "2026-12-15T08:25:46.773000Z",
+          "status": "accepted",
+          "listing_id": "seed_d54cee99ff3471792b52",
+          "resolved_url": "https://electromall.ma/produit/micro-ondes-posable-whirlpool-couleur-blanche-mwp-101-w/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/micro-ondes-posable-whirlpool-couleur-noire-mwp-103-b/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082549_f28d42bdfcbe401b864dd4e6de94083d.html",
+          "observed_at_utc": "2026-12-15T08:25:49.773068Z",
+          "status": "accepted",
+          "listing_id": "seed_927787168600c8bb4a72",
+          "resolved_url": "https://electromall.ma/produit/micro-ondes-posable-whirlpool-couleur-noire-mwp-103-b/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/micro-ondes-posable-whirlpool-mwp-253-sb/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082552_7f34e973df9042348a138a5b71181fee.html",
+          "observed_at_utc": "2026-12-15T08:25:52.818231Z",
+          "status": "accepted",
+          "listing_id": "seed_9ae68a12222ecc2f803e",
+          "resolved_url": "https://electromall.ma/produit/micro-ondes-posable-whirlpool-mwp-253-sb/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/micro-ondes-posable-whirlpool-couleur-inox-mwp-3391-sx/",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electromall/2026-12-15/082555_c64c68c616d64f21ba835dce2a82202c.html",
+          "observed_at_utc": "2026-12-15T08:25:55.901838Z",
+          "status": "accepted",
+          "listing_id": "seed_46638bc9a248b0fb4fce",
+          "resolved_url": "https://electromall.ma/produit/micro-ondes-posable-whirlpool-couleur-inox-mwp-3391-sx/",
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "retailer_id": "electroplace",
+      "status": "partial",
+      "counts": {
+        "accepted": 58,
+        "collection_failed": 12,
+        "scope_excluded": 3
+      },
+      "discovered_seeds": 73,
+      "stopped_on_access_response": false,
+      "stopped_on_connection_failures": false,
+      "outcomes": [
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/lave-vaisselle-siera-x13-silver-13-couverts",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082405_b51afeb079b24409bb97c66c4429f672.html",
+          "observed_at_utc": "2026-12-15T08:24:05.785529Z",
+          "status": "accepted",
+          "listing_id": "seed_978ff5fac4bc9dbc77b5",
+          "resolved_url": "https://electroplace.ma/products/lave-vaisselle-siera-x13-silver-13-couverts",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-arthur-martin-8kg-1200tr-silver-awf8023p5sc",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082410_a6dbe630315c44f59975b8c437d7d5e3.html",
+          "observed_at_utc": "2026-12-15T08:24:10.590937Z",
+          "status": "accepted",
+          "listing_id": "seed_3ee5b0e4416e7fb5413d",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-arthur-martin-8kg-1200tr-silver-awf8023p5sc",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/refrigerateur-combine-beko-rcne730e40sxbr-silver",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082415_4016b2b455f44132ad21bf0e3da11c33.html",
+          "observed_at_utc": "2026-12-15T08:24:15.563216Z",
+          "status": "accepted",
+          "listing_id": "seed_201756fa064883b03e60",
+          "resolved_url": "https://electroplace.ma/products/refrigerateur-combine-beko-rcne730e40sxbr-silver",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-beko-9kg-1200tr-a-gris-bm1wft39200bs",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082420_086a25a043034baaa0cd49b621f6298b.html",
+          "observed_at_utc": "2026-12-15T08:24:20.576212Z",
+          "status": "accepted",
+          "listing_id": "seed_d668e394283ce29fbb03",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-beko-9kg-1200tr-a-gris-bm1wft39200bs",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-haier-10kg-1400tr-i-pro-serie-5-inox-hw100b14959s8u1f",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082425_bbe1488f48c7468797a919ca150c4277.html",
+          "observed_at_utc": "2026-12-15T08:24:25.569341Z",
+          "status": "accepted",
+          "listing_id": "seed_e4b5c340738b94257c89",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-haier-10kg-1400tr-i-pro-serie-5-inox-hw100b14959s8u1f",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-midea-7kg-1200-tr-silver-marque-midea-reference-mf100w70t",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082430_c8db213497b343dbbd6585699a5616f4.html",
+          "observed_at_utc": "2026-12-15T08:24:30.637762Z",
+          "status": "accepted",
+          "listing_id": "seed_4bbefb865b82c772134f",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-midea-7kg-1200-tr-silver-marque-midea-reference-mf100w70t",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/refrigerateur-samsung-side-by-side-rs70f64k1fma-617-l-noir",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082435_35f345f5b98749c8b34d832fede09bc0.html",
+          "observed_at_utc": "2026-12-15T08:24:35.571723Z",
+          "status": "accepted",
+          "listing_id": "seed_71aae810ae133337de9f",
+          "resolved_url": "https://electroplace.ma/products/refrigerateur-samsung-side-by-side-rs70f64k1fma-617-l-noir",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/refrigerateur-combine-whirlpool-wbmf606372bna-316-l-noir",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082440_eec4361784ac47f7b9289d054c780ed5.html",
+          "observed_at_utc": "2026-12-15T08:24:40.553571Z",
+          "status": "accepted",
+          "listing_id": "seed_9635ff706041f5b35833",
+          "resolved_url": "https://electroplace.ma/products/refrigerateur-combine-whirlpool-wbmf606372bna-316-l-noir",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/refrigerateur-combine-encastrable-whirlpool-whc18t111-250-l",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082445_e8af574accdd4a57a4ab781f869f4ed7.html",
+          "observed_at_utc": "2026-12-15T08:24:45.813035Z",
+          "status": "accepted",
+          "listing_id": "seed_1bb681082b06ced29bf7",
+          "resolved_url": "https://electroplace.ma/products/refrigerateur-combine-encastrable-whirlpool-whc18t111-250-l",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/refrigerateur-whirlpool-2-portes-wtmf706462-402-l-inox",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082450_664559cc417c48f48d61f03e59ac3d0a.html",
+          "observed_at_utc": "2026-12-15T08:24:50.670130Z",
+          "status": "accepted",
+          "listing_id": "seed_2f5b31aad27388656749",
+          "resolved_url": "https://electroplace.ma/products/refrigerateur-whirlpool-2-portes-wtmf706462-402-l-inox",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-whirlpool-9kg-1400tr-zen-dd-silver-w6w945sbfr",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082455_2006bab5752143f289c0d7a659ece409.html",
+          "observed_at_utc": "2026-12-15T08:24:55.588217Z",
+          "status": "accepted",
+          "listing_id": "seed_da727fca2b197079840b",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-whirlpool-9kg-1400tr-zen-dd-silver-w6w945sbfr",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-candy-10kg-1200tr-silver-hcu12102drre1-s",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082500_dfc4724f526340b99c8fd47e676886d2.html",
+          "observed_at_utc": "2026-12-15T08:25:00.604844Z",
+          "status": "accepted",
+          "listing_id": "seed_19f1fd33036adfad9376",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-candy-10kg-1200tr-silver-hcu12102drre1-s",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-haier-8kg-1400-trmin-inox-hw80-bp14929as",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082505_bc2dcc8893dd48b5ac05b5c6e67e2eb4.html",
+          "observed_at_utc": "2026-12-15T08:25:05.655117Z",
+          "status": "accepted",
+          "listing_id": "seed_30d0f83824eb0ceb5841",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-haier-8kg-1400-trmin-inox-hw80-bp14929as",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-haier-9kg-1400tr-i-pro-serie-5-inox-hw90-b14959s8u1f",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082510_f04c046c1b49442cbf18212c1655a97c.html",
+          "observed_at_utc": "2026-12-15T08:25:10.604697Z",
+          "status": "accepted",
+          "listing_id": "seed_def26479fa5d383cb995",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-haier-9kg-1400tr-i-pro-serie-5-inox-hw90-b14959s8u1f",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/four-taurus-electrique-harmony-60l",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082515_7fbf19966c5b4825bf9d1fec06ebf8a4.html",
+          "observed_at_utc": "2026-12-15T08:25:15.611521Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-whirlpool-8kg-1400tr-zen-dd-silver-w6-88s-silence-fr",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082520_30f14bcceacf4a6d8ae5a42ca9c2ab73.html",
+          "observed_at_utc": "2026-12-15T08:25:20.559577Z",
+          "status": "accepted",
+          "listing_id": "seed_f549fc3d7700a3f20a76",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-whirlpool-8kg-1400tr-zen-dd-silver-w6-88s-silence-fr",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-arthur-martin-10kg-1200tr-silver-awf1023p5sc",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082525_fa61d34d254f4a1ea804ac5c697df46e.html",
+          "observed_at_utc": "2026-12-15T08:25:25.642747Z",
+          "status": "accepted",
+          "listing_id": "seed_230160ddd03650d4ae75",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-arthur-martin-10kg-1200tr-silver-awf1023p5sc",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/bosch-bfl520ms0-micro-ondes-encastrable-20l-inox",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082530_5467493adddc458083df3d108a8d5fe6.html",
+          "observed_at_utc": "2026-12-15T08:25:30.637529Z",
+          "status": "accepted",
+          "listing_id": "seed_471f8737955266723e92",
+          "resolved_url": "https://electroplace.ma/products/bosch-bfl520ms0-micro-ondes-encastrable-20l-inox",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-bosch-10kg-1400tr-i-dos-serie-6-inox-wga254axeg",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082535_b0bbf559e3df49cf95b14ea2df5a171c.html",
+          "observed_at_utc": "2026-12-15T08:25:35.610078Z",
+          "status": "accepted",
+          "listing_id": "seed_9f122b9df7e3af33fda9",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-bosch-10kg-1400tr-i-dos-serie-6-inox-wga254axeg",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/candy-ca38fl7nwbx-micro-ondes-encastrable-20l-inox",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082540_2df9267787c64c08a4a0626d6983d5c3.html",
+          "observed_at_utc": "2026-12-15T08:25:40.894653Z",
+          "status": "accepted",
+          "listing_id": "seed_70eeb25264b3314d6b51",
+          "resolved_url": "https://electroplace.ma/products/candy-ca38fl7nwbx-micro-ondes-encastrable-20l-inox",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/haier-hwo38mg6hxb-micro-ondes-encastrable-25l-gril",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082545_0925343b859a4cb28e57b4d49d1e8906.html",
+          "observed_at_utc": "2026-12-15T08:25:45.559231Z",
+          "status": "accepted",
+          "listing_id": "seed_45539468dced2acd0254",
+          "resolved_url": "https://electroplace.ma/products/haier-hwo38mg6hxb-micro-ondes-encastrable-25l-gril",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-samsung-11kg-bespoke-1400tr-ecobubble-ww11b1744dgb",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082550_b792356d4eb547baade2fe5ceedb7dc4.html",
+          "observed_at_utc": "2026-12-15T08:25:50.580635Z",
+          "status": "accepted",
+          "listing_id": "seed_2abfe0724e0214348b55",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-samsung-11kg-bespoke-1400tr-ecobubble-ww11b1744dgb",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/titre-de-la-page-lave-linge-hublot-samsung-8kg-1400-trmin-inox-ww80t3040bs",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082555_60fbc29bb2f04479983be1c71368f6be.html",
+          "observed_at_utc": "2026-12-15T08:25:55.640306Z",
+          "status": "accepted",
+          "listing_id": "seed_debed1ff9a7d5a09442c",
+          "resolved_url": "https://electroplace.ma/products/titre-de-la-page-lave-linge-hublot-samsung-8kg-1400-trmin-inox-ww80t3040bs",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-samsung-9kg-1400tr-ecobubble-noir-ww90dg5u34ab",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082600_b8a6543f2f144a50ba057950ba614f1a.html",
+          "observed_at_utc": "2026-12-15T08:26:00.724420Z",
+          "status": "accepted",
+          "listing_id": "seed_df21c3d9e42ed61ab8ab",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-samsung-9kg-1400tr-ecobubble-noir-ww90dg5u34ab",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/air-fryer-tefal-easy-fry-mega-ss-7-5l-ey855d10",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082605_4177bd7f8ffc464ab2ff462853f17d9c.html",
+          "observed_at_utc": "2026-12-15T08:26:05.563696Z",
+          "status": "accepted",
+          "listing_id": "seed_632b89fe08d64d469cae",
+          "resolved_url": "https://electroplace.ma/products/air-fryer-tefal-easy-fry-mega-ss-7-5l-ey855d10",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/refrigerateur-combine-whirlpool-wbmf605372xna-316-l-inox-no-frost",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082610_2fb410b96da34a0da41a066b8bbb5ba5.html",
+          "observed_at_utc": "2026-12-15T08:26:10.595023Z",
+          "status": "accepted",
+          "listing_id": "seed_386c48720169f33126f0",
+          "resolved_url": "https://electroplace.ma/products/refrigerateur-combine-whirlpool-wbmf605372xna-316-l-inox-no-frost",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/refrigerateur-whirlpool-wbmf706564xna-490-l-no-frost-inox-titanium",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082615_95e3ccb389134164a7f57ad3a993980b.html",
+          "observed_at_utc": "2026-12-15T08:26:15.548602Z",
+          "status": "accepted",
+          "listing_id": "seed_ab9cd31b7f62baade23f",
+          "resolved_url": "https://electroplace.ma/products/refrigerateur-whirlpool-wbmf706564xna-490-l-no-frost-inox-titanium",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/refrigerateur-whirlpool-wtms601301bna-306-l-noir",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082620_b1c0b7bc3ffd4e73966da034bd82e883.html",
+          "observed_at_utc": "2026-12-15T08:26:20.565970Z",
+          "status": "accepted",
+          "listing_id": "seed_5ae0e024e92b3eca6a0d",
+          "resolved_url": "https://electroplace.ma/products/refrigerateur-whirlpool-wtms601301bna-306-l-noir",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-whirlpool-8kg-1200tr-6th-sense-silver-ffwb8248sbsvna",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082625_4d046bf69a454b3da31e1f135f068e50.html",
+          "observed_at_utc": "2026-12-15T08:26:25.597586Z",
+          "status": "accepted",
+          "listing_id": "seed_35abdd2862e939dd7a69",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-whirlpool-8kg-1200tr-6th-sense-silver-ffwb8248sbsvna",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-whirlpool-7kg-1200tr-silver-wmta7122sna",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082630_2ebf4a919059460f822fde8c6cfe7230.html",
+          "observed_at_utc": "2026-12-15T08:26:30.601974Z",
+          "status": "accepted",
+          "listing_id": "seed_c43549df63313ef104b2",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-whirlpool-7kg-1200tr-silver-wmta7122sna",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-whirlpool-8kg-1200tr-silver-wmte8123sna",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082635_4c4a352c5f964e179d3677b8227bd92a.html",
+          "observed_at_utc": "2026-12-15T08:26:35.578810Z",
+          "status": "accepted",
+          "listing_id": "seed_82b3132cfd7871213ade",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-whirlpool-8kg-1200tr-silver-wmte8123sna",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-candy-9kg-1200t-silver-marque-candy-reference-cs1292drre1-s",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082640_cf5efb4c78974b96b748d1e75022ad53.html",
+          "observed_at_utc": "2026-12-15T08:26:40.579359Z",
+          "status": "accepted",
+          "listing_id": "seed_799c9c7d0b955179924d",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-candy-9kg-1200t-silver-marque-candy-reference-cs1292drre1-s",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/four-franke-fma-86-h-xs-maris-cristal-noir",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082645_a868a1be2aab430bbcb4c91f04c5d08d.html",
+          "observed_at_utc": "2026-12-15T08:26:45.627424Z",
+          "status": "scope_excluded",
+          "scope_reason": "category_unresolved",
+          "raw_title": "Franke FMA 86 H XS Maris Cristal inox et verre noir"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/four-franke-fmy-99-hs-xs",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082650_a152db91a16247ce8d13f36e126dde52.html",
+          "observed_at_utc": "2026-12-15T08:26:50.533832Z",
+          "status": "scope_excluded",
+          "scope_reason": "category_unresolved",
+          "raw_title": "Franke FMY 99 HS XS inox satiné et Crystal noir"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/aeg-ap81hb25sh-aspirateur-balai-60min-blanc",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082655_4fc424e913cd44209e93c8f7f546b1fe.html",
+          "observed_at_utc": "2026-12-15T08:26:55.902432Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/arthur-martin-amm20k22b-micro-ondes-20l-noir",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082700_575135941a6248d6afc0021a865adb2c.html",
+          "observed_at_utc": "2026-12-15T08:27:00.574091Z",
+          "status": "accepted",
+          "listing_id": "seed_cf551792c4c335b45f5f",
+          "resolved_url": "https://electroplace.ma/products/arthur-martin-amm20k22b-micro-ondes-20l-noir",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/beko-behpe090-i-climatiseur-inverter-9000-btu",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082705_05bdea32b86f442e8ecbdc9945ba5803.html",
+          "observed_at_utc": "2026-12-15T08:27:05.556117Z",
+          "status": "accepted",
+          "listing_id": "seed_129bd0f47eb0a218b8f9",
+          "resolved_url": "https://electroplace.ma/products/beko-behpe090-i-climatiseur-inverter-9000-btu",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/beko-behpe180-i-climatiseur-inverter-18000-btu",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082710_822bce0cdcb141429d332063d8dff03d.html",
+          "observed_at_utc": "2026-12-15T08:27:10.816229Z",
+          "status": "accepted",
+          "listing_id": "seed_f0780137b419c2e1adbc",
+          "resolved_url": "https://electroplace.ma/products/beko-behpe180-i-climatiseur-inverter-18000-btu",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-cafe-expresso-delonghi-dedica-ec685-m-inox",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082715_5229aa304a514198be1dbcfd3d7c4986.html",
+          "observed_at_utc": "2026-12-15T08:27:15.829411Z",
+          "status": "accepted",
+          "listing_id": "seed_5a621717d202c62ccc6d",
+          "resolved_url": "https://electroplace.ma/products/machine-cafe-expresso-delonghi-dedica-ec685-m-inox",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/lg-d10awh-i-dual-smart-inverter-9000-btu",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082720_ba1f3ffbaed741d789c1988d196f7f99.html",
+          "observed_at_utc": "2026-12-15T08:27:20.630018Z",
+          "status": "accepted",
+          "listing_id": "seed_df9af17c442282650ef7",
+          "resolved_url": "https://electroplace.ma/products/lg-d10awh-i-dual-smart-inverter-9000-btu",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/lg-d13ajh-i-dual-smart-inverter-12000-btu",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082725_e1222f3a9e02434f83cb6660e76c46c7.html",
+          "observed_at_utc": "2026-12-15T08:27:25.601905Z",
+          "status": "accepted",
+          "listing_id": "seed_5fb6bd220b0161d51099",
+          "resolved_url": "https://electroplace.ma/products/lg-d13ajh-i-dual-smart-inverter-12000-btu",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/climatiseur-lg-18000-dual-smart-inverter-sans-installation-marque-lg-reference-d19akh-i",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082730_bedfa75e57d14a94b5867fbfe6ba015a.html",
+          "observed_at_utc": "2026-12-15T08:27:30.578476Z",
+          "status": "accepted",
+          "listing_id": "seed_a2b0b491a38638120be9",
+          "resolved_url": "https://electroplace.ma/products/climatiseur-lg-18000-dual-smart-inverter-sans-installation-marque-lg-reference-d19akh-i",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/lg-d24akh-i-dual-smart-inverter-24000-btu",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082735_1817b0508c624518a2a5526208c2cce1.html",
+          "observed_at_utc": "2026-12-15T08:27:35.632930Z",
+          "status": "accepted",
+          "listing_id": "seed_c5e1180ac6680cad323e",
+          "resolved_url": "https://electroplace.ma/products/lg-d24akh-i-dual-smart-inverter-24000-btu",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-lg-7kg-1200t-inox",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082740_563c1dab898d48d48d6935c132bac615.html",
+          "observed_at_utc": "2026-12-15T08:27:40.653951Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-midea-hublot-titanium-10kg-1400trmin",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082745_b8c0918b44b74354905f8533390048dc.html",
+          "observed_at_utc": "2026-12-15T08:27:45.616550Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/cafetiere-nespresso-citiz-c113-silver",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082750_1ad332d5ff3b400ba16fb3bb67a268f9.html",
+          "observed_at_utc": "2026-12-15T08:27:50.541609Z",
+          "status": "accepted",
+          "listing_id": "seed_66f6655deb24c4ff32ff",
+          "resolved_url": "https://electroplace.ma/products/cafetiere-nespresso-citiz-c113-silver",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/cafetiere-nespresso-gran-lattissima-f541-blanche",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082755_3df2ee46b87547b4a4fe8bdcff4b660e.html",
+          "observed_at_utc": "2026-12-15T08:27:55.593871Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/cafetiere-nespresso-vertuo-pop-gcv2-rouge",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082800_a1350decbfd343aaa1b9a187b10754b8.html",
+          "observed_at_utc": "2026-12-15T08:28:00.634909Z",
+          "status": "accepted",
+          "listing_id": "seed_f31d649d92bf0f5697ba",
+          "resolved_url": "https://electroplace.ma/products/cafetiere-nespresso-vertuo-pop-gcv2-rouge",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-samsung-8kg-ecobubble-1200t-slim-noir",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082805_4eef7c86ec3e4398a2b1d55654a01a55.html",
+          "observed_at_utc": "2026-12-15T08:28:05.627477Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/congelateur-schneider-520-l-gris-cfs650",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082810_004d949b573d4506b5e7e07fd52f9e96.html",
+          "observed_at_utc": "2026-12-15T08:28:10.589094Z",
+          "status": "accepted",
+          "listing_id": "seed_006294fdad9406629236",
+          "resolved_url": "https://electroplace.ma/products/congelateur-schneider-520-l-gris-cfs650",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-schneider-10kg-1400t",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082815_af5789976b8042c9b0436d6f0e56c6fe.html",
+          "observed_at_utc": "2026-12-15T08:28:15.578485Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/congelateur-siera-chd190ss-70-l-silver",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082820_d9abe873600443f291fb93b486570679.html",
+          "observed_at_utc": "2026-12-15T08:28:20.617374Z",
+          "status": "accepted",
+          "listing_id": "seed_ac3425517e5af531f3bc",
+          "resolved_url": "https://electroplace.ma/products/congelateur-siera-chd190ss-70-l-silver",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/climatiseur-tcl-9000-btu-inverter-r32-blanc-marque-tcl-reference-tac-09chsdzg11i-i",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082825_add5983ebc9e4105bf49db9e7cc4cc2c.html",
+          "observed_at_utc": "2026-12-15T08:28:25.609752Z",
+          "status": "accepted",
+          "listing_id": "seed_3365a7da59a3b9c91ec9",
+          "resolved_url": "https://electroplace.ma/products/climatiseur-tcl-9000-btu-inverter-r32-blanc-marque-tcl-reference-tac-09chsdzg11i-i",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/four-whirlpool-electrique-multifonction-6eme-sens-inox",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082830_ccbb534d40eb4baeaa3f10146c32e7c4.html",
+          "observed_at_utc": "2026-12-15T08:28:30.675023Z",
+          "status": "scope_excluded",
+          "scope_reason": "category_unresolved",
+          "raw_title": "Whirlpool OMR55HR0X inox"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/refrigerateur-table-top-whirlpool-wtt551112bna-114-l-noir",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082835_10ee40b587d44c66a13896eb1b70b173.html",
+          "observed_at_utc": "2026-12-15T08:28:35.609653Z",
+          "status": "accepted",
+          "listing_id": "seed_f1fe7485c9fcb8825b36",
+          "resolved_url": "https://electroplace.ma/products/refrigerateur-table-top-whirlpool-wtt551112bna-114-l-noir",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/candy-cmg2071ds-micro-ondes-20l-silver-700w",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082840_69611729de9a49ec82fe658aab1d2039.html",
+          "observed_at_utc": "2026-12-15T08:28:40.608019Z",
+          "status": "accepted",
+          "listing_id": "seed_ba0d0c6173e52f4ca8b3",
+          "resolved_url": "https://electroplace.ma/products/candy-cmg2071ds-micro-ondes-20l-silver-700w",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/dyson-gen5detect-aspirateur-balai",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082845_03eefaa876254f4294bf02cd812dfd24.html",
+          "observed_at_utc": "2026-12-15T08:28:45.563122Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/rowenta-ro4b63ea-aspirateur-sans-sac-25l",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082850_6f81f28469b04227984f117ff7bdbfa2.html",
+          "observed_at_utc": "2026-12-15T08:28:50.609765Z",
+          "status": "accepted",
+          "listing_id": "seed_f7795c6b6c67c5350b93",
+          "resolved_url": "https://electroplace.ma/products/rowenta-ro4b63ea-aspirateur-sans-sac-25l",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/aspirateur-rowenta-ro7c71ea-effitech-cyclonic-500-w",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082855_fa197c38ed444aed8eab7aa555c064d8.html",
+          "observed_at_utc": "2026-12-15T08:28:55.733000Z",
+          "status": "accepted",
+          "listing_id": "seed_350db2de69e3f0a5fe67",
+          "resolved_url": "https://electroplace.ma/products/aspirateur-rowenta-ro7c71ea-effitech-cyclonic-500-w",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/samsung-vc18m2120sb-aspirateur-1800w",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082900_78034d74a0be4733b356812f49cb3636.html",
+          "observed_at_utc": "2026-12-15T08:29:00.688616Z",
+          "status": "accepted",
+          "listing_id": "seed_b4552a13aed3d3616388",
+          "resolved_url": "https://electroplace.ma/products/samsung-vc18m2120sb-aspirateur-1800w",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/aspirateur-balai-samsung-jet-85-complete-vs20c8524tb",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082905_59a1696c29764ebd88078c81e66100ac.html",
+          "observed_at_utc": "2026-12-15T08:29:05.598017Z",
+          "status": "accepted",
+          "listing_id": "seed_13acf1c2b76130e46c6b",
+          "resolved_url": "https://electroplace.ma/products/aspirateur-balai-samsung-jet-85-complete-vs20c8524tb",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/air-fryer-schneider-dual-4l4l-noir",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082910_6d1d28c634d44048a6ce2e4030504d83.html",
+          "observed_at_utc": "2026-12-15T08:29:10.566608Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/air-fryer-schneider-dual-12l-6l6l-3000w",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082915_47d95e1b0467497e915ffca8c10c2d50.html",
+          "observed_at_utc": "2026-12-15T08:29:15.584943Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/schneider-sch-25bls-micro-ondes-25l-noir",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082920_c4c10d8df6c24433a6c3a5044939f41c.html",
+          "observed_at_utc": "2026-12-15T08:29:20.624614Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/aspirateur-schneider-vbc3a-sch-600w-avec-fil",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082925_441611cf1e9f40e48b590693cfe1774b.html",
+          "observed_at_utc": "2026-12-15T08:29:25.661684Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/aspirateur-balai-taurus-homeland-ideal-hvca221b",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082930_9aa7eadcb0264ecaadd7d00459e78b51.html",
+          "observed_at_utc": "2026-12-15T08:29:30.630855Z",
+          "status": "accepted",
+          "listing_id": "seed_b5f5bb14a4234bcb61dc",
+          "resolved_url": "https://electroplace.ma/products/aspirateur-balai-taurus-homeland-ideal-hvca221b",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/friteuse-tefal-easy-fry-max-digitale-5l-ey245810",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082935_52ad3f4b02b54232bdd462a197b73316.html",
+          "observed_at_utc": "2026-12-15T08:29:35.654738Z",
+          "status": "accepted",
+          "listing_id": "seed_58c074b4f163b1280821",
+          "resolved_url": "https://electroplace.ma/products/friteuse-tefal-easy-fry-max-digitale-5l-ey245810",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/air-fryer-tefal-dual-easy-fry-xxl-11l-ey942he0",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082940_6a0d44390d574ec0bd32cc4f04cc9e0e.html",
+          "observed_at_utc": "2026-12-15T08:29:40.565634Z",
+          "status": "accepted",
+          "listing_id": "seed_ae68d69082ac75eb690c",
+          "resolved_url": "https://electroplace.ma/products/air-fryer-tefal-dual-easy-fry-xxl-11l-ey942he0",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/congelateur-vertical-whirlpool-wuff602292-260-l-silver-no-frost",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082945_a6b5a8382bb94633985df822f298bde9.html",
+          "observed_at_utc": "2026-12-15T08:29:45.580153Z",
+          "status": "accepted",
+          "listing_id": "seed_c9581f15334685758af9",
+          "resolved_url": "https://electroplace.ma/products/congelateur-vertical-whirlpool-wuff602292-260-l-silver-no-frost",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/whirlpool-mwp101w-micro-ondes-20l-blanc-700w",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082950_3b271a8a98a64f92b0c878420c4a056c.html",
+          "observed_at_utc": "2026-12-15T08:29:50.585740Z",
+          "status": "accepted",
+          "listing_id": "seed_3c7cf31849adf78b68dd",
+          "resolved_url": "https://electroplace.ma/products/whirlpool-mwp101w-micro-ondes-20l-blanc-700w",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/whirlpool-mwp103b-micro-ondes-20l-noir-700w",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/082955_0a9ea936058a4e3abacb796bf5bb84d4.html",
+          "observed_at_utc": "2026-12-15T08:29:55.548985Z",
+          "status": "accepted",
+          "listing_id": "seed_38c6ade7c078cd65696c",
+          "resolved_url": "https://electroplace.ma/products/whirlpool-mwp103b-micro-ondes-20l-noir-700w",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/whirlpool-mwp253sb-micro-ondes-25l-noir-900w",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/083000_e5645a540bea42ab84dc3b94ffcd577e.html",
+          "observed_at_utc": "2026-12-15T08:30:00.683500Z",
+          "status": "accepted",
+          "listing_id": "seed_153fb63c0daade6aed77",
+          "resolved_url": "https://electroplace.ma/products/whirlpool-mwp253sb-micro-ondes-25l-noir-900w",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/whirlpool-mwp3391sx-micro-ondes-combine-33l-inox",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplace/2026-12-15/083005_13429f73c3f54c4b9f44e241136f4e4c.html",
+          "observed_at_utc": "2026-12-15T08:30:05.609859Z",
+          "status": "accepted",
+          "listing_id": "seed_cb81e18cd6540e4943e3",
+          "resolved_url": "https://electroplace.ma/products/whirlpool-mwp3391sx-micro-ondes-combine-33l-inox",
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "retailer_id": "electroplus",
+      "status": "partial",
+      "counts": {
+        "accepted": 2,
+        "collection_failed": 1
+      },
+      "discovered_seeds": 3,
+      "stopped_on_access_response": false,
+      "stopped_on_connection_failures": false,
+      "outcomes": [
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/delonghi-machine-a-expresso-manuelle-dedica-15-bars-11-l-thermoblock-buse-vapeur-ec685m",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplus/2026-12-15/082406_96bafd6bc218475daa4f2d4c4f5652fa.html",
+          "observed_at_utc": "2026-12-15T08:24:06.128436Z",
+          "status": "accepted",
+          "listing_id": "seed_abfb895769ee79792a63",
+          "resolved_url": "https://electroplus.ma/products/delonghi-machine-a-expresso-manuelle-dedica-15-bars-11-l-thermoblock-buse-vapeur-ec685m",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/candy-microondes-grill-20-l-700-w-mo900-w-grill-cmg2071ds",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplus/2026-12-15/082408_f888770626404ff38d823ee9f33207fa.html",
+          "observed_at_utc": "2026-12-15T08:24:08.776246Z",
+          "status": "accepted",
+          "listing_id": "seed_2cec558e60609b69cc8c",
+          "resolved_url": "https://electroplus.ma/products/candy-microondes-grill-20-l-700-w-mo900-w-grill-cmg2071ds",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/dyson-aspirateur-balai-sans-fil-280-aw-70-min-filtration-hepa-99-99-eclairage-fluffy-optic-gen5detect-absolute-cuivre",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/electroplus/2026-12-15/082411_b7ac417a5d61443a8c26db6fa1be625e.html",
+          "observed_at_utc": "2026-12-15T08:24:11.804354Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        }
+      ]
+    },
+    {
+      "retailer_id": "tangerois",
+      "status": "partial",
+      "counts": {
+        "collection_failed": 12
+      },
+      "discovered_seeds": 12,
+      "stopped_on_access_response": false,
+      "stopped_on_connection_failures": false,
+      "outcomes": [
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/trio/97031-trio-hotte-wslk65lsx-table-cuisson-tgml661ix-four-omk58hr0x-whirlpool.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/tangerois/2026-12-15/082406_bbe5fb9ed3f94362b11f222156df2206.html",
+          "observed_at_utc": "2026-12-15T08:24:06.114178Z",
+          "status": "collection_failed",
+          "error": "HTTPError: 404 Client Error: Not Found for url: https://tangerois.ma/trio/97031-trio-hotte-wslk65lsx-table-cuisson-tgml661ix-four-omk58hr0x-whirlpool.html"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/duo/97348-duo-combine-kgn36vlea-lave-linge-wga254xvma-bosch.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/tangerois/2026-12-15/082408_530fe6d623614d59b1b4518a2e27e81d.html",
+          "observed_at_utc": "2026-12-15T08:24:08.957432Z",
+          "status": "collection_failed",
+          "error": "HTTPError: 404 Client Error: Not Found for url: https://tangerois.ma/duo/97348-duo-combine-kgn36vlea-lave-linge-wga254xvma-bosch.html"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/balai/97595-aspirateur-balai-0-3l-autonomie-40min-granite-grey-aeg.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/tangerois/2026-12-15/082412_de291843a0e347109b50c10abd956b05.html",
+          "observed_at_utc": "2026-12-15T08:24:12.228668Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/balai/97596-aspirateur-balai-0-3l-autonomie-45min-urben-grey-aeg.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/tangerois/2026-12-15/082415_3212889afa1d4d2482769b715185fa18.html",
+          "observed_at_utc": "2026-12-15T08:24:15.209736Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/balai/99208-aspirateur-balai-allergy-8000-0-4l-autonomie-60min-shell-white-aeg.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/tangerois/2026-12-15/082418_b1ca6bece0db419ebb3d0314b2abcb0a.html",
+          "observed_at_utc": "2026-12-15T08:24:18.382417Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/fer-a-repasser/98942-fer-vapeur-freestyle3-2400-w-bleu-braun.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/tangerois/2026-12-15/082421_f3b81a7bbf3a4012bdae1e92c089d7c8.html",
+          "observed_at_utc": "2026-12-15T08:24:21.242774Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/fer-a-repasser/98951-fer-vapeur-freestyle5-2700-w-vert-braun.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/tangerois/2026-12-15/082424_6db3693c0106491bad9b4784d4985317.html",
+          "observed_at_utc": "2026-12-15T08:24:24.307668Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/blender/101730-blendeo-15l-450w-2v-1acc-noir-moulinex.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/tangerois/2026-12-15/082427_0dd8140f045f405a99ee414f4c975f1a.html",
+          "observed_at_utc": "2026-12-15T08:24:27.381909Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/nespresso/74542-cafetiere-citiz-milk-black-d123-nespresso-14-capsules.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/tangerois/2026-12-15/082430_25aa007f0a194d17bb3507e22506c9f8.html",
+          "observed_at_utc": "2026-12-15T08:24:30.429939Z",
+          "status": "collection_failed",
+          "error": "ValueError: no unambiguous primary product offer"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/balai/100921-aspirateur-turbobat-digital-flex-296v-solac.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/tangerois/2026-12-15/082433_3e29b8af2b7c4fa88b41aed8bc40a4ba.html",
+          "observed_at_utc": "2026-12-15T08:24:33.480015Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/pack-petit-dejeuner/92381-trio-cafetiere-tka6a044-bouilloire-twk6a014-toaster-tat6a114-bosch.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/tangerois/2026-12-15/082436_f17f800cac00433d898c26187d5b1826.html",
+          "observed_at_utc": "2026-12-15T08:24:36.377937Z",
+          "status": "collection_failed",
+          "error": "HTTPError: 404 Client Error: Not Found for url: https://tangerois.ma/pack-petit-dejeuner/92381-trio-cafetiere-tka6a044-bouilloire-twk6a014-toaster-tat6a114-bosch.html"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/mixeur-plongeant/100006-mixeur-plongeant-multiquick-1mini-hachoirfouet-450-w-braun.html",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/stage2/tangerois/2026-12-15/082439_bef829fe209847e78abc83d10ee115f4.html",
+          "observed_at_utc": "2026-12-15T08:24:39.673056Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        }
+      ]
+    }
+  ]
+}

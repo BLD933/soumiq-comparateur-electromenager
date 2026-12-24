@@ -1,0 +1,1310 @@
+{
+  "started_at_utc": "2026-12-10T19:35:49Z",
+  "finished_at_utc": "2026-12-10T19:40:07Z",
+  "source_db": "data/processed/catalog_overlap.sqlite",
+  "baseline_listing_count": 1880,
+  "prepared_input": "data/processed/matching_review/scoped_listings.csv",
+  "raw_dir": "data/raw/catalog_harvest2/20261210T193549Z_470bfac3d6924c0ca597ca1289a9b41b",
+  "database_sha256_before": "06aeb9fcffe7d54523c59da99823171fb84401082988fcd6216101b42af5be90",
+  "database_sha256_after": "06aeb9fcffe7d54523c59da99823171fb84401082988fcd6216101b42af5be90",
+  "database_unchanged": true,
+  "inventory_count": 14737,
+  "eligible_count": 1700,
+  "new_seed_count": 623,
+  "requests": 147,
+  "failures": 55,
+  "complete_catalogue_claim": false,
+  "retailers": [
+    {
+      "retailer_id": "electro_bousfiha",
+      "inventory_count": 43,
+      "product_inventory_count": 43,
+      "eligible_count": 7,
+      "new_eligible_count": 1,
+      "requests": 6,
+      "failures": 4,
+      "excluded_query_strings": 0,
+      "stopped_on_403_429": false,
+      "successful_sitemap_documents": 0,
+      "discovered_sitemap_documents": 4,
+      "shopify_evidence": false,
+      "discovered_collections": 0,
+      "traversed_collections": 0,
+      "sitemap_product_handles": 0,
+      "feed_product_handles": 0,
+      "feed_handles_not_in_query_free_sitemaps": [],
+      "endpoint_coverage": "incomplete",
+      "complete_catalogue_claim": false,
+      "gaps": [
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electrobousfiha.com/sitemap.xml",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electrobousfiha.com/sitemap_index.xml",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electrobousfiha.com/wp-sitemap.xml",
+          "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electrobousfiha.com/1_index_sitemap.xml",
+          "error": "HTTP 404"
+        }
+      ],
+      "priority_counts": {
+        "2": 1
+      },
+      "seed_count": 1
+    },
+    {
+      "retailer_id": "tangerois",
+      "inventory_count": 3879,
+      "product_inventory_count": 3421,
+      "eligible_count": 249,
+      "new_eligible_count": 15,
+      "requests": 5,
+      "failures": 1,
+      "excluded_query_strings": 42,
+      "stopped_on_403_429": false,
+      "successful_sitemap_documents": 2,
+      "discovered_sitemap_documents": 3,
+      "shopify_evidence": false,
+      "discovered_collections": 0,
+      "traversed_collections": 0,
+      "sitemap_product_handles": 0,
+      "feed_product_handles": 0,
+      "feed_handles_not_in_query_free_sitemaps": [],
+      "endpoint_coverage": "incomplete",
+      "complete_catalogue_claim": false,
+      "gaps": [
+        {
+          "kind": "endpoint_failure",
+          "url": "https://tangerois.ma/sitemap.xml",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=product",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=category",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=cms",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-cheque-payment",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-cheque-validation",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-bankwire-validation",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-bankwire-payment",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-cashondelivery-validation",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-ps_checkpayment-payment",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-ps_checkpayment-validation",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-ps_emailsubscription-verification",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-ps_shoppingcart-ajax",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-ps_wirepayment-payment",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-ps_wirepayment-validation",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-blogcategory",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-blogpost",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-blogposts",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-blogsearch",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-blogtag",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-pagepost",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-portfolio",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-portfoliocategory",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-portfolios",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-productsearch",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-project",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-projectcategory",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-projects",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-favorite",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-compare",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-ps_cashondelivery-validation",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-paypal-payment",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-paypal-validation",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-fabfacebookpixel-addtocart",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-fabfacebookpixel-executor",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-fabfacebookpixel-catalogexport",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-fabfacebookpixel-storecatalog",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-filterproductspro-search",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-cmi-payment",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-cmi-validation",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-facebookproductsfeed-AdminFeedsAjax",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-facebookconversiontrackingplus-AdminExportCustomers",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-ps_emailalerts-account",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        }
+      ],
+      "priority_counts": {
+        "2": 11,
+        "3": 4
+      },
+      "seed_count": 15
+    },
+    {
+      "retailer_id": "switch_electro",
+      "inventory_count": 84,
+      "product_inventory_count": 77,
+      "eligible_count": 31,
+      "new_eligible_count": 0,
+      "requests": 46,
+      "failures": 9,
+      "excluded_query_strings": 127,
+      "stopped_on_403_429": false,
+      "successful_sitemap_documents": 4,
+      "discovered_sitemap_documents": 4,
+      "shopify_evidence": true,
+      "discovered_collections": 39,
+      "traversed_collections": 39,
+      "sitemap_product_handles": 0,
+      "feed_product_handles": 0,
+      "feed_handles_not_in_query_free_sitemaps": [],
+      "endpoint_coverage": "incomplete",
+      "complete_catalogue_claim": false,
+      "gaps": [
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Samsung",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Samsung&f=ptype%3ATV%7Cptype%3AT%C3%A9l%C3%A9viseur%7Cptype%3ABarre+de+son%7Cptype%3AAudio%7Cptype%3ASupport+TV%7Cptype%3AAccessoire+TV%7Cptype%3ABox+Android%7Cptype%3ABox+TV+%2F+R%C3%A9cepteur%7Cptype%3AR%C3%A9cepteur%7Cptype%3AVid%C3%A9oprojecteur",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=LG&f=ptype%3ATV%7Cptype%3AT%C3%A9l%C3%A9viseur%7Cptype%3ABarre+de+son%7Cptype%3AAudio%7Cptype%3ASupport+TV%7Cptype%3AAccessoire+TV%7Cptype%3ABox+Android%7Cptype%3ABox+TV+%2F+R%C3%A9cepteur%7Cptype%3AR%C3%A9cepteur%7Cptype%3AVid%C3%A9oprojecteur",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Hisense&f=ptype%3ATV%7Cptype%3AT%C3%A9l%C3%A9viseur%7Cptype%3ABarre+de+son%7Cptype%3AAudio%7Cptype%3ASupport+TV%7Cptype%3AAccessoire+TV%7Cptype%3ABox+Android%7Cptype%3ABox+TV+%2F+R%C3%A9cepteur%7Cptype%3AR%C3%A9cepteur%7Cptype%3AVid%C3%A9oprojecteur",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Haier&f=ptype%3ATV%7Cptype%3AT%C3%A9l%C3%A9viseur%7Cptype%3ABarre+de+son%7Cptype%3AAudio%7Cptype%3ASupport+TV%7Cptype%3AAccessoire+TV%7Cptype%3ABox+Android%7Cptype%3ABox+TV+%2F+R%C3%A9cepteur%7Cptype%3AR%C3%A9cepteur%7Cptype%3AVid%C3%A9oprojecteur",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=TCL&f=ptype%3ATV%7Cptype%3AT%C3%A9l%C3%A9viseur%7Cptype%3ABarre+de+son%7Cptype%3AAudio%7Cptype%3ASupport+TV%7Cptype%3AAccessoire+TV%7Cptype%3ABox+Android%7Cptype%3ABox+TV+%2F+R%C3%A9cepteur%7Cptype%3AR%C3%A9cepteur%7Cptype%3AVid%C3%A9oprojecteur",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Xiaomi&f=ptype%3ATV%7Cptype%3AT%C3%A9l%C3%A9viseur%7Cptype%3ABarre+de+son%7Cptype%3AAudio%7Cptype%3ASupport+TV%7Cptype%3AAccessoire+TV%7Cptype%3ABox+Android%7Cptype%3ABox+TV+%2F+R%C3%A9cepteur%7Cptype%3AR%C3%A9cepteur%7Cptype%3AVid%C3%A9oprojecteur",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Sony&f=ptype%3ATV%7Cptype%3AT%C3%A9l%C3%A9viseur%7Cptype%3ABarre+de+son%7Cptype%3AAudio%7Cptype%3ASupport+TV%7Cptype%3AAccessoire+TV%7Cptype%3ABox+Android%7Cptype%3ABox+TV+%2F+R%C3%A9cepteur%7Cptype%3AR%C3%A9cepteur%7Cptype%3AVid%C3%A9oprojecteur",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Toshiba&f=ptype%3ATV%7Cptype%3AT%C3%A9l%C3%A9viseur%7Cptype%3ABarre+de+son%7Cptype%3AAudio%7Cptype%3ASupport+TV%7Cptype%3AAccessoire+TV%7Cptype%3ABox+Android%7Cptype%3ABox+TV+%2F+R%C3%A9cepteur%7Cptype%3AR%C3%A9cepteur%7Cptype%3AVid%C3%A9oprojecteur",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Samsung",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Samsung&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=LG&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Bosch&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Hisense&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Beko&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Whirlpool&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Candy&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Arthur+Martin&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=AEG&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Haier&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=TCL&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Xiaomi&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Midea&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Franke&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Schneider&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Daiko&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Sharp&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Indesit&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Samsung",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Samsung&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=LG&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Bosch&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Hisense&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Beko&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Whirlpool&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Candy&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Arthur+Martin&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=AEG&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Haier&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=TCL&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Xiaomi&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Midea&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Franke&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Schneider&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Daiko&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/machine-a-laver?f=cap%3A5+kg%7Ccap%3A5.5+kg%7Ccap%3A6+kg%7Ccap%3A7+kg",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/machine-a-laver?f=cap%3A8+kg",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/machine-a-laver?f=cap%3A9+kg",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/machine-a-laver?f=cap%3A10+kg%7Ccap%3A10.5+kg",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/machine-a-laver?f=cap%3A11+kg%7Ccap%3A12+kg",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/machine-a-laver?f=cap%3A13+kg%7Ccap%3A14+kg%7Ccap%3A15+kg%7Ccap%3A16+kg%7Ccap%3A18.5+kg%7Ccap%3A20+kg%7Ccap%3A21+kg",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/lave-linge-sechant?f=cap%3A8+kg",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/lave-linge-sechant?f=cap%3A9+kg",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/lave-linge-sechant?f=cap%3A10+kg",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Bosch",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Bosch&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Whirlpool&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Candy&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Arthur+Martin&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=AEG&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Haier&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Franke&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Daiko&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Moulinex&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Rowenta&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Ariston&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Black%2BDecker&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Samsung",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Samsung&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=LG&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Bosch&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Hisense&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Whirlpool&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Candy&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Arthur+Martin&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Haier&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=TCL&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Xiaomi&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Midea&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Carrier&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Daiko&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Ariston&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Junkers&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=De%27Longhi&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Xiaomi",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Xiaomi&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Hikvision&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Dahua&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=EZVIZ&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Imou&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=TP-Link&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=D-Link&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Uniview&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=beIN+SPORTS&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Mercusys&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Tenda&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Amazfit&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/top-vente?f=brand%3ALG%7Cbrand%3ASamsung",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/electromenager?f=brand%3ASamsung",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Samsung",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=LG",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Xiaomi",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Bosch",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Hisense",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Beko",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Arthur+Martin",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Whirlpool",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=AEG",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Haier",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Candy",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Franke",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=TCL",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Midea",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Carrier",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Schneider",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=TP-Link",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Hikvision",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Dahua",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=EZVIZ",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Sony",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=beIN+SPORTS",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Daiko",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Imou",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/sitemap_products_1.xml?from=5627551678627&to=9237138538659",
+          "provenance": "https://switchelectro.ma/sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/sitemap_products_2.xml?from=9238096674979&to=15581939597475",
+          "provenance": "https://switchelectro.ma/sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/sitemap_pages_1.xml?from=66888532131&to=167498088611",
+          "provenance": "https://switchelectro.ma/sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/sitemap_collections_1.xml?from=217086722211&to=515086385315",
+          "provenance": "https://switchelectro.ma/sitemap.xml"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://switchelectro.ma/collections.json",
+          "error": "ConnectionError: HTTPSConnectionPool(host='switchelectro.ma', port=443): Read timed out."
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://switchelectro.ma/collections/accessoires-hi-tech.json",
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='switchelectro.ma', port=443): Max retries exceeded with url: /collections/accessoires-hi-tech.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7f16b99d8e10>, 'Connection to switchelectro.ma timed out. (connect timeout=10)'))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://switchelectro.ma/collections/accessoires-tv.json",
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='switchelectro.ma', port=443): Max retries exceeded with url: /collections/accessoires-tv.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7f16b9907610>, 'Connection to switchelectro.ma timed out. (connect timeout=10)'))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://switchelectro.ma/collections/all.json",
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='switchelectro.ma', port=443): Max retries exceeded with url: /collections/all.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7f169e69c690>, 'Connection to switchelectro.ma timed out. (connect timeout=10)'))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://switchelectro.ma/collections/aspirateurs.json",
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='switchelectro.ma', port=443): Max retries exceeded with url: /collections/aspirateurs.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7f169e69d090>, 'Connection to switchelectro.ma timed out. (connect timeout=10)'))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://switchelectro.ma/collections/barre-de-son.json",
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='switchelectro.ma', port=443): Max retries exceeded with url: /collections/barre-de-son.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7f169e69d810>, 'Connection to switchelectro.ma timed out. (connect timeout=10)'))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://switchelectro.ma/collections/bein-sports.json",
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='switchelectro.ma', port=443): Max retries exceeded with url: /collections/bein-sports.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7f169e69e0d0>, 'Connection to switchelectro.ma timed out. (connect timeout=10)'))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://switchelectro.ma/collections/cameras-et-videosurveillance.json",
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='switchelectro.ma', port=443): Max retries exceeded with url: /collections/cameras-et-videosurveillance.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7f16b9907610>, 'Connection to switchelectro.ma timed out. (connect timeout=10)'))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://switchelectro.ma/collections/chauffage.json",
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='switchelectro.ma', port=443): Max retries exceeded with url: /collections/chauffage.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7f16b9907d90>, 'Connection to switchelectro.ma timed out. (connect timeout=10)'))"
+        }
+      ],
+      "priority_counts": {},
+      "seed_count": 0
+    },
+    {
+      "retailer_id": "electroplus",
+      "inventory_count": 1012,
+      "product_inventory_count": 1004,
+      "eligible_count": 206,
+      "new_eligible_count": 8,
+      "requests": 39,
+      "failures": 30,
+      "excluded_query_strings": 1,
+      "stopped_on_403_429": false,
+      "successful_sitemap_documents": 7,
+      "discovered_sitemap_documents": 11,
+      "shopify_evidence": true,
+      "discovered_collections": 12,
+      "traversed_collections": 12,
+      "sitemap_product_handles": 1004,
+      "feed_product_handles": 0,
+      "feed_handles_not_in_query_free_sitemaps": [],
+      "endpoint_coverage": "incomplete",
+      "complete_catalogue_claim": false,
+      "gaps": [
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electroplus.ma/collections/lave-vaisselle?s=YnJhbmQ9TEc%3D",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/sitemap/collections/1.xml",
+          "error": "ReadTimeout: HTTPSConnectionPool(host='electroplus.ma', port=443): Read timed out. (read timeout=40)"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/sitemap/articles/1.xml",
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='electroplus.ma', port=443): Max retries exceeded with url: /sitemap/articles/1.xml (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7f16b99d8190>, 'Connection to electroplus.ma timed out. (connect timeout=10)'))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/sitemap/blogs/1.xml",
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='electroplus.ma', port=443): Max retries exceeded with url: /sitemap/blogs/1.xml (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7f16b9907390>, 'Connection to electroplus.ma timed out. (connect timeout=10)'))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/sitemap/brands.xml",
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='electroplus.ma', port=443): Max retries exceeded with url: /sitemap/brands.xml (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7f169e69ca50>, 'Connection to electroplus.ma timed out. (connect timeout=10)'))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/products.json",
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='electroplus.ma', port=443): Max retries exceeded with url: /products.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7f169e69d590>, 'Connection to electroplus.ma timed out. (connect timeout=10)'))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections.json",
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='electroplus.ma', port=443): Max retries exceeded with url: /collections.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7f169e69dbd0>, 'Connection to electroplus.ma timed out. (connect timeout=10)'))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/aspirateurs-balai-sans-fil.json",
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='electroplus.ma', port=443): Max retries exceeded with url: /collections/aspirateurs-balai-sans-fil.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7f169e69e490>, 'Connection to electroplus.ma timed out. (connect timeout=10)'))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/aspirateurs-balai-sans-fil/products.json",
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='electroplus.ma', port=443): Max retries exceeded with url: /collections/aspirateurs-balai-sans-fil/products.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7f16b9907750>, 'Connection to electroplus.ma timed out. (connect timeout=10)'))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/combine.json",
+          "error": "ConnectTimeout: HTTPSConnectionPool(host='electroplus.ma', port=443): Max retries exceeded with url: /collections/combine.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7f16b99060d0>, 'Connection to electroplus.ma timed out. (connect timeout=10)'))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/combine/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/destockage.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/destockage/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/fours.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/fours/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/humidificateurs.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/humidificateurs/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/lavante-sechante.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/lavante-sechante/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/nouveautes.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/nouveautes/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/packs-essentiels.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/packs-essentiels/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/preparation-culinaire.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/preparation-culinaire/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/promotions.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/promotions/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/side-by-side.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/side-by-side/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/televiseurs.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/televiseurs/products.json",
+          "error": "HTTP 404"
+        }
+      ],
+      "priority_counts": {
+        "1": 3,
+        "2": 5
+      },
+      "seed_count": 8
+    },
+    {
+      "retailer_id": "electrokoban",
+      "inventory_count": 59,
+      "product_inventory_count": 23,
+      "eligible_count": 10,
+      "new_eligible_count": 10,
+      "requests": 17,
+      "failures": 8,
+      "excluded_query_strings": 0,
+      "stopped_on_403_429": false,
+      "successful_sitemap_documents": 6,
+      "discovered_sitemap_documents": 14,
+      "shopify_evidence": false,
+      "discovered_collections": 0,
+      "traversed_collections": 0,
+      "sitemap_product_handles": 0,
+      "feed_product_handles": 0,
+      "feed_handles_not_in_query_free_sitemaps": [],
+      "endpoint_coverage": "incomplete",
+      "complete_catalogue_claim": false,
+      "gaps": [
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electrokoban.ma/product-sitemap.xml",
+          "error": "ReadTimeout: HTTPSConnectionPool(host='electrokoban.ma', port=443): Read timed out. (read timeout=40)"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electrokoban.ma/product-sitemap2.xml",
+          "error": "ConnectionError: HTTPSConnectionPool(host='electrokoban.ma', port=443): Max retries exceeded with url: /product-sitemap2.xml (Caused by NameResolutionError(\"<urllib3.connection.HTTPSConnection object at 0x7f16b99d8050>: Failed to resolve 'electrokoban.ma' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electrokoban.ma/category-sitemap.xml",
+          "error": "ConnectionError: HTTPSConnectionPool(host='electrokoban.ma', port=443): Max retries exceeded with url: /category-sitemap.xml (Caused by NameResolutionError(\"<urllib3.connection.HTTPSConnection object at 0x7f16b9906210>: Failed to resolve 'electrokoban.ma' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electrokoban.ma/woodmart_slider-sitemap.xml",
+          "error": "ConnectionError: HTTPSConnectionPool(host='electrokoban.ma', port=443): Max retries exceeded with url: /woodmart_slider-sitemap.xml (Caused by NameResolutionError(\"<urllib3.connection.HTTPSConnection object at 0x7f16b9906990>: Failed to resolve 'electrokoban.ma' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electrokoban.ma/project-cat-sitemap.xml",
+          "error": "ConnectionError: HTTPSConnectionPool(host='electrokoban.ma', port=443): Max retries exceeded with url: /project-cat-sitemap.xml (Caused by NameResolutionError(\"<urllib3.connection.HTTPSConnection object at 0x7f16b9907ed0>: Failed to resolve 'electrokoban.ma' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electrokoban.ma/product_cat-sitemap.xml",
+          "error": "ConnectionError: HTTPSConnectionPool(host='electrokoban.ma', port=443): Max retries exceeded with url: /product_cat-sitemap.xml (Caused by NameResolutionError(\"<urllib3.connection.HTTPSConnection object at 0x7f169e69ccd0>: Failed to resolve 'electrokoban.ma' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electrokoban.ma/product_tag-sitemap.xml",
+          "error": "ConnectionError: HTTPSConnectionPool(host='electrokoban.ma', port=443): Max retries exceeded with url: /product_tag-sitemap.xml (Caused by NameResolutionError(\"<urllib3.connection.HTTPSConnection object at 0x7f169e69de50>: Failed to resolve 'electrokoban.ma' ([Errno -3] Temporary failure in name resolution)\"))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electrokoban.ma/product_shipping_class-sitemap.xml",
+          "error": "ConnectionError: HTTPSConnectionPool(host='electrokoban.ma', port=443): Max retries exceeded with url: /product_shipping_class-sitemap.xml (Caused by NameResolutionError(\"<urllib3.connection.HTTPSConnection object at 0x7f16b99d91d0>: Failed to resolve 'electrokoban.ma' ([Errno -3] Temporary failure in name resolution)\"))"
+        }
+      ],
+      "priority_counts": {
+        "1": 1,
+        "2": 2,
+        "3": 7
+      },
+      "seed_count": 10
+    },
+    {
+      "retailer_id": "electromall",
+      "inventory_count": 9660,
+      "product_inventory_count": 9151,
+      "eligible_count": 1197,
+      "new_eligible_count": 589,
+      "requests": 34,
+      "failures": 3,
+      "excluded_query_strings": 0,
+      "stopped_on_403_429": false,
+      "successful_sitemap_documents": 28,
+      "discovered_sitemap_documents": 31,
+      "shopify_evidence": false,
+      "discovered_collections": 0,
+      "traversed_collections": 0,
+      "sitemap_product_handles": 0,
+      "feed_product_handles": 0,
+      "feed_handles_not_in_query_free_sitemaps": [],
+      "endpoint_coverage": "incomplete",
+      "complete_catalogue_claim": false,
+      "gaps": [
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electromall.ma/page-sitemap.xml",
+          "error": "ConnectionError: HTTPSConnectionPool(host='electromall.ma', port=443): Read timed out."
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electromall.ma/mas_static_content-sitemap.xml",
+          "error": "ConnectionError: HTTPSConnectionPool(host='electromall.ma', port=443): Max retries exceeded with url: /mas_static_content-sitemap.xml (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f16b99d9310>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electromall.ma/product-sitemap.xml",
+          "error": "ConnectionError: HTTPSConnectionPool(host='electromall.ma', port=443): Max retries exceeded with url: /product-sitemap.xml (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f169e69d1d0>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"
+        }
+      ],
+      "priority_counts": {
+        "1": 39,
+        "2": 179,
+        "3": 371
+      },
+      "seed_count": 589
+    }
+  ]
+}

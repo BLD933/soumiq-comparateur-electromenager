@@ -1,0 +1,68 @@
+{
+  "input_stage": "stage1",
+  "generated_at_utc": "2026-12-15T08:22:53Z",
+  "dropped_hosts": [
+    "electroclub",
+    "electrokoban",
+    "electromax",
+    "switch_electro"
+  ],
+  "input_records": 36136,
+  "live_discovery_url_count": 15267,
+  "unique_full_key_leads": 912,
+  "rejection_counts": {
+    "missing_brand_category_or_conflict": 18277,
+    "base_or_prior_attempt": 2669,
+    "paused_or_systematic_ht": 1832,
+    "already_strict": 35,
+    "ambiguous_key_urls": 15,
+    "same_retailer": 4,
+    "no_usable_partner": 809
+  },
+  "retained_unique_keys": 103,
+  "retained_core": 54,
+  "singleton_targets": 30,
+  "keys_with_live_inventory": 91,
+  "planned_seeds": 152,
+  "per_host": {
+    "electro_bousfiha": 27,
+    "electroplace": 73,
+    "electromall": 37,
+    "tangerois": 12,
+    "electroplus": 3
+  },
+  "methods": {
+    "smart_primary": 10,
+    "inventory": 23,
+    "live": 82,
+    "live_bounded": 17,
+    "inventory_bounded": 13,
+    "cache": 7
+  },
+  "joint_hosts_count_once": {
+    "electro_bousfiha": 9,
+    "electroplace": 34,
+    "electromall": 9,
+    "tangerois": 2,
+    "electro_bousfiha+tangerois": 7,
+    "electromall+tangerois": 2,
+    "electroplace+tangerois": 1,
+    "electromall+electroplace": 25,
+    "electro_bousfiha+electromall": 1,
+    "electroplace+electroplus": 3,
+    "electro_bousfiha+electroplace": 10
+  },
+  "opportunities": {
+    "second_offer": 54,
+    "new_intersection": 49
+  },
+  "conditional_strict_gains": {
+    "0.25": 16.5625,
+    "0.5": 39.25,
+    "0.75": 68.0625,
+    "1.0": 103.0
+  },
+  "assumption": "Illustration only; independent per-URL joint qualifying and compatibility probability. No review yield or confirmations assumed.",
+  "conditional_maximum": 344,
+  "best_case_gap": 156
+}

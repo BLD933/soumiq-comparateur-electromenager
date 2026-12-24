@@ -1,0 +1,5544 @@
+{
+  "feature_names": [
+    "tfidf_cosine",
+    "title_token_jaccard",
+    "reference_equal",
+    "reference_char_jaccard",
+    "brand_equal",
+    "category_equal",
+    "relative_capacity_difference",
+    "capacity_unit_equal",
+    "capacity_equal",
+    "capacity_conflict",
+    "capacity_unknown",
+    "finish_equal",
+    "finish_conflict",
+    "finish_unknown",
+    "dimensions_equal",
+    "dimensions_conflict",
+    "dimensions_unknown",
+    "power_equal",
+    "power_conflict",
+    "power_unknown",
+    "edition_equal",
+    "edition_conflict",
+    "edition_unknown",
+    "spin_speed_equal",
+    "spin_speed_conflict",
+    "spin_speed_unknown",
+    "energy_class_equal",
+    "energy_class_conflict",
+    "energy_class_unknown"
+  ],
+  "training_cutoff": "",
+  "data_version": "audit-gated-confirmed-annotations",
+  "label_rule_version": "human_family_matching_evaluation_v1",
+  "selected_model": "logistic_regression",
+  "metrics": {
+    "status": "evaluated",
+    "cv": [
+      {
+        "fold": 1,
+        "threshold": 0.5,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "pr_auc": 1.0,
+          "average_precision": 1.0,
+          "roc_auc": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              129
+            ]
+          ]
+        },
+        "predictions": [
+          {
+            "pair_index": 0,
+            "label": 1,
+            "score": 0.9942655345892675,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 2,
+            "label": 1,
+            "score": 0.9958817912062733,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 10,
+            "label": 1,
+            "score": 0.9948940484989132,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 12,
+            "label": 1,
+            "score": 0.994849084229232,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 13,
+            "label": 1,
+            "score": 0.994849084229232,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 32,
+            "label": 1,
+            "score": 0.9912279186637942,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 45,
+            "label": 1,
+            "score": 0.9958516838564957,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 57,
+            "label": 0,
+            "score": 0.015371276004003034,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 58,
+            "label": 1,
+            "score": 0.9968699382396029,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 59,
+            "label": 0,
+            "score": 0.025302776539253332,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 61,
+            "label": 1,
+            "score": 0.9951220329260378,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 62,
+            "label": 1,
+            "score": 0.9951438702196012,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 75,
+            "label": 1,
+            "score": 0.9971445555972074,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 78,
+            "label": 1,
+            "score": 0.9980078436736185,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 79,
+            "label": 1,
+            "score": 0.9953951241725696,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 83,
+            "label": 1,
+            "score": 0.9953619519449634,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 95,
+            "label": 1,
+            "score": 0.9968026001128869,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 97,
+            "label": 1,
+            "score": 0.9953903235473265,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 104,
+            "label": 1,
+            "score": 0.9966569255486485,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 116,
+            "label": 1,
+            "score": 0.9955123150142764,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 125,
+            "label": 1,
+            "score": 0.9991917168260548,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 126,
+            "label": 1,
+            "score": 0.994947023046497,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 127,
+            "label": 1,
+            "score": 0.9920683060439662,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 128,
+            "label": 1,
+            "score": 0.9968391229850653,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 133,
+            "label": 0,
+            "score": 0.024067355748752236,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 147,
+            "label": 1,
+            "score": 0.9953188162641126,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 148,
+            "label": 1,
+            "score": 0.9945026912525005,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 149,
+            "label": 1,
+            "score": 0.9983495840014712,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 155,
+            "label": 1,
+            "score": 0.9946105517880536,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 156,
+            "label": 1,
+            "score": 0.9948267837902735,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 157,
+            "label": 1,
+            "score": 0.9903828258983698,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 159,
+            "label": 0,
+            "score": 0.017078961896380866,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 160,
+            "label": 0,
+            "score": 0.018101374934169655,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 161,
+            "label": 0,
+            "score": 0.01841429593072902,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 176,
+            "label": 0,
+            "score": 0.00806827534857233,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 189,
+            "label": 1,
+            "score": 0.9947580647576048,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 192,
+            "label": 0,
+            "score": 0.011517508764160212,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 213,
+            "label": 1,
+            "score": 0.9983819706994178,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 214,
+            "label": 1,
+            "score": 0.9992134792642069,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 224,
+            "label": 1,
+            "score": 0.9930938816976569,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 233,
+            "label": 0,
+            "score": 0.029162684170319926,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 247,
+            "label": 1,
+            "score": 0.9931662982462856,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 250,
+            "label": 1,
+            "score": 0.997848811942572,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 251,
+            "label": 1,
+            "score": 0.9932628048076251,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 264,
+            "label": 1,
+            "score": 0.9926670250671203,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 265,
+            "label": 1,
+            "score": 0.9939044795921496,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 267,
+            "label": 0,
+            "score": 0.022691249481766373,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 268,
+            "label": 0,
+            "score": 0.02193616557507491,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 283,
+            "label": 1,
+            "score": 0.9915056673898189,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 301,
+            "label": 0,
+            "score": 0.014866947839905801,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 308,
+            "label": 0,
+            "score": 0.01712850924683648,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 312,
+            "label": 1,
+            "score": 0.9978449238345665,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 313,
+            "label": 1,
+            "score": 0.9918726166534911,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 314,
+            "label": 1,
+            "score": 0.9947892267024978,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 317,
+            "label": 1,
+            "score": 0.9955033497315109,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 318,
+            "label": 1,
+            "score": 0.9955033497315109,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 319,
+            "label": 0,
+            "score": 0.018628885981899174,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 321,
+            "label": 0,
+            "score": 0.011092456439236256,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 322,
+            "label": 1,
+            "score": 0.9964512218041539,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 323,
+            "label": 1,
+            "score": 0.9949205506923753,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 325,
+            "label": 1,
+            "score": 0.9967281941521444,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 328,
+            "label": 0,
+            "score": 0.029162684170319926,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 343,
+            "label": 0,
+            "score": 0.007071140841799895,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 348,
+            "label": 0,
+            "score": 0.019246023844013162,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 353,
+            "label": 0,
+            "score": 0.023881690392144016,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 354,
+            "label": 0,
+            "score": 0.012581030592502849,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 359,
+            "label": 0,
+            "score": 3.6449509376160396e-07,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 365,
+            "label": 1,
+            "score": 0.9918882341010085,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 369,
+            "label": 0,
+            "score": 0.012807885939837735,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 370,
+            "label": 0,
+            "score": 0.03017087279683195,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 371,
+            "label": 0,
+            "score": 6.99638171590532e-08,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 376,
+            "label": 1,
+            "score": 0.992093651923175,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 377,
+            "label": 1,
+            "score": 0.9933548620087933,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 382,
+            "label": 0,
+            "score": 0.049216560419112376,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 383,
+            "label": 0,
+            "score": 0.012476284971667286,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 387,
+            "label": 0,
+            "score": 0.02026535396476936,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 394,
+            "label": 1,
+            "score": 0.9961210358215472,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 402,
+            "label": 0,
+            "score": 1.2617558809077142e-06,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 403,
+            "label": 0,
+            "score": 1.0276375004392633e-07,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 411,
+            "label": 1,
+            "score": 0.9954369113136028,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 413,
+            "label": 0,
+            "score": 0.02826406550379215,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 414,
+            "label": 1,
+            "score": 0.9943236433271988,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 417,
+            "label": 0,
+            "score": 0.009063480239909836,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 419,
+            "label": 0,
+            "score": 0.048622089956337225,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 426,
+            "label": 1,
+            "score": 0.9940107337717992,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 427,
+            "label": 1,
+            "score": 0.9917101636992339,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 428,
+            "label": 1,
+            "score": 0.9964315809012768,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 437,
+            "label": 0,
+            "score": 3.6489654033359236e-06,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 441,
+            "label": 1,
+            "score": 0.995526391998654,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 442,
+            "label": 1,
+            "score": 0.9983819706994178,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 454,
+            "label": 1,
+            "score": 0.9917057383431576,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 455,
+            "label": 1,
+            "score": 0.9952014979022061,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 459,
+            "label": 1,
+            "score": 0.9953330237554565,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 462,
+            "label": 0,
+            "score": 8.903781389667077e-08,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 468,
+            "label": 1,
+            "score": 0.9951351735923388,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 469,
+            "label": 1,
+            "score": 0.9968676641683194,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 489,
+            "label": 1,
+            "score": 0.9961687403916267,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 493,
+            "label": 0,
+            "score": 0.005875754605758966,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 506,
+            "label": 0,
+            "score": 0.022416355295015677,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 508,
+            "label": 1,
+            "score": 0.9958425701374644,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 511,
+            "label": 1,
+            "score": 0.9953142387497543,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 512,
+            "label": 1,
+            "score": 0.9902540802172407,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 513,
+            "label": 1,
+            "score": 0.9938643083250569,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 518,
+            "label": 0,
+            "score": 0.01699343336393743,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 520,
+            "label": 1,
+            "score": 0.9932628048076251,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 521,
+            "label": 1,
+            "score": 0.9974104571455507,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 528,
+            "label": 0,
+            "score": 0.01858653122830779,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 534,
+            "label": 0,
+            "score": 1.2956130212665266e-06,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 539,
+            "label": 0,
+            "score": 0.01570473988318268,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 561,
+            "label": 1,
+            "score": 0.9942303418747591,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 562,
+            "label": 1,
+            "score": 0.9946465978879866,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 569,
+            "label": 0,
+            "score": 0.02070373421994758,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 570,
+            "label": 1,
+            "score": 0.995468642484501,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 573,
+            "label": 0,
+            "score": 0.010351852313137564,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 579,
+            "label": 1,
+            "score": 0.992107884148781,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 581,
+            "label": 0,
+            "score": 0.031351412980719126,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 589,
+            "label": 1,
+            "score": 0.9942178636036736,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 592,
+            "label": 0,
+            "score": 0.015002972039779787,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 601,
+            "label": 1,
+            "score": 0.9931946529907025,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 603,
+            "label": 0,
+            "score": 2.3883512713131894e-06,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 612,
+            "label": 0,
+            "score": 0.00878376275830357,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 614,
+            "label": 0,
+            "score": 0.014814697592539953,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 617,
+            "label": 0,
+            "score": 0.009420665155022621,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 619,
+            "label": 1,
+            "score": 0.9943363519548518,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 622,
+            "label": 1,
+            "score": 0.9915804768072511,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 623,
+            "label": 0,
+            "score": 3.816826480026054e-06,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 629,
+            "label": 1,
+            "score": 0.9967376172941362,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 633,
+            "label": 1,
+            "score": 0.9922577173139836,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 635,
+            "label": 1,
+            "score": 0.9952529817232265,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 636,
+            "label": 1,
+            "score": 0.9930521214908441,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 638,
+            "label": 1,
+            "score": 0.9946670593878296,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 639,
+            "label": 1,
+            "score": 0.9925730558186207,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 640,
+            "label": 1,
+            "score": 0.9975308459154683,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 642,
+            "label": 0,
+            "score": 0.011621309895430703,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 649,
+            "label": 1,
+            "score": 0.9955038511838281,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 650,
+            "label": 0,
+            "score": 0.037586151562255976,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 651,
+            "label": 1,
+            "score": 0.9956597901933121,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 652,
+            "label": 1,
+            "score": 0.9943276436774547,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 655,
+            "label": 1,
+            "score": 0.993966809702415,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 664,
+            "label": 0,
+            "score": 0.013713171474775146,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 665,
+            "label": 0,
+            "score": 0.052431902676690366,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 698,
+            "label": 1,
+            "score": 0.9877043838198238,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 699,
+            "label": 1,
+            "score": 0.9938732559874106,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 702,
+            "label": 1,
+            "score": 0.9901767956687122,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 704,
+            "label": 1,
+            "score": 0.995708386056541,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 706,
+            "label": 1,
+            "score": 0.994786096247845,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 713,
+            "label": 1,
+            "score": 0.9924100603901088,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 714,
+            "label": 1,
+            "score": 0.9952597437460625,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 715,
+            "label": 1,
+            "score": 0.9924100603901088,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 719,
+            "label": 1,
+            "score": 0.9889829914925606,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 725,
+            "label": 1,
+            "score": 0.9963245768327522,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 727,
+            "label": 1,
+            "score": 0.9924166309467448,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 731,
+            "label": 1,
+            "score": 0.991595114344026,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 737,
+            "label": 1,
+            "score": 0.9980078436736183,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 741,
+            "label": 1,
+            "score": 0.9902615487900333,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 742,
+            "label": 1,
+            "score": 0.9959915210055168,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 743,
+            "label": 1,
+            "score": 0.9949407133362466,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 754,
+            "label": 1,
+            "score": 0.992684047148692,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 758,
+            "label": 1,
+            "score": 0.9946313628527083,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 762,
+            "label": 1,
+            "score": 0.9973517194646836,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 763,
+            "label": 1,
+            "score": 0.9934165439114425,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 764,
+            "label": 1,
+            "score": 0.997848811942572,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 765,
+            "label": 1,
+            "score": 0.9934165439114425,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 767,
+            "label": 1,
+            "score": 0.9936842087149784,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 773,
+            "label": 1,
+            "score": 0.9897764336151565,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 780,
+            "label": 1,
+            "score": 0.9930492821485144,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 793,
+            "label": 1,
+            "score": 0.9955665712905342,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 794,
+            "label": 1,
+            "score": 0.9951041969941763,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 796,
+            "label": 1,
+            "score": 0.9949455349387597,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 798,
+            "label": 1,
+            "score": 0.9918790702773175,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 800,
+            "label": 1,
+            "score": 0.9906893619699303,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 805,
+            "label": 1,
+            "score": 0.9958495648700543,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 807,
+            "label": 1,
+            "score": 0.9961128784171512,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 811,
+            "label": 1,
+            "score": 0.996879085347996,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 816,
+            "label": 1,
+            "score": 0.9945050332960121,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 818,
+            "label": 1,
+            "score": 0.994073563176164,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 819,
+            "label": 1,
+            "score": 0.995789832015296,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 821,
+            "label": 1,
+            "score": 0.988870945446461,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 823,
+            "label": 1,
+            "score": 0.9970701827228466,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 826,
+            "label": 1,
+            "score": 0.997848811942572,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 827,
+            "label": 1,
+            "score": 0.9980078436736183,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 828,
+            "label": 1,
+            "score": 0.9923918017540232,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 862,
+            "label": 0,
+            "score": 0.008447099991626912,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 922,
+            "label": 0,
+            "score": 3.372366814944089e-06,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 936,
+            "label": 0,
+            "score": 0.001993528624470818,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 951,
+            "label": 0,
+            "score": 0.001961224875537298,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 957,
+            "label": 0,
+            "score": 0.005600139205972707,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 969,
+            "label": 0,
+            "score": 1.0371992952253462e-06,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 970,
+            "label": 0,
+            "score": 0.00981012296462203,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 1025,
+            "label": 0,
+            "score": 3.977834395949597e-06,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 1029,
+            "label": 0,
+            "score": 2.3025095013529095e-06,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 1030,
+            "label": 0,
+            "score": 0.025576139135476104,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 1034,
+            "label": 0,
+            "score": 1.3741926953757168e-05,
+            "predicted_label": 0
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "threshold": 0.5,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "pr_auc": 1.0,
+          "average_precision": 1.0,
+          "roc_auc": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              59,
+              0
+            ],
+            [
+              0,
+              188
+            ]
+          ]
+        },
+        "predictions": [
+          {
+            "pair_index": 3,
+            "label": 1,
+            "score": 0.9906669306644277,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 4,
+            "label": 1,
+            "score": 0.9945109910503763,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 11,
+            "label": 0,
+            "score": 0.014563818633159031,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 14,
+            "label": 1,
+            "score": 0.992235022884456,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 16,
+            "label": 1,
+            "score": 0.9938530116339517,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 17,
+            "label": 1,
+            "score": 0.9967393880031159,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 18,
+            "label": 1,
+            "score": 0.993173362121892,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 19,
+            "label": 1,
+            "score": 0.9943971247343336,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 20,
+            "label": 1,
+            "score": 0.9914980725308234,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 21,
+            "label": 1,
+            "score": 0.9897751991683591,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 22,
+            "label": 1,
+            "score": 0.9897390776185603,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 23,
+            "label": 1,
+            "score": 0.9871412592404408,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 25,
+            "label": 0,
+            "score": 1.1416592833058075e-06,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 26,
+            "label": 0,
+            "score": 7.055509661775723e-07,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 33,
+            "label": 1,
+            "score": 0.9942393400292814,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 47,
+            "label": 1,
+            "score": 0.99361106590684,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 48,
+            "label": 1,
+            "score": 0.9955651039773844,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 49,
+            "label": 1,
+            "score": 0.9947687494319876,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 50,
+            "label": 0,
+            "score": 0.016435086286660405,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 60,
+            "label": 1,
+            "score": 0.9954052246318804,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 64,
+            "label": 1,
+            "score": 0.9892363118670818,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 69,
+            "label": 0,
+            "score": 0.018789331227369817,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 77,
+            "label": 1,
+            "score": 0.9949198117288084,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 89,
+            "label": 1,
+            "score": 0.9908894812951693,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 90,
+            "label": 1,
+            "score": 0.9908826777804662,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 91,
+            "label": 1,
+            "score": 0.9855236700481657,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 92,
+            "label": 1,
+            "score": 0.9922002003227772,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 93,
+            "label": 1,
+            "score": 0.9945334625228823,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 94,
+            "label": 1,
+            "score": 0.9930314276452871,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 106,
+            "label": 1,
+            "score": 0.9930492760317372,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 115,
+            "label": 0,
+            "score": 0.016771771050655516,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 117,
+            "label": 1,
+            "score": 0.9924622498838528,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 118,
+            "label": 1,
+            "score": 0.9944107797208236,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 119,
+            "label": 1,
+            "score": 0.9945691174058694,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 122,
+            "label": 1,
+            "score": 0.989289285035609,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 123,
+            "label": 1,
+            "score": 0.9929023974216651,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 129,
+            "label": 1,
+            "score": 0.998210710954507,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 131,
+            "label": 0,
+            "score": 0.02004548953632599,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 132,
+            "label": 0,
+            "score": 0.016649389081103184,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 134,
+            "label": 1,
+            "score": 0.9931122319855914,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 135,
+            "label": 1,
+            "score": 0.9907677130615891,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 138,
+            "label": 0,
+            "score": 0.01461606468591697,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 141,
+            "label": 1,
+            "score": 0.9940687073973862,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 142,
+            "label": 1,
+            "score": 0.9926496395481053,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 164,
+            "label": 1,
+            "score": 0.9933131284740495,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 171,
+            "label": 1,
+            "score": 0.9922862883105297,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 172,
+            "label": 1,
+            "score": 0.9888390788456775,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 178,
+            "label": 1,
+            "score": 0.9920749735067653,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 179,
+            "label": 1,
+            "score": 0.991898124190981,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 184,
+            "label": 1,
+            "score": 0.9966704851243792,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 204,
+            "label": 1,
+            "score": 0.9880846372261252,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 205,
+            "label": 1,
+            "score": 0.9882818314877099,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 206,
+            "label": 1,
+            "score": 0.986240638321331,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 211,
+            "label": 1,
+            "score": 0.994104338050324,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 212,
+            "label": 1,
+            "score": 0.9939866364805625,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 215,
+            "label": 1,
+            "score": 0.9908205641712001,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 216,
+            "label": 1,
+            "score": 0.9930213124268938,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 218,
+            "label": 1,
+            "score": 0.9862545155208166,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 219,
+            "label": 1,
+            "score": 0.9881019106428393,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 220,
+            "label": 1,
+            "score": 0.9879875059221345,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 225,
+            "label": 1,
+            "score": 0.9946104494796953,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 230,
+            "label": 1,
+            "score": 0.9862810983946879,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 231,
+            "label": 1,
+            "score": 0.9890425588174511,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 232,
+            "label": 1,
+            "score": 0.9920784573631759,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 241,
+            "label": 1,
+            "score": 0.9978563851451818,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 242,
+            "label": 1,
+            "score": 0.9936018646975591,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 243,
+            "label": 1,
+            "score": 0.9963583373060969,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 252,
+            "label": 1,
+            "score": 0.9928808618979719,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 253,
+            "label": 1,
+            "score": 0.998210710954507,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 254,
+            "label": 0,
+            "score": 0.03258219772409858,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 255,
+            "label": 0,
+            "score": 0.021257634109516834,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 261,
+            "label": 1,
+            "score": 0.9895744756639093,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 262,
+            "label": 1,
+            "score": 0.9941884993566538,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 263,
+            "label": 1,
+            "score": 0.9948631016592625,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 266,
+            "label": 0,
+            "score": 0.02892422234967594,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 273,
+            "label": 1,
+            "score": 0.9920110137164619,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 274,
+            "label": 1,
+            "score": 0.9920110137164619,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 275,
+            "label": 1,
+            "score": 0.996701792163353,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 276,
+            "label": 1,
+            "score": 0.994172427150053,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 278,
+            "label": 1,
+            "score": 0.992103773539732,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 282,
+            "label": 1,
+            "score": 0.9935990561651707,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 284,
+            "label": 1,
+            "score": 0.9899753687184017,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 285,
+            "label": 1,
+            "score": 0.9918407878212075,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 290,
+            "label": 1,
+            "score": 0.9953585054735649,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 291,
+            "label": 1,
+            "score": 0.9971781084792567,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 292,
+            "label": 1,
+            "score": 0.9945326227940172,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 295,
+            "label": 1,
+            "score": 0.996218689042286,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 302,
+            "label": 1,
+            "score": 0.9951565797475982,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 315,
+            "label": 1,
+            "score": 0.9954912398510815,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 324,
+            "label": 1,
+            "score": 0.9953183945035532,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 329,
+            "label": 1,
+            "score": 0.9893267499234294,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 330,
+            "label": 1,
+            "score": 0.9897090895846036,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 331,
+            "label": 1,
+            "score": 0.9913161663665312,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 332,
+            "label": 1,
+            "score": 0.9897090895846036,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 334,
+            "label": 1,
+            "score": 0.9891806790534993,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 335,
+            "label": 0,
+            "score": 0.014812282284898455,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 339,
+            "label": 1,
+            "score": 0.9945022598804663,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 340,
+            "label": 1,
+            "score": 0.9915857638640476,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 341,
+            "label": 1,
+            "score": 0.9885346814943208,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 342,
+            "label": 1,
+            "score": 0.9945368493189785,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 344,
+            "label": 1,
+            "score": 0.9936018646975591,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 345,
+            "label": 1,
+            "score": 0.9963583373060969,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 350,
+            "label": 0,
+            "score": 0.0396542690716883,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 362,
+            "label": 1,
+            "score": 0.9947936044032651,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 367,
+            "label": 0,
+            "score": 0.008852411108743106,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 372,
+            "label": 0,
+            "score": 0.013584879290853783,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 374,
+            "label": 1,
+            "score": 0.9961567494862592,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 375,
+            "label": 1,
+            "score": 0.9905143181541602,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 378,
+            "label": 0,
+            "score": 0.0009129841325841113,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 379,
+            "label": 1,
+            "score": 0.9894323694936665,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 381,
+            "label": 1,
+            "score": 0.9928808618979719,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 386,
+            "label": 1,
+            "score": 0.9931741790934433,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 392,
+            "label": 1,
+            "score": 0.9914288977724328,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 393,
+            "label": 1,
+            "score": 0.9896912633115701,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 395,
+            "label": 1,
+            "score": 0.9904100379973398,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 396,
+            "label": 1,
+            "score": 0.9853943309298943,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 397,
+            "label": 0,
+            "score": 0.03398751047715283,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 398,
+            "label": 0,
+            "score": 0.009630864342942547,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 399,
+            "label": 0,
+            "score": 0.017976510117802425,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 400,
+            "label": 1,
+            "score": 0.9960208370534522,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 408,
+            "label": 0,
+            "score": 0.009233922463706745,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 410,
+            "label": 0,
+            "score": 1.0155173330784888e-06,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 418,
+            "label": 1,
+            "score": 0.9946967142548254,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 422,
+            "label": 1,
+            "score": 0.9893135470311224,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 423,
+            "label": 1,
+            "score": 0.9909757413582702,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 425,
+            "label": 1,
+            "score": 0.9948177363595551,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 431,
+            "label": 1,
+            "score": 0.9977100806413342,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 435,
+            "label": 1,
+            "score": 0.9920952981672743,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 445,
+            "label": 1,
+            "score": 0.9943344780972005,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 447,
+            "label": 1,
+            "score": 0.9951563027609087,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 449,
+            "label": 1,
+            "score": 0.9948117777176162,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 461,
+            "label": 1,
+            "score": 0.9924349849851009,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 464,
+            "label": 1,
+            "score": 0.9978563851451818,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 467,
+            "label": 0,
+            "score": 0.0019706404281568213,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 472,
+            "label": 0,
+            "score": 0.036767725529827315,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 477,
+            "label": 1,
+            "score": 0.9905276262732458,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 478,
+            "label": 1,
+            "score": 0.9925398866520853,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 479,
+            "label": 1,
+            "score": 0.9902768442358196,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 486,
+            "label": 0,
+            "score": 0.009145573438982018,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 487,
+            "label": 0,
+            "score": 0.015223446386279317,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 488,
+            "label": 0,
+            "score": 0.012368546704597205,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 492,
+            "label": 0,
+            "score": 0.00040133746461880603,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 494,
+            "label": 1,
+            "score": 0.9969992885248893,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 495,
+            "label": 0,
+            "score": 0.0006473086082242113,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 499,
+            "label": 1,
+            "score": 0.9926658487130403,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 504,
+            "label": 1,
+            "score": 0.9915196743696849,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 510,
+            "label": 1,
+            "score": 0.9929799527935829,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 514,
+            "label": 1,
+            "score": 0.9956289404253548,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 524,
+            "label": 1,
+            "score": 0.9958843489486128,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 533,
+            "label": 1,
+            "score": 0.9900691782691747,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 535,
+            "label": 1,
+            "score": 0.9902340033350194,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 540,
+            "label": 1,
+            "score": 0.9971355455726707,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 543,
+            "label": 1,
+            "score": 0.990386251357043,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 544,
+            "label": 1,
+            "score": 0.9923991757135455,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 551,
+            "label": 1,
+            "score": 0.9944932992471838,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 552,
+            "label": 1,
+            "score": 0.9896219697856437,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 553,
+            "label": 0,
+            "score": 0.013456384512088254,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 555,
+            "label": 1,
+            "score": 0.9893420881549019,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 556,
+            "label": 0,
+            "score": 0.014534201754797157,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 563,
+            "label": 1,
+            "score": 0.990587586962608,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 564,
+            "label": 1,
+            "score": 0.9921098822776625,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 571,
+            "label": 1,
+            "score": 0.9967970344991955,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 572,
+            "label": 1,
+            "score": 0.9955593552096634,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 575,
+            "label": 1,
+            "score": 0.9953015606623652,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 576,
+            "label": 1,
+            "score": 0.992183586633348,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 578,
+            "label": 1,
+            "score": 0.9880689170553093,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 583,
+            "label": 1,
+            "score": 0.996162341672652,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 587,
+            "label": 1,
+            "score": 0.9904671849219235,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 598,
+            "label": 1,
+            "score": 0.9948225526026574,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 599,
+            "label": 1,
+            "score": 0.9970371597768503,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 600,
+            "label": 1,
+            "score": 0.9915862663310717,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 605,
+            "label": 0,
+            "score": 0.016502657567262782,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 607,
+            "label": 1,
+            "score": 0.9972293801094416,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 609,
+            "label": 1,
+            "score": 0.9972036220664396,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 613,
+            "label": 1,
+            "score": 0.9915530015511284,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 627,
+            "label": 1,
+            "score": 0.9935400684959199,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 628,
+            "label": 1,
+            "score": 0.9950444432401154,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 631,
+            "label": 1,
+            "score": 0.9909345817560176,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 637,
+            "label": 0,
+            "score": 0.0013827081547669736,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 641,
+            "label": 1,
+            "score": 0.9935615289539336,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 643,
+            "label": 0,
+            "score": 0.0006325273116260352,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 644,
+            "label": 1,
+            "score": 0.9932832926532902,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 647,
+            "label": 1,
+            "score": 0.9913499989163216,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 659,
+            "label": 1,
+            "score": 0.9951660380888953,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 663,
+            "label": 0,
+            "score": 0.09180814002875844,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 669,
+            "label": 1,
+            "score": 0.9946426758799354,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 672,
+            "label": 1,
+            "score": 0.9940523837506071,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 677,
+            "label": 1,
+            "score": 0.9914885480644285,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 678,
+            "label": 1,
+            "score": 0.9961731996315961,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 685,
+            "label": 1,
+            "score": 0.9912949016626982,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 686,
+            "label": 1,
+            "score": 0.9892755489679735,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 687,
+            "label": 1,
+            "score": 0.9896629262390579,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 688,
+            "label": 1,
+            "score": 0.9881675976347082,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 692,
+            "label": 1,
+            "score": 0.9911895864056649,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 693,
+            "label": 1,
+            "score": 0.9885307976890962,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 694,
+            "label": 1,
+            "score": 0.9885241978129441,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 700,
+            "label": 1,
+            "score": 0.9923524298921532,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 711,
+            "label": 1,
+            "score": 0.9929479661796011,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 716,
+            "label": 1,
+            "score": 0.9923522775880349,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 717,
+            "label": 1,
+            "score": 0.9924566501439911,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 722,
+            "label": 1,
+            "score": 0.9931969191466014,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 726,
+            "label": 1,
+            "score": 0.9952334979771498,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 730,
+            "label": 1,
+            "score": 0.9908613409944218,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 732,
+            "label": 1,
+            "score": 0.9948819911828884,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 734,
+            "label": 1,
+            "score": 0.994512054085663,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 736,
+            "label": 1,
+            "score": 0.9969992885248893,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 748,
+            "label": 1,
+            "score": 0.991427114251543,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 750,
+            "label": 1,
+            "score": 0.993942282724518,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 756,
+            "label": 1,
+            "score": 0.9970920649733698,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 757,
+            "label": 1,
+            "score": 0.9928339317000384,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 770,
+            "label": 1,
+            "score": 0.989598657380877,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 779,
+            "label": 1,
+            "score": 0.9935231647420126,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 782,
+            "label": 1,
+            "score": 0.9945994080376535,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 785,
+            "label": 1,
+            "score": 0.9946125988171101,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 802,
+            "label": 1,
+            "score": 0.9913902266114418,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 803,
+            "label": 1,
+            "score": 0.9965418293405416,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 809,
+            "label": 1,
+            "score": 0.9934396084535778,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 812,
+            "label": 1,
+            "score": 0.9932822036170701,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 813,
+            "label": 1,
+            "score": 0.9915848194451201,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 817,
+            "label": 1,
+            "score": 0.9972536892098651,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 822,
+            "label": 1,
+            "score": 0.9956159304574095,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 824,
+            "label": 1,
+            "score": 0.9944383330288709,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 830,
+            "label": 1,
+            "score": 0.994640828392268,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 840,
+            "label": 0,
+            "score": 0.029229379727067094,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 844,
+            "label": 0,
+            "score": 0.07889501028220143,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 848,
+            "label": 0,
+            "score": 0.05315770791080684,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 850,
+            "label": 0,
+            "score": 0.009601811651008308,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 876,
+            "label": 0,
+            "score": 0.007589217773680213,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 885,
+            "label": 0,
+            "score": 1.971368808829581e-06,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 886,
+            "label": 0,
+            "score": 3.515846096568379e-07,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 888,
+            "label": 0,
+            "score": 0.02589819814657836,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 889,
+            "label": 0,
+            "score": 0.003447367443321411,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 890,
+            "label": 0,
+            "score": 9.87208328729597e-07,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 902,
+            "label": 0,
+            "score": 0.01636233704706132,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 903,
+            "label": 0,
+            "score": 1.9402882474114443e-07,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 906,
+            "label": 0,
+            "score": 0.024059460113073146,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 915,
+            "label": 0,
+            "score": 5.202892194060371e-08,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 946,
+            "label": 0,
+            "score": 0.006096289097316359,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 950,
+            "label": 0,
+            "score": 0.005077081445279631,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 953,
+            "label": 0,
+            "score": 0.024394676176247507,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 959,
+            "label": 0,
+            "score": 0.13621811982180743,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 995,
+            "label": 0,
+            "score": 0.0052091568067364775,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 1005,
+            "label": 0,
+            "score": 1.2311842895056857e-06,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 1008,
+            "label": 0,
+            "score": 0.0775415206855671,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 1013,
+            "label": 0,
+            "score": 5.215594910836182e-06,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 1016,
+            "label": 0,
+            "score": 0.007672762058147177,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 1035,
+            "label": 0,
+            "score": 0.009274184159515628,
+            "predicted_label": 0
+          }
+        ]
+      },
+      {
+        "fold": 3,
+        "threshold": 0.5,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "pr_auc": 1.0,
+          "average_precision": 1.0,
+          "roc_auc": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              60,
+              0
+            ],
+            [
+              0,
+              178
+            ]
+          ]
+        },
+        "predictions": [
+          {
+            "pair_index": 1,
+            "label": 1,
+            "score": 0.9956764320297813,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 5,
+            "label": 1,
+            "score": 0.9930185206749513,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 6,
+            "label": 1,
+            "score": 0.9930593704617702,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 7,
+            "label": 0,
+            "score": 0.022264824324679567,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 8,
+            "label": 0,
+            "score": 0.022197672945627998,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 9,
+            "label": 0,
+            "score": 0.027536959055076988,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 24,
+            "label": 1,
+            "score": 0.9968913064661392,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 31,
+            "label": 0,
+            "score": 0.0025953387096282147,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 34,
+            "label": 1,
+            "score": 0.9936606372052448,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 35,
+            "label": 1,
+            "score": 0.9936606372052448,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 36,
+            "label": 1,
+            "score": 0.9891451057481312,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 37,
+            "label": 1,
+            "score": 0.9941868541296646,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 38,
+            "label": 1,
+            "score": 0.9899115290670414,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 44,
+            "label": 0,
+            "score": 0.053450677430206664,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 51,
+            "label": 1,
+            "score": 0.9948651798358369,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 52,
+            "label": 1,
+            "score": 0.9941444635121102,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 53,
+            "label": 1,
+            "score": 0.9953535894285468,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 54,
+            "label": 0,
+            "score": 0.015802795107844995,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 55,
+            "label": 0,
+            "score": 0.016979839887453742,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 56,
+            "label": 0,
+            "score": 0.030385539219241333,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 71,
+            "label": 0,
+            "score": 0.04460835571108281,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 72,
+            "label": 0,
+            "score": 0.018110051806489995,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 73,
+            "label": 0,
+            "score": 0.02431252535188413,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 74,
+            "label": 1,
+            "score": 0.9965643692527659,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 87,
+            "label": 1,
+            "score": 0.9917389679346232,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 88,
+            "label": 1,
+            "score": 0.9963340144978499,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 96,
+            "label": 1,
+            "score": 0.9931777429370954,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 98,
+            "label": 0,
+            "score": 0.024500226507997356,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 99,
+            "label": 0,
+            "score": 0.019907264195967566,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 100,
+            "label": 1,
+            "score": 0.9958618784736248,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 101,
+            "label": 1,
+            "score": 0.9919054004086398,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 102,
+            "label": 1,
+            "score": 0.9919054004086398,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 103,
+            "label": 1,
+            "score": 0.9928288416476416,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 105,
+            "label": 1,
+            "score": 0.9968433136372438,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 107,
+            "label": 1,
+            "score": 0.9975556384370259,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 108,
+            "label": 1,
+            "score": 0.9972157839177688,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 109,
+            "label": 0,
+            "score": 0.004906507942010771,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 120,
+            "label": 1,
+            "score": 0.9921716165828135,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 121,
+            "label": 1,
+            "score": 0.9941554774262684,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 136,
+            "label": 1,
+            "score": 0.9918347317520675,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 137,
+            "label": 1,
+            "score": 0.9898723198727494,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 140,
+            "label": 1,
+            "score": 0.9973690184615467,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 143,
+            "label": 1,
+            "score": 0.9965841621499537,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 144,
+            "label": 1,
+            "score": 0.9955416099204358,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 145,
+            "label": 1,
+            "score": 0.9941664489621237,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 146,
+            "label": 1,
+            "score": 0.9949756618928033,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 153,
+            "label": 1,
+            "score": 0.9931507807487079,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 154,
+            "label": 0,
+            "score": 0.02104317967203949,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 162,
+            "label": 0,
+            "score": 0.015660574506499256,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 163,
+            "label": 0,
+            "score": 0.01646040816313749,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 167,
+            "label": 1,
+            "score": 0.9964878387020941,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 169,
+            "label": 1,
+            "score": 0.9974788655291433,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 170,
+            "label": 1,
+            "score": 0.9926468637050734,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 177,
+            "label": 1,
+            "score": 0.993304949078255,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 198,
+            "label": 0,
+            "score": 0.020022190419863646,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 199,
+            "label": 0,
+            "score": 0.023272243392244492,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 200,
+            "label": 0,
+            "score": 0.01705211653018422,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 201,
+            "label": 1,
+            "score": 0.9950582707921053,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 202,
+            "label": 1,
+            "score": 0.9907625992303032,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 203,
+            "label": 1,
+            "score": 0.9952611331577617,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 207,
+            "label": 1,
+            "score": 0.9951536616755949,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 221,
+            "label": 0,
+            "score": 0.02138760080463862,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 222,
+            "label": 0,
+            "score": 0.019194904683479647,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 223,
+            "label": 1,
+            "score": 0.9932163317617966,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 226,
+            "label": 1,
+            "score": 0.9922273180875351,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 227,
+            "label": 1,
+            "score": 0.9937645168047218,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 228,
+            "label": 0,
+            "score": 0.025779489724794335,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 229,
+            "label": 0,
+            "score": 0.020236195384010683,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 234,
+            "label": 1,
+            "score": 0.997283417797597,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 235,
+            "label": 1,
+            "score": 0.9949491828549808,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 236,
+            "label": 1,
+            "score": 0.9931876371920174,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 237,
+            "label": 1,
+            "score": 0.9973690184615467,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 256,
+            "label": 1,
+            "score": 0.9963596485719312,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 257,
+            "label": 1,
+            "score": 0.9949247673422602,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 258,
+            "label": 1,
+            "score": 0.996891330229623,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 259,
+            "label": 1,
+            "score": 0.9952273020352402,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 260,
+            "label": 1,
+            "score": 0.9962369994156176,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 269,
+            "label": 1,
+            "score": 0.9926488513791903,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 270,
+            "label": 1,
+            "score": 0.9933502961822515,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 271,
+            "label": 1,
+            "score": 0.9961558752670129,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 272,
+            "label": 1,
+            "score": 0.9952491928559662,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 279,
+            "label": 1,
+            "score": 0.9968735867525899,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 280,
+            "label": 1,
+            "score": 0.9941816093149215,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 281,
+            "label": 1,
+            "score": 0.9962950379744677,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 293,
+            "label": 1,
+            "score": 0.9922556468053132,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 294,
+            "label": 1,
+            "score": 0.9975556384370257,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 296,
+            "label": 1,
+            "score": 0.99644209917159,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 303,
+            "label": 1,
+            "score": 0.9941181082857898,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 304,
+            "label": 1,
+            "score": 0.9950830315567498,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 305,
+            "label": 0,
+            "score": 0.05480025205397406,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 306,
+            "label": 1,
+            "score": 0.995216633580912,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 320,
+            "label": 0,
+            "score": 0.019946917576684257,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 326,
+            "label": 1,
+            "score": 0.9932815990661086,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 333,
+            "label": 1,
+            "score": 0.995407982293681,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 336,
+            "label": 1,
+            "score": 0.9952540382820146,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 337,
+            "label": 1,
+            "score": 0.993385074551715,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 349,
+            "label": 0,
+            "score": 0.015920603604928422,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 351,
+            "label": 1,
+            "score": 0.9935730204151775,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 352,
+            "label": 1,
+            "score": 0.9951859727219631,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 356,
+            "label": 1,
+            "score": 0.9930319188620185,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 357,
+            "label": 1,
+            "score": 0.9946175877348532,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 358,
+            "label": 1,
+            "score": 0.9970287277713862,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 361,
+            "label": 1,
+            "score": 0.9969889218261853,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 366,
+            "label": 1,
+            "score": 0.9921796820249102,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 373,
+            "label": 1,
+            "score": 0.9924627767003782,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 388,
+            "label": 1,
+            "score": 0.9924314640703268,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 389,
+            "label": 1,
+            "score": 0.9914608108724763,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 390,
+            "label": 1,
+            "score": 0.9927994665072113,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 391,
+            "label": 1,
+            "score": 0.9920979667338168,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 406,
+            "label": 1,
+            "score": 0.9904102073412517,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 407,
+            "label": 1,
+            "score": 0.9983212289560095,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 412,
+            "label": 0,
+            "score": 3.333451117308735e-06,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 421,
+            "label": 1,
+            "score": 0.994670924052033,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 429,
+            "label": 1,
+            "score": 0.9917716911240271,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 439,
+            "label": 1,
+            "score": 0.9933186870319891,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 440,
+            "label": 0,
+            "score": 0.0025953387096282147,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 446,
+            "label": 0,
+            "score": 0.03787964616630502,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 448,
+            "label": 1,
+            "score": 0.9926163266691979,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 452,
+            "label": 1,
+            "score": 0.9972536315308262,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 463,
+            "label": 1,
+            "score": 0.9943740709085598,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 466,
+            "label": 0,
+            "score": 0.02105329416656012,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 470,
+            "label": 1,
+            "score": 0.992353752055182,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 476,
+            "label": 1,
+            "score": 0.9966849418671063,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 481,
+            "label": 1,
+            "score": 0.991079186316621,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 482,
+            "label": 1,
+            "score": 0.994976142802865,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 483,
+            "label": 0,
+            "score": 0.03063747596845557,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 484,
+            "label": 0,
+            "score": 0.02184779612927866,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 485,
+            "label": 1,
+            "score": 0.9940396785467756,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 500,
+            "label": 0,
+            "score": 0.022596406733568237,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 501,
+            "label": 0,
+            "score": 0.0196959437887268,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 505,
+            "label": 1,
+            "score": 0.9936008518751909,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 507,
+            "label": 1,
+            "score": 0.9951176281033125,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 515,
+            "label": 1,
+            "score": 0.9937728619391846,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 516,
+            "label": 1,
+            "score": 0.9921903396672803,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 517,
+            "label": 1,
+            "score": 0.9941361443100627,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 519,
+            "label": 1,
+            "score": 0.9941670284605004,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 522,
+            "label": 1,
+            "score": 0.9896210179133884,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 525,
+            "label": 0,
+            "score": 0.01922581216203555,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 526,
+            "label": 0,
+            "score": 0.018686962525589962,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 527,
+            "label": 0,
+            "score": 0.015719538118960215,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 530,
+            "label": 1,
+            "score": 0.9951564164409696,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 531,
+            "label": 1,
+            "score": 0.9952041545979876,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 532,
+            "label": 1,
+            "score": 0.9952041545979876,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 537,
+            "label": 1,
+            "score": 0.993847830633504,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 545,
+            "label": 1,
+            "score": 0.9943352394900978,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 546,
+            "label": 1,
+            "score": 0.9934631552739134,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 548,
+            "label": 1,
+            "score": 0.9940678676191512,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 549,
+            "label": 0,
+            "score": 0.03762650132587112,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 550,
+            "label": 1,
+            "score": 0.9951364639020017,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 554,
+            "label": 1,
+            "score": 0.996620981276667,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 557,
+            "label": 0,
+            "score": 0.014783011964650938,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 558,
+            "label": 0,
+            "score": 0.01919783202013189,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 566,
+            "label": 1,
+            "score": 0.9954485606849293,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 574,
+            "label": 1,
+            "score": 0.9953597727169187,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 577,
+            "label": 1,
+            "score": 0.9935914305613448,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 580,
+            "label": 1,
+            "score": 0.9940322418277499,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 584,
+            "label": 1,
+            "score": 0.9959108082038192,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 585,
+            "label": 1,
+            "score": 0.9918797707985361,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 588,
+            "label": 1,
+            "score": 0.9939655908921727,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 593,
+            "label": 1,
+            "score": 0.9937757608322797,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 594,
+            "label": 0,
+            "score": 0.01872348010877549,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 596,
+            "label": 1,
+            "score": 0.9933475950302079,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 597,
+            "label": 1,
+            "score": 0.9941124596170421,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 604,
+            "label": 0,
+            "score": 0.06013219727061264,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 608,
+            "label": 0,
+            "score": 0.0016010591008366385,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 611,
+            "label": 1,
+            "score": 0.9974788655291433,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 616,
+            "label": 1,
+            "score": 0.9958204255617602,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 626,
+            "label": 0,
+            "score": 3.5244279202063153e-06,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 630,
+            "label": 1,
+            "score": 0.9968048064132308,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 653,
+            "label": 1,
+            "score": 0.9912387634838327,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 656,
+            "label": 1,
+            "score": 0.9934213277889253,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 660,
+            "label": 1,
+            "score": 0.9941669015466192,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 661,
+            "label": 1,
+            "score": 0.9960857182793954,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 666,
+            "label": 1,
+            "score": 0.9968074173428495,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 674,
+            "label": 1,
+            "score": 0.9906855320194674,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 675,
+            "label": 0,
+            "score": 0.0170484760054869,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 679,
+            "label": 1,
+            "score": 0.9962987372710459,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 680,
+            "label": 1,
+            "score": 0.9883116543774065,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 682,
+            "label": 1,
+            "score": 0.99644209917159,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 689,
+            "label": 1,
+            "score": 0.9898844865567015,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 690,
+            "label": 1,
+            "score": 0.9926468637050734,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 691,
+            "label": 1,
+            "score": 0.9877258092523507,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 695,
+            "label": 1,
+            "score": 0.9896778957020419,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 696,
+            "label": 1,
+            "score": 0.9896778957020419,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 697,
+            "label": 1,
+            "score": 0.9904655608509892,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 703,
+            "label": 1,
+            "score": 0.9975556384370259,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 705,
+            "label": 1,
+            "score": 0.9923593564283346,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 708,
+            "label": 1,
+            "score": 0.9910202349093478,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 709,
+            "label": 1,
+            "score": 0.9940993373313933,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 710,
+            "label": 1,
+            "score": 0.9948877248817136,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 720,
+            "label": 1,
+            "score": 0.9939749109006285,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 729,
+            "label": 1,
+            "score": 0.9970461732014654,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 739,
+            "label": 1,
+            "score": 0.995232866555608,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 740,
+            "label": 1,
+            "score": 0.9902438209672565,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 749,
+            "label": 1,
+            "score": 0.9926091136053689,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 751,
+            "label": 1,
+            "score": 0.997049978769802,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 752,
+            "label": 1,
+            "score": 0.9934872577848534,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 753,
+            "label": 1,
+            "score": 0.9885019020549879,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 755,
+            "label": 1,
+            "score": 0.9916375452718174,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 759,
+            "label": 1,
+            "score": 0.9939769374401125,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 761,
+            "label": 1,
+            "score": 0.9924068781306667,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 768,
+            "label": 1,
+            "score": 0.9969971077648943,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 769,
+            "label": 1,
+            "score": 0.9967009594850923,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 771,
+            "label": 1,
+            "score": 0.9970993945654532,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 772,
+            "label": 1,
+            "score": 0.995365590217515,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 777,
+            "label": 1,
+            "score": 0.9944193065269529,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 778,
+            "label": 1,
+            "score": 0.9884444692736069,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 783,
+            "label": 1,
+            "score": 0.9926459765971081,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 786,
+            "label": 1,
+            "score": 0.9964507820739094,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 787,
+            "label": 1,
+            "score": 0.990237361262667,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 788,
+            "label": 1,
+            "score": 0.9921105829517168,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 789,
+            "label": 1,
+            "score": 0.9890707579500871,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 790,
+            "label": 1,
+            "score": 0.995993406401027,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 791,
+            "label": 1,
+            "score": 0.9944767796257408,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 792,
+            "label": 1,
+            "score": 0.9947756898706979,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 799,
+            "label": 1,
+            "score": 0.9953846977883019,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 801,
+            "label": 1,
+            "score": 0.9898617440874745,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 804,
+            "label": 1,
+            "score": 0.997185711149898,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 806,
+            "label": 1,
+            "score": 0.990237361262667,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 808,
+            "label": 1,
+            "score": 0.9925025104716709,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 814,
+            "label": 1,
+            "score": 0.9972157839177688,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 815,
+            "label": 1,
+            "score": 0.9926651593261363,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 820,
+            "label": 1,
+            "score": 0.9920283530287887,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 825,
+            "label": 1,
+            "score": 0.9936177322939752,
+            "predicted_label": 1
+          },
+          {
+            "pair_index": 846,
+            "label": 0,
+            "score": 0.005840139225958962,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 864,
+            "label": 0,
+            "score": 0.005704061418440751,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 869,
+            "label": 0,
+            "score": 7.493413370059714e-10,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 882,
+            "label": 0,
+            "score": 0.0039579779341137175,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 883,
+            "label": 0,
+            "score": 9.396111627634668e-07,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 898,
+            "label": 0,
+            "score": 3.7879298712059436e-07,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 911,
+            "label": 0,
+            "score": 0.003600545883652892,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 929,
+            "label": 0,
+            "score": 3.8134995161489107e-07,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 930,
+            "label": 0,
+            "score": 0.011324382317003447,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 967,
+            "label": 0,
+            "score": 0.021887588521621516,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 983,
+            "label": 0,
+            "score": 9.829700075463347e-07,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 984,
+            "label": 0,
+            "score": 0.008502083307776898,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 999,
+            "label": 0,
+            "score": 0.04786330423693443,
+            "predicted_label": 0
+          },
+          {
+            "pair_index": 1009,
+            "label": 0,
+            "score": 1.5235462925812545e-05,
+            "predicted_label": 0
+          }
+        ]
+      }
+    ],
+    "cv_mean_metrics": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "pr_auc": 1.0,
+      "average_precision": 1.0,
+      "roc_auc": 1.0,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0
+    },
+    "test": {
+      "threshold": 0.5,
+      "metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "pr_auc": 1.0,
+        "average_precision": 1.0,
+        "roc_auc": 1.0,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "confusion_matrix": [
+          [
+            54,
+            0
+          ],
+          [
+            0,
+            166
+          ]
+        ]
+      },
+      "predictions": [
+        {
+          "pair_index": 15,
+          "label": 0,
+          "score": 0.0020826560294019986,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 27,
+          "label": 1,
+          "score": 0.9959220716938909,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 28,
+          "label": 1,
+          "score": 0.9948535707201192,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 29,
+          "label": 1,
+          "score": 0.9953195340244264,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 30,
+          "label": 1,
+          "score": 0.9940239275124843,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 39,
+          "label": 1,
+          "score": 0.9969377147778563,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 40,
+          "label": 0,
+          "score": 0.012098160541812708,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 41,
+          "label": 1,
+          "score": 0.9975825523219706,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 42,
+          "label": 1,
+          "score": 0.9920685984305398,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 43,
+          "label": 1,
+          "score": 0.9961082621695071,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 46,
+          "label": 0,
+          "score": 0.018655101842184083,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 63,
+          "label": 1,
+          "score": 0.9984592198306694,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 65,
+          "label": 1,
+          "score": 0.99441726620654,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 66,
+          "label": 1,
+          "score": 0.9928560116777793,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 67,
+          "label": 1,
+          "score": 0.9954789005341071,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 68,
+          "label": 1,
+          "score": 0.9941516262624818,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 70,
+          "label": 0,
+          "score": 0.005986315881570711,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 76,
+          "label": 1,
+          "score": 0.9979360120215883,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 80,
+          "label": 0,
+          "score": 0.013859694009168805,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 81,
+          "label": 0,
+          "score": 0.010677894146030103,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 82,
+          "label": 0,
+          "score": 0.013859694009168805,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 84,
+          "label": 1,
+          "score": 0.9953888189552561,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 85,
+          "label": 1,
+          "score": 0.9972050773266289,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 86,
+          "label": 1,
+          "score": 0.9949322422273319,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 110,
+          "label": 1,
+          "score": 0.9938965375393176,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 111,
+          "label": 1,
+          "score": 0.9931853128128024,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 112,
+          "label": 1,
+          "score": 0.9941661873510759,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 113,
+          "label": 1,
+          "score": 0.9938203971707029,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 114,
+          "label": 1,
+          "score": 0.9975780848021069,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 124,
+          "label": 1,
+          "score": 0.9985486555494745,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 130,
+          "label": 1,
+          "score": 0.9972169074657149,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 139,
+          "label": 0,
+          "score": 0.013246576926429592,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 150,
+          "label": 1,
+          "score": 0.9942875879310208,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 151,
+          "label": 1,
+          "score": 0.9955267848158554,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 152,
+          "label": 1,
+          "score": 0.9985486555494745,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 158,
+          "label": 1,
+          "score": 0.9925586177792537,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 165,
+          "label": 1,
+          "score": 0.9939729159013498,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 166,
+          "label": 1,
+          "score": 0.9958367281652697,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 168,
+          "label": 1,
+          "score": 0.9965806176499403,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 173,
+          "label": 0,
+          "score": 2.2323042675044222e-06,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 174,
+          "label": 1,
+          "score": 0.9952640158663415,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 175,
+          "label": 1,
+          "score": 0.9974202791726597,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 180,
+          "label": 1,
+          "score": 0.9953560788511312,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 181,
+          "label": 1,
+          "score": 0.9933442070057061,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 182,
+          "label": 1,
+          "score": 0.9940122027351915,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 183,
+          "label": 1,
+          "score": 0.9946441366010149,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 185,
+          "label": 1,
+          "score": 0.9945269219036258,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 186,
+          "label": 1,
+          "score": 0.9939548048306062,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 187,
+          "label": 1,
+          "score": 0.9952204339529331,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 188,
+          "label": 1,
+          "score": 0.9934789638744165,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 190,
+          "label": 1,
+          "score": 0.9953187733664272,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 191,
+          "label": 1,
+          "score": 0.997849379473903,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 193,
+          "label": 1,
+          "score": 0.9944390537065693,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 194,
+          "label": 1,
+          "score": 0.9977616240378009,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 195,
+          "label": 1,
+          "score": 0.9937706580147555,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 196,
+          "label": 1,
+          "score": 0.9926624087641751,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 197,
+          "label": 1,
+          "score": 0.9932396167923144,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 208,
+          "label": 1,
+          "score": 0.9921976865260485,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 209,
+          "label": 1,
+          "score": 0.9919183655046455,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 210,
+          "label": 1,
+          "score": 0.9952432850216635,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 217,
+          "label": 1,
+          "score": 0.9985486555494745,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 238,
+          "label": 0,
+          "score": 0.008229720329616467,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 239,
+          "label": 1,
+          "score": 0.9982741148483102,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 240,
+          "label": 1,
+          "score": 0.9958128906488012,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 244,
+          "label": 1,
+          "score": 0.9946450880510629,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 245,
+          "label": 0,
+          "score": 0.013935502511682782,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 246,
+          "label": 0,
+          "score": 0.01757331672602352,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 248,
+          "label": 1,
+          "score": 0.9953267486769456,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 249,
+          "label": 1,
+          "score": 0.996735272357674,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 277,
+          "label": 0,
+          "score": 0.01299490423032232,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 286,
+          "label": 1,
+          "score": 0.9974758529157856,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 287,
+          "label": 1,
+          "score": 0.996009920821259,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 288,
+          "label": 1,
+          "score": 0.9917678328749655,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 289,
+          "label": 1,
+          "score": 0.993639259575528,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 297,
+          "label": 1,
+          "score": 0.9962156001227809,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 298,
+          "label": 1,
+          "score": 0.9962134263292117,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 299,
+          "label": 1,
+          "score": 0.9953794419943311,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 300,
+          "label": 1,
+          "score": 0.9964107221846518,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 307,
+          "label": 1,
+          "score": 0.9963933941053844,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 309,
+          "label": 1,
+          "score": 0.9963498049756186,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 310,
+          "label": 1,
+          "score": 0.9978903919112844,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 311,
+          "label": 1,
+          "score": 0.9966172739339623,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 316,
+          "label": 1,
+          "score": 0.995491376597687,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 327,
+          "label": 1,
+          "score": 0.9946231312986261,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 338,
+          "label": 1,
+          "score": 0.9958128906488012,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 346,
+          "label": 1,
+          "score": 0.9931017554713975,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 347,
+          "label": 1,
+          "score": 0.993458970377726,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 355,
+          "label": 0,
+          "score": 0.016016640839472702,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 360,
+          "label": 1,
+          "score": 0.9971027663009945,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 363,
+          "label": 1,
+          "score": 0.9963010926906243,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 364,
+          "label": 1,
+          "score": 0.9948518245854826,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 368,
+          "label": 1,
+          "score": 0.9981764665345694,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 380,
+          "label": 1,
+          "score": 0.997693966608664,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 384,
+          "label": 1,
+          "score": 0.9916117529983702,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 385,
+          "label": 1,
+          "score": 0.9961602042700877,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 401,
+          "label": 1,
+          "score": 0.9964391109923234,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 404,
+          "label": 0,
+          "score": 0.0028702705654151707,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 405,
+          "label": 0,
+          "score": 0.0026752810259364867,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 409,
+          "label": 1,
+          "score": 0.9949198734114829,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 415,
+          "label": 1,
+          "score": 0.9966626022865439,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 416,
+          "label": 1,
+          "score": 0.9975448965485867,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 420,
+          "label": 1,
+          "score": 0.9952573461055827,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 424,
+          "label": 1,
+          "score": 0.9949762081531163,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 430,
+          "label": 1,
+          "score": 0.9942875879310208,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 432,
+          "label": 0,
+          "score": 0.0184134586806391,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 433,
+          "label": 0,
+          "score": 0.007327237134296466,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 434,
+          "label": 1,
+          "score": 0.997604712873559,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 436,
+          "label": 0,
+          "score": 0.02228077295174838,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 438,
+          "label": 0,
+          "score": 0.03307418327742453,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 443,
+          "label": 0,
+          "score": 0.02886412787772993,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 444,
+          "label": 0,
+          "score": 0.029963114286881774,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 450,
+          "label": 0,
+          "score": 0.02360714783227534,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 451,
+          "label": 1,
+          "score": 0.9937536697297119,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 453,
+          "label": 1,
+          "score": 0.9964225645396345,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 456,
+          "label": 1,
+          "score": 0.9963641536477743,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 457,
+          "label": 1,
+          "score": 0.993951212778458,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 458,
+          "label": 1,
+          "score": 0.9960352036996586,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 460,
+          "label": 1,
+          "score": 0.9962260222904114,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 465,
+          "label": 0,
+          "score": 0.03660715425087272,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 471,
+          "label": 1,
+          "score": 0.9954028256872469,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 473,
+          "label": 1,
+          "score": 0.9936705928014675,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 474,
+          "label": 1,
+          "score": 0.9939831818347581,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 475,
+          "label": 1,
+          "score": 0.9941427413390739,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 480,
+          "label": 1,
+          "score": 0.9921865697173194,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 490,
+          "label": 1,
+          "score": 0.9928651168766263,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 491,
+          "label": 1,
+          "score": 0.9942214639496441,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 496,
+          "label": 1,
+          "score": 0.9939942008346401,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 497,
+          "label": 1,
+          "score": 0.9927032627392013,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 498,
+          "label": 1,
+          "score": 0.9927868059122593,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 502,
+          "label": 1,
+          "score": 0.9966078467289925,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 503,
+          "label": 1,
+          "score": 0.9972455914347849,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 509,
+          "label": 1,
+          "score": 0.9970813993003571,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 523,
+          "label": 1,
+          "score": 0.9954402362411156,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 529,
+          "label": 1,
+          "score": 0.9961272759636398,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 536,
+          "label": 1,
+          "score": 0.9935160865138628,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 538,
+          "label": 1,
+          "score": 0.9955267848158554,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 541,
+          "label": 0,
+          "score": 0.02886412787772993,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 542,
+          "label": 0,
+          "score": 0.029963114286881774,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 547,
+          "label": 1,
+          "score": 0.9949304508923191,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 559,
+          "label": 1,
+          "score": 0.9972866536850523,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 560,
+          "label": 1,
+          "score": 0.9934835510465362,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 565,
+          "label": 1,
+          "score": 0.9942600702107821,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 567,
+          "label": 0,
+          "score": 0.012937350280384303,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 568,
+          "label": 0,
+          "score": 0.0143728266188653,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 582,
+          "label": 1,
+          "score": 0.991964002085019,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 586,
+          "label": 1,
+          "score": 0.9942579326202036,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 590,
+          "label": 1,
+          "score": 0.9932542170086253,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 591,
+          "label": 1,
+          "score": 0.99469933216862,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 595,
+          "label": 1,
+          "score": 0.9959579117525678,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 602,
+          "label": 1,
+          "score": 0.9967428963926181,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 606,
+          "label": 1,
+          "score": 0.9956715773715085,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 610,
+          "label": 1,
+          "score": 0.9939544531241931,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 615,
+          "label": 1,
+          "score": 0.9952604243272375,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 618,
+          "label": 1,
+          "score": 0.9924274698365998,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 620,
+          "label": 1,
+          "score": 0.9971035153557004,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 621,
+          "label": 0,
+          "score": 0.01299490423032232,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 624,
+          "label": 0,
+          "score": 8.0303030304609e-08,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 625,
+          "label": 1,
+          "score": 0.9962004545454459,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 632,
+          "label": 1,
+          "score": 0.9954452505255819,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 634,
+          "label": 1,
+          "score": 0.9932200531584474,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 645,
+          "label": 0,
+          "score": 0.008446900968204775,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 646,
+          "label": 0,
+          "score": 0.010236651436723233,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 648,
+          "label": 0,
+          "score": 0.014505543078547591,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 654,
+          "label": 1,
+          "score": 0.9931593312421468,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 657,
+          "label": 1,
+          "score": 0.9952004557138943,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 658,
+          "label": 1,
+          "score": 0.9948363741667966,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 662,
+          "label": 1,
+          "score": 0.9926923004257268,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 667,
+          "label": 0,
+          "score": 0.013187937364000325,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 668,
+          "label": 0,
+          "score": 0.008882709912904945,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 670,
+          "label": 1,
+          "score": 0.9964623469845212,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 671,
+          "label": 1,
+          "score": 0.9934223341176536,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 673,
+          "label": 1,
+          "score": 0.994901667026553,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 676,
+          "label": 0,
+          "score": 0.010822964283595506,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 681,
+          "label": 1,
+          "score": 0.9943302032332897,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 683,
+          "label": 1,
+          "score": 0.9912365055949796,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 684,
+          "label": 1,
+          "score": 0.9935177205970868,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 701,
+          "label": 1,
+          "score": 0.9959245706676696,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 707,
+          "label": 1,
+          "score": 0.9953716547065256,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 712,
+          "label": 1,
+          "score": 0.9942394743888464,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 718,
+          "label": 1,
+          "score": 0.9950557357473617,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 721,
+          "label": 1,
+          "score": 0.9961514906692086,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 723,
+          "label": 1,
+          "score": 0.9973175404848982,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 724,
+          "label": 1,
+          "score": 0.9974819616158584,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 728,
+          "label": 1,
+          "score": 0.9949455280467474,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 733,
+          "label": 1,
+          "score": 0.99484168776721,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 735,
+          "label": 1,
+          "score": 0.9916897924893575,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 738,
+          "label": 1,
+          "score": 0.9976294282711878,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 744,
+          "label": 1,
+          "score": 0.9963313042725004,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 745,
+          "label": 1,
+          "score": 0.9959682472527484,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 746,
+          "label": 1,
+          "score": 0.9931356579969038,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 747,
+          "label": 1,
+          "score": 0.9965168352429156,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 760,
+          "label": 1,
+          "score": 0.9946437563003245,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 766,
+          "label": 1,
+          "score": 0.9963710857976532,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 774,
+          "label": 1,
+          "score": 0.9968887460438568,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 775,
+          "label": 1,
+          "score": 0.9980263965516545,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 776,
+          "label": 1,
+          "score": 0.99395829435834,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 781,
+          "label": 1,
+          "score": 0.9963887009860135,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 784,
+          "label": 1,
+          "score": 0.993042648676986,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 795,
+          "label": 1,
+          "score": 0.9947138530835463,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 797,
+          "label": 1,
+          "score": 0.9937124006450643,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 810,
+          "label": 1,
+          "score": 0.9923412744107012,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 829,
+          "label": 1,
+          "score": 0.9956250837399957,
+          "predicted_label": 1
+        },
+        {
+          "pair_index": 891,
+          "label": 0,
+          "score": 1.209955210098776e-07,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 892,
+          "label": 0,
+          "score": 0.011501503335087815,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 893,
+          "label": 0,
+          "score": 2.735984575312613e-07,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 916,
+          "label": 0,
+          "score": 9.63906787228011e-07,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 925,
+          "label": 0,
+          "score": 0.03104091238839106,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 931,
+          "label": 0,
+          "score": 2.5133268714788483e-08,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 948,
+          "label": 0,
+          "score": 9.651475908502059e-07,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 974,
+          "label": 0,
+          "score": 0.0639592588756319,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 975,
+          "label": 0,
+          "score": 2.0334289491021252e-06,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 979,
+          "label": 0,
+          "score": 0.03889257537638307,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 980,
+          "label": 0,
+          "score": 3.013708468280652e-06,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 981,
+          "label": 0,
+          "score": 0.005638731136088057,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 988,
+          "label": 0,
+          "score": 5.364815001977646e-07,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 1003,
+          "label": 0,
+          "score": 3.394544251417159e-11,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 1006,
+          "label": 0,
+          "score": 0.00464463473697553,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 1020,
+          "label": 0,
+          "score": 1.1907502711005109e-06,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 1027,
+          "label": 0,
+          "score": 0.007334751307640679,
+          "predicted_label": 0
+        },
+        {
+          "pair_index": 1033,
+          "label": 0,
+          "score": 7.466567627120059e-08,
+          "predicted_label": 0
+        }
+      ]
+    }
+  },
+  "prediction_status": "evaluated"
+}

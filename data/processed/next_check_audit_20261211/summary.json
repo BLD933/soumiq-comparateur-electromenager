@@ -1,0 +1,50 @@
+{
+  "database_path": "/home/bld/Courses_Vault/40-Data-and-Databases/Data-Science/project/data/processed/catalog_expanded_run2.sqlite",
+  "audit_kind": "exploratory_next_check_available_to_available",
+  "threshold": {
+    "percent": 10,
+    "rule_integer_cents": "next_price_cents * 100 <= baseline_price_cents * 90",
+    "inclusive": true
+  },
+  "max_gap_days": 3,
+  "counts": {
+    "observation_rows": 2835,
+    "distinct_listings": 2024,
+    "distinct_dates": 5,
+    "daily_latest_rows": 2473
+  },
+  "listings": {
+    "with_ge2_observed_dates": 360,
+    "with_ge2_valid_available_prices": 204
+  },
+  "classification": {
+    "baseline_rows": 284,
+    "comparable_next_check_rows": 269,
+    "positive_count": 34,
+    "negative_count": 235,
+    "unknown_count": 15,
+    "unknown_reasons": {
+      "next_not_available_or_invalid": 15
+    }
+  },
+  "gap_distribution_days": {
+    "1": 102,
+    "2": 80,
+    "3": 87
+  },
+  "date_range": {
+    "min_utc": "2026-12-01",
+    "max_utc": "2026-12-10"
+  },
+  "status": "exploratory_supported_not_original_15d",
+  "status_rule": "exploratory_insufficient_for_modeling if fewer than 100 comparable pairs OR fewer than 20 positives OR fewer than 20 negatives; otherwise exploratory_supported_not_original_15d",
+  "limitations": [
+    "Read-only audit of one database snapshot; no writes to the database.",
+    "Same merchant listing only; not cross-retailer market minima.",
+    "Pairs connect consecutive recorded dates only; no day is skipped and no missing day is imputed.",
+    "Only available -> available pairs with valid integer-cent prices are comparable; missing, invalid, unavailable, unknown, collection_failed, or gap > 3 calendar days are unknown, never negative.",
+    "The observation span covers only a few distinct dates (see date_range); several consecutive listings are separated by gaps above the 3-day maximum.",
+    "This is an exploratory next-check audit. It does not validate the assignment's original 15-day market-minimum target and supports no price-drop model, probability, threshold, or buy/wait recommendation.",
+    "Prices are used exactly as recorded in MAD cents; no tax, shipping, promotion or currency normalization is applied."
+  ]
+}

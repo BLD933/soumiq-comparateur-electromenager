@@ -1,0 +1,13 @@
+{
+  "status": "amazon_dataset_sample_test_no_overlap",
+  "source": "Amazon Reviews 2023 Appliances metadata via subagent (data/processed/amazon_sample_20261212.json, 47 products, US crawl <=2023, license unspecified research use)",
+  "live_amazon_scraping": "NOT legitimate: amazon.ma DNS NXDOMAIN; amazon.eg/fr/es/de HTTP 503 to identified bot; amazon.com Conditions of Use forbid collection/use of listings/prices without express written consent. PA-API deprecated, Creators API credential+sales gated, Keepa paid.",
+  "exact_ref_overlap_vs_run11": 0,
+  "near_ref_edit_le2_vs_run11": 0,
+  "model_scores_sample": {
+    "pairs_tested_same_brand_plus_controls": 109,
+    "mean_prob_same": 0.001,
+    "frac_ge_0.5": 0.0
+  },
+  "conclusion": "Amazon US dataset refs (GE/KitchenAid/Maytag US SKUs) do not occur in Moroccan run11 catalog; model correctly scores all tested pairs ~0 (different product). No same-product Amazon test possible from this sample. Test with European Amazon refs (Bosch EU SKUs) would need PA-API credentials or authorized dataset."
+}

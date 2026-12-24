@@ -1,0 +1,68 @@
+[
+  {
+    "retailer_id": "electro_bousfiha",
+    "source_url": "https://electrobousfiha.com/",
+    "run_at_utc": "2026-12-22T08:28:49Z",
+    "request_status": "partial",
+    "availability_status": "unknown",
+    "listing_count": 7,
+    "observation_count": 10,
+    "error": "https://electrobousfiha.com/accueil/20434-casque-logitech-h340-pour-pc-avec-microphone.html: HTTPError: 404 Client Error: Not Found for url: https://electrobousfiha.com/accueil/20434-casque-logitech-h340-pour-pc-avec-microphone.html; https://electrobousfiha.com/2-portes/3513-refrigerateur-beko-2-portes-223l-defrost-gris.html: ValueError: no unambiguous primary product offer; https://electrobousfiha.com/accueil/20392-tefal-poele-inox-20cm.html: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "electromall",
+    "source_url": "https://electromall.ma/",
+    "run_at_utc": "2026-12-22T08:28:49Z",
+    "request_status": "partial",
+    "availability_status": "unknown",
+    "listing_count": 122,
+    "observation_count": 123,
+    "error": "https://electromall.ma/product-category/produit/: ValueError: no unambiguous primary product offer",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "electromax",
+    "source_url": "https://electromax.ma/",
+    "run_at_utc": "2026-12-22T08:28:49Z",
+    "request_status": "partial",
+    "availability_status": "unknown",
+    "listing_count": 63,
+    "observation_count": 68,
+    "error": "https://electromax.ma/product/refrigerateur-double-porte-nf-18870-vcm-inox-look-rte4600aa/: ReadTimeout: HTTPSConnectionPool(host='electromax.ma', port=443): Read timed out. (read timeout=20); https://electromax.ma/product/refrigerateur-arthur-martin-combine-total-no-frost-18860-afficheur-inox-rbe3100aa/: ReadTimeout: HTTPSConnectionPool(host='electromax.ma', port=443): Read timed out. (read timeout=20); https://electromax.ma/product/refrigerateur-venezia-m360/: ReadTimeout: HTTPSConnectionPool(host='electromax.ma', port=443): Read timed out. (read timeout=20); https://electromax.ma/product/refrigerateur-samsung-rb34c600es9/: ReadTimeout: HTTPSConnectionPool(host='electromax.ma', port=443): Read timed out. (read timeout=20); https://electromax.ma/product/refrigerateur-schneider-table-top-91l-noir-sch-ks92rhlbl/: ReadTimeout: HTTPSConnectionPool(host='electromax.ma', port=443): Read timed out. (read timeout=20)",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "electroplace",
+    "source_url": "https://electroplace.ma/",
+    "run_at_utc": "2026-12-22T08:28:49Z",
+    "request_status": "success",
+    "availability_status": "unknown",
+    "listing_count": 30,
+    "observation_count": 30,
+    "error": null,
+    "raw_path": null
+  },
+  {
+    "retailer_id": "electroplus",
+    "source_url": "https://electroplus.ma/",
+    "run_at_utc": "2026-12-22T08:28:49Z",
+    "request_status": "success",
+    "availability_status": "unknown",
+    "listing_count": 20,
+    "observation_count": 20,
+    "error": null,
+    "raw_path": null
+  },
+  {
+    "retailer_id": "tangerois",
+    "source_url": "https://tangerois.ma/",
+    "run_at_utc": "2026-12-22T08:28:49Z",
+    "request_status": "success",
+    "availability_status": "unknown",
+    "listing_count": 20,
+    "observation_count": 20,
+    "error": null,
+    "raw_path": null
+  }
+]

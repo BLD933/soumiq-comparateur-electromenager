@@ -1,0 +1,264 @@
+{
+  "config_sha256": "cd1ca9db60016a27dea6480999f61c8711fc3b043ef57d777833f4db1b045d93",
+  "user_agent": "EHTP-Academic-Collection/1.0 (educational research)",
+  "retailers": {
+    "electro_bousfiha": {
+      "retailer_id": "electro_bousfiha",
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/electro_bousfiha/2026-12-15T081303.852319_0000_5dbb147e16d94173a3a3d7be10c05c6c.body",
+      "rpm": 20,
+      "delay": 3.05,
+      "requests": [
+        {
+          "retailer_id": "electro_bousfiha",
+          "requested_url": "https://electrobousfiha.com/robots.txt",
+          "response_url": "https://electrobousfiha.com/robots.txt",
+          "purpose": "robots",
+          "observed_at_utc": "2026-12-15T08:13:03.852319+00:00",
+          "status_code": 200,
+          "error": "",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/policy/electro_bousfiha/2026-12-15T081303.852319_0000_5dbb147e16d94173a3a3d7be10c05c6c.body",
+          "sha256": "0dac64218b3a498fab0e89c5c98a167b267b4dd5d4d84ead5e682ad295604088",
+          "bytes": 2791
+        }
+      ],
+      "stopped": false,
+      "rejections": [],
+      "home": true,
+      "sitemaps": null
+    },
+    "tangerois": {
+      "retailer_id": "tangerois",
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/tangerois/2026-12-15T081303.853251_0000_3b6f43dc89484140997ee0aa4d9c4a20.body",
+      "rpm": 20,
+      "delay": 3.05,
+      "requests": [
+        {
+          "retailer_id": "tangerois",
+          "requested_url": "https://tangerois.ma/robots.txt",
+          "response_url": "https://tangerois.ma/robots.txt",
+          "purpose": "robots",
+          "observed_at_utc": "2026-12-15T08:13:03.853251+00:00",
+          "status_code": 200,
+          "error": "",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/policy/tangerois/2026-12-15T081303.853251_0000_3b6f43dc89484140997ee0aa4d9c4a20.body",
+          "sha256": "ad58c7748158bcab735a87ebae308dc4e5b0d308165f84a6a1e8603b16ee41bf",
+          "bytes": 2840
+        }
+      ],
+      "stopped": false,
+      "rejections": [],
+      "home": true,
+      "sitemaps": [
+        "https://tangerois.ma/1_index_sitemap.xml"
+      ]
+    },
+    "switch_electro": {
+      "retailer_id": "switch_electro",
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/switch_electro/2026-12-15T081303.852969_0000_4b81386c16844375917a012ca39805a7.body",
+      "rpm": 20,
+      "delay": 3.05,
+      "requests": [
+        {
+          "retailer_id": "switch_electro",
+          "requested_url": "https://switchelectro.ma/robots.txt",
+          "response_url": "https://switchelectro.ma/robots.txt",
+          "purpose": "robots",
+          "observed_at_utc": "2026-12-15T08:13:03.852969+00:00",
+          "status_code": 200,
+          "error": "",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/policy/switch_electro/2026-12-15T081303.852969_0000_4b81386c16844375917a012ca39805a7.body",
+          "sha256": "ff55ce03e429144bc05aaa4e8fbf691ef1f18918bb4d0d3286db8f1dff77d1ea",
+          "bytes": 3952
+        }
+      ],
+      "stopped": false,
+      "rejections": [],
+      "home": true,
+      "sitemaps": [
+        "https://switchelectro.ma/sitemap.xml"
+      ]
+    },
+    "electroplus": {
+      "retailer_id": "electroplus",
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/electroplus/2026-12-15T081303.853405_0000_2a21304c9cba4178a1d0cdf815fbd6ea.body",
+      "rpm": 20,
+      "delay": 3.05,
+      "requests": [
+        {
+          "retailer_id": "electroplus",
+          "requested_url": "https://electroplus.ma/robots.txt",
+          "response_url": "https://electroplus.ma/robots.txt",
+          "purpose": "robots",
+          "observed_at_utc": "2026-12-15T08:13:03.853405+00:00",
+          "status_code": 200,
+          "error": "",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/policy/electroplus/2026-12-15T081303.853405_0000_2a21304c9cba4178a1d0cdf815fbd6ea.body",
+          "sha256": "9bc9275d39c870929ad467995fc7406a59b4356ba09a1155965349e40952c56f",
+          "bytes": 3203
+        }
+      ],
+      "stopped": false,
+      "rejections": [],
+      "home": true,
+      "sitemaps": [
+        "https://electroplus.ma/sitemap.xml",
+        "https://electroplus.ma/sitemap.xml",
+        "https://electroplus.ma/sitemap.xml"
+      ]
+    },
+    "electrokoban": {
+      "retailer_id": "electrokoban",
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/electrokoban/2026-12-15T081303.853918_0000_abb1fb0268874c4dacddb80623e83ebd.body",
+      "rpm": 20,
+      "delay": 3.05,
+      "requests": [
+        {
+          "retailer_id": "electrokoban",
+          "requested_url": "https://electrokoban.ma/robots.txt",
+          "response_url": "https://electrokoban.ma/robots.txt",
+          "purpose": "robots",
+          "observed_at_utc": "2026-12-15T08:13:03.853918+00:00",
+          "status_code": 200,
+          "error": "",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/policy/electrokoban/2026-12-15T081303.853918_0000_abb1fb0268874c4dacddb80623e83ebd.body",
+          "sha256": "a538a9dfcebce1aeaa8eaed8ef7136b16bd654b1d77f7be7a5744fe75e3c42c6",
+          "bytes": 390
+        }
+      ],
+      "stopped": false,
+      "rejections": [],
+      "home": true,
+      "sitemaps": [
+        "https://electrokoban.ma/sitemap_index.xml"
+      ]
+    },
+    "electromall": {
+      "retailer_id": "electromall",
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/electromall/2026-12-15T081303.855161_0000_b4a41bf8d73b48f69ace910a48a78318.body",
+      "rpm": 20,
+      "delay": 3.05,
+      "requests": [
+        {
+          "retailer_id": "electromall",
+          "requested_url": "https://electromall.ma/robots.txt",
+          "response_url": "https://electromall.ma/robots.txt",
+          "purpose": "robots",
+          "observed_at_utc": "2026-12-15T08:13:03.855161+00:00",
+          "status_code": 200,
+          "error": "",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/policy/electromall/2026-12-15T081303.855161_0000_b4a41bf8d73b48f69ace910a48a78318.body",
+          "sha256": "bfda02d33517d4e9db5f165959b0826e9b07a5fe1242b82a8bb3038217eebc4e",
+          "bytes": 5394
+        }
+      ],
+      "stopped": false,
+      "rejections": [],
+      "home": true,
+      "sitemaps": [
+        "https://electromall.ma/sitemap_index.xml"
+      ]
+    },
+    "goldvision": {
+      "retailer_id": "goldvision",
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/goldvision/2026-12-15T081303.855879_0000_64fa62dc2c1e47e18970727dc7d7c063.body",
+      "rpm": 12,
+      "delay": 5.0,
+      "requests": [
+        {
+          "retailer_id": "goldvision",
+          "requested_url": "https://goldvision.store/robots.txt",
+          "response_url": "https://goldvision.store/robots.txt",
+          "purpose": "robots",
+          "observed_at_utc": "2026-12-15T08:13:03.855879+00:00",
+          "status_code": 200,
+          "error": "",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/policy/goldvision/2026-12-15T081303.855879_0000_64fa62dc2c1e47e18970727dc7d7c063.body",
+          "sha256": "6bff6613221d40ef17f9f9b580c16c53a503e314dcfbed8bbb4d85b1b9c35ef3",
+          "bytes": 25
+        }
+      ],
+      "stopped": false,
+      "rejections": [],
+      "home": true,
+      "sitemaps": null
+    },
+    "electroplace": {
+      "retailer_id": "electroplace",
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/electroplace/2026-12-15T081303.856839_0000_ac6ce27b83234d93b98da160a64c6e12.body",
+      "rpm": 12,
+      "delay": 5.0,
+      "requests": [
+        {
+          "retailer_id": "electroplace",
+          "requested_url": "https://electroplace.ma/robots.txt",
+          "response_url": "https://electroplace.ma/robots.txt",
+          "purpose": "robots",
+          "observed_at_utc": "2026-12-15T08:13:03.856839+00:00",
+          "status_code": 200,
+          "error": "",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/policy/electroplace/2026-12-15T081303.856839_0000_ac6ce27b83234d93b98da160a64c6e12.body",
+          "sha256": "fc1cc4805607009e9ae7b6372e25a26653154c494f99e522e786625698fcdea2",
+          "bytes": 333
+        }
+      ],
+      "stopped": false,
+      "rejections": [],
+      "home": true,
+      "sitemaps": [
+        "https://electroplace.ma/sitemap.xml"
+      ]
+    },
+    "electroclub": {
+      "retailer_id": "electroclub",
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/electroclub/2026-12-15T081303.857839_0000_328e1fa8380747ebbdbc2147ab3bdbfa.body",
+      "rpm": 12,
+      "delay": 5.0,
+      "requests": [
+        {
+          "retailer_id": "electroclub",
+          "requested_url": "https://electroclub.ma/robots.txt",
+          "response_url": "https://electroclub.ma/robots.txt",
+          "purpose": "robots",
+          "observed_at_utc": "2026-12-15T08:13:03.857839+00:00",
+          "status_code": 200,
+          "error": "",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/policy/electroclub/2026-12-15T081303.857839_0000_328e1fa8380747ebbdbc2147ab3bdbfa.body",
+          "sha256": "9ee7fc35c81ecbe4e3d740e64e4514b8e8b514194807c5940ef8d4e5ee39d90c",
+          "bytes": 3704
+        }
+      ],
+      "stopped": false,
+      "rejections": [],
+      "home": true,
+      "sitemaps": [
+        "https://electroclub.ma/sitemap.xml"
+      ]
+    },
+    "electromax": {
+      "retailer_id": "electromax",
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/electromax/2026-12-15T081303.858481_0000_3e5bac87cf57430794c5b37a33da1c36.body",
+      "rpm": 12,
+      "delay": 5.0,
+      "requests": [
+        {
+          "retailer_id": "electromax",
+          "requested_url": "https://electromax.ma/robots.txt",
+          "response_url": "https://electromax.ma/robots.txt",
+          "purpose": "robots",
+          "observed_at_utc": "2026-12-15T08:13:03.858481+00:00",
+          "status_code": 200,
+          "error": "",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/policy/electromax/2026-12-15T081303.858481_0000_3e5bac87cf57430794c5b37a33da1c36.body",
+          "sha256": "6d34c6e145b4815a348964bb02e43d3b1ced2d5b6aedf8e925012af26f4b0d8a",
+          "bytes": 1030
+        }
+      ],
+      "stopped": false,
+      "rejections": [],
+      "home": true,
+      "sitemaps": [
+        "https://electromax.ma/sitemap_index.xml"
+      ]
+    }
+  }
+}

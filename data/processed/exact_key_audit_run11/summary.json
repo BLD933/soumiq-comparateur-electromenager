@@ -1,0 +1,103 @@
+{
+  "confirmed_annotation_audit": {
+    "groups": [],
+    "negative_pairs": 0,
+    "positive_pairs": 0,
+    "supplied": false
+  },
+  "counts": {
+    "borderline_variant_queue_pairs": 35339,
+    "canonical_assignments_created": 0,
+    "db_assigned_cross_retailer_groups": 4,
+    "db_assigned_eligible_cross_retailer_groups": 4,
+    "eligible_in_scope_retailer_listings": 2914,
+    "eligible_listings_missing_exact_key": 364,
+    "eligible_review_candidate_pairs": 35339,
+    "exact_key_pairs": 1465,
+    "exact_pairs_with_known_conflicts": 170,
+    "exact_pairs_with_unknown_attributes": 1465,
+    "excluded_ineligible_candidate_rows": 0,
+    "human_labels_created": 0,
+    "independently_confirmed_cross_retailer_products": 0,
+    "listings_in_provisional_groups": 1429,
+    "provisional_exact_key_groups": 529,
+    "scoped_input_listings": 3165
+  },
+  "evidence": {
+    "eligible_listings_without_observations": 0,
+    "hash_semantics": "SHA-256 of currently retained raw file bytes; unavailable paths retain URL/path and a null hash, never an invented digest.",
+    "observations_for_eligible_listings": 4034,
+    "raw_path_hash_status_counts": {
+      "hashed_retained_bytes": 4034
+    }
+  },
+  "exact_key_sampling": {
+    "algorithm": "Python random.Random(seed).sample on sorted exact-key listing-ID pairs; selected rows sorted by population index.",
+    "interpretation": "Prioritized review selection only; neither a completed audit nor independent human labels.",
+    "is_census": false,
+    "population_definition": "All complete exact-key cross-retailer pairs, including flagged conflicts and unknown attributes; not a high-confidence or validated bucket.",
+    "population_pairs": 1465,
+    "requested_maximum": 100,
+    "sample_pairs": 100,
+    "seed": 20261204
+  },
+  "limitations": [
+    "Scope and exact-key groups are deterministic proposals, not independently validated products.",
+    "No DB writes, canonical assignments, model fitting, labels, history backfill or fold assignments occur.",
+    "Provisional buckets and sampled pairs must not be described as leakage-safe or independent human review.",
+    "Missing capacity, finish, dimensions, power, edition, speed and energy are unknown, never equal. Known conflicting attributes remain visible even within identical-reference buckets.",
+    "Dimension axis order is retained; only explicit 2/3-axis unit-bearing dimensions are compared. Finish token sets are conservative, not assumed synonyms. Multiple distinct extracted values are ambiguous/unknown.",
+    "Human counts require explicit independent-review declarations; this offline tool cannot authenticate reviewers. Conservative confirmations must resolve known identity/variant contradictions before inclusion.",
+    "Distinct eligible retailer listing count is not a product count: 500 products across >=2 retailers require at least 1000 distinct listings, even before independent validation."
+  ],
+  "provenance": {
+    "cli": "/home/bld/Courses_Vault/40-Data-and-Databases/Data-Science/project/.venv/bin/python scripts/audit_matching.py --db data/processed/catalog_expanded_run11.sqlite --scoped-listings data/processed/matching_review_run11/scoped_listings.csv --review-candidates data/processed/matching_review_run11/review_candidates.csv --output-dir data/processed/exact_key_audit_run11",
+    "confirmed_count_operation": "Count disjoint coherent positive groups in explicitly supplied independent-human-confirmation CSV after strict validation; absent CSV => 0. Negative/variant edges cannot belong to a positive group.",
+    "db_assignment_count_operation": "Group db_assignments rows by canonical_product_id; count groups with >=2 distinct retailer_id values. Eligible variant first filters rows to supplied in_scope retailer listing IDs. Neither operation establishes human validation.",
+    "eligibility_operation": "scope_status == in_scope and source_type == retailer; CSV listing ID, retailer ID, source type, URL, title and raw model must agree with read-only DB.",
+    "identity_operation": "Identical nonempty normalized_brand, prepared_category, and full normalized raw_model (fallback prepared_reference); normalize_reference removes punctuation/spacing, not digits/suffixes.",
+    "inputs": {
+      "db": {
+        "path": "data/processed/catalog_expanded_run11.sqlite",
+        "sha256": "f17b4fd3c567bcc72d519ddf18196d2b10e6300e3c1b6649fde6d2c38f3deeec"
+      },
+      "review_candidates": {
+        "path": "data/processed/matching_review_run11/review_candidates.csv",
+        "sha256": "1ef774f414c7669c3aadedb33fd1be1aacf77ac637cf54111576f32d0f6cb8de"
+      },
+      "scoped_listings": {
+        "path": "data/processed/matching_review_run11/scoped_listings.csv",
+        "sha256": "dd718b612aa74cc5c655fd3b8b4b874fe660fce5899a93ed524fca8da343222b"
+      }
+    },
+    "python": "3.12.13",
+    "queries": {
+      "db_assignments": "SELECT l.canonical_product_id, l.listing_id, l.retailer_id\nFROM listings l JOIN retailers r USING (retailer_id)\nWHERE r.source_type = 'retailer' AND l.canonical_product_id IS NOT NULL\nAND TRIM(l.canonical_product_id) != ''\nORDER BY l.canonical_product_id, l.listing_id",
+      "listings": "SELECT l.*, r.source_type FROM listings l\nJOIN retailers r USING (retailer_id) ORDER BY l.listing_id",
+      "observations": "SELECT observation_id, listing_id, observed_at_utc,\nsource_url, raw_path, collected_at_utc, parser_version, availability_status\nFROM price_observations ORDER BY listing_id, observed_at_utc, observation_id"
+    },
+    "resolved_arguments": {
+      "confirmed_annotations": null,
+      "count_only": false,
+      "db": "data/processed/catalog_expanded_run11.sqlite",
+      "output_dir": "data/processed/exact_key_audit_run11",
+      "review_candidates": "data/processed/matching_review_run11/review_candidates.csv",
+      "sample_size": 100,
+      "scoped_listings": "data/processed/matching_review_run11/scoped_listings.csv",
+      "seed": 20261204
+    },
+    "working_directory": "/home/bld/Courses_Vault/40-Data-and-Databases/Data-Science/project"
+  },
+  "rule_version": "exact_key_audit_v1",
+  "sampling": {
+    "algorithm": "Python random.Random(seed).sample on lexicographically sorted listing-ID pairs; selected rows sorted by population index.",
+    "interpretation": "Random audit selection only: not validation of a bucket/population, not an independent human review, not human-labelled gold.",
+    "population_definition": "Unique eligible cross-retailer input review pairs union all complete exact-key cross-retailer pairs (not the complete brand/category Cartesian product).",
+    "population_pairs": 35339,
+    "requested_maximum": 100,
+    "sample_exact_key_pairs": 3,
+    "sample_pairs": 100,
+    "sample_risk_pairs": 100,
+    "seed": 20261204
+  }
+}

@@ -1,0 +1,375 @@
+[sources.electro_bousfiha]
+retailer_id = "electro_bousfiha"
+name = "Electro Bousfiha"
+source_url = "https://electrobousfiha.com/"
+source_type = "retailer"
+allowed_requests_per_minute = 20
+parser_module = "appliance_compare.sources.electro_bousfiha"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+selected = true
+access_evidence_url = "https://electrobousfiha.com/"
+robots_url = "https://electrobousfiha.com/robots.txt"
+cgu_url = "https://electrobousfiha.com/content/6-conditions-generales-dutilisation"
+notes = "Homepage and robots accessible. Product category pages present. CGU restricts reproduction without prior authorization; user reports school-granted permission."
+
+[sources.biougnach]
+retailer_id = "biougnach"
+name = "Biougnach"
+source_url = "https://www.biougnach.ma/"
+source_type = "retailer"
+allowed_requests_per_minute = 20
+parser_module = "appliance_compare.sources.biougnach"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+selected = false
+access_evidence_url = "https://www.biougnach.ma/"
+robots_url = "https://www.biougnach.ma/robots.txt"
+notes = "Homepage accessible but NO online product catalogue — brochure site for physical stores only. Cannot contribute product listings or prices."
+
+[sources.tangerois]
+retailer_id = "tangerois"
+name = "Tangerois"
+source_url = "https://tangerois.ma/"
+source_type = "retailer"
+allowed_requests_per_minute = 20
+parser_module = "appliance_compare.sources.tangerois"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+selected = true
+access_evidence_url = "https://tangerois.ma/"
+robots_url = "https://tangerois.ma/robots.txt"
+cgu_url = "https://tangerois.ma/content/33-conditions-generales-de-vente-de-service"
+notes = "Homepage and robots accessible. Individual product pages with structured data (name, brand, SKU, price, availability). CGU prohibits reproduction without written authorization."
+
+[sources.switch_electro]
+retailer_id = "switch_electro"
+name = "SWITCH Electro"
+source_url = "https://switchelectro.ma/"
+source_type = "retailer"
+allowed_requests_per_minute = 0
+parser_module = "appliance_compare.sources.switch_electro"
+has_traceable_history_endpoint = false
+access_status = "blocked_http_429"
+retention_status = "user_reported_granted"
+selected = false
+access_evidence_url = "https://switchelectro.ma/"
+robots_url = "https://switchelectro.ma/robots.txt"
+cgu_url = "https://switchelectro.ma/pages/conditions-dutilisation"
+notes = "Paused after HTTP 429 during 2026-12-18 primary refresh. No retry or bypass; explicit access recheck required before enabling. CGU prohibits reproduction without prior agreement."
+
+[sources.electroplus]
+retailer_id = "electroplus"
+name = "Electroplus"
+source_url = "https://electroplus.ma/"
+source_type = "retailer"
+allowed_requests_per_minute = 20
+parser_module = "appliance_compare.sources.electroplus"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+access_evidence_url = "https://electroplus.ma/"
+robots_url = "https://electroplus.ma/robots.txt"
+selected = true
+
+[sources.electrokoban]
+retailer_id = "electrokoban"
+name = "ElectroKoban"
+source_url = "https://electrokoban.ma/"
+source_type = "retailer"
+allowed_requests_per_minute = 20
+parser_module = "appliance_compare.sources.electrokoban"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+selected = true
+access_evidence_url = "https://electrokoban.ma/"
+robots_url = "https://electrokoban.ma/robots.txt"
+cgu_url = "https://electrokoban.ma/conditions-generales-dutilisation-cgu/"
+notes = "Homepage and robots accessible. WooCommerce product pages. Some product prices observed as 0,00 DH (placeholder). CGU restricts reproduction without prior authorization."
+
+[sources.electromall]
+retailer_id = "electromall"
+name = "Electromall"
+source_url = "https://electromall.ma/"
+source_type = "retailer"
+allowed_requests_per_minute = 20
+parser_module = "appliance_compare.sources.electromall"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+selected = true
+access_evidence_url = "https://electromall.ma/"
+robots_url = "https://electromall.ma/robots.txt"
+cgu_url = "https://electromall.ma/mentions-legales/"
+notes = "Homepage and robots accessible. WooCommerce with 470+ product links. Structured data incomplete on sample product page."
+
+[sources.goldvision]
+retailer_id = "goldvision"
+name = "Goldvision"
+source_url = "https://goldvision.store/"
+source_type = "retailer"
+allowed_requests_per_minute = 12
+parser_module = "appliance_compare.sources.goldvision"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+selected = true
+access_evidence_url = "https://goldvision.store/"
+robots_url = "https://goldvision.store/robots.txt"
+notes = "Robots Allow all (verified 2026-12-11, identified bot UA). Adapter appliance_compare.sources.goldvision collects machine-a-laver/refrigerateur/cuisson collections with JSON-LD Product extraction at 12 RPM, stops on 403/429. No lave-vaisselle collection exists at this retailer. Retention per user-reported school permission; written authorization not independently reviewed."
+
+[sources.aswak_assalam]
+retailer_id = "aswak_assalam"
+name = "Aswak Assalam"
+source_url = "https://aswakassalam.com/"
+source_type = "retailer"
+allowed_requests_per_minute = 20
+parser_module = "appliance_compare.sources.aswak_assalam"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+selected = false
+access_evidence_url = "https://aswakassalam.com/"
+robots_url = "https://aswakassalam.com/robots.txt"
+notes = "Homepage and robots accessible. WordPress/WooCommerce. Homepage links dominated by food/grocery categories; appliance sections exist but need deeper inspection."
+
+[sources.carrefour_maroc]
+retailer_id = "carrefour_maroc"
+name = "Carrefour Maroc"
+source_url = "https://carrefour.ma/"
+source_type = "retailer_catalogue"
+allowed_requests_per_minute = 20
+parser_module = "appliance_compare.sources.carrefour_maroc"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+selected = false
+access_evidence_url = "https://carrefour.ma/"
+robots_url = "https://carrefour.ma/robots.txt"
+notes = "Homepage and robots accessible but NO online product catalogue — corporate/partner pages only. Cannot contribute product listings."
+
+[sources.electroplanet]
+retailer_id = "electroplanet"
+name = "Electroplanet"
+source_url = "https://www.electroplanet.ma/"
+source_type = "retailer"
+allowed_requests_per_minute = 0
+parser_module = "appliance_compare.sources.electroplanet"
+has_traceable_history_endpoint = false
+access_status = "blocked_http_403"
+retention_status = "user_reported_granted"
+selected = false
+access_evidence_url = "https://www.electroplanet.ma/conditions-generales-d-utilisation.html"
+notes = "User reports collection and retention permission on 2026-12-18. Collection remains paused: robots.txt/product pages return HTTP 403 Cloudflare challenge to requests; browser-collected evidence stored in data/processed/electroplanet_marjane.sqlite pending raw snapshots. No bypass attempted."
+
+[sources.jumia]
+retailer_id = "jumia"
+name = "Jumia Maroc"
+source_url = "https://www.jumia.ma/"
+source_type = "marketplace"
+allowed_requests_per_minute = 12
+parser_module = "appliance_compare.sources.jumia"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+selected = true
+access_evidence_url = "https://www.jumia.ma/robots.txt"
+notes = "robots.txt HTTP 200 to identified bot UA permits scraping below 200 RPM (verified 2026-12-11); adapter appliance_compare.sources.jumia uses identified UA at 12 RPM, discovery via landing pages + published product sitemaps (robots disallows */catalog/), stops host on HTTP 403/429. Browser-like UA is Cloudflare-challenged. Systematic collection per user-reported school permission; written authorization not independently reviewed."
+
+[sources.marjane]
+retailer_id = "marjane"
+name = "Marjane"
+source_url = "https://www.marjane.ma/"
+source_type = "retailer"
+allowed_requests_per_minute = 0
+parser_module = "appliance_compare.sources.marjane"
+has_traceable_history_endpoint = false
+access_status = "blocked_http_403"
+retention_status = "user_reported_granted"
+selected = false
+access_evidence_url = "https://www.marjane.ma/robots.txt"
+notes = "User reports collection and retention permission on 2026-12-18. Collection remains paused: robots.txt/product pages return HTTP 403 Cloudflare challenge to requests; browser-collected evidence stored in data/processed/electroplanet_marjane.sqlite pending raw snapshots. No bypass attempted. Marjane sells petit electromenager online only (no gros appliances)."
+
+[sources.cosmos_electro]
+retailer_id = "cosmos_electro"
+name = "Cosmos Electro"
+source_url = "https://www.cosmoselectro.com/"
+source_type = "business_directory_only"
+allowed_requests_per_minute = 0
+parser_module = "appliance_compare.sources.cosmos_electro"
+has_traceable_history_endpoint = false
+access_status = "unreachable"
+retention_status = "not_approved"
+selected = false
+access_evidence_url = "https://www.kerix.net/en/annuaire-entreprise/cosmos-electro"
+notes = "Domain unreachable (connection failed). Kerix directory entry confirms company identity only, not a product catalogue."
+
+[sources.leprix]
+retailer_id = "leprix"
+name = "leprix.ma"
+source_url = "https://www.leprix.ma/"
+source_type = "price_comparator"
+allowed_requests_per_minute = 20
+parser_module = "appliance_compare.sources.leprix"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+selected = true
+access_evidence_url = "https://www.leprix.ma/"
+robots_url = "https://www.leprix.ma/robots.txt"
+notes = "Moroccan price comparator with 352 major appliances, daily price updates, historical price tracking. CGU not found blocking collection; user reports school-granted permission."
+
+[sources.comptoirelectro]
+retailer_id = "comptoirelectro"
+name = "ComptoirElectro"
+source_url = "https://comptoirelectro.ma/"
+source_type = "price_comparator"
+allowed_requests_per_minute = 20
+parser_module = "appliance_compare.sources.comptoirelectro"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+selected = false
+access_evidence_url = "https://comptoirelectro.ma/"
+robots_url = "https://comptoirelectro.ma/robots.txt"
+cgu_url = "https://comptoirelectro.ma/methodologie/"
+notes = "Price comparator aggregating 27+ Moroccan sellers. 1,214 electromenager products: 203 refrigerators, 295 washing machines, 188 freezers, 528 air conditioners. Product pages show multiple seller offers with collection date and source URLs. Methodology page confirms sources include Electroplanet, Cosmos Electro, Jumia Maroc, Bricoma, Marjane/Marjane Mall, Aswak Assalam. Selected=false pending data reuse permission."
+
+[sources.electroplace]
+retailer_id = "electroplace"
+name = "Electroplace"
+source_url = "https://electroplace.ma/"
+source_type = "retailer"
+allowed_requests_per_minute = 12
+parser_module = "appliance_compare.sources.electroplace"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+selected = true
+access_evidence_url = "https://electroplace.ma/robots.txt"
+robots_url = "https://electroplace.ma/robots.txt"
+notes = "Robots Allow / with Crawl-delay 5 (verified 2026-12-12 identified bot UA). Shopify adapter appliance_compare.sources.electroplace collects lave-linge/froid/lave-vaisselle-encastrable/cuisine/fours collections via JSON-LD at 12 RPM, stops on 403/429. Retention per user-reported school permission; written authorization not independently reviewed."
+
+[sources.digitronics]
+retailer_id = "digitronics"
+name = "Digitronics"
+source_url = "https://digitronics.ma/"
+source_type = "retailer"
+allowed_requests_per_minute = 0
+parser_module = "appliance_compare.sources.digitronics"
+has_traceable_history_endpoint = false
+access_status = "blocked_http_403"
+retention_status = "user_reported_granted"
+selected = false
+access_evidence_url = "https://digitronics.ma/robots.txt"
+robots_url = "https://digitronics.ma/robots.txt"
+notes = "Robots Allow / for identified bot (verified 2026-12-12). Adapter appliance_compare.sources.digitronics collects machines-a-laver/refrigerateurs/lave-vaisselle categories plus cuisine parent for ovens, JSON-LD Product extraction at 12 RPM, stops on 403/429. Panel runs on 2026-12-13 returned HTTP 403, so this source is paused (selected=false, 0/min) and scheduled panel workflows list it as deferred until access is explicitly rechecked; no bypass or immediate retry. Retention per user-reported school permission; written authorization not independently reviewed."
+
+[sources.electroclub]
+retailer_id = "electroclub"
+name = "ElectroClub"
+source_url = "https://electroclub.ma/"
+source_type = "retailer"
+allowed_requests_per_minute = 0
+parser_module = "appliance_compare.sources.electroclub"
+has_traceable_history_endpoint = false
+access_status = "blocked_http_429"
+retention_status = "user_reported_granted"
+selected = false
+access_evidence_url = "https://electroclub.ma/robots.txt"
+robots_url = "https://electroclub.ma/robots.txt"
+notes = "Paused after HTTP 429 on 2026-12-17: retained PrestaShop product URL redirected to /products/. No retry or bypass; explicit access recheck required before enabling. Earlier robots evidence does not override this stop. Retention per user-reported school permission; written authorization not independently reviewed."
+
+[sources.electromax]
+retailer_id = "electromax"
+name = "Electromax"
+source_url = "https://electromax.ma/"
+source_type = "retailer"
+allowed_requests_per_minute = 12
+parser_module = "appliance_compare.sources.electromax"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+selected = true
+access_evidence_url = "https://electromax.ma/robots.txt"
+robots_url = "https://electromax.ma/robots.txt"
+notes = "Robots verified 2026-12-12 identified bot UA (disallows wp-admin/cart/checkout/account/filter params only). Adapter appliance_compare.sources.electromax collects gros-electromenager subcategories (refrigirateur site spelling, lave-linge, lave-vaisselle, four) via JSON-LD/Woo meta at 12 RPM, stops on 403/429. Retention per user-reported school permission; written authorization not independently reviewed."
+
+[sources.daiko]
+retailer_id = "daiko"
+name = "Daiko"
+source_url = "https://www.daiko.ma/"
+source_type = "retailer"
+allowed_requests_per_minute = 12
+parser_module = "appliance_compare.sources.daiko"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+selected = false
+access_evidence_url = "https://www.daiko.ma/robots.txt"
+robots_url = "https://www.daiko.ma/robots.txt"
+notes = "Shopify, robots Allow / verified 2026-12-12 identified bot UA. Adapter appliance_compare.sources.daiko (lavage/refrigerateur-congelateur/lave-vaisselle/four collections, JSON-LD priceSpecification-aware). Live smoke 2026-12-12 blocked by Shopify HTTP 429 on requests (curl 200 same UA) - selected=false until smoke passes after cooldown. Retention per user-reported school permission; written authorization not independently reviewed."
+
+[sources.oceanmaroc]
+retailer_id = "oceanmaroc"
+name = "OceanMaroc"
+source_url = "https://oceanmaroc.com/"
+source_type = "retailer"
+allowed_requests_per_minute = 12
+parser_module = "appliance_compare.sources.oceanmaroc"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+selected = false
+access_evidence_url = "https://oceanmaroc.com/robots.txt"
+robots_url = "https://oceanmaroc.com/robots.txt"
+notes = "Shopify, robots Allow / verified 2026-12-12 identified bot UA. Adapter appliance_compare.sources.oceanmaroc (refrigeration/refrigerateurs/machines-a-laver/lave-vaisselle collections). Live smoke 2026-12-12 blocked by Shopify HTTP 429 IP throttle after probes - selected=false until smoke passes after cooldown. Retention per user-reported school permission; written authorization not independently reviewed."
+
+[sources.electroexpert]
+retailer_id = "electroexpert"
+name = "ElectroExpert"
+source_url = "https://electroexpert.ma/"
+source_type = "retailer"
+allowed_requests_per_minute = 12
+parser_module = "appliance_compare.sources.electroexpert"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+selected = false
+access_evidence_url = "https://electroexpert.ma/robots.txt"
+robots_url = "https://electroexpert.ma/robots.txt"
+notes = "Shopify. Robots HTTP 200 and homepage HTTP 200 for the identified bot UA on 2026-12-15; product paths allowed, no crawl-delay. Retention per user-reported permission granted 2026-12-15; written authorization not independently reviewed. Seed-onboarding phase 1 (explicit canonical product seeds via collect_seed_urls.py); category panel adapter pending. Stops host on 403/429 at 12 RPM."
+
+[sources.electrobayti]
+retailer_id = "electrobayti"
+name = "Electrobayti"
+source_url = "https://electrobayti.ma/"
+source_type = "retailer"
+allowed_requests_per_minute = 12
+parser_module = "appliance_compare.sources.electrobayti"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+selected = true
+access_evidence_url = "https://electrobayti.ma/robots.txt"
+robots_url = "https://electrobayti.ma/robots.txt"
+notes = "WooCommerce. Robots HTTP 200 and homepage HTTP 200 for the identified bot UA on 2026-12-15; product paths allowed, no crawl-delay. Retention per user-reported permission granted 2026-12-15; written authorization not independently reviewed. Seed-onboarding phase 1 (explicit canonical product seeds via collect_seed_urls.py); category panel adapter pending. Stops host on 403/429 at 12 RPM."
+
+[sources.enandn]
+retailer_id = "enandn"
+name = "N&N Electro"
+source_url = "https://enandn.com/"
+source_type = "retailer"
+allowed_requests_per_minute = 12
+parser_module = "appliance_compare.sources.enandn"
+has_traceable_history_endpoint = false
+access_status = "verified_accessible"
+retention_status = "user_reported_granted"
+selected = true
+access_evidence_url = "https://enandn.com/robots.txt"
+robots_url = "https://enandn.com/robots.txt"
+notes = "PrestaShop. Robots HTTP 200 and homepage HTTP 200 for the identified bot UA on 2026-12-15; product paths allowed, no crawl-delay. Retention per user-reported permission granted 2026-12-15; written authorization not independently reviewed. Seed-onboarding phase 1 (explicit canonical product seeds via collect_seed_urls.py); category panel adapter pending. Stops host on 403/429 at 12 RPM."

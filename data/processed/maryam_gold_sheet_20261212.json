@@ -1,0 +1,69 @@
+{
+  "sheet": "Maryam independent gold sheet (independent human review sample)",
+  "reviewer_expected": "Maryam EL HAJJY",
+  "seed": 42,
+  "total_rows": 80,
+  "strata_requested": {
+    "same_high_confidence": 30,
+    "different_variant": 20,
+    "same_low_confidence_unknown_specs": 15,
+    "missing_reference_tbd": 15
+  },
+  "strata_counts": {
+    "same_high_confidence": 30,
+    "different_variant": 20,
+    "same_low_confidence_unknown_specs": 15,
+    "missing_reference_tbd": 15
+  },
+  "pool_sizes_before_sampling": {
+    "same_high_confidence": 647,
+    "different_variant": 170,
+    "same_low_confidence_unknown_specs": 478,
+    "missing_reference_tbd": 118
+  },
+  "pool_definitions": {
+    "same_high_confidence": "run11 semantic review SAME_PRODUCT + confidence=high, excluding paires_confirmees.csv by pair_id and sorted listing pair",
+    "different_variant": "run11 semantic review DIFFERENT_VARIANT, same gold exclusion",
+    "same_low_confidence_unknown_specs": "run11 semantic review SAME_PRODUCT + confidence=low (no spec equal, unknown-only evidence), same gold exclusion",
+    "missing_reference_tbd": "run11 review_candidates with at least one side prepared_reference blank, label blank, review_bucket in (high_similarity, borderline), not in gold; proposal is TBD"
+  },
+  "inputs": {
+    "semantic_review": "data/processed/matching_review_needed_20261211/run11_semantic_review.csv",
+    "exact_key_pairs": "data/processed/exact_key_audit_run11/exact_key_pairs.csv",
+    "review_candidates_run11": "data/processed/matching_review_run11/review_candidates.csv",
+    "maryam_gold_excluded": "paires_confirmees.csv",
+    "maryam_gold_rows": 170
+  },
+  "assistant_proposal_counts": {
+    "SAME_PRODUCT": 45,
+    "DIFFERENT_VARIANT": 20,
+    "TBD_PENDING_HUMAN_REVIEW": 15
+  },
+  "human_fields": [
+    "label",
+    "variant_mismatch",
+    "canonical_group_id",
+    "reviewer",
+    "review_status",
+    "confirmation_basis",
+    "reviewed_at_utc",
+    "review_notes"
+  ],
+  "human_fields_nonblank_cells": 0,
+  "unique_pair_ids": 80,
+  "deterministic_sampling": "per stratum: sort by sorted listing pair, random.Random(seed).shuffle, truncate; fresh Random(seed) per stratum",
+  "instructions": [
+    "Fill ONLY the blank human columns: label, variant_mismatch, canonical_group_id, reviewer, review_status, confirmation_basis, reviewed_at_utc, review_notes.",
+    "ASSISTANT_PROPOSAL_NOT_VERDICT is an assistant proposal, NOT a verdict. Judge independently from titles, URLs, references and capacity/finish evidence; open the URLs when evidence is missing or conflicting.",
+    "label: 1 = same product, 0 = different product/variant. variant_mismatch: 1 only when a variant attribute (capacity, finish, dimensions, power, edition, spin, energy class, ...) differs in a way that makes them different products, else 0.",
+    "canonical_group_id: for label=1 rows in the same product, use one shared id (the provisional_group_id is a starting hint only, not a confirmed canonical id); leave blank or use a distinct id per product for label=0 rows per project convention.",
+    "reviewer: your full name. review_status: confirmed only when you personally verified the row. confirmation_basis: independent_human_review (or state what you opened/checked). reviewed_at_utc: ISO-8601 UTC timestamp of your review.",
+    "same_low_confidence_unknown_specs: specs are unknown on at least one side, not equal. Decide from title/URL evidence; if you cannot verify, say so in review_notes and do not confirm.",
+    "missing_reference_tbd: at least one side has no reference. No assistant verdict is suggested (TBD_PENDING_HUMAN_REVIEW); label these entirely yourself.",
+    "Do not edit pair/listing/title/url/reference/evidence columns; put disagreements with the assistant proposal in review_notes."
+  ],
+  "outputs": {
+    "csv": "data/processed/maryam_gold_sheet_20261212.csv",
+    "json_summary": "data/processed/maryam_gold_sheet_20261212.json"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "audit_version": "chofprix_retained_chart_v1",
+  "generated_at_utc": "2026-12-07T02:11:01.300424+00:00",
+  "input_manifest": "data/raw/chofprix/2026-12-07/history_sample/manifest.json",
+  "input_manifest_sha256": "e96bde0882be7f1a8af8afe171e96ec0f1fbddf8e3faba20321b1f011dfebb96",
+  "permission_basis": "Prior user-reported provider permission; documentation not independently reviewed; publication rights unconfirmed",
+  "selection": "Six explicit product URLs from public appliance catalogue and prior Bosch history lead; four in-scope categories; purposive not representative",
+  "pages": [
+    {
+      "source_url": "https://www.chofprix.ma/produit/bosch-sms6emi62v-lave-vaisselle-serie-6-14-couverts",
+      "http_status": 200,
+      "status": "parsed",
+      "chart_points": 13
+    },
+    {
+      "source_url": "https://www.chofprix.ma/produit/beko-b3rcna420hxbr-refrigerateur-combine-367l-dark-inox",
+      "http_status": 200,
+      "status": "parsed",
+      "chart_points": 8
+    },
+    {
+      "source_url": "https://www.chofprix.ma/produit/beko-bm1wft39200bs-lave-linge-9kg-1200t-gris",
+      "http_status": 200,
+      "status": "parsed",
+      "chart_points": 5
+    },
+    {
+      "source_url": "https://www.chofprix.ma/produit/beko-bbie12100xd-four-encastrable-66l-inox",
+      "http_status": 200,
+      "status": "parsed",
+      "chart_points": 3
+    },
+    {
+      "source_url": "https://www.chofprix.ma/produit/beko-dvn04321s-lave-vaisselle-13-couverts-silver",
+      "http_status": 200,
+      "status": "parsed",
+      "chart_points": 6
+    },
+    {
+      "source_url": "https://www.chofprix.ma/produit/beko-bdfn38640xc-lave-vaisselle-15-couverts-inox",
+      "http_status": 200,
+      "status": "parsed",
+      "chart_points": 3
+    }
+  ],
+  "chart_points": 38,
+  "parsed_research_points": 38,
+  "rejected_points": 0,
+  "product_merchant_series": 18,
+  "network_requests": 0,
+  "database_imports": 0,
+  "canonical_assignments": 0,
+  "date_complete_merchant_windows": {
+    "15": 0,
+    "7": 0,
+    "3": 0
+  },
+  "supported_labels": {
+    "15": 0,
+    "7": 0,
+    "3": 0
+  },
+  "label_blockers": [
+    "No historical availability in chart entries; current aggregate stock is not past stock.",
+    "Timestamp timezone and historical retailer offer URLs are not supplied by charts.",
+    "Provider product identities are unconfirmed, not independent human canonical assignments.",
+    "Merchant date runs are not complete daily minima over a fixed selected retailer set.",
+    "Shipping, coupons, tax comparability and dataset publication rights remain unverified.",
+    "No interpolation, forward-fill or cross-merchant substitution is permitted."
+  ]
+}

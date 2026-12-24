@@ -1,0 +1,50 @@
+{
+  "panel_csv": "data/processed/refresh_panel_targeted.csv",
+  "generated_at_utc": "2026-12-22T01:56:13Z",
+  "primary": {
+    "electromall": {
+      "expected_listings": 76,
+      "mode": "primary_refresh"
+    },
+    "electromax": {
+      "expected_listings": 3,
+      "mode": "primary_refresh"
+    },
+    "electroplace": {
+      "expected_listings": 6,
+      "mode": "primary_refresh"
+    },
+    "tangerois": {
+      "expected_listings": 3,
+      "mode": "primary_refresh"
+    }
+  },
+  "dedicated": {},
+  "deferred": {
+    "goldvision": {
+      "expected_listings": 0,
+      "mode": "deferred",
+      "reason": "deferred_by_workflow"
+    },
+    "electroclub": {
+      "expected_listings": 2,
+      "mode": "deferred",
+      "reason": "deferred_by_workflow; gate: access_status=blocked_http_429"
+    },
+    "electrokoban": {
+      "expected_listings": 0,
+      "mode": "deferred",
+      "reason": "deferred_by_workflow"
+    },
+    "digitronics": {
+      "expected_listings": 5,
+      "mode": "deferred",
+      "reason": "deferred_by_workflow; gate: access_status=blocked_http_403"
+    },
+    "switch_electro": {
+      "expected_listings": 7,
+      "mode": "deferred",
+      "reason": "gate: access_status=blocked_http_429"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "purpose": "Offline retrieval crosswalk for independent review, never canonical confirmation or price-history merge",
+  "rule": "Exact normalize_reference(provider sku)==normalize_reference(prepared_reference), normalized first title token brand, same category hint; all variant flags retained. Reference equality does not prove variant equality.",
+  "input_listing_csv": "data/processed/overlap_catalog/priced_primary_offer_listings.csv",
+  "input_listing_sha256": "8ab8f03d8f0eca559024756c847423a793e3fc7d5810a5e90c67802ba7178faa",
+  "input_history_points_sha256": "fb9cc75fcfa1a685d0f35607fa60bfd9ae951a1043822334794fa5e4304e944c",
+  "output_csv": "data/processed/chofprix_history_20261207/listing_candidate_crosswalk.csv",
+  "output_sha256": "5a06fb49aa28f2044dbd9da3696db2c637dfe044bf1bc7810d8a8e3dc2d50053",
+  "canonical_assignments_created": 0,
+  "counts_by_provider_reference": {
+    "SMS6EMI62V": {
+      "listing_candidates": 3,
+      "retailers": [
+        "electromall",
+        "electroplus",
+        "switch_electro"
+      ]
+    },
+    "B3RCNA420HXBR": {
+      "listing_candidates": 1,
+      "retailers": [
+        "electromall"
+      ]
+    },
+    "BM1WFT39200BS": {
+      "listing_candidates": 1,
+      "retailers": [
+        "tangerois"
+      ]
+    },
+    "BBIE12100XD": {
+      "listing_candidates": 3,
+      "retailers": [
+        "electro_bousfiha",
+        "electromall",
+        "tangerois"
+      ]
+    },
+    "DVN04321S": {
+      "listing_candidates": 1,
+      "retailers": [
+        "electromall"
+      ]
+    },
+    "BDFN38640XC": {
+      "listing_candidates": 2,
+      "retailers": [
+        "electromall",
+        "tangerois"
+      ]
+    }
+  },
+  "network_requests": 0
+}

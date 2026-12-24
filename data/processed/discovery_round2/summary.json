@@ -1,0 +1,60 @@
+{
+  "catalog_sha256_after": "0178b50806155be15af8cdb4807ff23237a904011e202ec68469712d1c5cfba7",
+  "catalog_sha256_before": "0178b50806155be15af8cdb4807ff23237a904011e202ec68469712d1c5cfba7",
+  "catalog_unchanged": true,
+  "comparator_listings": 129,
+  "config_sha256": "1b9d66a8c9e1214297b13c2f69c0d79f4926e01c8ae63802c5a540a180b1eabb",
+  "history_payloads": 0,
+  "input_catalog": "data/processed/catalog_expanded.sqlite",
+  "lead_counts_by_source_gate": {},
+  "limits": [
+    "Offline only: no target requests, redirects, access tests or permission changes.",
+    "Comparator hints and store icons are not validated retailer offers, model matches, prices, availability or physical-store stock.",
+    "Opaque /go identifiers do not encode retailer destinations; they cannot become fetch seeds without explicit retained destination evidence.",
+    "Only latest usable retained HTML per catalog listing is inspected; older evidence is fallback only for missing, failed or malformed latest evidence.",
+    "Retailer-page seeds are new same-host explicit product paths with product-identity query parameters only; cart/action links are excluded. Anchor text and category URL hints are unvalidated, not new catalog products.",
+    "Overlap priority uses normalized model/reference hints in unchanged in-scope preparation rows, or reference-boundary matches in seed URL paths; neither assigns canonical products.",
+    "History payloads, if any, are evidence only and are not integrated or approved for reuse."
+  ],
+  "listing_count": 622,
+  "markup_structure": {
+    "data_go_count": 746,
+    "jsonld_product_count": 129,
+    "offer_row_count": 359
+  },
+  "model_hints": 129,
+  "overlap_model_hints": 61,
+  "prepared_input_sha256": "54a8a27be56386444c4dd452cb263e6a5030dff4b81a10e5995a201d70707678",
+  "retailer_leads": 0,
+  "retailer_page_seed_counts_by_source_gate": {
+    "electro_bousfiha:eligible": 184,
+    "electrokoban:eligible": 88,
+    "electromall:eligible": 75,
+    "electroplus:eligible": 92,
+    "switch_electro:eligible": 121,
+    "tangerois:eligible": 102
+  },
+  "retailer_page_seed_overlap_reference_hints": 20,
+  "retailer_page_seed_target_category_hints": 259,
+  "rule_version": "offline_discovery_v1",
+  "selected_comparator_pages": 129,
+  "selected_retailer_pages": 493,
+  "skipped_evidence_records": 3,
+  "unresolved_redirects": 359,
+  "unresolved_store_hints_by_source_gate": {
+    "aswak_assalam:blocked": 9,
+    "biougnach:blocked": 26,
+    "bosch-home.ma:unconfigured": 22,
+    "daiko.ma:unconfigured": 13,
+    "electromall:eligible": 86,
+    "electroplanet:blocked": 49,
+    "electroplus:eligible": 39,
+    "jumia:blocked": 18,
+    "lg.com:unconfigured": 13,
+    "marjanemall.ma:unconfigured": 3,
+    "micromagma.ma:unconfigured": 3,
+    "samsung.com:unconfigured": 1,
+    "switch_electro:eligible": 73,
+    "tangerois:eligible": 4
+  }
+}

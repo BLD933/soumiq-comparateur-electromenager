@@ -1,0 +1,404 @@
+{
+  "status": "offline verification from original exports; manual report; no new confirmations or assignments",
+  "as_of": "2026-12-15",
+  "headline": "run13",
+  "failed_attempt": "../final/ is partial; do not use. Exit 1, KeyError: annotation_summary in _build_report at line 923.",
+  "review_annotation_fields": [
+    "label",
+    "variant_mismatch",
+    "canonical_group_id",
+    "reviewer",
+    "review_status",
+    "confirmation_basis",
+    "reviewed_at_utc",
+    "review_notes"
+  ],
+  "proposals": {
+    "batch_labels": {
+      "uncertain": 22589,
+      "positive": 652,
+      "negative": 278
+    },
+    "exact_sheet_matches_unordered_positive_pairs": true,
+    "human_confirmed": false
+  },
+  "source_sha256": {
+    "data/processed/overlap_gap_queue_run13_20261215/summary.json": "b122799c84f15f6778eb7b199416aa88aa44f168c2b9b877a1de773b7ebe0fe6",
+    "data/processed/matching_review_needed_20261211/confirmed_annotations_merged.csv": "6d9582259037cd9d45764b2fb815caf8ee3cf247b80a980ce474f0e4e05bf32d",
+    "data/processed/overlap_gap_queue_run13_20261215/products.csv": "25fcf4754bdcbc20d81aefcf41ccc187c1a6d12d12b1eab68a0e3d66aa5d3532",
+    "data/processed/overlap_gap_queue_run13_20261215/human_review.csv": "5e40a8c55a6dd0657c7da8a7de86d4fe4ddb9e644b4370ebc7ea734491377d2f",
+    "data/processed/exact_reference_review_sheet.csv": "f5f9477e0ea4c78b1a9e18918ec7cdeb0a74758371a80bcaaf23b9902f15812a",
+    "data/processed/assistant_proposals_batch2.csv": "5dd85d6b62dc597ddcfd2942640644521b223eedc7fe52b3ecc2dc0c96cc18ad",
+    "data/processed/overlap_coverage_run13_v2_20261215/summary.json": "92f9e48d20ba19aaa987ee034a32a4e61881c22d0100b80d5f0867186b7bfb2a",
+    "data/processed/run13_catalog/primary_offer_listings.csv": "ea74cad182921a1ac872e7a59f4d463f62dd14cbe8e5ae3cbb84fcca2674d70a",
+    "data/processed/run13_catalog/scoped_listings.csv": "f852ebb58e5d7c3c0586bc6dae602acca63e53aaceb34e50d324ae93a28399f2",
+    "data/processed/run13_catalog/primary_offer_quality.csv": "979d3c5a496b3e88e3c607da96270d98a26c617667c36f63d19de3a3325e9b85",
+    "data/processed/overlap_coverage_run13_v2_20261215/products.csv": "e576862e12374a90da030e7dd741b7511a4deb08819d6095f48585c620e5637b",
+    "data/processed/overlap_coverage_run14_recovered_v2_20261215/summary.json": "d6a1174e5109c18db3e7e3f66538809561cbc747c28963578a31be2001c9c203",
+    "data/processed/run14_primary_export_20261215/primary_offer_listings.csv": "e22812151cc278d27d4e442eb1a20c7851073f4229a44a812a4fbf645622bb2d",
+    "data/processed/run14_primary_export_20261215/scoped_listings.csv": "95bbbabf4b44ff3d3c9202359b90f77af75d20e4ea78ed48fa3be31303700d1f",
+    "data/processed/run14_primary_export_20261215/primary_offer_quality.csv": "f6376291d01c0ec4dc898a9f8919ecffab912ddc3ff53af548bbe05b03f228ae",
+    "data/processed/overlap_coverage_run14_recovered_v2_20261215/products.csv": "c26171a944ffe1a8566ea0c4b5f82491ca5372bfc0190f286a6e2317ce159c7e"
+  },
+  "run13": {
+    "catalog": "data/processed/run13_catalog",
+    "overlap": "data/processed/overlap_coverage_run13_v2_20261215",
+    "db_snapshot": {
+      "path": "data/processed/catalog_expanded_run13.sqlite",
+      "sha256": "f7fe97c34f107d8e0c336a7ae47fba13a140bae29c8085a33f7f89fad639f569",
+      "sha256_after": "f7fe97c34f107d8e0c336a7ae47fba13a140bae29c8085a33f7f89fad639f569"
+    },
+    "original_export_counts": {
+      "eligible_scoped_retailer_listings": 2292,
+      "complete_exact_key_eligible_listings": 2074,
+      "retained_groups_ge2_retailers": 406,
+      "clean_groups": 329,
+      "conflicting_groups": 77,
+      "priced_ge2_groups": 248,
+      "usable_ge2_groups": 246,
+      "clean_priced_ge2_groups": 197,
+      "clean_usable_ge2_groups": 195,
+      "funnel_groups": {
+        "after_allowed_category_groups_ge2_retailers": 406,
+        "after_brand_conflict_exclusion_groups_ge2_retailers": 406,
+        "after_valid_model_reference_groups_ge2_retailers": 406,
+        "provisional_exact_key_groups_ge2_retailers": 406
+      },
+      "funnel_listings_excluded": {
+        "brand_conflict": 2,
+        "category_not_allowed_complete_key": 0,
+        "implausible_model_reference": 58,
+        "incomplete_exact_key": 218
+      },
+      "pairs_in_retained_groups": {
+        "all_pairs_checked": 813,
+        "conflicting_pairs": 118,
+        "cross_retailer_pairs": 810
+      },
+      "human_review_pairs": 609
+    },
+    "primary_reason_classes": {
+      "ValueError: raw metadata timestamp differs from latest observation/collection timestamp": 566,
+      "ValueError: primary evidence raw_model disagrees with listing identity": 6,
+      "accepted": 2292,
+      "ValueError: explicit tax-exclusive offer; TTC comparability unresolved": 22,
+      "ValueError: primary evidence raw_title disagrees with listing identity": 1,
+      "ValueError: latest observation failed; no older observation fallback (HTTP 404)": 1
+    },
+    "usable_offers": 1480,
+    "priced_offers": 1496,
+    "merged_full_file_gate": "pass",
+    "accepted_groups": 121,
+    "single_retailer": {
+      "identities": 1007,
+      "listings": 1020,
+      "priced_identities": 635,
+      "usable_identities": 621
+    },
+    "blocking_parent_counts": {
+      "edition_conflict": 2,
+      "capacity_ambiguous": 10,
+      "capacity_conflict": 39,
+      "finish_conflict": 37,
+      "spin_speed_conflict": 1
+    },
+    "tiers": {
+      "loose": {
+        "clean": 329,
+        "salvage_tie": 43,
+        "salvage_existence": 43,
+        "pure_tie": 372,
+        "existence": 372,
+        "merged": 121,
+        "merged_clean": 108,
+        "merged_salvage_tie_overlap": 13,
+        "merged_salvage_any_overlap": 13,
+        "fresh_clean": 221,
+        "fresh_salvage_tie": 30,
+        "fresh_salvage_any": 30,
+        "preserving_tie": 372,
+        "preserving_existence": 372
+      },
+      "priced": {
+        "clean": 197,
+        "salvage_tie": 23,
+        "salvage_existence": 29,
+        "pure_tie": 220,
+        "existence": 226,
+        "merged": 121,
+        "merged_clean": 108,
+        "merged_salvage_tie_overlap": 10,
+        "merged_salvage_any_overlap": 13,
+        "fresh_clean": 89,
+        "fresh_salvage_tie": 13,
+        "fresh_salvage_any": 16,
+        "preserving_tie": 223,
+        "preserving_existence": 226
+      },
+      "strict": {
+        "clean": 195,
+        "salvage_tie": 23,
+        "salvage_existence": 29,
+        "pure_tie": 218,
+        "existence": 224,
+        "merged": 120,
+        "merged_clean": 107,
+        "merged_salvage_tie_overlap": 10,
+        "merged_salvage_any_overlap": 13,
+        "fresh_clean": 88,
+        "fresh_salvage_tie": 13,
+        "fresh_salvage_any": 16,
+        "preserving_tie": 221,
+        "preserving_existence": 224
+      }
+    },
+    "strict_tie_misses": {
+      "exact_4c0bd151cbfb5079a3d8": "CAN-azb2h00bk",
+      "exact_bc8dedacfcf9c2afed37": "",
+      "exact_f8f1263ce34cda2c533a": "CAN-f2y1vyp6j",
+      "exact_af67d3db10fbc360841c": "CAN-rt42cg6420s9",
+      "exact_d1790d4ab73b451fef7a": "",
+      "exact_2cbc003ab33163c9a214": ""
+    },
+    "exact_sheet": {
+      "compatible": 625,
+      "conflicting": 16,
+      "ineligible": 11,
+      "unique_retained_keys": 356,
+      "incremental_keys": 0
+    }
+  },
+  "run14_recovered": {
+    "catalog": "data/processed/run14_primary_export_20261215",
+    "overlap": "data/processed/overlap_coverage_run14_recovered_v2_20261215",
+    "db_snapshot": {
+      "path": "/tmp/run14_recovered_18c3afd.sqlite",
+      "sha256": "edfc53a701e33bf6eeda1dbe64c78a9d7112946dfc24d536cfaff8725ac2bd16",
+      "sha256_after": "edfc53a701e33bf6eeda1dbe64c78a9d7112946dfc24d536cfaff8725ac2bd16"
+    },
+    "original_export_counts": {
+      "eligible_scoped_retailer_listings": 2095,
+      "complete_exact_key_eligible_listings": 1969,
+      "retained_groups_ge2_retailers": 369,
+      "clean_groups": 301,
+      "conflicting_groups": 68,
+      "priced_ge2_groups": 203,
+      "usable_ge2_groups": 203,
+      "clean_priced_ge2_groups": 163,
+      "clean_usable_ge2_groups": 163,
+      "funnel_groups": {
+        "after_allowed_category_groups_ge2_retailers": 371,
+        "after_brand_conflict_exclusion_groups_ge2_retailers": 371,
+        "after_valid_model_reference_groups_ge2_retailers": 369,
+        "provisional_exact_key_groups_ge2_retailers": 371
+      },
+      "funnel_listings_excluded": {
+        "brand_conflict": 2,
+        "category_not_allowed_complete_key": 0,
+        "implausible_model_reference": 83,
+        "incomplete_exact_key": 126
+      },
+      "pairs_in_retained_groups": {
+        "all_pairs_checked": 664,
+        "conflicting_pairs": 100,
+        "cross_retailer_pairs": 661
+      },
+      "human_review_pairs": 452
+    },
+    "primary_reason_classes": {
+      "ValueError: raw metadata timestamp differs from latest observation/collection timestamp": 445,
+      "ValueError: primary evidence raw_model disagrees with listing identity": 3,
+      "accepted": 2095,
+      "FileNotFoundError": 337,
+      "ValueError: explicit tax-exclusive offer; TTC comparability unresolved": 21,
+      "ValueError: latest observation failed; no older observation fallback (HTTP 200)": 1
+    },
+    "usable_offers": 1311,
+    "priced_offers": 1326,
+    "merged_full_file_gate": "fail: pair ineligible at line 2",
+    "accepted_groups": null,
+    "single_retailer": {
+      "identities": 997,
+      "listings": 1010,
+      "priced_identities": 620,
+      "usable_identities": 605
+    },
+    "blocking_parent_counts": {
+      "edition_conflict": 2,
+      "capacity_ambiguous": 10,
+      "capacity_conflict": 31,
+      "finish_conflict": 34,
+      "spin_speed_conflict": 1
+    },
+    "tiers": {
+      "loose": {
+        "clean": 301,
+        "salvage_tie": 34,
+        "salvage_existence": 34,
+        "pure_tie": 335,
+        "existence": 335
+      },
+      "priced": {
+        "clean": 163,
+        "salvage_tie": 16,
+        "salvage_existence": 20,
+        "pure_tie": 179,
+        "existence": 183
+      },
+      "strict": {
+        "clean": 163,
+        "salvage_tie": 16,
+        "salvage_existence": 20,
+        "pure_tie": 179,
+        "existence": 183
+      }
+    },
+    "strict_tie_misses": {
+      "exact_bc8dedacfcf9c2afed37": "",
+      "exact_f8f1263ce34cda2c533a": "",
+      "exact_d1790d4ab73b451fef7a": "",
+      "exact_2cbc003ab33163c9a214": ""
+    },
+    "exact_sheet": {
+      "compatible": 512,
+      "ineligible": 124,
+      "conflicting": 16,
+      "unique_retained_keys": 321,
+      "incremental_keys": 0
+    },
+    "git_source": "18c3afdb8057f2951633743ee960b7c2924962e4:data/processed/catalog_expanded_run14.sqlite"
+  },
+  "gap_queue": {
+    "source": "data/processed/overlap_gap_queue_run13_20261215",
+    "old_pairs": 524,
+    "dispositions": {
+      "fresh_clean": 88,
+      "no_strict_subgroup": 22,
+      "represented_expanded": 60,
+      "fresh_salvage": 16
+    },
+    "memberships_missing_from_usable_offers_only": 82,
+    "selected_pair_intersections_with_merged_negatives": 0,
+    "by_tier": {
+      "fresh_clean": {
+        "identities": 88,
+        "selected_listing_total": 209,
+        "selected_size_distribution": {
+          "2": 62,
+          "3": 19,
+          "4": 7
+        },
+        "spanning": 121,
+        "exhaustive": 161
+      },
+      "fresh_salvage": {
+        "identities": 16,
+        "selected_listing_total": 40,
+        "selected_size_distribution": {
+          "2": 9,
+          "3": 6,
+          "4": 1
+        },
+        "spanning": 24,
+        "exhaustive": 33
+      }
+    },
+    "fresh_identities": 104,
+    "spanning": 145,
+    "exhaustive": 194,
+    "all_eight_fields_blank": true
+  },
+  "acquisition": {
+    "conditions": "Scenario only: retain all 120 strict declarations, independently accept all 104 candidates. Joint yields assumed, not observed.",
+    "usable_singletons": 621,
+    "gap_basis": {
+      "clean": 305,
+      "pure_tie": 282,
+      "existence": 276,
+      "merged": 380,
+      "preserving_tie": 279
+    },
+    "attempts_at_joint_yield_percent": {
+      "50": 552,
+      "60": 460,
+      "80": 345,
+      "100": 276
+    },
+    "wholly_new_qualifying_offers_minimum": 552
+  },
+  "output_csv_sha256": {
+    "identity_mapping.csv": "41ce26b98848c610793f773b0390e66b9981028ec7856e04bee1356ddaf33079",
+    "fresh_review_identities.csv": "37cfdae799dbd78058d720207527bcd8b6a7f5ccd43be080a8e703321dd6367b",
+    "human_review.csv": "1c56701a7ff54ed936e16b7dd26fa180a1c4c80bec74ef19735792e81a04cd17",
+    "human_review_spanning.csv": "c3391a084465b312765a58a2eebd5ecede465c45be13d4e242a884587123ef50",
+    "existing_gap_queue_reconciliation.csv": "143c389b0a080219a6480cc8b16fead1c5ba7b01a8c155742418f0b4c5a12947",
+    "acquisition_singletons.csv": "a7fe51ad9cedc37cfd934f2d31661aef75c4c4aedb09e18a86947561ca3173c5"
+  },
+  "method": {
+    "evidence": "Python 3.12.13, scoped in-scope retailer rows paired to accepted primary listings; no output from the incomplete CLI used.",
+    "units": "One key per snapshot: normalized brand, category, complete reference. Loose: >=2 retailers; priced: >=2 positive-price retailers; strict: >=2 available positive-price retailers.",
+    "membership": "Apply overlap exporter category, brand-conflict and reference filters. Enumerate subsets largest-first; discard non-maximal or blocked subsets. Every pair checked, including retailer duplicates. Preserve original parent and accepted subgroup.",
+    "policies": "Pure tie: largest compatible subset, then smallest sorted tuple. Existence: any qualifying subset. For strict review maximize usable, priced, total distinct retailers, then members; break ties lexicographically. Membership-preserving: union with accepted eligible identities.",
+    "review": "Original gap human_review.csv rows selected by provisional ID and unordered endpoints. Start with smallest member and repeatedly choose first sorted edge with one new endpoint to span all chosen listings.",
+    "provenance": "Catalog and overlap paths are project-relative. Gate-passing run13 memberships from confirmed_annotation_audit.groups in the original gap summary, reconciled to both endpoints of each merged positive. Historical gate diagnostics are separate and not applied as assignments."
+  },
+  "historical_annotation_diagnostics": {
+    "source": "scripts/audit_matching.py:confirmed_counts; historical file diagnostics against run13 in-scope retailer listings and separate full-file gates against recovered run14. Pass checks declarations and structure, not reviewer independence.",
+    "columns": [
+      "positive_rows",
+      "negative_rows",
+      "declared_groups",
+      "run13_full_file",
+      "run13_individually_structural_not_admitted_from_failed_files",
+      "recovered_run14_full_file"
+    ],
+    "files": {
+      "paires_confirmees.csv": [
+        170,
+        0,
+        125,
+        "fail: finish conflicts",
+        121,
+        "fail: ineligible member"
+      ],
+      "data/processed/matching_review_needed_20261211/confirmed_annotations_merged.csv": [
+        154,
+        207,
+        121,
+        "pass",
+        121,
+        "fail: ineligible member"
+      ],
+      "data/processed/matching_review_needed_20261211/confirmed_annotations_merged_run11_fullsign.csv": [
+        1033,
+        207,
+        440,
+        "fail: ineligible member",
+        228,
+        "fail: ineligible member"
+      ],
+      "data/processed/matching_review_needed_20261211/confirmed_annotations_merged_run14_v2.csv": [
+        1018,
+        200,
+        442,
+        "fail: ineligible member",
+        227,
+        "fail: ineligible member"
+      ]
+    }
+  },
+  "excluded_working_run14_sha256": "dd70efe4fd93d5f25c2a5ac1d7123ec7bac840fef1ccd155a1a283ef79953a62",
+  "new_confirmations": 0,
+  "cli_attempt": {
+    "status": "incomplete draft; do not use partial outputs",
+    "test_command": ".venv/bin/python -m unittest tests.test_product_ceiling -v",
+    "before_implementation": "Expected import failure: ModuleNotFoundError: No module named 'scripts.audit_product_ceiling' (1 error)",
+    "after_implementation": "Ran 6 tests in 0.001s; OK",
+    "command": "source .venv/bin/activate && PYTHONPATH=. python -u scripts/audit_product_ceiling.py --run14-db /tmp/run14_recovered_18c3afd.sqlite --output-dir data/processed/feasibility_500_audit_20261215/final",
+    "launches": 1,
+    "exit": 1,
+    "elapsed_seconds": 15.11,
+    "failure": "scripts/audit_product_ceiling.py:923 _build_report: KeyError: 'annotation_summary' after both gate stages",
+    "partial_output": "final/ (zero-byte REPORT.md); preserved, not a data source"
+  }
+}

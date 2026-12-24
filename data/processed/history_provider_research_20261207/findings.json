@@ -1,0 +1,136 @@
+{
+  "research_id": "history_provider_research_20261207",
+  "accessed_at_utc": "2026-12-07T02:12:31Z",
+  "summary": {
+    "public_historical_dataset": "not_found_in_inspected_public_routes",
+    "authorized_sample": false,
+    "time_series_available": false,
+    "export_requested": false,
+    "export_request_sent": false,
+    "export_request_prepared": true,
+    "historical_labels_supported": false,
+    "scope_note": "Public source code and live comparison snapshots are not a downloadable historical dataset. No source sample was retrieved because no clearly authorized public sample was located."
+  },
+  "routes": [
+    {
+      "route": "HybridEcomPricePlatform/scrapers batch export",
+      "repository_url": "https://github.com/HybridEcomPricePlatform/scrapers",
+      "observations": [
+        {
+          "claim": "Public repo includes a May 2026 history-to-GCS script.",
+          "status": "observed_in_code_not_data",
+          "evidence": "The script selects local JSON files whose names include 2026-05, excludes daily-prefixed files, and uploads them to bucket price-raw-data-price-intel-prod under raw/{site}/history/{filename}.",
+          "source_url": "https://github.com/HybridEcomPricePlatform/scrapers/blob/main/batch_exports/upload_history_to_gcs.py",
+          "limitations": "Local filesystem path and bucket are mentioned, but no public bucket URL, permission, downloadable object, record contents, or actual observations are shown. No bucket enumeration or privileged access attempted."
+        },
+        {
+          "claim": "Daily export describes a timestamped CSV schema.",
+          "status": "observed_in_code_not_data",
+          "evidence": "Script queries MongoDB documents from the preceding hours and writes fields product_id, site_name, site_product_id, product_name, price, currency, availability, category, source_url, image_url, scraped_at, schema_version. Default 24h; writes local daily date-named JSON and CSV. This is a rolling daily export procedure, not an observed historical CSV file.",
+          "source_url": "https://github.com/HybridEcomPricePlatform/scrapers/blob/main/batch_exports/daily_export.py",
+          "limitations": "Requires MONGO_URI/MongoDB access; no sample artifact is published in the inspected route."
+        },
+        {
+          "claim": "The repository describes production collection infrastructure and a historical count.",
+          "status": "repository_documentation_only",
+          "evidence": "README describes 14,000+ Mongo price_events, daily/12-hour collection architecture, and data item schema; these are documentation statements, not inspected data. Repo API reports licenseInfo null; no GitHub releases were listed.",
+          "source_url": "https://github.com/HybridEcomPricePlatform/scrapers/blob/main/README.md",
+          "limitations": "No data artifact verified; README code badge is not a dataset licence. Repository license metadata absent, so code reuse terms are unclear from metadata, and neither code licence nor repository visibility grants dataset reuse rights."
+        }
+      ],
+      "contact_channel": {
+        "url": "https://github.com/HybridEcomPricePlatform/scrapers/issues",
+        "type": "public_repository_issues",
+        "request_sent": false,
+        "note": "Targeted channel for a maintainer permission/sample request; no issue created."
+      },
+      "permission_status": "not_granted_or_established",
+      "blockers": ["Source files are described as local May 2026 artifacts, not public downloads.", "GCS bucket data permission and access are unknown.", "No data redistribution or local retention permission established.", "Inspected schema/code alone cannot verify timestamps, product recurrence, availability, currency consistency or coverage."]
+    },
+    {
+      "route": "Toko / leprix provider exports",
+      "observations": [
+        {
+          "claim": "Toko offers indicative price-history information on product pages.",
+          "status": "documented_feature_but_not_data_export",
+          "evidence": "Toko terms describe an indicative price variation history feature, but require prior written authorization for automated extraction and prohibit reproduction/distribution without prior written consent. Previously inspected Candy CF6B4S1PX page showed only 30-day average/minimum summary, not a dated series (per parent-provided research note).",
+          "source_urls": ["https://www.toko.ma/terms/", "https://www.toko.ma/"],
+          "limitations": "No downloadable merchant-level history endpoint or sample found; summary statistics are not a series and cannot establish date coverage."
+        },
+        {
+          "claim": "Leprix advertises daily updates and price evolution/history; current public product page has merchant offers.",
+          "status": "observed_current_snapshot_not_history_export",
+          "evidence": "Homepage states prices updated daily and mentions price history. Inspected Bosch KGN86AI32U page shows six current offers, seller/store names, current prices and product characteristics, but no dated merchant history series or export link in the rendered content.",
+          "source_urls": ["https://www.leprix.ma/", "https://www.leprix.ma/gros-electromenager/bosch/kgn86ai32u.htm"],
+          "limitations": "Current offers are a snapshot, not repeated timestamped observations; no export endpoint or explicit reuse permission was observed."
+        }
+      ],
+      "contact_channels": [
+        {
+          "url": "mailto:contact@toko.ma",
+          "source_url": "https://www.toko.ma/terms/",
+          "type": "published_email",
+          "request_sent": false
+        },
+        {
+          "url": "https://www.toko.ma/terms/",
+          "type": "written-authorization and terms reference",
+          "request_sent": false
+        },
+        {
+          "url": "https://leprix.ma/",
+          "type": "public website contact route not identified during inspected page read",
+          "request_sent": false
+        }
+      ],
+      "permission_status": "no_permission_for_extraction_or_republication_observed; written_permission_required_from_toko_for_automated_extraction",
+      "blockers": ["No public downloadable dated merchant-level historical dataset located.", "No sample permissions or publication permissions established.", "A history chart/summary or current merchant offers cannot substitute for inspectable timestamped rows.", "Leprix contact channel should be located on its legal/contact page before sending; do not infer an address."]
+    }
+  ],
+  "public_sample": {
+    "status": "none_retrieved",
+    "path": null,
+    "reason": "No clearly authorized tiny historical data sample was publicly downloadable in the inspected routes; avoid unauthorized extraction or bulk dataset retrieval.",
+    "inspection": {
+      "real_timestamps": "not assessable",
+      "same_product_recurrence": "not assessable",
+      "availability": "not assessable",
+      "categories": "not assessable",
+      "currency": "not assessable",
+      "gaps": "not assessable",
+      "valid_15_day_coverage": "not assessable",
+      "valid_7_day_coverage": "not assessable",
+      "valid_3_day_coverage": "not assessable"
+    }
+  },
+  "parent_provided_chofprix_context": {
+    "source": "Main agent's research note received during this task; not independently re-fetched",
+    "raw_manifest": "data/raw/chofprix/2026-12-07/history_sample/manifest.json",
+    "series_points": 38,
+    "product_merchant_series": 18,
+    "longest_consecutive_merchant_date_run_days": 1,
+    "valid_15_day_windows": 0,
+    "valid_7_day_windows": 0,
+    "valid_3_day_windows": 0,
+    "request_references": ["SMS6EMI62V", "B3RCNA420HXBR", "BM1WFT39200BS", "BBIE12100XD", "DVN04321S", "BDFN38640XC"],
+    "missing": ["historical stock", "timezone", "merchant URL"],
+    "permission_caveat": "Parent reports provider permission from user statement, not independently reviewed here; production configuration unchanged. This does not validate permission from this alternate provider or grant publication rights for new datasets."
+  },
+  "request_payload": {
+    "status": "prepared_not_sent",
+    "deadline": "2026-12-18",
+    "fields_requested": ["product/model/reference", "merchant/seller name and stable seller identifier", "merchant product URL and canonical product URL", "price", "currency", "observation timestamp with timezone", "availability/stock state (including explicit unknown/unavailable)", "category", "source/provenance", "sample schema and extraction/collection method", "gaps/missingness semantics"],
+    "permissions_requested": ["permission to receive and use a small sample locally for course research", "separate permission for continued local retention", "separate permission for publication in repository/report or redistribution; default no public release unless expressly authorized"],
+    "french_ready_to_send": "Objet : Demande urgente d’un petit échantillon d’historique des prix — projet universitaire (échéance 18 décembre 2026)\n\nBonjour,\n\nNous réalisons un projet universitaire de comparaison des prix d’électroménager au Maroc et souhaitons vérifier, avant tout usage, si vous pouvez nous fournir un petit échantillon de données historiques au niveau marchand. Pourriez-vous partager d’abord un échantillon de test limité (quelques produits et quelques lignes), puis, si cela est possible et autorisé, un export couvrant au minimum 16 dates consécutives par produit et par marchand ? À défaut, des séries de 8 dates consécutives et, séparément, de 4 dates consécutives nous seraient utiles comme expériences de repli explicitement distinctes; elles ne remplacent pas notre cible principale à 15 jours.\n\nNous proposons les références d’électroménager suivantes comme exemples de recherche d’intersection : Bosch SMS6EMI62V, Beko B3RCNA420HXBR, Beko BM1WFT39200BS, Beko BBIE12100XD, Beko DVN04321S et Beko BDFN38640XC. Si vous préférez, merci de nous indiquer des références d’appareils comparables réellement présentes dans vos données.\n\nPour chaque observation, nous avons besoin de la référence/modèle, de la catégorie, du nom et si possible de l’identifiant stable du marchand, de l’URL produit du marchand, du prix et de sa devise, de l’horodatage exact avec fuseau horaire, ainsi que de l’état de disponibilité/stock (y compris les états inconnu et indisponible). Merci de préciser les dates manquantes, la méthode de collecte et la provenance des données. Nous ne déduirons pas le stock physique d’une simple offre en ligne.\n\nMerci de confirmer séparément : (1) l’autorisation d’utiliser l’échantillon à des fins de recherche dans ce projet de cours; (2) l’autorisation de le conserver localement jusqu’à la fin de l’évaluation; et (3) si une publication dans un dépôt ou un rapport, ou une redistribution, est autorisée. En l’absence d’autorisation explicite pour la publication, nous garderons les données privées et ne publierons que des résultats agrégés non identifiants, sous réserve de votre accord. Nous ne lancerons aucune extraction automatisée sans autorisation écrite préalable.\n\nNotre échéance de projet est le 18 décembre 2026. Pourriez-vous nous répondre avant cette date, ou nous orienter vers la personne responsable des données ?\n\nMerci beaucoup,\nÉquipe du projet universitaire de comparaison des prix d’électroménager au Maroc"
+  },
+  "evidence_sources": [
+    {"url": "https://github.com/HybridEcomPricePlatform/scrapers", "accessed_at_utc": "2026-12-07T02:12:31Z", "facts_supported": ["repository public metadata inspected", "licenseInfo null", "release list empty"]},
+    {"url": "https://github.com/HybridEcomPricePlatform/scrapers/blob/main/README.md", "accessed_at_utc": "2026-12-07T02:12:31Z", "facts_supported": ["README documents architecture, schema, claimed collection count and sources; not data verification"]},
+    {"url": "https://github.com/HybridEcomPricePlatform/scrapers/blob/main/batch_exports/upload_history_to_gcs.py", "accessed_at_utc": "2026-12-07T02:12:31Z", "facts_supported": ["filename filter, local paths, GCS bucket destination and object naming logic"]},
+    {"url": "https://github.com/HybridEcomPricePlatform/scrapers/blob/main/batch_exports/daily_export.py", "accessed_at_utc": "2026-12-07T02:12:31Z", "facts_supported": ["query time window, Mongo dependency, output paths and CSV field list"]},
+    {"url": "https://www.toko.ma/terms/", "accessed_at_utc": "2026-12-07T02:12:31Z", "facts_supported": ["history feature description, written prior authorization for scraping, reproduction restrictions, published contact email"]},
+    {"url": "https://www.toko.ma/", "accessed_at_utc": "2026-12-07T02:12:31Z", "facts_supported": ["public product-comparison presentation and category links; not historical data"]},
+    {"url": "https://www.leprix.ma/", "accessed_at_utc": "2026-12-07T02:12:31Z", "facts_supported": ["claims daily updates and price history; no data export evidenced by page"]},
+    {"url": "https://www.leprix.ma/gros-electromenager/bosch/kgn86ai32u.htm", "accessed_at_utc": "2026-12-07T02:12:31Z", "facts_supported": ["current multi-merchant offer snapshot and product details; not dated series"]}
+  ]
+}

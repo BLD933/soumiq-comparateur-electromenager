@@ -1,0 +1,57 @@
+[
+  {
+    "retailer_id": "electro_bousfiha",
+    "source_url": "https://electrobousfiha.com/",
+    "run_at_utc": "2026-12-07T02:25:11Z",
+    "request_status": "partial",
+    "availability_status": "unknown",
+    "listing_count": 9,
+    "observation_count": 10,
+    "error": "https://electrobousfiha.com/2-portes/7995-ref-beko-2-portes-nf-a-455l-silver.html: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "electromall",
+    "source_url": "https://electromall.ma/",
+    "run_at_utc": "2026-12-07T02:25:11Z",
+    "request_status": "success",
+    "availability_status": "unknown",
+    "listing_count": 10,
+    "observation_count": 10,
+    "error": null,
+    "raw_path": null
+  },
+  {
+    "retailer_id": "electroplus",
+    "source_url": "https://electroplus.ma/",
+    "run_at_utc": "2026-12-07T02:25:11Z",
+    "request_status": "success",
+    "availability_status": "unknown",
+    "listing_count": 10,
+    "observation_count": 10,
+    "error": null,
+    "raw_path": null
+  },
+  {
+    "retailer_id": "switch_electro",
+    "source_url": "https://switchelectro.ma/",
+    "run_at_utc": "2026-12-07T02:25:11Z",
+    "request_status": "failed",
+    "availability_status": "collection_failed",
+    "listing_count": 0,
+    "observation_count": 1,
+    "error": "https://switchelectro.ma/products/machine-a-laver-bosch-8kg-1200trs-serie-4-silver-wlz2421sma: HTTPError: 429 Client Error: Too Many Requests for url: https://switchelectro.ma/products/machine-a-laver-bosch-8kg-1200trs-serie-4-silver-wlz2421sma",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "tangerois",
+    "source_url": "https://tangerois.ma/",
+    "run_at_utc": "2026-12-07T02:25:11Z",
+    "request_status": "success",
+    "availability_status": "unknown",
+    "listing_count": 10,
+    "observation_count": 10,
+    "error": null,
+    "raw_path": null
+  }
+]

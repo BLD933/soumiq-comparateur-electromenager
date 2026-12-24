@@ -1,0 +1,79 @@
+{
+  "scope": "Retrospective comparison on reused replay.",
+  "train_end": "2025-01-22",
+  "features": [
+    "price_vs_mean7",
+    "price_vs_min7",
+    "price_vs_max7",
+    "price_vs_mean14",
+    "volatility7",
+    "momentum_1d",
+    "momentum_7d",
+    "days_since_last_change",
+    "prev_drop_depth_15",
+    "change_freq_7",
+    "n_obs_7",
+    "weekday_sin",
+    "weekday_cos",
+    "month_sin",
+    "month_cos",
+    "floor_30",
+    "median_30",
+    "rank_30",
+    "volatility_30",
+    "change_rate_30",
+    "floor_90",
+    "median_90",
+    "rank_90",
+    "volatility_90",
+    "change_rate_90"
+  ],
+  "v1": {
+    "n": 33265,
+    "positives": 5779,
+    "negatives": 27486,
+    "prevalence": 0.1737261385840974,
+    "average_precision": 0.32150149518494087,
+    "ap_minus_prevalence": 0.14777535660084345,
+    "precision": 0.5382323733862959,
+    "recall": 0.09378785256964872,
+    "f1": 0.1597406424992632,
+    "roc_auc": 0.6475836329116667,
+    "brier": 0.13629985197793615,
+    "threshold": 0.5,
+    "confusion_matrix": [
+      [
+        27021,
+        465
+      ],
+      [
+        5237,
+        542
+      ]
+    ]
+  },
+  "challenger": {
+    "n": 33265,
+    "positives": 5779,
+    "negatives": 27486,
+    "prevalence": 0.1737261385840974,
+    "average_precision": 0.3657717551186631,
+    "ap_minus_prevalence": 0.1920456165345657,
+    "precision": 0.5288120567375887,
+    "recall": 0.20643709984426373,
+    "f1": 0.2969508400746733,
+    "roc_auc": 0.711098728334343,
+    "brier": 0.13149840460818005,
+    "threshold": 0.5,
+    "confusion_matrix": [
+      [
+        26423,
+        1063
+      ],
+      [
+        4586,
+        1193
+      ]
+    ]
+  }
+}

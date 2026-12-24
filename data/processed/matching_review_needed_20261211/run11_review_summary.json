@@ -1,0 +1,36 @@
+{
+  "inputs": {
+    "exact_key_pairs": "data/processed/exact_key_audit_run11/exact_key_pairs.csv",
+    "exact_key_groups": "data/processed/exact_key_audit_run11/exact_key_groups.csv",
+    "gold_sources": {
+      "paires_confirmees": 170,
+      "split_paires": 377,
+      "negative_reviewer_sheet_SIGNED": 207
+    },
+    "gold_union_unique_pairs": 377
+  },
+  "total_exact_key_pairs": 1465,
+  "already_labeled_excluded_from_exact_pairs": 170,
+  "reviewed_pairs": 1295,
+  "same_product": 1125,
+  "same_product_high_confidence": 647,
+  "same_product_low_confidence_uncertain_unknown_only": 478,
+  "different_variant": 170,
+  "different_variant_high_confidence": 170,
+  "groups_total_provisional": 529,
+  "groups_with_reviewed_pairs": 495,
+  "groups_fully_proposed_confirm": 401,
+  "groups_conflicted_split_or_exclude": 94,
+  "groups_hold_disconnected": 0,
+  "groups_already_labeled_no_new_review": 34,
+  "groups_no_reviewed_pairs": 0,
+  "baseline_confirmed_canonical_products_in_paires_confirmees": 125,
+  "baseline_provisional_groups_touched_by_gold_positives": 125,
+  "new_groups_added_if_human_signs_all_proposed": 336,
+  "projected_confirmed_products_if_human_signs_all_same_groups": 461,
+  "projected_definition": "|baseline gold-positive provisional groups UNION fully-proposed CONFIRM_GROUP_PROPOSED groups|; signing only the new proposals adds new_groups_added_if_human_signs_all_proposed products. Human signature fields are blank everywhere (assistant review).",
+  "outputs": {
+    "pair_level": "data/processed/matching_review_needed_20261211/run11_semantic_review.csv",
+    "group_level": "data/processed/matching_review_needed_20261211/run11_group_review.csv"
+  }
+}

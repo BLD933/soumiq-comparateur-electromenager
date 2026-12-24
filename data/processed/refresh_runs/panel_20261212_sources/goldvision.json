@@ -1,0 +1,17 @@
+{
+  "retailer_id": "goldvision",
+  "source_url": "https://goldvision.store/",
+  "run_at_utc": "2026-12-12T02:40:43Z",
+  "selected_listings": 7,
+  "http_requests": 7,
+  "attempted_listings": 7,
+  "successful_parses": 0,
+  "failed_listings": 7,
+  "skipped_listings": 0,
+  "request_status": "failed",
+  "error": "https://goldvision.store/products/machine-a-laver-automatique-6kg-silver-gris-afficheur-1200tr: ValueError: no unambiguous primary product offer; https://goldvision.store/products/machine-a-laver-automatique-8kg-silver-gris-afficheur-1200tr-gr-porte: ValueError: no unambiguous primary product offer; https://goldvision.store/products/machine-a-laver-automatique-9kg-silver-gris-afficheur-1200tr-gr-porte: ValueError: no unambiguous primary product offer; https://goldvision.store/products/mini-bar-goldvision-black: ValueError: no unambiguous primary product offer; https://goldvision.store/products/refrigerateur-380l-dig-nf: ValueError: no unambiguous primary product offer; https://goldvision.store/products/cuisiniere-6080-inox-5-feux-goldvision: ValueError: no unambiguous primary product offer; https://goldvision.store/products/cuisiniere-6090-inox-goldvision: ValueError: no unambiguous primary product offer",
+  "observed_date_range_this_run": [
+    "2026-12-12",
+    "2026-12-12"
+  ]
+}

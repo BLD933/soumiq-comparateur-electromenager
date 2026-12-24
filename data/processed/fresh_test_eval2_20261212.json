@@ -1,0 +1,180 @@
+{
+  "status": "completed_offline_unseen_endpoint_test",
+  "model": "data/processed/training_run11_fullsign_v82/models/matcher_pipeline.joblib",
+  "classifier_classes": [
+    0,
+    1
+  ],
+  "positive_index": 1,
+  "threshold": 0.5,
+  "decision": "positive_probability_ge_0.5",
+  "definition": {
+    "eligible_source": "load_inputs(catalog_expanded_run11.sqlite, matching_review_run11/scoped_listings.csv)",
+    "confirmed_pairs": 1240,
+    "training_endpoint_count": 1203,
+    "unseen_definition": "eligible listing id not among confirmed-pair endpoints (practical proxy; exact PairFeatures-fit endpoint set not reconstructable)"
+  },
+  "counts": {
+    "eligible_listings": 2914,
+    "training_endpoint_listings_in_eligible": 1203,
+    "unseen_listings_total": 1711,
+    "unseen_by_retailer": {
+      "digitronics": 181,
+      "electro_bousfiha": 33,
+      "electroclub": 74,
+      "electrokoban": 6,
+      "electromall": 959,
+      "electromax": 37,
+      "electroplace": 51,
+      "electroplus": 90,
+      "goldvision": 10,
+      "switch_electro": 102,
+      "tangerois": 168
+    },
+    "unseen_with_complete_exact_key": 1347,
+    "eligible_by_retailer": {
+      "digitronics": 267,
+      "electro_bousfiha": 101,
+      "electroclub": 193,
+      "electrokoban": 12,
+      "electromall": 1347,
+      "electromax": 65,
+      "electroplace": 71,
+      "electroplus": 206,
+      "goldvision": 10,
+      "switch_electro": 250,
+      "tangerois": 392
+    }
+  },
+  "methodology": {
+    "cap_per_set": 200,
+    "cap_method": "deterministic round-robin across sorted group keys (exact_key for A/C, brand+category for B), pairs sorted by (id_a,id_b) within group",
+    "A": "same complete exact_key (brand+category+full ref), cross-retailer, >=1 unseen, no spec-conflict flag from comparison()",
+    "B": "same brand+category, refs differ with Levenshtein<=2, cross-retailer, >=1 unseen",
+    "C": "same complete exact_key but comparison() reports a spec-attribute conflict (capacity/finish/dimensions/power/edition/spin_speed/energy_class); disjoint from A",
+    "overlap_between_sets": "none by construction (B refs differ; A/C partition exact-key pool by spec conflict)"
+  },
+  "sets": {
+    "A_exact_key_same": {
+      "label": 1,
+      "candidate_pairs_before_cap": 252,
+      "n": 200,
+      "accuracy": 1.0,
+      "TP": 200,
+      "FP": 0,
+      "TN": 0,
+      "FN": 0,
+      "mean_probability": 0.998506,
+      "errors": []
+    },
+    "B_near_ref_different": {
+      "label": 0,
+      "candidate_pairs_before_cap": 1361,
+      "n": 200,
+      "accuracy": 1.0,
+      "TP": 0,
+      "FP": 0,
+      "TN": 200,
+      "FN": 0,
+      "mean_probability": 0.066383,
+      "errors": []
+    },
+    "C_same_ref_spec_conflict_different": {
+      "label": 0,
+      "candidate_pairs_before_cap": 94,
+      "n": 94,
+      "accuracy": 0.978723,
+      "TP": 0,
+      "FP": 2,
+      "TN": 92,
+      "FN": 0,
+      "mean_probability": 0.039359,
+      "errors": [
+        {
+          "set": "C_same_ref_spec_conflict_different",
+          "label": 0,
+          "predicted": 1,
+          "probability": 0.992736,
+          "a": {
+            "listing_id": "seed_5acfbac039d5c37927e2",
+            "retailer_id": "electromall",
+            "title": "Réfrigérateur AEG ATB4600C-A 2 PORTES SERIES 7000 SILVER",
+            "brand": "aeg",
+            "category": "refrigerator",
+            "reference": "atb4600ca",
+            "unseen_endpoint": true
+          },
+          "b": {
+            "listing_id": "seed_683bba1c629e87a984cb",
+            "retailer_id": "electro_bousfiha",
+            "title": "REFRIGERATEUR AEG 2 PORTES SERIE S 7000 SILVER",
+            "brand": "aeg",
+            "category": "refrigerator",
+            "reference": "atb4600ca",
+            "unseen_endpoint": true
+          },
+          "spec_conflicts": [
+            "edition_conflict"
+          ],
+          "flags": [
+            "capacity_unknown_both",
+            "dimensions_unknown_both",
+            "edition_conflict",
+            "energy_class_unknown_both",
+            "power_unknown_both",
+            "spin_speed_unknown_both"
+          ]
+        },
+        {
+          "set": "C_same_ref_spec_conflict_different",
+          "label": 0,
+          "predicted": 1,
+          "probability": 0.979407,
+          "a": {
+            "listing_id": "seed_1ac4873f41ae31b6fcbd",
+            "retailer_id": "tangerois",
+            "title": "FOUR I-Message Série 4 70L Noir 9 functions 33703163 HAIER",
+            "brand": "haier",
+            "category": "oven",
+            "reference": "hwo60sm5b5bh",
+            "unseen_endpoint": true
+          },
+          "b": {
+            "listing_id": "seed_7f3ede95a9aa0356bcb6",
+            "retailer_id": "electromall",
+            "title": "Four HAIER HWO60SM5B5BH 60CM I-TURN SERIE 6 ENCASTRABLE 70L AVEC AFFICHEUR NOIR",
+            "brand": "haier",
+            "category": "oven",
+            "reference": "hwo60sm5b5bh",
+            "unseen_endpoint": true
+          },
+          "spec_conflicts": [
+            "edition_conflict"
+          ],
+          "flags": [
+            "dimensions_unknown_both",
+            "edition_conflict",
+            "energy_class_unknown_both",
+            "power_unknown_both",
+            "spin_speed_unknown_both"
+          ]
+        }
+      ]
+    }
+  },
+  "overall": {
+    "n": 494,
+    "correct": 492,
+    "accuracy": 0.995951,
+    "FP": 2,
+    "FN": 0,
+    "mean_probability": 0.438619
+  },
+  "limitations": [
+    "PROVISIONAL LABELS: exact-key pairs (A label 1, C label 0) use the same construction as training positives/negatives (exact full reference identity; training positives additionally required no spec conflict) — this measures endpoint-generalisation to listings never used as training-pair endpoints, NOT performance on independent gold labels.",
+    "B labels assume near-identical references (edit<=2) within brand+category are different products; some may be reference typos for the same product, which would count against the model.",
+    "C labels assume any spec conflict between same-ref listings means different products/variants; a listing data error could make a true same-product pair a C 'different' pair.",
+    "TF-IDF in shipped PairFeatures was fit only on training endpoints, so unseen titles may be partially out-of-vocabulary — that is part of what this test measures.",
+    "Unseen defined by confirmed-pair endpoints only; a listing could still have contributed via other training artefacts (e.g. exploratory pairs) not in this file."
+  ]
+}

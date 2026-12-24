@@ -1,0 +1,169 @@
+{
+  "generated_at": "2026-12-13T23:50:14Z",
+  "plan_step": "PRICE_DROP_PLAN.md step 1 (audit); panel only, no labels built here",
+  "contract": {
+    "columns": [
+      "country",
+      "product_id",
+      "name",
+      "category",
+      "currency",
+      "day",
+      "price_cents",
+      "shop"
+    ],
+    "product_key": "country + product_id",
+    "price_cents": "Decimal(price)*100 rounded ROUND_HALF_UP to integer cents",
+    "notes": [
+      "Country/currency are fixed harmonizations; category uses category_search.",
+      "One panel row per country+product+day+shop; conflicting shop-day duplicates keep the minimum price and are counted in the audit.",
+      "Missing dates are never filled; invalid/orphan rows are rejected and counted, never silently dropped.",
+      "Implausible transitions are flagged in extreme_transitions_flagged_not_excluded, not excluded from the panel."
+    ]
+  },
+  "provider_reported_terms": {
+    "price_definition": "Lowest advertised price that day across the shops tracked for that country/product (one daily row per product per day in both source files); shop is the shop offering that lowest price.",
+    "availability": "not reported: source files have no availability/stock column; a daily minimum is not necessarily an in-stock price",
+    "shipping": "not reported in either dataset card or CSV",
+    "taxes": "not reported in either dataset card or CSV",
+    "coupons": "not reported in either dataset card or CSV",
+    "marketplace_sellers": "provider states lowest prices include marketplace sellers, so a low can occasionally be a marketplace offer"
+  },
+  "panel_summary": {
+    "rows": 45054,
+    "products": 60,
+    "countries": {
+      "Maroc": 5930
+    },
+    "currencies": {
+      "EUR": 26530,
+      "GBP": 12594,
+      "USD": 5930
+    },
+    "categories": {
+      "55 inch tv": 501,
+      "65 inch tv": 1166,
+      "air fryer": 1718,
+      "blender": 1714,
+      "bluetooth speaker": 774,
+      "car seat": 647,
+      "coffee maker": 648,
+      "cordless vacuum": 1151,
+      "digital camera": 657,
+      "dishwasher": 872,
+      "e-reader": 673,
+      "electric scooter": 589,
+      "electric shaver": 1238,
+      "electric toothbrush": 1851,
+      "external hard drive": 774,
+      "gaming console": 1636,
+      "gaming headset": 1323,
+      "gaming laptop": 511,
+      "gas grill": 773,
+      "humidifier": 1088,
+      "laptop": 578,
+      "lawn mower": 1907,
+      "mattress": 610,
+      "mechanical keyboard": 665,
+      "microwave": 774,
+      "office chair": 431,
+      "pressure cooker": 3879,
+      "printer": 700,
+      "refrigerator": 543,
+      "robot vacuum": 1230,
+      "security camera": 606,
+      "smart speaker": 547,
+      "smartwatch": 821,
+      "soundbar": 505,
+      "space heater": 410,
+      "stand mixer": 562,
+      "standing desk": 1467,
+      "stroller": 772,
+      "tablet": 600,
+      "toaster oven": 1806,
+      "treadmill": 437,
+      "video doorbell": 1959,
+      "webcam": 620,
+      "wireless earbuds": 1295,
+      "wireless headphones": 1026
+    },
+    "date_range": [
+      "2018-05-03",
+      "2026-11-01"
+    ],
+    "complete_15day_windows": 43719,
+    "products_with_complete_15day_windows": 60
+  },
+  "appliance_coverage": {
+    "project_categories_exact_match": {
+      "dishwasher": {
+        "products": 1,
+        "product_keys": [
+          "United Kingdom|3309427668"
+        ]
+      },
+      "washing machine": {
+        "products": 0,
+        "product_keys": []
+      },
+      "refrigerator": {
+        "products": 1,
+        "product_keys": [
+          "Spain|3408982691"
+        ]
+      },
+      "oven": {
+        "products": 0,
+        "product_keys": []
+      }
+    },
+    "categories_present": {
+      "55 inch tv": 501,
+      "65 inch tv": 1166,
+      "air fryer": 1718,
+      "blender": 1714,
+      "bluetooth speaker": 774,
+      "car seat": 647,
+      "coffee maker": 648,
+      "cordless vacuum": 1151,
+      "digital camera": 657,
+      "dishwasher": 872,
+      "e-reader": 673,
+      "electric scooter": 589,
+      "electric shaver": 1238,
+      "electric toothbrush": 1851,
+      "external hard drive": 774,
+      "gaming console": 1636,
+      "gaming headset": 1323,
+      "gaming laptop": 511,
+      "gas grill": 773,
+      "humidifier": 1088,
+      "laptop": 578,
+      "lawn mower": 1907,
+      "mattress": 610,
+      "mechanical keyboard": 665,
+      "microwave": 774,
+      "office chair": 431,
+      "pressure cooker": 3879,
+      "printer": 700,
+      "refrigerator": 543,
+      "robot vacuum": 1230,
+      "security camera": 606,
+      "smart speaker": 547,
+      "smartwatch": 821,
+      "soundbar": 505,
+      "space heater": 410,
+      "stand mixer": 562,
+      "standing desk": 1467,
+      "stroller": 772,
+      "tablet": 600,
+      "toaster oven": 1806,
+      "treadmill": 437,
+      "video doorbell": 1959,
+      "webcam": 620,
+      "wireless earbuds": 1295,
+      "wireless headphones": 1026
+    }
+  },
+  "panel_sha256": "c69eb2e4be4eb5cbc87275f748c99f3cd1f30c5eeb6364e1671a9087c07614f7"
+}

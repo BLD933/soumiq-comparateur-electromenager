@@ -1,0 +1,167 @@
+[
+  {
+    "retailer_id": "electro_bousfiha",
+    "source_url": "https://electrobousfiha.com/",
+    "run_at_utc": "2026-12-03T15:13:23Z",
+    "request_status": "timeout",
+    "availability_status": "collection_failed",
+    "listing_count": 0,
+    "observation_count": 0,
+    "error": "electro_bousfiha: collection exceeded 30s budget",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "biougnach",
+    "source_url": "https://www.biougnach.ma/",
+    "run_at_utc": "2026-12-03T15:13:23Z",
+    "request_status": "blocked",
+    "availability_status": "collection_failed",
+    "listing_count": 0,
+    "observation_count": 0,
+    "error": "biougnach: source not selected for pilot",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "tangerois",
+    "source_url": "https://tangerois.ma/",
+    "run_at_utc": "2026-12-03T15:13:23Z",
+    "request_status": "timeout",
+    "availability_status": "collection_failed",
+    "listing_count": 0,
+    "observation_count": 0,
+    "error": "tangerois: collection exceeded 30s budget",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "switch_electro",
+    "source_url": "https://switchelectro.ma/",
+    "run_at_utc": "2026-12-03T15:13:23Z",
+    "request_status": "timeout",
+    "availability_status": "collection_failed",
+    "listing_count": 0,
+    "observation_count": 0,
+    "error": "switch_electro: collection exceeded 30s budget",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "electroplus",
+    "source_url": "https://electroplus.ma/",
+    "run_at_utc": "2026-12-03T15:13:23Z",
+    "request_status": "timeout",
+    "availability_status": "collection_failed",
+    "listing_count": 0,
+    "observation_count": 0,
+    "error": "electroplus: collection exceeded 30s budget",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "electrokoban",
+    "source_url": "https://electrokoban.ma/",
+    "run_at_utc": "2026-12-03T15:13:23Z",
+    "request_status": "timeout",
+    "availability_status": "collection_failed",
+    "listing_count": 0,
+    "observation_count": 0,
+    "error": "electrokoban: collection exceeded 30s budget",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "electromall",
+    "source_url": "https://electromall.ma/",
+    "run_at_utc": "2026-12-03T15:13:23Z",
+    "request_status": "timeout",
+    "availability_status": "collection_failed",
+    "listing_count": 0,
+    "observation_count": 0,
+    "error": "electromall: collection exceeded 30s budget",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "goldvision",
+    "source_url": "https://goldvision.store/",
+    "run_at_utc": "2026-12-03T15:13:23Z",
+    "request_status": "blocked",
+    "availability_status": "collection_failed",
+    "listing_count": 0,
+    "observation_count": 0,
+    "error": "goldvision: source not selected for pilot",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "aswak_assalam",
+    "source_url": "https://aswakassalam.com/",
+    "run_at_utc": "2026-12-03T15:13:23Z",
+    "request_status": "blocked",
+    "availability_status": "collection_failed",
+    "listing_count": 0,
+    "observation_count": 0,
+    "error": "aswak_assalam: source not selected for pilot",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "carrefour_maroc",
+    "source_url": "https://carrefour.ma/",
+    "run_at_utc": "2026-12-03T15:13:23Z",
+    "request_status": "blocked",
+    "availability_status": "collection_failed",
+    "listing_count": 0,
+    "observation_count": 0,
+    "error": "carrefour_maroc: source not selected for pilot",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "electroplanet",
+    "source_url": "https://www.electroplanet.ma/",
+    "run_at_utc": "2026-12-03T15:13:23Z",
+    "request_status": "blocked",
+    "availability_status": "collection_failed",
+    "listing_count": 0,
+    "observation_count": 0,
+    "error": "electroplanet: source not selected for pilot",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "jumia",
+    "source_url": "https://www.jumia.ma/",
+    "run_at_utc": "2026-12-03T15:13:23Z",
+    "request_status": "blocked",
+    "availability_status": "collection_failed",
+    "listing_count": 0,
+    "observation_count": 0,
+    "error": "jumia: source not selected for pilot",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "marjane",
+    "source_url": "https://www.marjane.ma/",
+    "run_at_utc": "2026-12-03T15:13:23Z",
+    "request_status": "blocked",
+    "availability_status": "collection_failed",
+    "listing_count": 0,
+    "observation_count": 0,
+    "error": "marjane: source not selected for pilot",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "cosmos_electro",
+    "source_url": "https://www.cosmoselectro.com/",
+    "run_at_utc": "2026-12-03T15:13:23Z",
+    "request_status": "blocked",
+    "availability_status": "collection_failed",
+    "listing_count": 0,
+    "observation_count": 0,
+    "error": "cosmos_electro: source not selected for pilot",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "leprix",
+    "source_url": "https://www.leprix.ma/",
+    "run_at_utc": "2026-12-03T15:13:23Z",
+    "request_status": "timeout",
+    "availability_status": "collection_failed",
+    "listing_count": 0,
+    "observation_count": 0,
+    "error": "leprix: collection exceeded 30s budget",
+    "raw_path": null
+  }
+]

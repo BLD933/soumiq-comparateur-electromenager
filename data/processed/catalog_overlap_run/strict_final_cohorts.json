@@ -1,0 +1,41 @@
+{
+  "input_dir": "data/processed/overlap_catalog",
+  "accepted_listings": 1657,
+  "positive_priced_listings": 1076,
+  "available_positive_priced_offers": 1064,
+  "no_positive_price": 581,
+  "priced_by_retailer": {
+    "electro_bousfiha": 73,
+    "electromall": 533,
+    "electroplus": 124,
+    "switch_electro": 236,
+    "tangerois": 110
+  },
+  "priced_by_category": {
+    "dishwasher": 194,
+    "oven": 211,
+    "refrigerator": 291,
+    "washing_machine": 380
+  },
+  "accepted_groups": {
+    "provisional_exact_key_groups": 345,
+    "listings_in_provisional_groups": 840,
+    "exact_cross_retailer_pairs": 673,
+    "exact_pairs_with_known_conflicts": 88,
+    "independently_confirmed_products": 0
+  },
+  "priced_groups": {
+    "provisional_exact_key_groups": 211,
+    "listings_in_provisional_groups": 477,
+    "exact_cross_retailer_pairs": 337,
+    "exact_pairs_with_known_conflicts": 43,
+    "independently_confirmed_products": 0
+  },
+  "available_priced_groups": {
+    "provisional_exact_key_groups": 209,
+    "listings_in_provisional_groups": 473,
+    "exact_cross_retailer_pairs": 335,
+    "exact_pairs_with_known_conflicts": 43,
+    "independently_confirmed_products": 0
+  }
+}

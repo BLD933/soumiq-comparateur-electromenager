@@ -1,0 +1,142 @@
+{
+  "generated_at_utc": "2026-12-15T11:07:25Z",
+  "db": "data/processed/new_retailers_stage3_20261215/stage3.sqlite",
+  "db_sha256": "6ff28c88e10a2a6568de45256deb6be7b1b724e76fa3e213341255ecc0892dad",
+  "collection": {
+    "electrobayti": {
+      "scope_excluded": 3,
+      "accepted": 14,
+      "collection_failed": 2
+    },
+    "enandn": {
+      "accepted": 73,
+      "collection_failed": 12,
+      "scope_excluded": 1
+    }
+  },
+  "stopped": [],
+  "scopes": {
+    "core": {
+      "strict_before": 275,
+      "strict_after": 284,
+      "gained": [
+        [
+          "samsung",
+          "washing machine",
+          "ww80fg5l32abmf"
+        ],
+        [
+          "samsung",
+          "washing machine",
+          "ww80t3040bs"
+        ],
+        [
+          "samsung",
+          "washing machine",
+          "ww80ta046ax1mf"
+        ],
+        [
+          "taurus",
+          "washing machine",
+          "wm80a212"
+        ],
+        [
+          "tcl",
+          "refrigerator",
+          "p560cdn"
+        ],
+        [
+          "tcl",
+          "washing machine",
+          "c1108flg"
+        ],
+        [
+          "tcl",
+          "washing machine",
+          "c512wdg"
+        ],
+        [
+          "tcl",
+          "washing machine",
+          "f710tlg"
+        ],
+        [
+          "tcl",
+          "washing machine",
+          "p606flg"
+        ]
+      ],
+      "lost": [],
+      "available_before": 991,
+      "available_after": 991,
+      "new_listings_accepted": 87,
+      "new_usable": 11,
+      "new_by_retailer": {
+        "electrobayti": 14,
+        "enandn": 73
+      },
+      "incremental_blank_pairs": 9
+    },
+    "expanded": {
+      "strict_before": 299,
+      "strict_after": 308,
+      "gained": [
+        [
+          "samsung",
+          "washing machine",
+          "ww80fg5l32abmf"
+        ],
+        [
+          "samsung",
+          "washing machine",
+          "ww80t3040bs"
+        ],
+        [
+          "samsung",
+          "washing machine",
+          "ww80ta046ax1mf"
+        ],
+        [
+          "taurus",
+          "washing machine",
+          "wm80a212"
+        ],
+        [
+          "tcl",
+          "refrigerator",
+          "p560cdn"
+        ],
+        [
+          "tcl",
+          "washing machine",
+          "c1108flg"
+        ],
+        [
+          "tcl",
+          "washing machine",
+          "c512wdg"
+        ],
+        [
+          "tcl",
+          "washing machine",
+          "f710tlg"
+        ],
+        [
+          "tcl",
+          "washing machine",
+          "p606flg"
+        ]
+      ],
+      "lost": [],
+      "available_before": 1107,
+      "available_after": 1107,
+      "new_listings_accepted": 87,
+      "new_usable": 11,
+      "new_by_retailer": {
+        "electrobayti": 14,
+        "enandn": 73
+      },
+      "incremental_blank_pairs": 9
+    }
+  }
+}

@@ -1,0 +1,1863 @@
+{
+  "started_at_utc": "2026-12-04T16:44:04Z",
+  "finished_at_utc": "2026-12-04T16:47:21Z",
+  "source_db": "data/processed/catalog_expanded.sqlite",
+  "output_db": "data/processed/catalog_topup.sqlite",
+  "canonical_assignments_created": 0,
+  "historical_outcomes_created": 0,
+  "rejected_seeds": [],
+  "retailers": [
+    {
+      "retailer_id": "electro_bousfiha",
+      "status": "partial",
+      "counts": {
+        "accepted": 58,
+        "collection_failed": 4,
+        "scope_excluded": 1
+      },
+      "discovered_seeds": 63,
+      "stopped_on_access_response": false,
+      "outcomes": [
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/20284-refrigerateur-beko-2-portes-nf-a-408l-dark-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164405_f4cd0766dae14e9c85f3b42151c800b3.html",
+          "observed_at_utc": "2026-12-04T16:44:05.082273Z",
+          "status": "accepted",
+          "listing_id": "seed_958584d34686d64380e7",
+          "resolved_url": "https://electrobousfiha.com/2-portes/20284-refrigerateur-beko-2-portes-nf-a-408l-dark-inox.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/20358-refrigerateur-whirlpool-2-portes-435l-statique-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164408_65c28a6d88904ece90c1ddfc19fa59f0.html",
+          "observed_at_utc": "2026-12-04T16:44:08.410895Z",
+          "status": "accepted",
+          "listing_id": "seed_b7c76771e2ef1b02e5a3",
+          "resolved_url": "https://electrobousfiha.com/2-portes/20358-refrigerateur-whirlpool-2-portes-435l-statique-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/20359-refrigerateur-whirlpool-2-portes-630l-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164411_121ce21a178a4346a64b350b3fad92bb.html",
+          "observed_at_utc": "2026-12-04T16:44:11.530464Z",
+          "status": "accepted",
+          "listing_id": "seed_0a3d310d554129fb55ed",
+          "resolved_url": "https://electrobousfiha.com/2-portes/20359-refrigerateur-whirlpool-2-portes-630l-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/2222-refrigerateur-bosch-2-portes-365l-a-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164414_79f5d19008224891957f8b1eb157ac39.html",
+          "observed_at_utc": "2026-12-04T16:44:14.619504Z",
+          "status": "accepted",
+          "listing_id": "seed_6ccba348f243ab6180c1",
+          "resolved_url": "https://electrobousfiha.com/2-portes/2222-refrigerateur-bosch-2-portes-365l-a-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/23204-refrigerateur-whirlpool-2-portes-306l-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164417_a8ca6bed14ec4bd38e2ba91de002de8a.html",
+          "observed_at_utc": "2026-12-04T16:44:17.324320Z",
+          "status": "accepted",
+          "listing_id": "seed_91d417bda6bb36a0e0e1",
+          "resolved_url": "https://electrobousfiha.com/2-portes/23204-refrigerateur-whirlpool-2-portes-306l-inox.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/343-refrigerateur.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164420_4e3f0698daea4487b90027204d7da7e6.html",
+          "observed_at_utc": "2026-12-04T16:44:20.522397Z",
+          "status": "accepted",
+          "listing_id": "seed_682ea0e2fb6695ff9674",
+          "resolved_url": "https://electrobousfiha.com/2-portes/343-refrigerateur.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/3622--refrigerateur-bosch-2-portes-687641-avec-afficheur-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164424_2a7a4de786f34db4a605b8ca4fd1eefa.html",
+          "observed_at_utc": "2026-12-04T16:44:24.885834Z",
+          "status": "accepted",
+          "listing_id": "seed_cba4b36e6caf77a44e02",
+          "resolved_url": "https://electrobousfiha.com/2-portes/3622--refrigerateur-bosch-2-portes-687641-avec-afficheur-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/4726-refrigeratteur-2-portes-438l-lg-.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164427_c7148845bf24433b86d5295fff010a1d.html",
+          "observed_at_utc": "2026-12-04T16:44:27.385514Z",
+          "status": "accepted",
+          "listing_id": "seed_2ca7b9d209d8b71113ad",
+          "resolved_url": "https://electrobousfiha.com/2-portes/4726-refrigeratteur-2-portes-438l-lg-.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/6359-refrigerateur-arthur-martin-double-porte-total-no-frost-173x60-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164431_e4d82923363643d18667fff5e31263df.html",
+          "observed_at_utc": "2026-12-04T16:44:31.054637Z",
+          "status": "accepted",
+          "listing_id": "seed_349624d244d6c4461f00",
+          "resolved_url": "https://electrobousfiha.com/2-portes/6359-refrigerateur-arthur-martin-double-porte-total-no-frost-173x60-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/6502-refrigerateur-samsung-2-portes-no-frost-noir.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164433_b2f46d599fdb44a1856359a7c0d5fddc.html",
+          "observed_at_utc": "2026-12-04T16:44:33.495263Z",
+          "status": "accepted",
+          "listing_id": "seed_820c9bd57f86ae824172",
+          "resolved_url": "https://electrobousfiha.com/2-portes/6502-refrigerateur-samsung-2-portes-no-frost-noir.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/7455-refrigerateur-midea-2-portes-368l-silver.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164436_0932e674b7174ac6a52d7fe8600aee9e.html",
+          "observed_at_utc": "2026-12-04T16:44:36.672696Z",
+          "status": "accepted",
+          "listing_id": "seed_28cfa8452b64fbe1bf35",
+          "resolved_url": "https://electrobousfiha.com/2-portes/7455-refrigerateur-midea-2-portes-368l-silver.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/7469-refrigerateur-midea-2-portes-444l-silver.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164439_16b67f8f8bf64388bda0449d00e183de.html",
+          "observed_at_utc": "2026-12-04T16:44:39.739231Z",
+          "status": "accepted",
+          "listing_id": "seed_83a91a94b36cd8292926",
+          "resolved_url": "https://electrobousfiha.com/2-portes/7469-refrigerateur-midea-2-portes-444l-silver.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/7583-refrigerateur-beko-2-portes-nf-a-420l-silver.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164442_e2b835b0cdff405b818062d3f49c35d7.html",
+          "observed_at_utc": "2026-12-04T16:44:42.955381Z",
+          "status": "accepted",
+          "listing_id": "seed_46c47c648db972bc4032",
+          "resolved_url": "https://electrobousfiha.com/2-portes/7583-refrigerateur-beko-2-portes-nf-a-420l-silver.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/8408-refrigerateur-beko-2-portes-460l-defrost-titanium.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164446_0eef35cd154140b29d74554880b6ad74.html",
+          "observed_at_utc": "2026-12-04T16:44:46.182714Z",
+          "status": "accepted",
+          "listing_id": "seed_a32aabc2ab324e48a57b",
+          "resolved_url": "https://electrobousfiha.com/2-portes/8408-refrigerateur-beko-2-portes-460l-defrost-titanium.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/8414-refrigerateur-whirlpool-2-portes-284l-posable-a-silver.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164449_19107fcdb8fb40a781c712d091773a19.html",
+          "observed_at_utc": "2026-12-04T16:44:49.105368Z",
+          "status": "accepted",
+          "listing_id": "seed_e4ae0fa4ffe8822f9d5b",
+          "resolved_url": "https://electrobousfiha.com/2-portes/8414-refrigerateur-whirlpool-2-portes-284l-posable-a-silver.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/9338-refrigerateur-arthur-martin-2-portes-statique-460l-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164452_080ba8de0d23426bba1c7fbf4c00d1b2.html",
+          "observed_at_utc": "2026-12-04T16:44:52.149215Z",
+          "status": "accepted",
+          "listing_id": "seed_7c518af8da8c11f92cde",
+          "resolved_url": "https://electrobousfiha.com/2-portes/9338-refrigerateur-arthur-martin-2-portes-statique-460l-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/accueil/23727-four-arthur-martin-encastrable-mf9-chaleur-pulsee-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164454_4bf5f8b2afdc45e28c0af8c5a906a611.html",
+          "observed_at_utc": "2026-12-04T16:44:54.932905Z",
+          "status": "accepted",
+          "listing_id": "seed_6a7604669acaf07d0469",
+          "resolved_url": "https://electrobousfiha.com/accueil/23727-four-arthur-martin-encastrable-mf9-chaleur-pulsee-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/accueil/23882-refrigerateur-whirlpool-combine-570l-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164458_3d796d5850914f2f887033f85419dba6.html",
+          "observed_at_utc": "2026-12-04T16:44:58.216736Z",
+          "status": "accepted",
+          "listing_id": "seed_7147f5fecf31dcdd43bf",
+          "resolved_url": "https://electrobousfiha.com/accueil/23882-refrigerateur-whirlpool-combine-570l-inox.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/accueil/23989-four-beko-electrique-45l-posable-noir.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164501_46077776c3ee4aec8f2dea21e759bca5.html",
+          "observed_at_utc": "2026-12-04T16:45:01.470108Z",
+          "status": "accepted",
+          "listing_id": "seed_294074ce629e01718b5e",
+          "resolved_url": "https://electrobousfiha.com/accueil/23989-four-beko-electrique-45l-posable-noir.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/accueil/23992-four-beko-electrique-60l-posable-noir.html",
+          "status": "collection_failed",
+          "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+          "raw_path": null
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/accueil/24013-refrigerateur-beko-2-portes-314l-no-frost-silver-display.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164507_b30e63e7eb0c474cbf032521b098fb4e.html",
+          "observed_at_utc": "2026-12-04T16:45:07.251698Z",
+          "status": "accepted",
+          "listing_id": "seed_5efcd7b5a702dc9888c4",
+          "resolved_url": "https://electrobousfiha.com/accueil/24013-refrigerateur-beko-2-portes-314l-no-frost-silver-display.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/accueil/24041-machine-a-laver-lg-7kg-1200t-dark-silver.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164510_09c5af870c7b4ccb8048219faf5ae23d.html",
+          "observed_at_utc": "2026-12-04T16:45:10.160005Z",
+          "status": "collection_failed",
+          "error": "HTTPError: 404 Client Error: Not Found for url: https://electrobousfiha.com/accueil/24041-machine-a-laver-lg-7kg-1200t-dark-silver.html"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/combine/7635-refrigerateur-beko-combine-341l-nfrost-bf-silver.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164513_79dcf603c51b46fe83701920db530110.html",
+          "observed_at_utc": "2026-12-04T16:45:13.494679Z",
+          "status": "accepted",
+          "listing_id": "seed_a11d18ce00112e97343c",
+          "resolved_url": "https://electrobousfiha.com/combine/7635-refrigerateur-beko-combine-341l-nfrost-bf-silver.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/four-encastrable-/20891-four-schneider-electrique-multifonction-60cm-noir.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164516_490db1130e694636b09222e2177b1949.html",
+          "observed_at_utc": "2026-12-04T16:45:16.410183Z",
+          "status": "accepted",
+          "listing_id": "seed_10cda25971ac4a0853b3",
+          "resolved_url": "https://electrobousfiha.com/four-encastrable-/20891-four-schneider-electrique-multifonction-60cm-noir.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/four-encastrable-/4829-four-encastrable-beko-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164519_f5e4dba6a76b4553a2bf28e04dd36ec6.html",
+          "observed_at_utc": "2026-12-04T16:45:19.429939Z",
+          "status": "accepted",
+          "listing_id": "seed_ce0425917f6df94aea8e",
+          "resolved_url": "https://electrobousfiha.com/four-encastrable-/4829-four-encastrable-beko-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/four-encastrable-/6465-four-schneider-electrique-multifonction-60cm-avec-afficheur-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164522_bb783554ae884464bbdc43d695bef9a2.html",
+          "observed_at_utc": "2026-12-04T16:45:22.646609Z",
+          "status": "accepted",
+          "listing_id": "seed_1d22f3016132bca3011a",
+          "resolved_url": "https://electrobousfiha.com/four-encastrable-/6465-four-schneider-electrique-multifonction-60cm-avec-afficheur-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/four-encastrable-/8281-four-encastrable-schneider-60-cm-noir.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164525_a0c5a1ce19aa4394a7fdf7f015018547.html",
+          "observed_at_utc": "2026-12-04T16:45:25.630973Z",
+          "status": "accepted",
+          "listing_id": "seed_474350551b8b4a8ac05d",
+          "resolved_url": "https://electrobousfiha.com/four-encastrable-/8281-four-encastrable-schneider-60-cm-noir.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/four-encastrable-/8302-four-candy-electrique-multifonction-60cm-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164528_778fda51a9f945beb4405f2cfaa0e755.html",
+          "observed_at_utc": "2026-12-04T16:45:28.685818Z",
+          "status": "accepted",
+          "listing_id": "seed_6c40833fbdeb93e60c23",
+          "resolved_url": "https://electrobousfiha.com/four-encastrable-/8302-four-candy-electrique-multifonction-60cm-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/four-encastrable-/9174-four-schneider-encastrable-60cm-noirinox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164531_7b7bcee8bb7a4b1ab7dcbca937fa7b28.html",
+          "observed_at_utc": "2026-12-04T16:45:31.583809Z",
+          "status": "accepted",
+          "listing_id": "seed_b86a05b32e43fbd3543f",
+          "resolved_url": "https://electrobousfiha.com/four-encastrable-/9174-four-schneider-encastrable-60cm-noirinox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/four-encastrable-/9179-four-schneider-encastrable-60cm-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164534_08dd3c57cae74efb9819a37676c269bd.html",
+          "observed_at_utc": "2026-12-04T16:45:34.749412Z",
+          "status": "accepted",
+          "listing_id": "seed_1c235705309ec24f4f48",
+          "resolved_url": "https://electrobousfiha.com/four-encastrable-/9179-four-schneider-encastrable-60cm-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/four-encastrable-/9180-four-schneider-encastrable-60cm-NOIR.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164537_2f99ee58f5b74b5890ff611f96b3a2c7.html",
+          "observed_at_utc": "2026-12-04T16:45:37.782378Z",
+          "status": "accepted",
+          "listing_id": "seed_88378224c9bfc4a9023c",
+          "resolved_url": "https://electrobousfiha.com/four-encastrable-/9180-four-schneider-encastrable-60cm-NOIR.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/four/23769-four-schneider-electrique-18l-double-vitrage-noir.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164540_e4f7cba7cd1d4140bda070cf297d1c58.html",
+          "observed_at_utc": "2026-12-04T16:45:40.873876Z",
+          "status": "accepted",
+          "listing_id": "seed_277cb16800a212dbd919",
+          "resolved_url": "https://electrobousfiha.com/four/23769-four-schneider-electrique-18l-double-vitrage-noir.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/four/23770-four-schneider-electrique-50l-double-vitrage-noir.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164543_2cdce5b921f640bca6729f46db6d34c7.html",
+          "observed_at_utc": "2026-12-04T16:45:43.930744Z",
+          "status": "accepted",
+          "listing_id": "seed_d56641c34b229645e811",
+          "resolved_url": "https://electrobousfiha.com/four/23770-four-schneider-electrique-50l-double-vitrage-noir.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/gros-electromenager-/9029-lave-vaisselle-whirlpool-14c-8prg-e-encastrable.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164547_86e464d46e63455e8da7e1bc952b0f1c.html",
+          "observed_at_utc": "2026-12-04T16:45:47.146094Z",
+          "status": "accepted",
+          "listing_id": "seed_7da74678e9fa4f419ea8",
+          "resolved_url": "https://electrobousfiha.com/gros-electromenager-/9029-lave-vaisselle-whirlpool-14c-8prg-e-encastrable.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/lavante-sechante-/1770-machine-a-laver-lg-sechante-8kg5kg-1400t-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164550_b36a17c56abe45ca89e593fe4490e715.html",
+          "observed_at_utc": "2026-12-04T16:45:50.002053Z",
+          "status": "scope_excluded",
+          "scope_reason": "category_unresolved",
+          "raw_title": "LG Lavante-séchante| 8/5 KG - 59L | ThinQ"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/lavante-sechante-/23375-machine-a-laver-whirlpool-sechante-fc-9kg6kg-1400t-silver-6sens-a-lcd.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164553_0a12bc4a3b5a453887ed4c1bdda7b0df.html",
+          "observed_at_utc": "2026-12-04T16:45:53.127552Z",
+          "status": "accepted",
+          "listing_id": "seed_1e60bcb8b39ebbaf54a8",
+          "resolved_url": "https://electrobousfiha.com/lavante-sechante-/23375-machine-a-laver-whirlpool-sechante-fc-9kg6kg-1400t-silver-6sens-a-lcd.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/lave-vaisselle-/23228-lave-vaisselle-arthur-martin-15c-8-prog-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164556_c0b45ce47af945a99e8a852733fe3e69.html",
+          "observed_at_utc": "2026-12-04T16:45:56.161022Z",
+          "status": "accepted",
+          "listing_id": "seed_0884b4ceadf934da108f",
+          "resolved_url": "https://electrobousfiha.com/lave-vaisselle-/23228-lave-vaisselle-arthur-martin-15c-8-prog-inox.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/lave-vaisselle-/9111-lave-vaisselle-bosch-14c-serie-6-consom-95l-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164559_8f3484e51ccd4b7aa8757c149f0f8ff0.html",
+          "observed_at_utc": "2026-12-04T16:45:59.196699Z",
+          "status": "accepted",
+          "listing_id": "seed_804675ea8cfe625d86a0",
+          "resolved_url": "https://electrobousfiha.com/lave-vaisselle-/9111-lave-vaisselle-bosch-14c-serie-6-consom-95l-inox.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/lave-vaisselle-encastrable/7524-lave-vaisselle-beko-13c-encastrable.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164602_ba5b025872bc42c28d9f3c4a969ff0d1.html",
+          "observed_at_utc": "2026-12-04T16:46:02.015089Z",
+          "status": "accepted",
+          "listing_id": "seed_58f11e74a0386eb8b516",
+          "resolved_url": "https://electrobousfiha.com/lave-vaisselle-encastrable/7524-lave-vaisselle-beko-13c-encastrable.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/machine-a-laver-automatique-/20886-machine-a-laver-bosch-11kg-1400tr-i-dos-serie-6-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164605_0c781a76858e4c9c9ba63505a789beba.html",
+          "observed_at_utc": "2026-12-04T16:46:05.307046Z",
+          "status": "accepted",
+          "listing_id": "seed_c4aff8cfb16b15308eaf",
+          "resolved_url": "https://electrobousfiha.com/machine-a-laver-automatique-/20886-machine-a-laver-bosch-11kg-1400tr-i-dos-serie-6-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/machine-a-laver-automatique-/2363-machine-a-laver-samsung-8kg-ecobubble-1400t-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164608_cff3260c9e394b40bad5bb4dc551a596.html",
+          "observed_at_utc": "2026-12-04T16:46:08.339773Z",
+          "status": "accepted",
+          "listing_id": "seed_64607bc2e41093606b99",
+          "resolved_url": "https://electrobousfiha.com/machine-a-laver-automatique-/2363-machine-a-laver-samsung-8kg-ecobubble-1400t-inox.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/machine-a-laver-automatique-/2953-machine-a-laver-midea-6kg-1000-tr-silver.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164611_d8c0990df3ac419dadf0a6e1805ca729.html",
+          "observed_at_utc": "2026-12-04T16:46:11.099715Z",
+          "status": "accepted",
+          "listing_id": "seed_2bf508fa9d150eded14f",
+          "resolved_url": "https://electrobousfiha.com/machine-a-laver-automatique-/2953-machine-a-laver-midea-6kg-1000-tr-silver.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/machine-a-laver-automatique-/3660-machine-a-laver-candy-9kg-1200t-silver.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164617_5c42b34fb34e4b62ac8e90732244e1ca.html",
+          "observed_at_utc": "2026-12-04T16:46:17.337600Z",
+          "status": "collection_failed",
+          "error": "ValueError: no unambiguous primary product offer"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/machine-a-laver-automatique-/5157-mal-haier-9kg-1400tr-i-pro-serie-3-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164620_3637a61924fc4c9a8b713bd3661f3597.html",
+          "observed_at_utc": "2026-12-04T16:46:20.355413Z",
+          "status": "accepted",
+          "listing_id": "seed_790d6e080c04e80c835b",
+          "resolved_url": "https://electrobousfiha.com/machine-a-laver-automatique-/5157-mal-haier-9kg-1400tr-i-pro-serie-3-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/machine-a-laver-automatique-/6198-mal-whirlpool-6kg-1000tr-silver-.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164623_59be87f5337347958da8218964c3ae38.html",
+          "observed_at_utc": "2026-12-04T16:46:23.485472Z",
+          "status": "accepted",
+          "listing_id": "seed_efe501bf1fee252a7d76",
+          "resolved_url": "https://electrobousfiha.com/machine-a-laver-automatique-/6198-mal-whirlpool-6kg-1000tr-silver-.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/machine-a-laver-automatique-/6633-machine-a-laver-lg-105kg-1400t-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164626_9301f228395044f6b0b00a8adc1fb5d7.html",
+          "observed_at_utc": "2026-12-04T16:46:26.658594Z",
+          "status": "accepted",
+          "listing_id": "seed_0f3beaf332bc116a1350",
+          "resolved_url": "https://electrobousfiha.com/machine-a-laver-automatique-/6633-machine-a-laver-lg-105kg-1400t-inox.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/machine-a-laver-automatique-/7429-machine-a-laver-arthur-martin-6kg-1200rpm-dark-grey.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164629_f7a7f5d37eed49889b9bfa6bae8124de.html",
+          "observed_at_utc": "2026-12-04T16:46:29.745912Z",
+          "status": "accepted",
+          "listing_id": "seed_8c705b0a8236706cf222",
+          "resolved_url": "https://electrobousfiha.com/machine-a-laver-automatique-/7429-machine-a-laver-arthur-martin-6kg-1200rpm-dark-grey.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/machine-a-laver-automatique-/7730-mal-beko-7kg-grey.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164632_5069ddfa564c4607ad5f3a8266349d01.html",
+          "observed_at_utc": "2026-12-04T16:46:32.655371Z",
+          "status": "accepted",
+          "listing_id": "seed_5df2759f5eeab42efa7e",
+          "resolved_url": "https://electrobousfiha.com/machine-a-laver-automatique-/7730-mal-beko-7kg-grey.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/mini-four-/7537-four-taurus-harmony-45l.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164635_7e451c3dc9b3495b985250066364fcf0.html",
+          "observed_at_utc": "2026-12-04T16:46:35.697501Z",
+          "status": "accepted",
+          "listing_id": "seed_4dd4b1b841b7c1333332",
+          "resolved_url": "https://electrobousfiha.com/mini-four-/7537-four-taurus-harmony-45l.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/refrigerateur-/23669-ref-midea-380l.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164638_d35d5f9ea80f43b1b6d8bff1d9c28a51.html",
+          "observed_at_utc": "2026-12-04T16:46:38.751668Z",
+          "status": "accepted",
+          "listing_id": "seed_e3c962aff24c45bbdc5d",
+          "resolved_url": "https://electrobousfiha.com/refrigerateur-/23669-ref-midea-380l.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/refrigerateur-/9286-refregiateur-candy-side-by-side-527l-noir.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164641_da83a01573bd4e7c98a6a801e469a78f.html",
+          "observed_at_utc": "2026-12-04T16:46:41.592757Z",
+          "status": "accepted",
+          "listing_id": "seed_cb3875ea259651bdaa3b",
+          "resolved_url": "https://electrobousfiha.com/refrigerateur-/9286-refregiateur-candy-side-by-side-527l-noir.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/side-by-side/5631-refrigerateur-midea-side-by-side-530l-avec-afficheur-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164644_b3cc5c4ec1c4437984d1e9f9af502ceb.html",
+          "observed_at_utc": "2026-12-04T16:46:44.819984Z",
+          "status": "accepted",
+          "listing_id": "seed_36c8b5bd07898708ceaa",
+          "resolved_url": "https://electrobousfiha.com/side-by-side/5631-refrigerateur-midea-side-by-side-530l-avec-afficheur-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/side-by-side/6809-refrigerateur-haier-side-by-side-quatro-83cm-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164647_54206d8501454bb58c485b3a7abc3ce6.html",
+          "observed_at_utc": "2026-12-04T16:46:47.937308Z",
+          "status": "accepted",
+          "listing_id": "seed_0a9a5018833770f519f0",
+          "resolved_url": "https://electrobousfiha.com/side-by-side/6809-refrigerateur-haier-side-by-side-quatro-83cm-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/5930-ref-samsung-2-portes-no-frost-noir.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164650_962211d088b9423181eea6f167b7e331.html",
+          "observed_at_utc": "2026-12-04T16:46:50.974158Z",
+          "status": "accepted",
+          "listing_id": "seed_77abf3511c9dec13e803",
+          "resolved_url": "https://electrobousfiha.com/2-portes/5930-ref-samsung-2-portes-no-frost-noir.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/5950-refregirateur-samsung-2-portes-no-frost-gris.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164653_c2a324e299e543f78ab01c724bc4e35d.html",
+          "observed_at_utc": "2026-12-04T16:46:53.972178Z",
+          "status": "accepted",
+          "listing_id": "seed_4fbf29d144ec55f83336",
+          "resolved_url": "https://electrobousfiha.com/2-portes/5950-refregirateur-samsung-2-portes-no-frost-gris.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/7995-ref-beko-2-portes-nf-a-455l-silver.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164656_242e01071cef4637b47bf1f5df027a56.html",
+          "observed_at_utc": "2026-12-04T16:46:56.914266Z",
+          "status": "accepted",
+          "listing_id": "seed_edd05c3350cb9dce381f",
+          "resolved_url": "https://electrobousfiha.com/2-portes/7995-ref-beko-2-portes-nf-a-455l-silver.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/2-portes/8278-ref-schneider-2-portes-defrost-180l-gris.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164703_ba4d710b44e6457e876b279284de56dd.html",
+          "observed_at_utc": "2026-12-04T16:47:03.042610Z",
+          "status": "accepted",
+          "listing_id": "seed_cf8cde5e3dcbca521ec9",
+          "resolved_url": "https://electrobousfiha.com/2-portes/8278-refrigerateur-schneider-2-portes-defrost-138l-gris.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/accueil/23724-ref-whirlpool-2-portes-402l-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164706_312008534e4048aca5e227e950c458b6.html",
+          "observed_at_utc": "2026-12-04T16:47:06.166935Z",
+          "status": "accepted",
+          "listing_id": "seed_c95d2f8ad9f734508218",
+          "resolved_url": "https://electrobousfiha.com/accueil/23724-ref-whirlpool-2-portes-402l-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/cuisiniere/3794-cuisiniere-candy-6060-avec-minuterie-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164709_7b19dcaf68b84e75bb6106fa3ea5571c.html",
+          "observed_at_utc": "2026-12-04T16:47:09.343571Z",
+          "status": "accepted",
+          "listing_id": "seed_24aff49b4b0b312dc425",
+          "resolved_url": "https://electrobousfiha.com/cuisiniere/3794-cuisiniere-candy-6060-avec-minuterie-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/froid/23849-ref-bosch-2-portes-463l-inox.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164712_89a8834e97634bceba64ac98f12d9133.html",
+          "observed_at_utc": "2026-12-04T16:47:12.577417Z",
+          "status": "accepted",
+          "listing_id": "seed_2caf1f622d24060fc27d",
+          "resolved_url": "https://electrobousfiha.com/froid/23849-ref-bosch-2-portes-463l-inox.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/gros-electromenager-/8063-mal-whirlpool-top-7kg-1200tr-blanc.html",
+          "status": "collection_failed",
+          "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+          "raw_path": null
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/mini-bar-table-top-/6223-refigerateur-midea-table-top-93l-blanc.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164718_c3610118edba4472bd760b72c1c31684.html",
+          "observed_at_utc": "2026-12-04T16:47:18.441234Z",
+          "status": "accepted",
+          "listing_id": "seed_005451c4fbc432383f37",
+          "resolved_url": "https://electrobousfiha.com/mini-bar-table-top-/6223-refigerateur-midea-table-top-93l-blanc.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electro_bousfiha",
+          "target_url": "https://electrobousfiha.com/side-by-side/5559-ref-haier-side-by-side-sbs-90-serie-3-multi-air-flow-silver.html",
+          "raw_path": "data/raw/electro_bousfiha/2026-12-04/164721_e873e288b01a4d50b028086c1faaa05a.html",
+          "observed_at_utc": "2026-12-04T16:47:21.573125Z",
+          "status": "accepted",
+          "listing_id": "seed_185ecba29b643cc0091b",
+          "resolved_url": "https://electrobousfiha.com/side-by-side/5559-ref-haier-side-by-side-sbs-90-serie-3-multi-air-flow-silver.html",
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "retailer_id": "electromall",
+      "status": "success",
+      "counts": {
+        "accepted": 21
+      },
+      "discovered_seeds": 21,
+      "stopped_on_access_response": false,
+      "outcomes": [
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/arthur-martin-four-azb1000aax",
+          "raw_path": "data/raw/electromall/2026-12-04/164408_f780d96e156f489681e729ea84bf14fc.html",
+          "observed_at_utc": "2026-12-04T16:44:08.531478Z",
+          "status": "accepted",
+          "listing_id": "seed_24ae19a25e106abbd3fd",
+          "resolved_url": "https://electromall.ma/produit/arthur-martin-four-azb1000aax/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/candy-four-fct612x-fct612x",
+          "raw_path": "data/raw/electromall/2026-12-04/164414_d608db47f93c487babfd5c22529a97e8.html",
+          "observed_at_utc": "2026-12-04T16:44:14.651503Z",
+          "status": "accepted",
+          "listing_id": "seed_df18033605b589e376bd",
+          "resolved_url": "https://electromall.ma/produit/candy-four-fct612x-fct612x/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/candy-four-fidcpn615l-fidcpn615l",
+          "raw_path": "data/raw/electromall/2026-12-04/164420_a10abc1c5c1848489dec141dc520be08.html",
+          "observed_at_utc": "2026-12-04T16:44:20.514512Z",
+          "status": "accepted",
+          "listing_id": "seed_94489c64c62871ca9d6e",
+          "resolved_url": "https://electromall.ma/produit/candy-four-fidcpn615l-fidcpn615l/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/candy-four-fidcpx625l-fidcpx625l",
+          "raw_path": "data/raw/electromall/2026-12-04/164427_96be38a36023425797a331a81bb030a3.html",
+          "observed_at_utc": "2026-12-04T16:44:27.400902Z",
+          "status": "accepted",
+          "listing_id": "seed_3f808829298d78c6278e",
+          "resolved_url": "https://electromall.ma/produit/candy-four-fidcpx625l-fidcpx625l/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/candy-four-fidcx602-fidcx602",
+          "raw_path": "data/raw/electromall/2026-12-04/164433_5763457213624bd1b3e0b4f931ecc62f.html",
+          "observed_at_utc": "2026-12-04T16:44:33.473852Z",
+          "status": "accepted",
+          "listing_id": "seed_0b3744a367cf23e9d4e2",
+          "resolved_url": "https://electromall.ma/produit/candy-four-fidcx602-fidcx602/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/candy-four-noir-60-fcs612n-e",
+          "raw_path": "data/raw/electromall/2026-12-04/164439_d0a78173afcc4a528222b75ca6b2c97c.html",
+          "observed_at_utc": "2026-12-04T16:44:39.708331Z",
+          "status": "accepted",
+          "listing_id": "seed_5082af4f4025b0b45133",
+          "resolved_url": "https://electromall.ma/produit/candy-four-noir-60-fcs612n-e/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-candy-fct612x-electrique-60-cm-inox",
+          "raw_path": "data/raw/electromall/2026-12-04/164445_8394c75dd36747f4a7ffc6ce5958c28f.html",
+          "observed_at_utc": "2026-12-04T16:44:45.752178Z",
+          "status": "accepted",
+          "listing_id": "seed_b805d39ae4b09698c54f",
+          "resolved_url": "https://electromall.ma/produit/four-candy-fct612x-electrique-60-cm-inox/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/lave-vaisselle-bosch-sms8ydi82t-60-cm",
+          "raw_path": "data/raw/electromall/2026-12-04/164451_826e0752c155485f83d1016b2978e52c.html",
+          "observed_at_utc": "2026-12-04T16:44:51.908740Z",
+          "status": "accepted",
+          "listing_id": "seed_262c9dd52a7ee5b277ca",
+          "resolved_url": "https://electromall.ma/produit/lave-vaisselle-bosch-sms8ydi82t-60-cm/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/lave-vaisselle-lg-dfc532fp-quadwash-steam-easyrack-smartthinq",
+          "raw_path": "data/raw/electromall/2026-12-04/164458_d0169e27c1c04fa5b842306a2cd86dc8.html",
+          "observed_at_utc": "2026-12-04T16:44:58.017941Z",
+          "status": "accepted",
+          "listing_id": "seed_5a69006139265a8188d8",
+          "resolved_url": "https://electromall.ma/produit/lave-vaisselle-lg-dfc532fp-quadwash-steam-easyrack-smartthinq/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/lave-vaisselle-whirlpool-wfc3c26px",
+          "raw_path": "data/raw/electromall/2026-12-04/164504_99e8e6583e99440b879b51709d9fdd57.html",
+          "observed_at_utc": "2026-12-04T16:45:04.103130Z",
+          "status": "accepted",
+          "listing_id": "seed_4b224c0e1c51afebcfac",
+          "resolved_url": "https://electromall.ma/produit/lave-vaisselle-whirlpool-wfc3c26px/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/candy-four-fcp502x-fcp502x",
+          "raw_path": "data/raw/electromall/2026-12-04/164510_80daad16506445acb12de6cfdef28c8e.html",
+          "observed_at_utc": "2026-12-04T16:45:10.408962Z",
+          "status": "accepted",
+          "listing_id": "seed_af92d7e39b21d6e4b90d",
+          "resolved_url": "https://electromall.ma/produit/candy-four-fcp502x-fcp502x/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/candy-four-fcp602x-fcp602x",
+          "raw_path": "data/raw/electromall/2026-12-04/164516_e0cd6e9ad5154f68a7b92d0344142b84.html",
+          "observed_at_utc": "2026-12-04T16:45:16.314372Z",
+          "status": "accepted",
+          "listing_id": "seed_cf74d696271dc12b3015",
+          "resolved_url": "https://electromall.ma/produit/candy-four-fcp602x-fcp602x/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-beko-bbie12100xd-encastrable-inox",
+          "raw_path": "data/raw/electromall/2026-12-04/164522_039b2c5c31e1421999e0201704d5659c.html",
+          "observed_at_utc": "2026-12-04T16:45:22.399826Z",
+          "status": "accepted",
+          "listing_id": "seed_9db50eb6a4a51fe4047c",
+          "resolved_url": "https://electromall.ma/produit/four-beko-bbie12100xd-encastrable-inox/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-beko-bbima13300xs-encastrable-9-fonctions-inox",
+          "raw_path": "data/raw/electromall/2026-12-04/164528_f6910b140a704fa0ae47b8fc8719657c.html",
+          "observed_at_utc": "2026-12-04T16:45:28.491813Z",
+          "status": "accepted",
+          "listing_id": "seed_caa623bdbb156be32a78",
+          "resolved_url": "https://electromall.ma/produit/four-beko-bbima13300xs-encastrable-9-fonctions-inox/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-hkm-mfa615x-electrique-multifonction-60cm-76l-inox",
+          "raw_path": "data/raw/electromall/2026-12-04/164534_25bb6e8df42245b98b77ca7e37c16bba.html",
+          "observed_at_utc": "2026-12-04T16:45:34.576476Z",
+          "status": "accepted",
+          "listing_id": "seed_905c8d8a5b14486a153a",
+          "resolved_url": "https://electromall.ma/produit/four-hkm-mfa615x-electrique-multifonction-60cm-76l-inox/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-hkm-mfa627bl-electrique-multifonction-60cm-76-l-black",
+          "raw_path": "data/raw/electromall/2026-12-04/164540_f29c8688ba624535939970f70fab5f9e.html",
+          "observed_at_utc": "2026-12-04T16:45:40.656470Z",
+          "status": "accepted",
+          "listing_id": "seed_eea5c79e90f98129a61d",
+          "resolved_url": "https://electromall.ma/produit/four-hkm-mfa627bl-electrique-multifonction-60cm-76-l-black/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/lave-vaisselle-arthur-martin-60-cm-14-couverts-asf9500lox",
+          "raw_path": "data/raw/electromall/2026-12-04/164546_ec30c33f1fd04da79acd929096a933b5.html",
+          "observed_at_utc": "2026-12-04T16:45:46.807681Z",
+          "status": "accepted",
+          "listing_id": "seed_1199a43e985059155ba7",
+          "resolved_url": "https://electromall.ma/produit/lave-vaisselle-arthur-martin-60-cm-14-couverts-asf9500lox/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/lave-vaisselle-whirlpool-couleur-inox-standard-wfo-3t133-p-6-5-x-2",
+          "raw_path": "data/raw/electromall/2026-12-04/164552_fb56e0679076458f9be43f4111f32d0b.html",
+          "observed_at_utc": "2026-12-04T16:45:52.912399Z",
+          "status": "accepted",
+          "listing_id": "seed_7f8a75d41b615db88e8b",
+          "resolved_url": "https://electromall.ma/produit/lave-vaisselle-whirlpool-couleur-inox-standard-wfo-3t133-p-6-5-x-2/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/oa5ae23ab-four-aeg-steambake",
+          "raw_path": "data/raw/electromall/2026-12-04/164558_7fb4430f759f4a53b888ec1a5b589934.html",
+          "observed_at_utc": "2026-12-04T16:45:58.968570Z",
+          "status": "accepted",
+          "listing_id": "seed_3c245747404f183cf4fd",
+          "resolved_url": "https://electromall.ma/produit/oa5ae23ab-four-aeg-steambake/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/aeg-ffb83836pm",
+          "raw_path": "data/raw/electromall/2026-12-04/164605_fe31c2135cf045aca55aac1aadb7cd9b.html",
+          "observed_at_utc": "2026-12-04T16:46:05.066150Z",
+          "status": "accepted",
+          "listing_id": "seed_91da75e7a308d7bba1b4",
+          "resolved_url": "https://electromall.ma/produit/aeg-ffb83836pm/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/aeg-ffb83836pm-2",
+          "raw_path": "data/raw/electromall/2026-12-04/164611_6f17b1ccad8445b393ead35b71be2000.html",
+          "observed_at_utc": "2026-12-04T16:46:11.225917Z",
+          "status": "accepted",
+          "listing_id": "seed_1bc2707fad456514a11b",
+          "resolved_url": "https://electromall.ma/produit/aeg-ffb83836pm-2/",
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "retailer_id": "electroplus",
+      "status": "success",
+      "counts": {
+        "accepted": 15
+      },
+      "discovered_seeds": 15,
+      "stopped_on_access_response": false,
+      "outcomes": [
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/bosch-lave-linge-serie-4-8-kg-1-400-tr-min-ecosilence-drive-speedperfect-wan2821xme",
+          "raw_path": "data/raw/electroplus/2026-12-04/164405_fd149ce30ce24fdd9b439e517b28e10c.html",
+          "observed_at_utc": "2026-12-04T16:44:05.300159Z",
+          "status": "accepted",
+          "listing_id": "seed_e8a0c3f3bc1056513f5a",
+          "resolved_url": "https://electroplus.ma/products/bosch-lave-linge-serie-4-8-kg-1-400-tr-min-ecosilence-drive-speedperfect-wan2821xme",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/bosch-lave-vaisselle-serie-6-pose-libre-60-cm-13-couverts-46-db-inox-anti-traces-home-connect-smp6emi86q",
+          "raw_path": "data/raw/electroplus/2026-12-04/164407_156ae4bdac1e42f6adc47fa3d71f4d10.html",
+          "observed_at_utc": "2026-12-04T16:44:07.918676Z",
+          "status": "accepted",
+          "listing_id": "seed_c757ebf5328743b94df5",
+          "resolved_url": "https://electroplus.ma/products/bosch-lave-vaisselle-serie-6-pose-libre-60-cm-13-couverts-46-db-inox-anti-traces-home-connect-smp6emi86q",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/candy-lave-linge-8-kg-1-200-tr-min-inverter-bpm-vapeur-et-dosage-auto-ey-28sb8g",
+          "raw_path": "data/raw/electroplus/2026-12-04/164410_2d20f693d22d4f6eab3aa1259b0be592.html",
+          "observed_at_utc": "2026-12-04T16:44:10.915658Z",
+          "status": "accepted",
+          "listing_id": "seed_c74de7b740218f545ed4",
+          "resolved_url": "https://electroplus.ma/products/candy-lave-linge-8-kg-1-200-tr-min-inverter-bpm-vapeur-et-dosage-auto-ey-28sb8g",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/candy-lave-linge-prowash-100-7-kg-1-200-tr-min-inverter-bpm-vapeur-ey-27sb7g-s",
+          "raw_path": "data/raw/electroplus/2026-12-04/164414_0fca83ddbb5241fbb8fc66de157b9f4d.html",
+          "observed_at_utc": "2026-12-04T16:44:14.285142Z",
+          "status": "accepted",
+          "listing_id": "seed_cfe18c50622b8c7100bc",
+          "resolved_url": "https://electroplus.ma/products/candy-lave-linge-prowash-100-7-kg-1-200-tr-min-inverter-bpm-vapeur-ey-27sb7g-s",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/candy-lave-linge-prowash-100-9-kg-inverter-bpm-12-programmes-noir-ey-29b8b",
+          "raw_path": "data/raw/electroplus/2026-12-04/164417_70a7983925ec4fef9637401d0d360593.html",
+          "observed_at_utc": "2026-12-04T16:44:17.043571Z",
+          "status": "accepted",
+          "listing_id": "seed_92385e3709ed8e5c4ba9",
+          "resolved_url": "https://electroplus.ma/products/candy-lave-linge-prowash-100-9-kg-inverter-bpm-12-programmes-noir-ey-29b8b",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/candy-lave-linge-prowash-550-10-kg-1-400-tr-min-inverter-bpm-vapeur-wi-fi-bp-410bl8-s",
+          "raw_path": "data/raw/electroplus/2026-12-04/164420_bf5c58c80a1f4855b89a995e370a52f2.html",
+          "observed_at_utc": "2026-12-04T16:44:20.079136Z",
+          "status": "accepted",
+          "listing_id": "seed_f8c59279b392ff135c0f",
+          "resolved_url": "https://electroplus.ma/products/candy-lave-linge-prowash-550-10-kg-1-400-tr-min-inverter-bpm-vapeur-wi-fi-bp-410bl8-s",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/candy-lave-linge-prowash-8-kg-1-400-tr-min-inverter-bpm-mixpower-vapeur-gd-48sb8gc-96",
+          "raw_path": "data/raw/electroplus/2026-12-04/164423_9bc3f733f29845a4a3bd728f8303d774.html",
+          "observed_at_utc": "2026-12-04T16:44:23.508140Z",
+          "status": "accepted",
+          "listing_id": "seed_cba47f9b719ecba6f6da",
+          "resolved_url": "https://electroplus.ma/products/candy-lave-linge-prowash-8-kg-1-400-tr-min-inverter-bpm-mixpower-vapeur-gd-48sb8gc-96",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/candy-lave-linge-prowash-9-kg-1-400-tr-min-inverter-bpm-mixpower-vapeur-gd-49b10gc-15",
+          "raw_path": "data/raw/electroplus/2026-12-04/164426_f709249a11ee49c6b9c7f5429193e02a.html",
+          "observed_at_utc": "2026-12-04T16:44:26.163469Z",
+          "status": "accepted",
+          "listing_id": "seed_cf587da4dadd88816e72",
+          "resolved_url": "https://electroplus.ma/products/candy-lave-linge-prowash-9-kg-1-400-tr-min-inverter-bpm-mixpower-vapeur-gd-49b10gc-15",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/franke-four-encastrable-electrique-71-l-commande-electromecanique-nettoyage-hydrolytique-fsm-86-he-xs",
+          "raw_path": "data/raw/electroplus/2026-12-04/164429_4767064acb8b4d189a6d15db7e728d94.html",
+          "observed_at_utc": "2026-12-04T16:44:29.277851Z",
+          "status": "accepted",
+          "listing_id": "seed_8f872365134efe28efb4",
+          "resolved_url": "https://electroplus.ma/products/franke-four-encastrable-electrique-71-l-commande-electromecanique-nettoyage-hydrolytique-fsm-86-he-xs",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/samsung-lave-linge-8-kg-1-200-tr-min-ai-ecobubble-bubble-shot-wi-fi-ww80fg5l32",
+          "raw_path": "data/raw/electroplus/2026-12-04/164432_7765fd87610342379d92fa11767e889a.html",
+          "observed_at_utc": "2026-12-04T16:44:32.424470Z",
+          "status": "accepted",
+          "listing_id": "seed_9f6694fb08f25a36896d",
+          "resolved_url": "https://electroplus.ma/products/samsung-lave-linge-8-kg-1-200-tr-min-ai-ecobubble-bubble-shot-wi-fi-ww80fg5l32",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/samsung-lave-linge-frontal-9-kg-ai-ecobubble-ai-energy-mode-wi-fi-smartthings-inox-ww90dg6u34lx",
+          "raw_path": "data/raw/electroplus/2026-12-04/164435_2ba0a372331743e4ba87cb5f472f64ad.html",
+          "observed_at_utc": "2026-12-04T16:44:35.327340Z",
+          "status": "accepted",
+          "listing_id": "seed_dd7f15d1d3e7832f6a7d",
+          "resolved_url": "https://electroplus.ma/products/samsung-lave-linge-frontal-9-kg-ai-ecobubble-ai-energy-mode-wi-fi-smartthings-inox-ww90dg6u34lx",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/taurus-lave-linge-10-kg-1-400-tr-min-inverter-bldc-vapeur-commandes-tactiles-wm-100-b214",
+          "raw_path": "data/raw/electroplus/2026-12-04/164438_6510774bf9184a72a7ee4a44b9cf0601.html",
+          "observed_at_utc": "2026-12-04T16:44:38.379143Z",
+          "status": "accepted",
+          "listing_id": "seed_6a452ee22f0893a49eca",
+          "resolved_url": "https://electroplus.ma/products/taurus-lave-linge-10-kg-1-400-tr-min-inverter-bldc-vapeur-commandes-tactiles-wm-100-b214",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/taurus-lave-linge-12-kg-1-400-tr-min-inverter-dd-vapeur-commandes-tactiles-wm-120-b214",
+          "raw_path": "data/raw/electroplus/2026-12-04/164441_4eb2a4d174be4d16bcbb698e5119773f.html",
+          "observed_at_utc": "2026-12-04T16:44:41.680615Z",
+          "status": "accepted",
+          "listing_id": "seed_05001526029ab40c2f0c",
+          "resolved_url": "https://electroplus.ma/products/taurus-lave-linge-12-kg-1-400-tr-min-inverter-dd-vapeur-commandes-tactiles-wm-120-b214",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/taurus-lave-linge-8-kg-1-200-tr-min-inverter-bldc-vapeur-12-programmes-wm-80-a212",
+          "raw_path": "data/raw/electroplus/2026-12-04/164444_c5bf103b9c314880938d1440714106d4.html",
+          "observed_at_utc": "2026-12-04T16:44:44.491544Z",
+          "status": "accepted",
+          "listing_id": "seed_5442b32c8265eb3be925",
+          "resolved_url": "https://electroplus.ma/products/taurus-lave-linge-8-kg-1-200-tr-min-inverter-bldc-vapeur-12-programmes-wm-80-a212",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/taurus-lave-linge-8-kg-1-200-tr-min-inverter-bldc-vapeur-commandes-tactiles-wm-80-b212",
+          "raw_path": "data/raw/electroplus/2026-12-04/164447_6b00855332284101b0548fe138eeddd3.html",
+          "observed_at_utc": "2026-12-04T16:44:47.513055Z",
+          "status": "accepted",
+          "listing_id": "seed_929a2875ddaebee4be9a",
+          "resolved_url": "https://electroplus.ma/products/taurus-lave-linge-8-kg-1-200-tr-min-inverter-bldc-vapeur-commandes-tactiles-wm-80-b212",
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "retailer_id": "switch_electro",
+      "status": "success",
+      "counts": {
+        "accepted": 33
+      },
+      "discovered_seeds": 33,
+      "stopped_on_access_response": false,
+      "outcomes": [
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/lave-vaisselle-tout-integrable-bosch-serie-6-60-cm-smv4imx62t",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164405_67712bdc8026493492dee621d9983bb1.html",
+          "observed_at_utc": "2026-12-04T16:44:05.264163Z",
+          "status": "accepted",
+          "listing_id": "seed_1b02012c6f1cfc5c2521",
+          "resolved_url": "https://switchelectro.ma/products/lave-vaisselle-tout-integrable-bosch-serie-6-60-cm-smv4imx62t",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/machine-a-laver-candy-8kg-hublot-smart-pro-inverter-cso284twmbg-1-15",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164408_c28909b98cb04e578b9afffdaeaae382.html",
+          "observed_at_utc": "2026-12-04T16:44:08.054136Z",
+          "status": "accepted",
+          "listing_id": "seed_4ed5756c409a59012e9d",
+          "resolved_url": "https://switchelectro.ma/products/machine-a-laver-candy-8kg-hublot-smart-pro-inverter-cso284twmbg-1-15",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/refrigerateur-double-porte-whirlpool-306l-inox-wtms601301xna",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164412_2d298ab87e5a427992837c48635989b1.html",
+          "observed_at_utc": "2026-12-04T16:44:12.256453Z",
+          "status": "accepted",
+          "listing_id": "seed_e9369784c5b1fa4ddff8",
+          "resolved_url": "https://switchelectro.ma/products/refrigerateur-double-porte-whirlpool-306l-inox-wtms601301xna",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/refrigerateur-haier-combine-encastrable-no-frost-281-l-wi-fi-serie-6-hbqw5519e",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164414_d3117dfe35094bc28c5510671ce7f26c.html",
+          "observed_at_utc": "2026-12-04T16:44:14.117058Z",
+          "status": "accepted",
+          "listing_id": "seed_809bab96028ba2266ed7",
+          "resolved_url": "https://switchelectro.ma/products/refrigerateur-haier-combine-encastrable-no-frost-281-l-wi-fi-serie-6-hbqw5519e",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/refrigerateur-posable-whirlpool-w55vm1110w1-couleur-blanche-1",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164418_b51abc5a937e4cd3bcdb0d9982ed5887.html",
+          "observed_at_utc": "2026-12-04T16:44:18.076153Z",
+          "status": "accepted",
+          "listing_id": "seed_e7a17a497e575f007cd3",
+          "resolved_url": "https://switchelectro.ma/products/refrigerateur-posable-whirlpool-w55vm1110w1-couleur-blanche-1",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/four-encastrable-electrique-bosch-serie-4-inox-ecoclean-hbj534es0",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164420_863e0e65f3074d749b7467afaf5e712d.html",
+          "observed_at_utc": "2026-12-04T16:44:20.219191Z",
+          "status": "accepted",
+          "listing_id": "seed_263afd287a80d05893c7",
+          "resolved_url": "https://switchelectro.ma/products/four-encastrable-electrique-bosch-serie-4-inox-ecoclean-hbj534es0",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/four-encastrable-electrique-bosch-serie-6-inox-hjg852ys0",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164423_140ed15f09d246bfbee27f886d396939.html",
+          "observed_at_utc": "2026-12-04T16:44:23.758840Z",
+          "status": "accepted",
+          "listing_id": "seed_69008846d7fc5cd2e7af",
+          "resolved_url": "https://switchelectro.ma/products/four-encastrable-electrique-bosch-serie-6-inox-hjg852ys0",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/lave-vaisselle-bosch-serie-4-60-cm-noir-anti-traces-sms4ikc62t",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164426_8e4f82d6adb64041b7173610201fbd1a.html",
+          "observed_at_utc": "2026-12-04T16:44:26.827281Z",
+          "status": "accepted",
+          "listing_id": "seed_03f02b114e7758490d9f",
+          "resolved_url": "https://switchelectro.ma/products/lave-vaisselle-bosch-serie-4-60-cm-noir-anti-traces-sms4ikc62t",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/lave-vaisselle-whirlpool-14-couverts-inox-wfo-3t133-p-6-5-x",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164429_1d4cd54f98f84e6ca9e47a449066bde6.html",
+          "observed_at_utc": "2026-12-04T16:44:29.770187Z",
+          "status": "accepted",
+          "listing_id": "seed_d3520363497374a0fde7",
+          "resolved_url": "https://switchelectro.ma/products/lave-vaisselle-whirlpool-14-couverts-inox-wfo-3t133-p-6-5-x",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/lg-lave-linge-vivace-10-5-kg-ai-dd-vapeur-thinq-f4v5ryp2t",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164432_097aa481e3c541a4ab7ee65f6c41f7e1.html",
+          "observed_at_utc": "2026-12-04T16:44:32.770130Z",
+          "status": "accepted",
+          "listing_id": "seed_dcdc4d606795deed9560",
+          "resolved_url": "https://switchelectro.ma/products/lg-lave-linge-vivace-10-5-kg-ai-dd-vapeur-thinq-f4v5ryp2t",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/machine-a-laver-arthur-martin-10kg-1400tr-silver-awf1042r7sb",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164435_fe341426164e498c8f27bcd1fea0a202.html",
+          "observed_at_utc": "2026-12-04T16:44:35.946592Z",
+          "status": "accepted",
+          "listing_id": "seed_40c80ce52f23671fee57",
+          "resolved_url": "https://switchelectro.ma/products/machine-a-laver-arthur-martin-10kg-1400tr-silver-awf1042r7sb",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/machine-a-laver-arthur-martin-8kg-1400tr-silver-aw7f3846hs",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164439_c82c731341994fd4b17c016f51e84fd0.html",
+          "observed_at_utc": "2026-12-04T16:44:39.044043Z",
+          "status": "accepted",
+          "listing_id": "seed_2282361b059b3fd9246e",
+          "resolved_url": "https://switchelectro.ma/products/machine-a-laver-arthur-martin-8kg-1400tr-silver-aw7f3846hs",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/machine-a-laver-arthur-martin-serie-300-8-kg-1200-tr-min-inverter-dark-silver-awf8024d3sc",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164442_45c54433a6284ac985322f6be0c0d9ee.html",
+          "observed_at_utc": "2026-12-04T16:44:42.156376Z",
+          "status": "accepted",
+          "listing_id": "seed_7cd592960ba29a9a182c",
+          "resolved_url": "https://switchelectro.ma/products/machine-a-laver-arthur-martin-serie-300-8-kg-1200-tr-min-inverter-dark-silver-awf8024d3sc",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/machine-a-laver-arthur-martin-serie-500-8-kg-1200-tr-min-inverter-blanc-awf8023p5wc",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164445_ae7fd2ca9c084364ae68a618efee9d1b.html",
+          "observed_at_utc": "2026-12-04T16:44:45.190451Z",
+          "status": "accepted",
+          "listing_id": "seed_380a5a209bbb9852e2fe",
+          "resolved_url": "https://switchelectro.ma/products/machine-a-laver-arthur-martin-serie-500-8-kg-1200-tr-min-inverter-blanc-awf8023p5wc",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/machine-a-laver-bosch-serie-4-9-kg-1400-tr-wga244zreg",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164448_1affe05b2b5b4ae2951b6dabc02e4139.html",
+          "observed_at_utc": "2026-12-04T16:44:48.259017Z",
+          "status": "accepted",
+          "listing_id": "seed_f8138492a8c4436e04bf",
+          "resolved_url": "https://switchelectro.ma/products/machine-a-laver-bosch-serie-4-9-kg-1400-tr-wga244zreg",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/machine-a-laver-bosch-serie-8-10-kg-1600-tr-silver-inox-wgb2560xme",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164451_b03f31ae246945eb82776eb934b2cd41.html",
+          "observed_at_utc": "2026-12-04T16:44:51.265935Z",
+          "status": "accepted",
+          "listing_id": "seed_4e496bde76dc482fcd61",
+          "resolved_url": "https://switchelectro.ma/products/machine-a-laver-bosch-serie-8-10-kg-1600-tr-silver-inox-wgb2560xme",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/machine-a-laver-candy-7kg-1000t-silver-cs1072dgg",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164454_8220de35dc6f4b28a224bbd611e17f18.html",
+          "observed_at_utc": "2026-12-04T16:44:54.177955Z",
+          "status": "accepted",
+          "listing_id": "seed_87b2cf0e027b7f70734a",
+          "resolved_url": "https://switchelectro.ma/products/machine-a-laver-candy-7kg-1000t-silver-cs1072dgg",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/machine-a-laver-lg-8-5kg-1400-tr-ix-f2v5pgp2t",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164457_08d18233321e45448940e53cfd3dd131.html",
+          "observed_at_utc": "2026-12-04T16:44:57.200571Z",
+          "status": "accepted",
+          "listing_id": "seed_a0aa20a2147f429a508a",
+          "resolved_url": "https://switchelectro.ma/products/machine-a-laver-lg-8-5kg-1400-tr-ix-f2v5pgp2t",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/machine-a-laver-lg-frontale-10-5kg-f4v9rwp2e",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164500_c31d0dcd8a2840c99614ebef395406e5.html",
+          "observed_at_utc": "2026-12-04T16:45:00.223432Z",
+          "status": "accepted",
+          "listing_id": "seed_ec22904f5bf77ec7ac90",
+          "resolved_url": "https://switchelectro.ma/products/machine-a-laver-lg-frontale-10-5kg-f4v9rwp2e",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/refrigerateur-1-porte-encastrable-aeg-310-l-no-frost-ske818f1dc",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164503_ef033997109c400abdbb846efbfb60c5.html",
+          "observed_at_utc": "2026-12-04T16:45:03.405845Z",
+          "status": "accepted",
+          "listing_id": "seed_5d59717a90a1ca5cb751",
+          "resolved_url": "https://switchelectro.ma/products/refrigerateur-1-porte-encastrable-aeg-310-l-no-frost-ske818f1dc",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/refrigerateur-combine-encastrable-aeg-244-l-no-frost-tsc7m189ec",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164506_607787332c134f2aadf30bcc2dff4001.html",
+          "observed_at_utc": "2026-12-04T16:45:06.424009Z",
+          "status": "accepted",
+          "listing_id": "seed_0b3265aca300d121634b",
+          "resolved_url": "https://switchelectro.ma/products/refrigerateur-combine-encastrable-aeg-244-l-no-frost-tsc7m189ec",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/refrigerateur-combine-encastrable-beko-no-frost-254-l-blanc-bcna300e3w",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164509_32797e68d4634942b9ad305039d121b3.html",
+          "observed_at_utc": "2026-12-04T16:45:09.546367Z",
+          "status": "accepted",
+          "listing_id": "seed_9a5a12634caa322f4c83",
+          "resolved_url": "https://switchelectro.ma/products/refrigerateur-combine-encastrable-beko-no-frost-254-l-blanc-bcna300e3w",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/refrigerateur-combine-encastrable-franke-320-l-classe-d-fcb-320-v-ne-d",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164512_3069c65c6ff74696877a8cfbbd3524a1.html",
+          "observed_at_utc": "2026-12-04T16:45:12.635623Z",
+          "status": "accepted",
+          "listing_id": "seed_bb3ef8bb50055d87153b",
+          "resolved_url": "https://switchelectro.ma/products/refrigerateur-combine-encastrable-franke-320-l-classe-d-fcb-320-v-ne-d",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/refrigerateur-combine-encastrable-franke-320-l-classe-e-fcb-320-s-ne-e",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164515_17fe1a2642414c8f8b5d45fb25a2bc7a.html",
+          "observed_at_utc": "2026-12-04T16:45:15.592615Z",
+          "status": "accepted",
+          "listing_id": "seed_f47891e971b3ca476471",
+          "resolved_url": "https://switchelectro.ma/products/refrigerateur-combine-encastrable-franke-320-l-classe-e-fcb-320-s-ne-e",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/refrigerateur-combine-encastrable-whirlpool-250l-total-no-frost-whc18t111",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164518_555f443a8dbc41ad89f0400236a9785f.html",
+          "observed_at_utc": "2026-12-04T16:45:18.812249Z",
+          "status": "accepted",
+          "listing_id": "seed_18019000a884ec0d8da4",
+          "resolved_url": "https://switchelectro.ma/products/refrigerateur-combine-encastrable-whirlpool-250l-total-no-frost-whc18t111",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/refrigerateur-congelateur-whirlpool-295-l-wnf711-ew",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164521_b36797a51c704400b4907837ec8d4c26.html",
+          "observed_at_utc": "2026-12-04T16:45:21.925009Z",
+          "status": "accepted",
+          "listing_id": "seed_4aa1f1301517a215d10c",
+          "resolved_url": "https://switchelectro.ma/products/refrigerateur-congelateur-whirlpool-295-l-wnf711-ew",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/refrigerateur-haier-combine-encastrable-serie-6-hbw5519e-avec-2-portes",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164524_f14558388ce841e78bd929bae38c817d.html",
+          "observed_at_utc": "2026-12-04T16:45:24.915979Z",
+          "status": "accepted",
+          "listing_id": "seed_ed34a5a90282486004fc",
+          "resolved_url": "https://switchelectro.ma/products/refrigerateur-haier-combine-encastrable-serie-6-hbw5519e-avec-2-portes",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/refrigerateur-whirlpool-366l-inox-a-wbms-601362-xna",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164528_1eb057c0b4a24dfc8d153315b7cfbe25.html",
+          "observed_at_utc": "2026-12-04T16:45:28.028644Z",
+          "status": "accepted",
+          "listing_id": "seed_1bd650c0f7098ed97f7b",
+          "resolved_url": "https://switchelectro.ma/products/refrigerateur-whirlpool-366l-inox-a-wbms-601362-xna",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/refrigerateur-whirlpool-double-porte-240-l-inox-wtms551251xna",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164531_33c80e2323634a9b883e62ebbd530fe4.html",
+          "observed_at_utc": "2026-12-04T16:45:31.067032Z",
+          "status": "accepted",
+          "listing_id": "seed_3121e150dbb18fe4d9d6",
+          "resolved_url": "https://switchelectro.ma/products/refrigerateur-whirlpool-double-porte-240-l-inox-wtms551251xna",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/refrigerateur-whirlpool-double-porte-250-l-blanc-wtms551251wna",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164534_24693cef21af45debdf42fdbbd0701ec.html",
+          "observed_at_utc": "2026-12-04T16:45:34.144760Z",
+          "status": "accepted",
+          "listing_id": "seed_e61cbab15b255e8230de",
+          "resolved_url": "https://switchelectro.ma/products/refrigerateur-whirlpool-double-porte-250-l-blanc-wtms551251wna",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/cuisiniere-a-gaz-whirlpool-90-60-cm-inox-wm9gc6dcx-jm",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164537_571da1dfab02412abe3554b3d57279a1.html",
+          "observed_at_utc": "2026-12-04T16:45:37.142969Z",
+          "status": "accepted",
+          "listing_id": "seed_1823e301137103a0e360",
+          "resolved_url": "https://switchelectro.ma/products/cuisiniere-a-gaz-whirlpool-90-60-cm-inox-wm9gc6dcx-jm",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/cuisiniere-a-induction-whirlpool-60-60-cm-inox-ws68ib8acx-fr",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164540_1b108c9032234c2baa8f70a71479083e.html",
+          "observed_at_utc": "2026-12-04T16:45:40.193757Z",
+          "status": "accepted",
+          "listing_id": "seed_844a0a2ecc89c8c963cd",
+          "resolved_url": "https://switchelectro.ma/products/cuisiniere-a-induction-whirlpool-60-60-cm-inox-ws68ib8acx-fr",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "switch_electro",
+          "target_url": "https://switchelectro.ma/products/cuisiniere-whirlpool-gaz-inox-ws68g8chx-e",
+          "raw_path": "data/raw/switch_electro/2026-12-04/164543_a5bfa213f7924148875b7ae80c533f00.html",
+          "observed_at_utc": "2026-12-04T16:45:43.192144Z",
+          "status": "accepted",
+          "listing_id": "seed_c4d49fa6422ea79a8886",
+          "resolved_url": "https://switchelectro.ma/products/cuisiniere-whirlpool-gaz-inox-ws68g8chx-e",
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "retailer_id": "tangerois",
+      "status": "success",
+      "counts": {
+        "accepted": 44,
+        "scope_excluded": 5
+      },
+      "discovered_seeds": 49,
+      "stopped_on_access_response": false,
+      "outcomes": [
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/100402-refrigerateur-lg-2-portes-272l-net-inox.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164406_e934e6b18c184c9997caf0ebed7a23e2.html",
+          "observed_at_utc": "2026-12-04T16:44:06.348014Z",
+          "status": "accepted",
+          "listing_id": "seed_2376fecb73d9cafb9a12",
+          "resolved_url": "https://tangerois.ma/2portes/100402-refrigerateur-lg-2-portes-272l-net-inox.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/100404-refrigerateur-inox-430l-2p-lg.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164408_0e1f4b0b9f4046c8b81711cea56519e9.html",
+          "observed_at_utc": "2026-12-04T16:44:08.514136Z",
+          "status": "accepted",
+          "listing_id": "seed_677b0a0efddf409bdf3b",
+          "resolved_url": "https://tangerois.ma/2portes/100404-refrigerateur-inox-430l-2p-lg.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/100407-refrigerateur-nf-450-l-silver-lg.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164411_453b25e94ebd4945a7fc51c1eab6a384.html",
+          "observed_at_utc": "2026-12-04T16:44:11.186108Z",
+          "status": "accepted",
+          "listing_id": "seed_e386cdbaf1844fe63d5d",
+          "resolved_url": "https://tangerois.ma/2portes/100407-refrigerateur-nf-450-l-silver-lg.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/100408-refrigerateur-2p-438l-silver-lg.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164414_20ed10a0a5fe483caa45d4682aa4c1c7.html",
+          "observed_at_utc": "2026-12-04T16:44:14.766305Z",
+          "status": "accepted",
+          "listing_id": "seed_cc6828fed7cebeceecfb",
+          "resolved_url": "https://tangerois.ma/2portes/100408-refrigerateur-2p-438l-silver-lg.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/100410-refrigerateur-600l-silver-lg.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164417_e1b0c86a8daf475f951e8cb797590c77.html",
+          "observed_at_utc": "2026-12-04T16:44:17.325914Z",
+          "status": "accepted",
+          "listing_id": "seed_3cc06323176afc04635e",
+          "resolved_url": "https://tangerois.ma/2portes/100410-refrigerateur-600l-silver-lg.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/100411-refrigerateur-700l-silver-lg.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164420_556970f0457c46d3b11a9d2288bea415.html",
+          "observed_at_utc": "2026-12-04T16:44:20.751220Z",
+          "status": "accepted",
+          "listing_id": "seed_3d8ed5a94e5e36b06019",
+          "resolved_url": "https://tangerois.ma/2portes/100411-refrigerateur-700l-silver-lg.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/100786-refrigerateur-303l-2p-nf-silver-samsung.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164425_6803abd2905e47da9712892c38648ca2.html",
+          "observed_at_utc": "2026-12-04T16:44:25.661139Z",
+          "status": "accepted",
+          "listing_id": "seed_f93ecc9dbda6df4ea927",
+          "resolved_url": "https://tangerois.ma/2portes/100786-refrigerateur-303l-2p-nf-silver-samsung.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/100788-refrigerateur-silver-450l-samsung.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164428_e13ac9290b1a4f13a11dc0fffe674b15.html",
+          "observed_at_utc": "2026-12-04T16:44:28.835181Z",
+          "status": "accepted",
+          "listing_id": "seed_a020c306a0e65e98ad31",
+          "resolved_url": "https://tangerois.ma/2portes/100788-refrigerateur-silver-450l-samsung.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/100789-refrigerateur-2-portes-no-frost-gris-345l-samsung.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164431_850eaf8ae8c0430095d5475b89d15662.html",
+          "observed_at_utc": "2026-12-04T16:44:31.845774Z",
+          "status": "accepted",
+          "listing_id": "seed_b257d3e8e72b63b58580",
+          "resolved_url": "https://tangerois.ma/2portes/100789-refrigerateur-2-portes-no-frost-gris-345l-samsung.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/100790-refrigerateur-2-portes-no-frost-silver-samsung.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164434_896964c4091243e3850b9170940071bc.html",
+          "observed_at_utc": "2026-12-04T16:44:34.945696Z",
+          "status": "accepted",
+          "listing_id": "seed_d9dbb639d6ebc6851db6",
+          "resolved_url": "https://tangerois.ma/2portes/100790-refrigerateur-2-portes-no-frost-silver-samsung.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/100791-refrigerateur-2-portes-543l-samsung.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164438_f30859013cc64a448c34117fd1fc2bc5.html",
+          "observed_at_utc": "2026-12-04T16:44:38.044280Z",
+          "status": "accepted",
+          "listing_id": "seed_3d4f67bb3b3c1e9169f5",
+          "resolved_url": "https://tangerois.ma/2portes/100791-refrigerateur-2-portes-543l-samsung.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/101638-refrigerateur-frost-280l-silver-ocean.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164441_fdb3ae339090467e8615280617a3ccf6.html",
+          "observed_at_utc": "2026-12-04T16:44:41.193937Z",
+          "status": "accepted",
+          "listing_id": "seed_21d04a69c3b9a5556cf9",
+          "resolved_url": "https://tangerois.ma/2portes/101638-refrigerateur-frost-280l-silver-ocean.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/101639-refrigerateur-frost-310l-silver-ocean.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164444_d0d911eeec4b4f96932e170118389862.html",
+          "observed_at_utc": "2026-12-04T16:44:44.147810Z",
+          "status": "accepted",
+          "listing_id": "seed_1425e81981a9c08056b0",
+          "resolved_url": "https://tangerois.ma/2portes/101639-refrigerateur-frost-310l-silver-ocean.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/101683-refrigerateur-dp-nf-60cm-360l-allure-inox-arthur-martin.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164447_7df9693e1dad4aeb8e5ef333e1666d1d.html",
+          "observed_at_utc": "2026-12-04T16:44:47.292609Z",
+          "status": "accepted",
+          "listing_id": "seed_1cf3b3ea008625695d13",
+          "resolved_url": "https://tangerois.ma/2portes/101683-refrigerateur-dp-nf-60cm-360l-allure-inox-arthur-martin.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/101684-refrigerateur-dp-nf-536l-allure-inox-arthur-martin.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164450_c048f60724c24c569512f8dff72bfe33.html",
+          "observed_at_utc": "2026-12-04T16:44:50.228704Z",
+          "status": "accepted",
+          "listing_id": "seed_f055647a4961f2d4891f",
+          "resolved_url": "https://tangerois.ma/2portes/101684-refrigerateur-dp-nf-536l-allure-inox-arthur-martin.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/101697-refrigerateur-2p-nf-70cm-haier.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164453_c8ca5a6dcf3947438d932c027ac09cc7.html",
+          "observed_at_utc": "2026-12-04T16:44:53.299732Z",
+          "status": "accepted",
+          "listing_id": "seed_3301dd2f02df46ccd9bb",
+          "resolved_url": "https://tangerois.ma/2portes/101697-refrigerateur-2p-nf-70cm-haier.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/102294-refrigerateur-2p-nf-455l-silver-beko.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164456_37afc682ca4c4031977913529a2f35d3.html",
+          "observed_at_utc": "2026-12-04T16:44:56.412775Z",
+          "status": "accepted",
+          "listing_id": "seed_63c5dd04b6c569fcdc19",
+          "resolved_url": "https://tangerois.ma/2portes/102294-refrigerateur-2p-nf-455l-silver-beko.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/102367-refrigerateur-2-portes-461l-net-gris-lg.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164459_65e3d6cad4e8406fb0cfab96b7ba5242.html",
+          "observed_at_utc": "2026-12-04T16:44:59.403263Z",
+          "status": "accepted",
+          "listing_id": "seed_583b1cbc562103077b46",
+          "resolved_url": "https://tangerois.ma/2portes/102367-refrigerateur-2-portes-461l-net-gris-lg.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/102554-refrigerateur-2-portes-528l-nf-gris-samsung.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164502_0ec1493ac95a465e8b61b8c427e85725.html",
+          "observed_at_utc": "2026-12-04T16:45:02.564513Z",
+          "status": "accepted",
+          "listing_id": "seed_a317ce88dc811790a0f3",
+          "resolved_url": "https://tangerois.ma/2portes/102554-refrigerateur-2-portes-528l-nf-gris-samsung.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/102832-refrigerateur-420l-tcl.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164505_53269c4aa1a2475abf20e92eb36076dd.html",
+          "observed_at_utc": "2026-12-04T16:45:05.440460Z",
+          "status": "accepted",
+          "listing_id": "seed_cc4ef9c6dca707911bcd",
+          "resolved_url": "https://tangerois.ma/2portes/102832-refrigerateur-420l-tcl.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/103226-refrigerateur-2p-271l-net-inox-lg.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164508_d00fd6a6006e4fe791f2b01bf1d442b1.html",
+          "observed_at_utc": "2026-12-04T16:45:08.557710Z",
+          "status": "accepted",
+          "listing_id": "seed_5bc6daedc69d2fbafbd9",
+          "resolved_url": "https://tangerois.ma/2portes/103226-refrigerateur-2p-271l-net-inox-lg.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/103240-refrigerateur-2-porte-437l-a-inox-whirlpool-8003437064616.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164511_ca39f5a51f68417dbe9c8bee19a80ebb.html",
+          "observed_at_utc": "2026-12-04T16:45:11.657617Z",
+          "status": "accepted",
+          "listing_id": "seed_352f470ae5bdd94865af",
+          "resolved_url": "https://tangerois.ma/2portes/103240-refrigerateur-2-porte-437l-a-inox-whirlpool-8003437064616.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/48098-refrigerateur-2p-nf-inox-432l-181-70-arthur-martin.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164514_bd6a82a386964d02ba679f8407744c6d.html",
+          "observed_at_utc": "2026-12-04T16:45:14.673726Z",
+          "status": "accepted",
+          "listing_id": "seed_a7b7620160c55d4e2739",
+          "resolved_url": "https://tangerois.ma/2portes/48098-refrigerateur-2p-nf-inox-432l-181-70-arthur-martin.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/5561-refrigerateur-410l-inox-whirlpool.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164517_9e44e3d901744e0baa6fea14720e5409.html",
+          "observed_at_utc": "2026-12-04T16:45:17.723576Z",
+          "status": "accepted",
+          "listing_id": "seed_394f43144cc39f3ea0e7",
+          "resolved_url": "https://tangerois.ma/2portes/5561-refrigerateur-410l-inox-whirlpool.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/6889-refrigerateur-inox-800l-samsung.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164520_ab3d8f93aacf44d483e594aad965a84b.html",
+          "observed_at_utc": "2026-12-04T16:45:20.870459Z",
+          "status": "accepted",
+          "listing_id": "seed_29d9e80b65cc2e90a127",
+          "resolved_url": "https://tangerois.ma/2portes/6889-refrigerateur-inox-800l-samsung.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/84104-refrigerateur-dp-tnf-438l-6-sens-ix-a-whirlpool.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164523_a2277089c8ae48d5a77a0ba7df597db5.html",
+          "observed_at_utc": "2026-12-04T16:45:23.774288Z",
+          "status": "accepted",
+          "listing_id": "seed_192510c050a2160dc589",
+          "resolved_url": "https://tangerois.ma/2portes/84104-refrigerateur-dp-tnf-438l-6-sens-ix-a-whirlpool.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/86941-refrigerateur-inox-look-a-serie-2-bosch.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164526_248de8f956ad4bebb530ebdc12e11a10.html",
+          "observed_at_utc": "2026-12-04T16:45:26.844358Z",
+          "status": "accepted",
+          "listing_id": "seed_88fd5eeb019c7474da7f",
+          "resolved_url": "https://tangerois.ma/2portes/86941-refrigerateur-inox-look-a-serie-2-bosch.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/91052-refrigerateur-nf-575-l-inox-a-whirlpool.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164529_6b7de34d208045ff8640a838754faec1.html",
+          "observed_at_utc": "2026-12-04T16:45:29.960386Z",
+          "status": "accepted",
+          "listing_id": "seed_68b36a2ab4ff50c5871a",
+          "resolved_url": "https://tangerois.ma/2portes/91052-refrigerateur-nf-575-l-inox-a-whirlpool.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/94736-refrigerateur-dp-inox-arthur-martin.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164532_2f1a6eb3289442faa5d123138322b561.html",
+          "observed_at_utc": "2026-12-04T16:45:32.961575Z",
+          "status": "accepted",
+          "listing_id": "seed_d5141e56b55a9f02aaf7",
+          "resolved_url": "https://tangerois.ma/2portes/94736-refrigerateur-dp-inox-arthur-martin.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/96251-refrigerateur-inox-bosch.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164536_e473e36338d34488938cc9ed42440684.html",
+          "observed_at_utc": "2026-12-04T16:45:36.032015Z",
+          "status": "accepted",
+          "listing_id": "seed_e679f2f99eb2ab3fd776",
+          "resolved_url": "https://tangerois.ma/2portes/96251-refrigerateur-inox-bosch.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/96320-refrigerateur-2-portes-80x183-silver-aeg.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164539_8a5fafa3c1254b798705350d5fa0a347.html",
+          "observed_at_utc": "2026-12-04T16:45:39.180241Z",
+          "status": "accepted",
+          "listing_id": "seed_3cb6f69156e324e4c027",
+          "resolved_url": "https://tangerois.ma/2portes/96320-refrigerateur-2-portes-80x183-silver-aeg.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/96989-refrigerateur-2p-395l-inox-lg.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164542_b56e20a706ad4086b014628d77e0bbda.html",
+          "observed_at_utc": "2026-12-04T16:45:42.121043Z",
+          "status": "accepted",
+          "listing_id": "seed_be8ebcb3ecfe51ad0865",
+          "resolved_url": "https://tangerois.ma/2portes/96989-refrigerateur-2p-395l-inox-lg.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/98895-refrigerateur-dp-nf-172x60-allure-inox-arthur-martin.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164545_0aa955e7da1e454a852276898749b440.html",
+          "observed_at_utc": "2026-12-04T16:45:45.145119Z",
+          "status": "accepted",
+          "listing_id": "seed_6a66175cc204f6faf2d9",
+          "resolved_url": "https://tangerois.ma/2portes/98895-refrigerateur-dp-nf-172x60-allure-inox-arthur-martin.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/99166-refrigerateur-2-portes-no-frost-a-gris-samsung.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164548_bc24526ece5e4b38ad0483a6988b9996.html",
+          "observed_at_utc": "2026-12-04T16:45:48.264635Z",
+          "status": "accepted",
+          "listing_id": "seed_e55934076cd344dd79f2",
+          "resolved_url": "https://tangerois.ma/2portes/99166-refrigerateur-2-portes-no-frost-a-gris-samsung.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/99233-refrigerateur-70cm-2p-nf-a-dark-inox-pyramis.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164551_b3db897af90f4a64831ca97900355db0.html",
+          "observed_at_utc": "2026-12-04T16:45:51.221285Z",
+          "status": "accepted",
+          "listing_id": "seed_aaf30e959c7098f48220",
+          "resolved_url": "https://tangerois.ma/2portes/99233-refrigerateur-70cm-2p-nf-a-dark-inox-pyramis.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/99235-refrigerateur-nf-1p-dark-inox-a-pyramis.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164554_0cbbb1e905f24aaab47b6406c8560659.html",
+          "observed_at_utc": "2026-12-04T16:45:54.514950Z",
+          "status": "accepted",
+          "listing_id": "seed_907de0961a43580a54df",
+          "resolved_url": "https://tangerois.ma/2portes/99235-refrigerateur-nf-1p-dark-inox-a-pyramis.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/99242-refrigerateur-dual-nf-314l-a-noir-whirlpool.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164557_06a939b40eb64e6898ab8624c8e66ee1.html",
+          "observed_at_utc": "2026-12-04T16:45:57.359552Z",
+          "status": "accepted",
+          "listing_id": "seed_706ec9e86423cc5303c3",
+          "resolved_url": "https://tangerois.ma/2portes/99242-refrigerateur-dual-nf-314l-a-noir-whirlpool.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/99517-refrigerateur-statique-250l-blanc-whirlpool.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164600_5b774b2b126449e99ea4d70ee91a9cd5.html",
+          "observed_at_utc": "2026-12-04T16:46:00.597310Z",
+          "status": "accepted",
+          "listing_id": "seed_c190baaee7fc171a313f",
+          "resolved_url": "https://tangerois.ma/2portes/99517-refrigerateur-statique-250l-blanc-whirlpool.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/99616-refrigerateur-2p-nf-650l-dark-inox-beko.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164603_a5b6c57ceda64aad83cf33399f9cbe0c.html",
+          "observed_at_utc": "2026-12-04T16:46:03.643417Z",
+          "status": "accepted",
+          "listing_id": "seed_81cf3a15437ac8d2b02f",
+          "resolved_url": "https://tangerois.ma/2portes/99616-refrigerateur-2p-nf-650l-dark-inox-beko.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/99617-refrigerateur-2p-statique-310l-silver-beko.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164606_72201a89d1fb4183bd4b4b8a14ebbfbd.html",
+          "observed_at_utc": "2026-12-04T16:46:06.545261Z",
+          "status": "accepted",
+          "listing_id": "seed_404970b9aa92f292bfcd",
+          "resolved_url": "https://tangerois.ma/2portes/99617-refrigerateur-2p-statique-310l-silver-beko.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/99936-refrigerateur-2p-75cm-inox-serie-4-nf-bosch.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164609_6f8e67e3f41043208f7137eabdd14e15.html",
+          "observed_at_utc": "2026-12-04T16:46:09.739871Z",
+          "status": "accepted",
+          "listing_id": "seed_068b176a097c8652603b",
+          "resolved_url": "https://tangerois.ma/2portes/99936-refrigerateur-2p-75cm-inox-serie-4-nf-bosch.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/boutique/102716-refrigerateur-630l-inox-whirlpool.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164612_81f61fc78234466b9e9c5e9c3c3d4fa8.html",
+          "observed_at_utc": "2026-12-04T16:46:12.905045Z",
+          "status": "accepted",
+          "listing_id": "seed_797ac10ed818cd9012ea",
+          "resolved_url": "https://tangerois.ma/boutique/102716-refrigerateur-630l-inox-whirlpool.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/congelateur-armoire/100015-congelateur-armoire-7-tiroirs-noir-37001523-candy.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164615_c3ea5c0911d24cdaba9e63a900c751c3.html",
+          "observed_at_utc": "2026-12-04T16:46:15.647336Z",
+          "status": "scope_excluded",
+          "scope_reason": "out_of_scope",
+          "raw_title": "CONGELATEUR ARMOIRE 7 TIROIRS NOIR 37001523 CANDY"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/congelateur-armoire/101186-congelateur-vertical-statique-3-tiroirs-103l-inox-whirlpool.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164618_99d4041a9966403fba0194df2b6a8684.html",
+          "observed_at_utc": "2026-12-04T16:46:18.786410Z",
+          "status": "scope_excluded",
+          "scope_reason": "out_of_scope",
+          "raw_title": "CONGELATEUR VERTICAL STATIQUE 3 TIROIRS 103L INOX WHIRLPOOL"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/congelateur-armoire/99262-refrigerateur-table-top-91l-rouge-schneider.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164621_f6e952df37c64e9da59cebbfb9d4d090.html",
+          "observed_at_utc": "2026-12-04T16:46:21.923816Z",
+          "status": "accepted",
+          "listing_id": "seed_d588285d54dfa7045340",
+          "resolved_url": "https://tangerois.ma/congelateur-armoire/99262-refrigerateur-table-top-91l-rouge-schneider.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/congelateur-armoire/99398-congelateur-vertical-nofrost-538l-gris-schneider.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164624_60e0246b02a3466e9148b6407db0346c.html",
+          "observed_at_utc": "2026-12-04T16:46:24.817823Z",
+          "status": "scope_excluded",
+          "scope_reason": "out_of_scope",
+          "raw_title": "CONGELATEUR VERTICAL NOFROST 538L GRIS SCHNEIDER"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/congelateur-armoire/99619-congelateur-vertical-nf-70l-silver-beko.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164627_a79de5df44164507b4c4b4c3fdff66b5.html",
+          "observed_at_utc": "2026-12-04T16:46:27.933461Z",
+          "status": "scope_excluded",
+          "scope_reason": "out_of_scope",
+          "raw_title": "CONGELATEUR VERTICAL 90L SILVER BEKO"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/congelateur-armoire/99931-congelateur-integrable-nf-serie-6-1772x558cm-bosch.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164630_4ccd0465d46945cbb04617411aa7e8a3.html",
+          "observed_at_utc": "2026-12-04T16:46:30.850624Z",
+          "status": "scope_excluded",
+          "scope_reason": "out_of_scope",
+          "raw_title": "CONGELATEUR INTEGRABLE NF SERIE 6 177.2X55.8CM  BOSCH"
+        },
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/2portes/100412-refigerateur-2-portes-592l-net-avec-affich-inox-lg.html",
+          "raw_path": "data/raw/tangerois/2026-12-04/164633_4093adfd431e4a4ba9d104e7ce4a8f6d.html",
+          "observed_at_utc": "2026-12-04T16:46:33.866638Z",
+          "status": "accepted",
+          "listing_id": "seed_20495af5c6b799c35417",
+          "resolved_url": "https://tangerois.ma/2portes/100412-refigerateur-2-portes-592l-net-avec-affich-inox-lg.html",
+          "availability_status": "unavailable"
+        }
+      ]
+    }
+  ]
+}

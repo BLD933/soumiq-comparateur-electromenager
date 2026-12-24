@@ -1,0 +1,21 @@
+{
+  "existing_seed_file": "data/processed/discovery/retailer_page_seeds.csv",
+  "existing_seed_sha256": "a0cd5d772f1ddc5cb083b6b287df8640c11bd6024a346eb9dbf4a5bd3380ff35",
+  "eligible_seed_count": 657,
+  "attempted_seed_count": 657,
+  "unvisited_seed_count": 0,
+  "current_in_scope_listings": 428,
+  "current_latest_availability": {
+    "available": 360,
+    "unavailable": 66,
+    "unknown": 1,
+    "collection_failed": 1
+  },
+  "currently_available_positive_price_count": 360,
+  "minimum_distinct_retailer_listings_for_500_cross_retailer_products": 1000,
+  "limitations": [
+    "Available positive prices are catalog observations, not independent semantic validation of every legacy price.",
+    "At least two distinct retailer listings are required per confirmed cross-retailer product.",
+    "An audit sample does not turn deterministic proposals into independent human gold labels."
+  ]
+}

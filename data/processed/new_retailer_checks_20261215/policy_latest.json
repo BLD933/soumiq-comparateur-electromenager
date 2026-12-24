@@ -1,0 +1,75 @@
+{
+  "checked_at_utc": "2026-12-15T10:34:08.329225Z",
+  "user_agent": "EHTP-Academic-Collection/1.0 (educational research)",
+  "hosts": {
+    "electroexpert": {
+      "robots": {
+        "url": "https://electroexpert.ma/robots.txt",
+        "final": "https://electroexpert.ma/robots.txt",
+        "status": 200,
+        "retry_after": null,
+        "sha256": "77fd0d93251d53beddaf92defa585c6795d71c39b982e2839967c7de66566534",
+        "bytes": 3714,
+        "raw": "electroexpert_robots.txt"
+      },
+      "robots_home_allowed": true,
+      "robots_products_allowed": true,
+      "crawl_delay": null,
+      "home": {
+        "url": "https://electroexpert.ma/",
+        "final": "https://electroexpert.ma/",
+        "status": 200,
+        "retry_after": null,
+        "sha256": "21e3aeb1a5c9578a0867dc77ea7eb86c2b8d4d0b3af57308b4d83d3470b8232e",
+        "bytes": 600000,
+        "raw": "electroexpert_home.txt"
+      }
+    },
+    "electrobayti": {
+      "robots": {
+        "url": "https://electrobayti.ma/robots.txt",
+        "final": "https://electrobayti.ma/robots.txt",
+        "status": 200,
+        "retry_after": null,
+        "sha256": "6820c620b1fb06a8b450cbae97045dc93b7628630d45dc5369b65d2aeaad1e07",
+        "bytes": 3887,
+        "raw": "electrobayti_robots.txt"
+      },
+      "robots_home_allowed": true,
+      "robots_products_allowed": true,
+      "crawl_delay": null,
+      "home": {
+        "url": "https://electrobayti.ma/",
+        "final": "https://electrobayti.ma/",
+        "status": 200,
+        "retry_after": null,
+        "sha256": "7ea795f6fb911f3bbd35f21295e27f6790904c910f84ae63abdc4e51a6934a95",
+        "bytes": 600000,
+        "raw": "electrobayti_home.txt"
+      }
+    },
+    "enandn": {
+      "robots": {
+        "url": "https://enandn.com/robots.txt",
+        "final": "https://enandn.com/robots.txt",
+        "status": 200,
+        "retry_after": null,
+        "sha256": "ec0f00f336ec55b9825f3cd46dad9b5056a4a47fffb9be636336491e6b1e01e6",
+        "bytes": 3425,
+        "raw": "enandn_robots.txt"
+      },
+      "robots_home_allowed": true,
+      "robots_products_allowed": true,
+      "crawl_delay": null,
+      "home": {
+        "url": "https://enandn.com/",
+        "final": "https://enandn.com/",
+        "status": 200,
+        "retry_after": null,
+        "sha256": "d3643ea823453c9513daa177426f4d4e91a667af4c1c091f0da101a2d1e10fd0",
+        "bytes": 122984,
+        "raw": "enandn_home.txt"
+      }
+    }
+  }
+}

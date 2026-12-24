@@ -1,0 +1,29 @@
+{
+  "input_database": "data/processed/catalog_expanded.sqlite",
+  "input_database_sha256": "0178b50806155be15af8cdb4807ff23237a904011e202ec68469712d1c5cfba7",
+  "rediscovered_seed_file": "data/processed/discovery_round2/retailer_page_seeds.csv",
+  "rediscovered_seed_sha256": "f0c2ecdb0c5dbedc48037ae1140b095208cbdf12ee87f500d3e953f840f58368",
+  "prior_attempted_urls": 657,
+  "fresh_target_url_hint_rows": 165,
+  "fresh_anchor_category_hint_rows": 16,
+  "selected_seed_count": 181,
+  "selected_by_retailer": {
+    "electromall": 21,
+    "electroplus": 15,
+    "switch_electro": 33,
+    "electro_bousfiha": 63,
+    "tangerois": 49
+  },
+  "maximum_selected_requests_before_redirects": 200,
+  "prior_latest_available_priced_scope_count": 360,
+  "prior_in_scope_count": 428,
+  "target_available_priced_listings": 500,
+  "guaranteed_target_achieved": false,
+  "notes": [
+    "No previously attempted or known response URLs selected; URL fragments/trailing slash and www-host identity handled by collector.",
+    "All selected seeds are gated HTTPS same-host query-free URLs.",
+    "URL and retained anchor category hints only select fetches; the unchanged primary-offer parser and scope rules decide acceptance.",
+    "Tax-exclusive offers remain rejected; no source gate or tax-comparability rule changed.",
+    "Counts of retailer listings do not establish counts of validated canonical products."
+  ]
+}

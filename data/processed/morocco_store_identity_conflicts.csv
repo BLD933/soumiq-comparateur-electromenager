@@ -1,0 +1,5 @@
+store_id_a,store_id_b,source_record_a,source_record_b,status,reason
+ma_store_70c4a9726d5e,ma_store_0cce5bc10287,M15,R08,unresolved,Same chain/city but Rabat addresses not independently reconciled
+ma_store_5f8477292fe8,ma_store_169090155096,M61,R05,unresolved,Conflicting Tanger street numbers: manufacturer 66 vs retailer 9; relocation or separate branch unresolved
+ma_store_92847c136d79,ma_store_bbf8a4ce6775,M22,M23,unresolved,Source lists Targa and Massira separately; possible same site unresolved
+ma_store_c11eadb38b67,ma_store_38ac28563fca,U11,M18,unresolved,User Marjane Square vs manufacturer Menara: same route; exact branch identity unresolved

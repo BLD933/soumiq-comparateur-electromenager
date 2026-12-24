@@ -1,0 +1,2575 @@
+<!doctype html>
+<html lang="fr-FR"  class="default" >
+
+  <head>
+    
+      
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // 1. Fix Accessibilité : Slick Slider
+    function fixSlickAccessibility() {
+        document.querySelectorAll('.slick-slide[aria-hidden="true"]').forEach(function(slide) {
+            slide.querySelectorAll('a, button, input, [tabindex]').forEach(function(el) {
+                el.setAttribute('tabindex', '-1');
+                el.setAttribute('aria-hidden', 'true');
+            });
+        });
+        document.querySelectorAll('.slick-slide:not([aria-hidden="true"])').forEach(function(slide) {
+            slide.querySelectorAll('a, button, input').forEach(function(el) {
+                el.setAttribute('tabindex', '0');
+                el.removeAttribute('aria-hidden');
+            });
+        });
+    }
+
+    // 2. Fix SEO : Liens non explorables (javascript:void(0))
+    function fixCrawlableLinks() {
+        // Cible les liens de zoom/image (ex: Stiebel Eltron) qui bloquent le crawl
+        document.querySelectorAll('a[href^="javascript:void(0)"]').forEach(function(link) {
+            link.setAttribute('role', 'button');
+            link.setAttribute('rel', 'nofollow');
+            // On peut aussi ajouter un aria-label si le lien est vide
+            if (!link.getAttribute('aria-label') && link.getAttribute('data-image')) {
+                link.setAttribute('aria-label', 'Afficher l\'image du produit');
+            }
+        });
+    }
+
+    // 3. Fix Accessibilité : Noms des liens (Marques)
+    function fixBrandLinksNames() {
+        document.querySelectorAll('a[href*="/brand/"]').forEach(function(link) {
+            if (!link.innerText.trim()) {
+                var urlParts = link.href.split('/');
+                var name = urlParts[urlParts.length - 1].split('-').pop();
+                name = name.charAt(0).toUpperCase() + name.slice(1);
+                link.setAttribute('aria-label', name);
+            }
+        });
+    }
+
+    // Exécutions
+    setTimeout(function() {
+        fixSlickAccessibility();
+        fixCrawlableLinks();
+    }, 2000);
+    
+    fixBrandLinksNames();
+
+    if (typeof jQuery !== 'undefined') {
+        jQuery(document).on('afterChange', '.slick-slider', function() {
+            fixSlickAccessibility();
+            fixCrawlableLinks(); // On relance après chaque changement de slide
+        });
+    }
+  });
+</script>
+
+
+<style>html { visibility: hidden; }</style>
+<script>
+  (function() {
+    function revealPage() {
+      document.documentElement.style.visibility = 'visible';
+    }
+    if (document.readyState === 'complete') {
+      revealPage();
+    } else {
+      window.addEventListener('load', revealPage);
+      // Fallback : révèle après 1.5s max pour éviter page blanche
+      setTimeout(revealPage, 1500);
+    }
+  })();
+</script>
+
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+
+
+  <title>N&amp;N électroménager</title>
+  
+  <meta name="description" content="Découvrez nos offres du petit ou du gros électroménager à bas prix.">
+  <meta name="keywords" content="">
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+  <link rel="icon" type="image/vnd.microsoft.icon" href="https://enandn.com/img/favicon.ico?1772362901">
+  <link rel="shortcut icon" type="image/x-icon" href="https://enandn.com/img/favicon.ico?1772362901">
+
+
+
+
+
+  <!-- stylesheets.tpl is active -->
+  <link rel="stylesheet" href="https://enandn.com/themes/at_fashionstyle/assets/cache/theme-5336d81064.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://enandn.com/themes/at_fashionstyle/assets/cache/theme-5336d81064.css" media="all"></noscript>
+
+
+
+
+  
+
+
+<script>
+    var LEO_COOKIE_THEME = "AT_FASHIONSTYLE_PANEL_CONFIG";
+    var add_cart_error = "An error occurred while processing your request. Please try again";
+    var ajaxsearch = "1";
+    var appagebuilderToken = "54116a3c12e8b2eefd9c41ea735f0af5";
+    var buttonwishlist_title_add = "Liste de souhaits";
+    var buttonwishlist_title_remove = "Supprimer du panier";
+    var cancel_rating_txt = "Cancel Rating";
+    var disable_review_form_txt = "existe pas un crit\u00e8re d'\u00e9valuation pour ce produit ou cette langue";
+    var enable_dropdown_defaultcart = 1;
+    var enable_flycart_effect = 1;
+    var enable_notification = 0;
+    var height_cart_item = "115";
+    var isLogged = false;
+    var leo_push = 0;
+    var leo_search_url = "https:\/\/enandn.com\/fr\/module\/leoproductsearch\/productsearch";
+    var leo_token = "54116a3c12e8b2eefd9c41ea735f0af5";
+    var leoproductsearch_static_token = "54116a3c12e8b2eefd9c41ea735f0af5";
+    var leoproductsearch_token = "729d177b61c19479f0448495b6d3ac4d";
+    var lf_is_gen_rtl = false;
+    var lps_show_product_img = "1";
+    var lps_show_product_price = true;
+    var lql_ajax_url = "https:\/\/enandn.com\/fr\/module\/leoquicklogin\/leocustomer";
+    var lql_is_gen_rtl = false;
+    var lql_module_dir = "\/modules\/leoquicklogin\/";
+    var lql_myaccount_url = "https:\/\/enandn.com\/mon-compte";
+    var lql_redirect = "";
+    var minChars = "2";
+    var number_cartitem_display = 3;
+    var numpro_display = "100";
+    var prestashop = {"cart":{"products":[],"totals":{"total":{"type":"total","label":"Total","amount":0,"value":"0,00\u00a0MAD"},"total_including_tax":{"type":"total","label":"Total TTC","amount":0,"value":"0,00\u00a0MAD"},"total_excluding_tax":{"type":"total","label":"Total HT :","amount":0,"value":"0,00\u00a0MAD"}},"subtotals":{"products":{"type":"products","label":"Sous-total","amount":0,"value":"0,00\u00a0MAD"},"discounts":null,"shipping":{"type":"shipping","label":"Livraison","amount":0,"value":""},"tax":null},"products_count":0,"summary_string":"0 articles","vouchers":{"allowed":1,"added":[]},"discounts":[],"minimalPurchase":0,"minimalPurchaseRequired":""},"currency":{"id":3,"name":"Dirham marocain","iso_code":"MAD","iso_code_num":"504","sign":"MAD"},"customer":{"lastname":null,"firstname":null,"email":null,"birthday":null,"newsletter":null,"newsletter_date_add":null,"optin":null,"website":null,"company":null,"siret":null,"ape":null,"is_logged":false,"gender":{"type":null,"name":null},"addresses":[]},"country":{"id_zone":"4","id_currency":"3","call_prefix":"212","iso_code":"MA","active":"1","contains_states":"1","need_identification_number":"0","need_zip_code":"0","zip_code_format":"","display_tax_label":"1","name":"Maroc","id":152},"language":{"name":"Fran\u00e7ais (French)","iso_code":"fr","locale":"fr-FR","language_code":"fr-fr","active":"1","is_rtl":"0","date_format_lite":"d\/m\/Y","date_format_full":"d\/m\/Y H:i:s","id":2},"page":{"title":"","canonical":"https:\/\/enandn.com\/","meta":{"title":"N&N \u00e9lectrom\u00e9nager","description":"D\u00e9couvrez nos offres du petit ou du gros \u00e9lectrom\u00e9nager \u00e0 bas prix.","keywords":"","robots":"index"},"page_name":"index","body_classes":{"lang-fr":true,"lang-rtl":false,"country-MA":true,"currency-MAD":true,"layout-full-width":true,"page-index":true,"tax-display-enabled":true,"page-customer-account":false},"admin_notifications":[],"password-policy":{"feedbacks":{"0":"Tr\u00e8s faible","1":"Faible","2":"Moyenne","3":"Fort","4":"Tr\u00e8s fort","Straight rows of keys are easy to guess":"Les suites de touches sur le clavier sont faciles \u00e0 deviner","Short keyboard patterns are easy to guess":"Les mod\u00e8les courts sur le clavier sont faciles \u00e0 deviner.","Use a longer keyboard pattern with more turns":"Utilisez une combinaison de touches plus longue et plus complexe.","Repeats like \"aaa\" are easy to guess":"Les r\u00e9p\u00e9titions (ex. : \"aaa\") sont faciles \u00e0 deviner.","Repeats like \"abcabcabc\" are only slightly harder to guess than \"abc\"":"Les r\u00e9p\u00e9titions (ex. : \"abcabcabc\") sont seulement un peu plus difficiles \u00e0 deviner que \"abc\".","Sequences like abc or 6543 are easy to guess":"Les s\u00e9quences (ex. : abc ou 6543) sont faciles \u00e0 deviner.","Recent years are easy to guess":"Les ann\u00e9es r\u00e9centes sont faciles \u00e0 deviner.","Dates are often easy to guess":"Les dates sont souvent faciles \u00e0 deviner.","This is a top-10 common password":"Ce mot de passe figure parmi les 10 mots de passe les plus courants.","This is a top-100 common password":"Ce mot de passe figure parmi les 100 mots de passe les plus courants.","This is a very common password":"Ceci est un mot de passe tr\u00e8s courant.","This is similar to a commonly used password":"Ce mot de passe est similaire \u00e0 un mot de passe couramment utilis\u00e9.","A word by itself is easy to guess":"Un mot seul est facile \u00e0 deviner.","Names and surnames by themselves are easy to guess":"Les noms et les surnoms seuls sont faciles \u00e0 deviner.","Common names and surnames are easy to guess":"Les noms et les pr\u00e9noms courants sont faciles \u00e0 deviner.","Use a few words, avoid common phrases":"Utilisez quelques mots, \u00e9vitez les phrases courantes.","No need for symbols, digits, or uppercase letters":"Pas besoin de symboles, de chiffres ou de majuscules.","Avoid repeated words and characters":"\u00c9viter de r\u00e9p\u00e9ter les mots et les caract\u00e8res.","Avoid sequences":"\u00c9viter les s\u00e9quences.","Avoid recent years":"\u00c9vitez les ann\u00e9es r\u00e9centes.","Avoid years that are associated with you":"\u00c9vitez les ann\u00e9es qui vous sont associ\u00e9es.","Avoid dates and years that are associated with you":"\u00c9vitez les dates et les ann\u00e9es qui vous sont associ\u00e9es.","Capitalization doesn't help very much":"Les majuscules ne sont pas tr\u00e8s utiles.","All-uppercase is almost as easy to guess as all-lowercase":"Un mot de passe tout en majuscules est presque aussi facile \u00e0 deviner qu'un mot de passe tout en minuscules.","Reversed words aren't much harder to guess":"Les mots invers\u00e9s ne sont pas beaucoup plus difficiles \u00e0 deviner.","Predictable substitutions like '@' instead of 'a' don't help very much":"Les substitutions pr\u00e9visibles comme '\"@\" au lieu de \"a\" n'aident pas beaucoup.","Add another word or two. Uncommon words are better.":"Ajoutez un autre mot ou deux. Pr\u00e9f\u00e9rez les mots peu courants."}}},"shop":{"name":"N&N \u00e9lectro - n\u00b01 d'\u00e9lectrom\u00e9nager \u00e0 bas prix au Maroc","logo":"https:\/\/enandn.com\/img\/logo-1772362901.jpg","stores_icon":"https:\/\/enandn.com\/img\/logo_stores.png","favicon":"https:\/\/enandn.com\/img\/favicon.ico"},"core_js_public_path":"\/themes\/","urls":{"base_url":"https:\/\/enandn.com\/","current_url":"https:\/\/enandn.com\/","shop_domain_url":"https:\/\/enandn.com","img_ps_url":"https:\/\/enandn.com\/img\/","img_cat_url":"https:\/\/enandn.com\/img\/c\/","img_lang_url":"https:\/\/enandn.com\/img\/l\/","img_prod_url":"https:\/\/enandn.com\/img\/p\/","img_manu_url":"https:\/\/enandn.com\/img\/m\/","img_sup_url":"https:\/\/enandn.com\/img\/su\/","img_ship_url":"https:\/\/enandn.com\/img\/s\/","img_store_url":"https:\/\/enandn.com\/img\/st\/","img_col_url":"https:\/\/enandn.com\/img\/co\/","img_url":"https:\/\/enandn.com\/themes\/at_fashionstyle\/assets\/img\/","css_url":"https:\/\/enandn.com\/themes\/at_fashionstyle\/assets\/css\/","js_url":"https:\/\/enandn.com\/themes\/at_fashionstyle\/assets\/js\/","pic_url":"https:\/\/enandn.com\/upload\/","theme_assets":"https:\/\/enandn.com\/themes\/at_fashionstyle\/assets\/","theme_dir":"https:\/\/enandn.com\/themes\/at_fashionstyle\/","pages":{"address":"https:\/\/enandn.com\/adresse","addresses":"https:\/\/enandn.com\/adresses","authentication":"https:\/\/enandn.com\/connexion","manufacturer":"https:\/\/enandn.com\/marques","cart":"https:\/\/enandn.com\/panier","category":"https:\/\/enandn.com\/index.php?controller=category","cms":"https:\/\/enandn.com\/index.php?controller=cms","contact":"https:\/\/enandn.com\/nous-contacter","discount":"https:\/\/enandn.com\/reduction","guest_tracking":"https:\/\/enandn.com\/suivi-commande-invite","history":"https:\/\/enandn.com\/historique-commandes","identity":"https:\/\/enandn.com\/identite","index":"https:\/\/enandn.com\/","my_account":"https:\/\/enandn.com\/mon-compte","order_confirmation":"https:\/\/enandn.com\/confirmation-commande","order_detail":"https:\/\/enandn.com\/index.php?controller=order-detail","order_follow":"https:\/\/enandn.com\/suivi-commande","order":"https:\/\/enandn.com\/commande","order_return":"https:\/\/enandn.com\/index.php?controller=order-return","order_slip":"https:\/\/enandn.com\/avoirs","pagenotfound":"https:\/\/enandn.com\/page-introuvable","password":"https:\/\/enandn.com\/recuperation-mot-de-passe","pdf_invoice":"https:\/\/enandn.com\/index.php?controller=pdf-invoice","pdf_order_return":"https:\/\/enandn.com\/index.php?controller=pdf-order-return","pdf_order_slip":"https:\/\/enandn.com\/index.php?controller=pdf-order-slip","prices_drop":"https:\/\/enandn.com\/promotions","product":"https:\/\/enandn.com\/index.php?controller=product","registration":"https:\/\/enandn.com\/index.php?controller=registration","search":"https:\/\/enandn.com\/recherche","sitemap":"https:\/\/enandn.com\/plan du site","stores":"https:\/\/enandn.com\/magasins","supplier":"https:\/\/enandn.com\/fournisseur","new_products":"https:\/\/enandn.com\/nouveaux-produits","brands":"https:\/\/enandn.com\/marques","register":"https:\/\/enandn.com\/index.php?controller=registration","order_login":"https:\/\/enandn.com\/commande?login=1"},"alternative_langs":[],"actions":{"logout":"https:\/\/enandn.com\/?mylogout="},"no_picture_image":{"bySize":{"small_default":{"url":"https:\/\/enandn.com\/img\/p\/fr-default-small_default.jpg","width":98,"height":125},"cart_default":{"url":"https:\/\/enandn.com\/img\/p\/fr-default-cart_default.jpg","width":125,"height":160},"medium_default":{"url":"https:\/\/enandn.com\/img\/p\/fr-default-medium_default.jpg","width":300,"height":300},"home_default":{"url":"https:\/\/enandn.com\/img\/p\/fr-default-home_default.jpg","width":300,"height":300},"large_default":{"url":"https:\/\/enandn.com\/img\/p\/fr-default-large_default.jpg","width":700,"height":700}},"small":{"url":"https:\/\/enandn.com\/img\/p\/fr-default-small_default.jpg","width":98,"height":125},"medium":{"url":"https:\/\/enandn.com\/img\/p\/fr-default-medium_default.jpg","width":300,"height":300},"large":{"url":"https:\/\/enandn.com\/img\/p\/fr-default-large_default.jpg","width":700,"height":700},"legend":""}},"configuration":{"display_taxes_label":true,"display_prices_tax_incl":true,"is_catalog":false,"show_prices":true,"opt_in":{"partner":false},"quantity_discount":{"type":"price","label":"Prix unitaire"},"voucher_enabled":1,"return_enabled":0},"field_required":[],"breadcrumb":{"links":[{"title":"Accueil","url":"https:\/\/enandn.com\/"}],"count":1},"link":{"protocol_link":"https:\/\/","protocol_content":"https:\/\/"},"time":1797330845,"static_token":"54116a3c12e8b2eefd9c41ea735f0af5","token":"729d177b61c19479f0448495b6d3ac4d","debug":false};
+    var psr_icon_color = "#F19D76";
+    var review_error = "An error occurred while processing your request. Please try again";
+    var show_popup = 1;
+    var text_no_product = "Don't have products";
+    var text_results_count = "results";
+    var type_dropdown_defaultcart = "dropdown";
+    var type_flycart_effect = "fade";
+    var url_leoproductattribute = "https:\/\/enandn.com\/fr\/module\/leofeature\/LeoProductAttribute";
+    var width_cart_item = "265";
+    var wishlist_add = "Le produit a \u00e9t\u00e9 ajout\u00e9 \u00e0 votre liste";
+    var wishlist_cancel_txt = "Annuler";
+    var wishlist_confirm_del_txt = "Supprimer l'\u00e9l\u00e9ment s\u00e9lectionn\u00e9?";
+    var wishlist_del_default_txt = "Impossible de supprimer par d\u00e9faut liste";
+    var wishlist_email_txt = "E-mail";
+    var wishlist_loggin_required = "Vous devez \u00eatre connect\u00e9 pour g\u00e9rer votre liste";
+    var wishlist_ok_txt = "D'accord";
+    var wishlist_quantity_required = "Vous devez saisir une quantit\u00e9";
+    var wishlist_remove = "Le produit a \u00e9t\u00e9 retir\u00e9 de votre liste";
+    var wishlist_reset_txt = "R\u00e9initialiser";
+    var wishlist_send_txt = "Envoyer";
+    var wishlist_send_wishlist_txt = "Envoyer liste";
+    var wishlist_url = "https:\/\/enandn.com\/fr\/module\/leofeature\/mywishlist";
+    var wishlist_viewwishlist = "Voir votre liste";
+    
+  /* Paramètres thèmes Leo - N&N électro */
+  var choosefile_text = "Choisir le fichier";
+  var turnoff_popup_text = "Ne pas montrer ce pop-up.";
+
+  var size_item_quickview = 82;
+  var style_scroll_quickview = 'vertical';
+
+  var size_item_page = 113;
+  var style_scroll_page = 'horizontal';
+
+  var size_item_quickview_attr = 101;
+  var style_scroll_quickview_attr = 'vertical';
+
+  var size_item_popup = 160;
+  var style_scroll_popup = 'vertical';
+</script>
+
+<script type="text/javascript">
+	
+	var FancyboxI18nClose = "Fermer";
+	var FancyboxI18nNext = "Prochain";
+	var FancyboxI18nPrev = "précédent";
+	var current_link = "http://enandn.com/";		
+	var currentURL = window.location;
+	currentURL = String(currentURL);
+	currentURL = currentURL.replace("https://","").replace("http://","").replace("www.","").replace( /#\w*/, "" );
+	current_link = current_link.replace("https://","").replace("http://","").replace("www.","");
+	var text_warning_select_txt = "S'il vous plaît sélectionner un pour supprimer?";
+	var text_confirm_remove_txt = "Etes-vous sûr de retirer de pied de page?";
+	var close_bt_txt = "Fermer";
+	var list_menu = [];
+	var list_menu_tmp = {};
+	var list_tab = [];
+	var isHomeMenu = 0;
+	
+</script><!-- @file modules\appagebuilder\views\templates\hook\header -->
+
+<script>
+	/**
+	 * List functions will run when document.ready()
+	 */
+	var ap_list_functions = [];
+	/**
+	 * List functions will run when window.load()
+	 */
+	var ap_list_functions_loaded = [];
+
+	/**
+	 * List functions will run when document.ready() for theme
+	 */
+
+	var products_list_functions = [];
+</script>
+
+
+<script type='text/javascript'>
+	var leoOption = {
+		category_qty:1,
+		product_list_image:0,
+		product_one_img:1,
+		productCdown: 1,
+		productColor: 0,
+		homeWidth: 300,
+		homeheight: 300,
+	}
+
+	ap_list_functions.push(function(){
+		if (typeof $.LeoCustomAjax !== "undefined" && $.isFunction($.LeoCustomAjax)) {
+			var leoCustomAjax = new $.LeoCustomAjax();
+			leoCustomAjax.processAjax();
+		}
+	});
+</script>
+
+    
+  </head>
+
+  <body id="index" class="lang-fr country-ma currency-mad layout-full-width page-index tax-display-enabled fullwidth">
+
+    
+      
+    
+
+    <main id="page">
+      
+              
+      <header id="header">
+        
+          
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "N&N électroménager",
+  "alternateName": "N&N électro",
+  "url": "https://enandn.com/"
+}
+</script>
+
+
+
+  <div class="header-banner">
+          <div class="container">
+              <div class="inner"></div>
+          </div>
+        </div>
+
+
+
+  <nav class="header-nav">
+    <div class="topnav">
+              <div class="inner"></div>
+          </div>
+    <div class="bottomnav">
+              <div class="inner"><!-- @file modules\appagebuilder\views\templates\hook\ApRow -->
+<div class="wrapper"
+            style="background: #e0f2fe no-repeat"
+                        >
+
+<div class="container">
+    <div        class="row box-nav2 ApRow  has-bg bg-fullwidth-container"
+                            style=""                >
+                                            <!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-2 col-lg-2 col-md-3 col-sm-6 col-xs-6 col-sp-6  ApColumn "
+	    >
+                    
+    </div><!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-8 col-lg-8 col-md-6 col-sm-4 col-xs-4 col-sp-4 nav2-center ApColumn "
+	    >
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApGeneral -->
+<div     class="block ApRawHtml">
+	                    <div class="title-nav2">Livraison gratuite à Rabat/Casablanca. A partir de 100 DH pour le reste des villes.</div>    	</div>
+    </div><!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-2 col-lg-2 col-md-3 col-sm-6 col-xs-6 col-sp-6 nav2-selector ApColumn "
+	    >
+                    
+    </div>            </div>
+</div>
+</div>
+        
+	<script>
+		ap_list_functions.push(function(){
+			$.stellar({horizontalScrolling:false}); 
+		});
+	</script>
+    
+    </div>
+          </div>
+  </nav>
+
+
+
+  <div class="header-top">
+          <div class="inner"><!-- @file modules\appagebuilder\views\templates\hook\ApRow -->
+<div class="wrapper"
+    >
+
+<div class="container">
+    <div        class="row box-top ApRow  has-bg bg-boxed"
+                            style="background: no-repeat;margin-top: 4px;margin-bottom: 4px;padding-top: 1px;padding-bottom: 1px;"        data-bg_data=" no-repeat"        >
+                                            <!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-3 col-lg-3 col-md-7-2 col-sm-6 col-xs-4 col-sp-12 col-logo ApColumn "
+	    >
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApGenCode -->
+
+	<div class="header_logo">  <a href="https://enandn.com/">                <img class="logo img-fluid"          src="https://enandn.com/img/logo-1772362901.jpg"          alt="N&amp;N électro - n°1 d&#039;électroménager à bas prix au Maroc Logo"         width="75"          height="75">   </a></div>
+
+    </div><!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-6 col-lg-6 col-md-2-4 col-sm-3 col-xs-4 col-sp-4 col-menu ApColumn "
+	    >
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApSlideShow -->
+<div id="memgamenu-form_1814056273595508" class="ApMegamenu">
+			    
+                <nav data-megamenu-id="1814056273595508" class="leo-megamenu cavas_menu navbar navbar-default enable-canvas " role="navigation">
+                            <!-- Brand and toggle get grouped for better mobile display -->
+                            <div class="navbar-header">
+                                    <button type="button" class="navbar-toggler hidden-lg-up" data-toggle="collapse" data-target=".megamenu-off-canvas-1814056273595508">
+                                            <span class="sr-only">Basculer la navigation</span>
+                                            &#9776;
+                                            <!--
+                                            <span class="icon-bar"></span>
+                                            <span class="icon-bar"></span>
+                                            <span class="icon-bar"></span>
+                                            -->
+                                    </button>
+                            </div>
+                            <!-- Collect the nav links, forms, and other content for toggling -->
+                                                        <div class="leo-top-menu collapse navbar-toggleable-md megamenu-off-canvas megamenu-off-canvas-1814056273595508"><ul class="nav navbar-nav megamenu horizontal">    <li data-menu-type="category" class="nav-item   leo-1" >
+        <a class="nav-link has-category" href="https://enandn.com/fr/2-catalogue" target="_self">
+                            
+                            <span class="menu-title">Catalogue</span>
+                                                        </a>
+    </li>
+    <li data-menu-type="url" class="nav-item   leo-1" >
+        <a class="nav-link has-category" href="https://enandn.com/marques" target="_self">
+                            
+                            <span class="menu-title">Marques</span>
+                                                        </a>
+    </li>
+    <li data-menu-type="cms" class="nav-item   leo-1" >
+        <a class="nav-link has-category" href="https://enandn.com/fr/content/7-conditions-de-garantie" target="_self">
+                            
+                            <span class="menu-title">Garantie</span>
+                                                        </a>
+    </li>
+    <li data-menu-type="controller" class="nav-item   leo-1" >
+        <a class="nav-link has-category" href="https://enandn.com/nous-contacter" target="_self">
+                            
+                            <span class="menu-title">Contact</span>
+                                                        </a>
+    </li>
+</ul></div>
+            </nav>
+<script type="text/javascript">
+	list_menu_tmp.id = '1814056273595508';
+	list_menu_tmp.type = 'horizontal';
+	list_menu_tmp.show_cavas =1;
+	list_menu_tmp.list_tab = list_tab;
+	list_menu.push(list_menu_tmp);
+	list_menu_tmp = {};	
+	list_tab = {};
+</script>
+    
+	</div>
+
+    </div><!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-3 col-lg-3 col-md-2-4 col-sm-3 col-xs-4 col-sp-4 col-info ApColumn "
+	    >
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApModule -->
+
+
+<!-- Block search module -->
+<div id="leo_search_block_top" class="block exclusive">
+	<p class="title_block">Search here...</p>
+		<form method="post" action="https://enandn.com/fr/module/leoproductsearch/productsearch" id="leosearchtopbox" data-label-suggestion="Suggestion" data-search-for="Search for" data-in-category="in category" data-products-for="Products For" data-label-products="Products" data-view-all="Voir tout">
+                <input type="hidden" name="leoproductsearch_static_token" value="54116a3c12e8b2eefd9c41ea735f0af5"/>
+		    			<div class="block_content clearfix leoproductsearch-content">
+						<div class="leoproductsearch-result">
+				<div class="leoproductsearch-loading cssload-speeding-wheel"></div>
+				<input class="search_query form-control grey" type="text" id="leo_search_query_top" name="search_query" data-content='' value="" placeholder="Chercher"/>
+				<div class="ac_results lps_results"></div>
+			</div>
+			<button type="submit" id="leo_search_top_button" class="btn btn-default button button-small"><span><i class="material-icons search">search</i></span></button> 
+		</div>
+	</form>
+</div>
+<script type="text/javascript">
+	var blocksearch_type = 'top';
+</script>
+<!-- /Block search module -->
+<!-- @file modules\appagebuilder\views\templates\hook\ApModule -->
+<div id="_desktop_cart">
+  <div class="blockcart cart-preview leo-blockcart show-leo-loading  inactive" 
+ data-refresh-url="//enandn.com/fr/module/ps_shoppingcart/ajax" >
+ 
+    <div class="header">
+              <i class="far fa-shopping-bag"></i>
+        <span class="cart-products-count">0</span>
+          </div>
+  </div>
+</div>
+
+    </div>            </div>
+</div>
+</div>
+        
+	<script>
+		ap_list_functions.push(function(){
+			$.stellar({horizontalScrolling:false}); 
+		});
+	</script>
+    
+    <!-- @file modules\appagebuilder\views\templates\hook\ApRow -->
+<div class="wrapper"
+            style="background: #0d47a1 no-repeat"
+                        >
+
+<div class="container">
+    <div        class="box-navfull row ApRow  has-bg bg-fullwidth-container"
+                            style=""                >
+                                            <!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12 col-sp-12  ApColumn "
+	    >
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApGeneral -->
+<div     class="block ApRawHtml">
+	                    <p>Découvrez nos meilleurs prix <a class="btn-link" href="https://enandn.com/meilleures-ventes">Acheter maintenant</a></p>    	</div>
+    </div>            </div>
+</div>
+</div>
+        
+	<script>
+		ap_list_functions.push(function(){
+			$.stellar({horizontalScrolling:false}); 
+		});
+	</script>
+    
+    </div>
+          </div>
+  
+        
+      </header>
+      
+        
+<aside id="notifications">
+  <div class="notifications-container container">
+    
+    
+    
+      </div>
+</aside>
+      
+      <section id="wrapper">
+       
+                
+            
+          
+    
+  <nav data-depth="1" class="breadcrumb">
+    <ol>
+      
+            
+      <li>
+                      <span>Accueil</span>
+                  </li>
+      
+            
+    </ol>
+      </nav>
+  
+
+  
+
+            
+          <div class="row">
+            
+
+            
+  <div id="content-wrapper" class="col-lg-12 col-xs-12 js-content-wrapper">
+    
+    
+
+  <main id="main" role="main">
+
+    
+      
+    
+
+    
+      <section id="content" class="page-home" aria-label="Home">
+        
+
+        
+          
+            <!-- @file modules\appagebuilder\views\templates\hook\ApRow -->
+<div class="wrapper"
+            style="background: #F5F5F5 no-repeat"
+                        >
+
+<div class="container">
+    <div        class="row box-support pd-top pd-bottom ApRow  has-bg bg-fullwidth-container"
+                            style="margin-top: 0px;margin-bottom: 20px;padding-top: 40px;padding-bottom: 20px;"                >
+                                            <!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12 col-sp-12  ApColumn "
+	    >
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApBlockCarousel -->
+    <div class="block block_carousel exclusive appagebuilder ApBlockCarousel">
+                <div class="block_content">
+                                                                                                <!-- @file modules\appagebuilder\views\templates\hook\ApBlockOwlCarouselItem -->
+<div class="owl-row">
+	<div class="timeline-wrapper clearfix prepare"
+		data-item="4" 
+		data-xl="4" 
+		data-lg="4" 
+		data-md="3" 
+		data-sm="2" 
+		data-m="1"
+	>
+					
+			<div class="timeline-parent">
+									<div class="timeline-item">
+						<div class="animated-background">					
+							<div class="background-masker content-top"></div>							
+							<div class="background-masker content-second-line"></div>							
+							<div class="background-masker content-third-line"></div>							
+							<div class="background-masker content-fourth-line"></div>
+						</div>
+					</div>
+							</div>
+					
+			<div class="timeline-parent">
+									<div class="timeline-item">
+						<div class="animated-background">					
+							<div class="background-masker content-top"></div>							
+							<div class="background-masker content-second-line"></div>							
+							<div class="background-masker content-third-line"></div>							
+							<div class="background-masker content-fourth-line"></div>
+						</div>
+					</div>
+							</div>
+					
+			<div class="timeline-parent">
+									<div class="timeline-item">
+						<div class="animated-background">					
+							<div class="background-masker content-top"></div>							
+							<div class="background-masker content-second-line"></div>							
+							<div class="background-masker content-third-line"></div>							
+							<div class="background-masker content-fourth-line"></div>
+						</div>
+					</div>
+							</div>
+					
+			<div class="timeline-parent">
+									<div class="timeline-item">
+						<div class="animated-background">					
+							<div class="background-masker content-top"></div>							
+							<div class="background-masker content-second-line"></div>							
+							<div class="background-masker content-third-line"></div>							
+							<div class="background-masker content-fourth-line"></div>
+						</div>
+					</div>
+							</div>
+			</div>
+	<div id="carousel-3141636922" class="owl-carousel owl-theme owl-loading">
+                         
+            <div class="item">
+                                    <div class="block-carousel-container">
+                        <div class="left-block">
+                            <div class="block-carousel-image-container image">
+                                <div class="ap-more-info" data-id="3"></div>
+                                
+                                                                                                            <img class="img-fluid" src="https://enandn.com/themes/at_fashionstyle/assets/img/modules/appagebuilder/images/livraison-de-colis (1).png" alt="" loading="lazy"/>
+                                                                                                    							                                                                        <div class="descript"><div class="title">Paiement à la livraison</div><p>Ne payez qu'après vérification de votre commande</p></div>
+                                                                                            </div>
+                        </div>
+                    </div>
+                            </div>
+             
+            <div class="item">
+                                    <div class="block-carousel-container">
+                        <div class="left-block">
+                            <div class="block-carousel-image-container image">
+                                <div class="ap-more-info" data-id="4"></div>
+                                
+                                                                                                            <img class="img-fluid" src="https://cdn.shopify.com/s/files/1/0577/9675/5633/files/at_fashionstyle_h1_gift-voucher.png?v=1656149256" alt="" loading="lazy"/>
+                                                                                                    							                                                                        <div class="descript"><div class="title">Promotions</div><p>Réductions pour nos clients fidèles</p></div>
+                                                                                            </div>
+                        </div>
+                    </div>
+                            </div>
+             
+            <div class="item">
+                                    <div class="block-carousel-container">
+                        <div class="left-block">
+                            <div class="block-carousel-image-container image">
+                                <div class="ap-more-info" data-id="2"></div>
+                                
+                                                                                                            <img class="img-fluid" src="https://enandn.com/themes/at_fashionstyle/assets/img/modules/appagebuilder/images/support-technology-svgrepo-com (1).png" alt="" loading="lazy"/>
+                                                                                                    							                                                                        <div class="descript"><div class="title">Assistance de qualité</div><p>De 10h à 19h, 7j/j</p></div>
+                                                                                            </div>
+                        </div>
+                    </div>
+                            </div>
+             
+            <div class="item">
+                                    <div class="block-carousel-container">
+                        <div class="left-block">
+                            <div class="block-carousel-image-container image">
+                                <div class="ap-more-info" data-id="1"></div>
+                                
+                                                                                                            <img class="img-fluid" src="https://cdn.shopify.com/s/files/1/0577/9675/5633/files/at_fashionstyle_h1_free-shipping.png?v=1656149213" alt="" loading="lazy"/>
+                                                                                                    							                                                                        <div class="descript"><div class="title">Livraison gratuite</div><p>Sur l'axe Rabat-Casablanca</p></div>
+                                                                                            </div>
+                        </div>
+                    </div>
+                            </div>
+            	</div>
+</div>
+<script type="text/javascript">
+ap_list_functions.push(function(){
+	$('#carousel-3141636922').imagesLoaded( function() {
+		$('#carousel-3141636922').owlCarousel({
+			items :				4,
+			itemsDesktop :		[1200,4],
+			itemsDesktopSmall :	[992,3],
+			itemsTablet :		[768,2],
+			itemsMobile :		[576,1],
+			itemsCustom :		false,
+			singleItem :		false,       // true : show only 1 item
+			itemsScaleUp :		false,
+			slideSpeed :200,        //  change speed when drag and drop a item
+			paginationSpeed :	800,       // change speed when go next page
+			autoPlay :			false,       // time to show each item
+			stopOnHover :		false,
+			navigation :		false,
+			navigationText :	["&lsaquo;", "&rsaquo;"],
+			scrollPerPage :		false,
+			pagination :		false,       // show bullist
+			paginationNumbers :	false,       // show number
+			responsive :		true,
+			lazyLoad :			false,
+			lazyFollow :		false,       // true : go to page 7th and load all images page 1...7. false : go to page 7th and load only images of page 7th
+			lazyEffect :		"fade",
+			autoHeight :		false,
+			mouseDrag :			true,
+			touchDrag :			true,
+			addClassActive :	true,
+			direction:			false,
+			afterInit:			OwlLoaded,
+			afterAction :		SetOwlCarouselFirstLast,
+		});
+	});
+});
+function OwlLoaded(el){
+	el.removeClass('owl-loading').addClass('owl-loaded').parents('.owl-row').addClass('hide-loading');
+};
+
+</script>                                                        </div>
+            </div>
+
+    </div>            </div>
+</div>
+</div>
+        
+	<script>
+		ap_list_functions.push(function(){
+			$.stellar({horizontalScrolling:false}); 
+		});
+	</script>
+    
+    <!-- @file modules\appagebuilder\views\templates\hook\ApRow -->
+    <div        class="row box-lookbook box-product8 ApRow  has-bg bg-boxed"
+                            style="background: #ffffff no-repeat;"        data-bg_data=" #ffffff no-repeat"        >
+                                            <!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 col-sp-12  ApColumn "
+	    >
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApImage -->
+<div id="image-form_6403192249035735" class="block ApImage">
+	
+
+            
+                                    <img class="img-fluid "
+             src="https://enandn.com/themes/at_fashionstyle/assets/img/modules/appagebuilder/images/Stiebel eltron.jpg"
+                                    title=""
+            alt="Stiebel eltron"
+	                                                    />
+
+            	
+        </div>
+    </div><!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 col-sp-12 lookbook_product ApColumn "
+	    >
+        <h4 class="title_block title-ap-column"><br>  Chauffe-eau instantanés |<br> Offres spéciales</h4>
+                <div class="sub-title-widget sub-title-ap-column">Alliez chaleur et tranquillité</div>
+                <!-- @file modules\appagebuilder\views\templates\hook\ApProductCarousel -->
+    <div class="block products_block exclusive appagebuilder ApProductCarousel">
+                                <div class="block_content">	
+			                    				    					    					<!-- @file modules\appagebuilder\views\templates\hook\ProductOwlCarousel -->
+<div class="owl-row">
+	<div class="timeline-wrapper clearfix prepare"
+		data-item="1" 
+		data-xl="1" 
+		data-lg="1" 
+		data-md="1" 
+		data-sm="1" 
+		data-m="1"
+	>
+					
+			<div class="timeline-parent">
+									<div class="timeline-item">
+						<div class="animated-background">					
+							<div class="background-masker content-top"></div>							
+							<div class="background-masker content-second-line"></div>							
+							<div class="background-masker content-third-line"></div>							
+							<div class="background-masker content-fourth-line"></div>
+						</div>
+					</div>
+							</div>
+			</div>
+    <div id="carousel-2333852275" class="owl-carousel owl-theme owl-loading plist-style-10">
+            	<div class="item first">
+    		                                    <article class="product-miniature js-product-miniature" data-id-product="974" data-id-product-attribute="0" itemscope itemtype="http://schema.org/Product">
+  <div class="thumbnail-container">
+    <div class="product-image">
+
+
+        			    	<a href="https://enandn.com/fr/electrique/974-chauffe-eau-instantane-stiebel-eltron-dce-s-6-8-plus.html" class="thumbnail product-thumbnail">
+				  <img
+					class="img-fluid"
+					src = "https://enandn.com/7598-home_default/chauffe-eau-instantane-stiebel-eltron-dce-s-6-8-plus.jpg"
+					itemprop="image"
+					alt = "Chauffe-eau électrique instantané Stiebel eltron 6 litres DCE-S 6/8 Plus"
+					data-full-size-image-url = "https://enandn.com/7598-large_default/chauffe-eau-instantane-stiebel-eltron-dce-s-6-8-plus.jpg"
+					loading="lazy"
+				  >
+				  					<span class="product-additional" data-idproduct="974"></span>
+				  				</a>
+
+		      
+
+
+
+<ul class="product-flags">
+  </ul>
+
+<div class="pro3-btn">
+<div class="quickview no-variants hidden-sm-down">
+<a
+  href="#"
+  class="quick-view"
+  data-link-action="quickview" title="Vue rapide"
+>
+	<span class="leo-quickview-bt-loading cssload-speeding-wheel"></span>
+	<span class="leo-quickview-bt-content">
+		<i class="material-icons search">&#xE8B6;</i>
+		<span>Vue rapide</span>
+	</span>
+</a>
+</div>
+<div class="button-container cart">
+	<form action="https://enandn.com/panier" method="post">
+		<input type="hidden" name="token" value="54116a3c12e8b2eefd9c41ea735f0af5">
+		<input type="hidden" value="10" class="quantity_product quantity_product_974" name="quantity_product">
+		<input type="hidden" value="1" class="minimal_quantity minimal_quantity_974" name="minimal_quantity">
+		<input type="hidden" value="0" class="id_product_attribute id_product_attribute_974" name="id_product_attribute">
+		<input type="hidden" value="974" class="id_product" name="id_product">
+		<input type="hidden" name="id_customization" value="" class="product_customization_id">
+			
+		<input type="hidden" class="input-group form-control qty qty_product qty_product_974" name="qty" value="1" data-min="1">
+		  <button class="btn btn-product add-to-cart leo-bt-cart leo-bt-cart_974" data-button-action="add-to-cart" type="submit">
+			<span class="leo-loading cssload-speeding-wheel"></span>
+			<span class="leo-bt-cart-content">
+				<i class="icon-btn-product icon-cart material-icons shopping-cart">&#xE547;</i>
+				<span class="name-btn-product">Chariot</span>
+			</span>
+		  </button>
+	</form>
+</div>
+
+
+<div class="wishlist">
+			<button type="button" class="leo-wishlist-button btn-product btn-primary btn" data-id-wishlist="" data-id-product="974" data-id-product-attribute="0" title="Liste de souhaits">
+			<span class="leo-wishlist-bt-loading cssload-speeding-wheel"></span>
+			<span class="leo-wishlist-bt-content">
+				<i class="icon-btn-product icon-wishlist material-icons">&#xE87D;</i>
+				<span class="name-btn-product hidden hide text-remove">Supprimer du panier</span>
+				<span class="name-btn-product text-add">Liste de souhaits</span>
+			</span>
+		</button>
+	</div>
+</div>
+<div class="highlighted-informations no-variants hidden-sm-down">
+	
+	  	
+  </div></div>
+    <div class="product-meta">	<div class="category-default">
+		<a href="https://enandn.com/fr/61-electrique" title="Electrique">Electrique</a>
+	</div>
+
+  <h3 class="h3 product-title" itemprop="name"><a href="https://enandn.com/fr/electrique/974-chauffe-eau-instantane-stiebel-eltron-dce-s-6-8-plus.html">Chauffe-eau électrique instantané Stiebel...</a></h3>
+  
+  <meta itemprop="sku" content="DCE-S6-8Plus" />
+  <meta itemprop="mpn" content="DCE-S6-8Plus" />
+  <meta itemprop="description" content=" 
+  Chauffe-eau instantané Stiebel Eltron DCE-S 6/8 Plus – 6/8 kW, électronique, 20-60°C, technologie 3i , idéal pour douche et lavabos. 
+ 
+  Puissance..." />
+
+    <div itemprop="aggregateRating" itemscope itemtype="http://schema.org/AggregateRating">
+    <meta itemprop="ratingValue" content="5" />
+    <meta itemprop="bestRating" content="5" />
+    <meta itemprop="worstRating" content="1" />
+    <meta itemprop="reviewCount" content="1" />
+  </div>
+
+
+
+      <div class="product-price-and-shipping ">
+            
+      <span class="sr-only">Prix</span>
+      <span class="price" itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+        <span itemprop="priceCurrency" content="MAD"></span><span itemprop="price" content="3500">3 500,00 MAD</span>
+        <meta itemprop="priceValidUntil" content="2026-12-31" />
+        <link itemprop="availability" href="https://schema.org/InStock" />
+
+        <div itemprop="hasMerchantReturnPolicy" itemscope itemtype="https://schema.org/MerchantReturnPolicy">
+          <meta itemprop="applicableCountry" content="MA">
+          <meta itemprop="returnPolicyCategory" content="https://schema.org/MerchantReturnFiniteReturnWindow">
+          <meta itemprop="merchantReturnDays" content="15">
+          <meta itemprop="returnMethod" content="https://schema.org/ReturnByMail">
+          <meta itemprop="returnFees" content="https://schema.org/FreeReturn">
+        </div>
+
+        <div itemprop="shippingDetails" itemscope itemtype="https://schema.org/OfferShippingDetails">
+          <div itemprop="shippingRate" itemscope itemtype="https://schema.org/MonetaryAmount">
+            <meta itemprop="value" content="0">
+            <meta itemprop="currency" content="MAD">
+          </div>
+          <div itemprop="shippingDestination" itemscope itemtype="https://schema.org/DefinedRegion">
+            <meta itemprop="addressCountry" content="MA">
+          </div>
+          <div itemprop="deliveryTime" itemscope itemtype="https://schema.org/ShippingDeliveryTime">
+            <div itemprop="handlingTime" itemscope itemtype="https://schema.org/QuantitativeValue">
+              <meta itemprop="minValue" content="0">
+              <meta itemprop="maxValue" content="1">
+              <meta itemprop="unitCode" content="DAY">
+            </div>
+            <div itemprop="transitTime" itemscope itemtype="https://schema.org/QuantitativeValue">
+              <meta itemprop="minValue" content="1">
+              <meta itemprop="maxValue" content="3">
+              <meta itemprop="unitCode" content="DAY">
+            </div>
+          </div>
+        </div>
+      </span>
+      
+      
+    </div>
+  
+</div>
+  </div>
+</article>                    		    	</div>
+        </div>
+</div>
+<script type="text/javascript">
+ap_list_functions.push(function(){
+	if($('#carousel-2333852275').parents('.tab-pane').length)
+	{
+		if(!$('#carousel-2333852275').parents('.tab-pane').hasClass('active'))
+		{
+			var width_owl_active_tab = $('#carousel-2333852275').parents('.tab-pane').siblings('.active').find('.owl-carousel').width();		
+			$('#carousel-2333852275').width(width_owl_active_tab);
+		}
+	}
+	$('#carousel-2333852275').imagesLoaded( function() {
+		$('#carousel-2333852275').owlCarousel({
+			items :				1,
+			itemsDesktop :		[1200,1],
+			itemsDesktopSmall :	[992,1],
+			itemsTablet :		[768,1],
+			itemsMobile :		[576,1],
+			itemsCustom :		false,
+			singleItem :		false,       // true : show only 1 item
+			itemsScaleUp :		false,
+			slideSpeed :200,        //  change speed when drag and drop a item
+			paginationSpeed :	800,       // change speed when go next page
+			autoPlay :			false,       // time to show each item
+			stopOnHover :		false,
+			navigation :		false,
+			navigationText :	["&lsaquo;", "&rsaquo;"],
+			scrollPerPage :		false,
+			pagination :		false,       // show bullist
+			paginationNumbers :	false,       // show number
+			responsive :		true,
+			responsiveRefreshRate :	0,
+			lazyLoad :			false,
+			lazyFollow :		false,       // true : go to page 7th and load all images page 1...7. false : go to page 7th and load only images of page 7th
+			lazyEffect :		"fade",
+			autoHeight :		false,
+			mouseDrag :			true,
+			touchDrag :			true,
+			addClassActive :	true,
+			direction:			false,
+			afterInit:			OwlLoaded,
+			afterAction :		SetOwlCarouselFirstLast,
+		});
+	});
+});
+function OwlLoaded(el){
+	el.removeClass('owl-loading').addClass('owl-loaded').parents('.owl-row').addClass('hide-loading');
+	if ($(el).parents('.tab-pane').length && !$(el).parents('.tab-pane').hasClass('active'))
+		el.width('100%');
+};
+
+</script>    				                			        </div>
+            </div>
+
+    </div>            </div>
+    <!-- @file modules\appagebuilder\views\templates\hook\ApRow -->
+    <div        class="row box-lookbook box-product8 ApRow  has-bg bg-boxed"
+                            style="background: #ffffff no-repeat;"        data-bg_data=" #ffffff no-repeat"        >
+                                            <!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 col-sp-12  ApColumn "
+	    >
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApImage -->
+<div id="image-form_7627019262361533" class="block ApImage">
+	
+
+            
+                                    <img class="img-fluid "
+             src="https://enandn.com/themes/at_fashionstyle/assets/img/modules/appagebuilder/images/CLIM LG.jpg"
+                                    title=""
+            alt="clim lg"
+	                                                    />
+
+            	
+        </div>
+    </div><!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 col-sp-12 lookbook_product ApColumn "
+	    >
+        <h4 class="title_block title-ap-column"><br>  Climatiseur Inverter |<br> Offres spéciales</h4>
+                <div class="sub-title-widget sub-title-ap-column">L'art de vivre au frais</div>
+                <!-- @file modules\appagebuilder\views\templates\hook\ApProductCarousel -->
+    <div class="block products_block exclusive appagebuilder ApProductCarousel">
+                                <div class="block_content">	
+			                    				    					    					<!-- @file modules\appagebuilder\views\templates\hook\ProductOwlCarousel -->
+<div class="owl-row">
+	<div class="timeline-wrapper clearfix prepare"
+		data-item="1" 
+		data-xl="1" 
+		data-lg="1" 
+		data-md="1" 
+		data-sm="1" 
+		data-m="1"
+	>
+					
+			<div class="timeline-parent">
+									<div class="timeline-item">
+						<div class="animated-background">					
+							<div class="background-masker content-top"></div>							
+							<div class="background-masker content-second-line"></div>							
+							<div class="background-masker content-third-line"></div>							
+							<div class="background-masker content-fourth-line"></div>
+						</div>
+					</div>
+							</div>
+			</div>
+    <div id="carousel-3161528631" class="owl-carousel owl-theme owl-loading plist-style-10">
+            	<div class="item first">
+    		                                    <article class="product-miniature js-product-miniature" data-id-product="1231" data-id-product-attribute="0" itemscope itemtype="http://schema.org/Product">
+  <div class="thumbnail-container">
+    <div class="product-image">
+
+
+        			    	<a href="https://enandn.com/fr/mural/1231-climatiseur-lg-9000-btu-artcool-inverter-ua11mjh0.html" class="thumbnail product-thumbnail">
+				  <img
+					class="img-fluid"
+					src = "https://enandn.com/7585-home_default/climatiseur-lg-9000-btu-artcool-inverter-ua11mjh0.jpg"
+					itemprop="image"
+					alt = "Climatiseur LG 9000 BTU ARTCOOL Inverter UA11MJH0"
+					data-full-size-image-url = "https://enandn.com/7585-large_default/climatiseur-lg-9000-btu-artcool-inverter-ua11mjh0.jpg"
+					loading="lazy"
+				  >
+				  					<span class="product-additional" data-idproduct="1231"></span>
+				  				</a>
+
+		      
+
+
+
+<ul class="product-flags">
+  	<li class="product-flag out_of_stock">Rupture de stock</li>
+  </ul>
+
+<div class="pro3-btn">
+<div class="quickview no-variants hidden-sm-down">
+<a
+  href="#"
+  class="quick-view"
+  data-link-action="quickview" title="Vue rapide"
+>
+	<span class="leo-quickview-bt-loading cssload-speeding-wheel"></span>
+	<span class="leo-quickview-bt-content">
+		<i class="material-icons search">&#xE8B6;</i>
+		<span>Vue rapide</span>
+	</span>
+</a>
+</div>
+<div class="button-container cart">
+	<form action="https://enandn.com/panier" method="post">
+		<input type="hidden" name="token" value="54116a3c12e8b2eefd9c41ea735f0af5">
+		<input type="hidden" value="0" class="quantity_product quantity_product_1231" name="quantity_product">
+		<input type="hidden" value="1" class="minimal_quantity minimal_quantity_1231" name="minimal_quantity">
+		<input type="hidden" value="0" class="id_product_attribute id_product_attribute_1231" name="id_product_attribute">
+		<input type="hidden" value="1231" class="id_product" name="id_product">
+		<input type="hidden" name="id_customization" value="" class="product_customization_id">
+			
+		<input type="hidden" class="input-group form-control qty qty_product qty_product_1231" name="qty" value="1" data-min="1">
+		  <button class="btn btn-product add-to-cart leo-bt-cart leo-bt-cart_1231 disabled" data-button-action="add-to-cart" type="submit">
+			<span class="leo-loading cssload-speeding-wheel"></span>
+			<span class="leo-bt-cart-content">
+				<i class="icon-btn-product icon-cart material-icons shopping-cart">&#xE547;</i>
+				<span class="name-btn-product">Chariot</span>
+			</span>
+		  </button>
+	</form>
+</div>
+
+
+<div class="wishlist">
+			<button type="button" class="leo-wishlist-button btn-product btn-primary btn" data-id-wishlist="" data-id-product="1231" data-id-product-attribute="0" title="Liste de souhaits">
+			<span class="leo-wishlist-bt-loading cssload-speeding-wheel"></span>
+			<span class="leo-wishlist-bt-content">
+				<i class="icon-btn-product icon-wishlist material-icons">&#xE87D;</i>
+				<span class="name-btn-product hidden hide text-remove">Supprimer du panier</span>
+				<span class="name-btn-product text-add">Liste de souhaits</span>
+			</span>
+		</button>
+	</div>
+</div>
+<div class="highlighted-informations no-variants hidden-sm-down">
+	
+	  	
+  </div></div>
+    <div class="product-meta">	<div class="category-default">
+		<a href="https://enandn.com/fr/114-mural" title="Mural">Mural</a>
+	</div>
+
+  <h3 class="h3 product-title" itemprop="name"><a href="https://enandn.com/fr/mural/1231-climatiseur-lg-9000-btu-artcool-inverter-ua11mjh0.html">Climatiseur LG 9000 BTU ARTCOOL Inverter UA11MJH0</a></h3>
+  
+  <meta itemprop="sku" content="UA11MJH0-SJ2" />
+  <meta itemprop="mpn" content="UA11MJH0-SJ2" />
+  <meta itemprop="description" content=" 
+  Climatiseur LG UA11MJH0.SJ2 — 9 000 BTU, Artcool Mirror, UVnano, Dual Inverter, Wi-Fi , idéal pour les pièces jusqu&#039;à 25 m². 
+ 
+  Puissance 9 000 BTU :..." />
+
+    <div itemprop="aggregateRating" itemscope itemtype="http://schema.org/AggregateRating">
+    <meta itemprop="ratingValue" content="5" />
+    <meta itemprop="bestRating" content="5" />
+    <meta itemprop="worstRating" content="1" />
+    <meta itemprop="reviewCount" content="1" />
+  </div>
+
+
+
+      <div class="product-price-and-shipping ">
+            
+      <span class="sr-only">Prix</span>
+      <span class="price" itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+        <span itemprop="priceCurrency" content="MAD"></span><span itemprop="price" content="8100">8 100,00 MAD</span>
+        <meta itemprop="priceValidUntil" content="2026-12-31" />
+        <link itemprop="availability" href="https://schema.org/InStock" />
+
+        <div itemprop="hasMerchantReturnPolicy" itemscope itemtype="https://schema.org/MerchantReturnPolicy">
+          <meta itemprop="applicableCountry" content="MA">
+          <meta itemprop="returnPolicyCategory" content="https://schema.org/MerchantReturnFiniteReturnWindow">
+          <meta itemprop="merchantReturnDays" content="15">
+          <meta itemprop="returnMethod" content="https://schema.org/ReturnByMail">
+          <meta itemprop="returnFees" content="https://schema.org/FreeReturn">
+        </div>
+
+        <div itemprop="shippingDetails" itemscope itemtype="https://schema.org/OfferShippingDetails">
+          <div itemprop="shippingRate" itemscope itemtype="https://schema.org/MonetaryAmount">
+            <meta itemprop="value" content="0">
+            <meta itemprop="currency" content="MAD">
+          </div>
+          <div itemprop="shippingDestination" itemscope itemtype="https://schema.org/DefinedRegion">
+            <meta itemprop="addressCountry" content="MA">
+          </div>
+          <div itemprop="deliveryTime" itemscope itemtype="https://schema.org/ShippingDeliveryTime">
+            <div itemprop="handlingTime" itemscope itemtype="https://schema.org/QuantitativeValue">
+              <meta itemprop="minValue" content="0">
+              <meta itemprop="maxValue" content="1">
+              <meta itemprop="unitCode" content="DAY">
+            </div>
+            <div itemprop="transitTime" itemscope itemtype="https://schema.org/QuantitativeValue">
+              <meta itemprop="minValue" content="1">
+              <meta itemprop="maxValue" content="3">
+              <meta itemprop="unitCode" content="DAY">
+            </div>
+          </div>
+        </div>
+      </span>
+      
+      
+    </div>
+  
+</div>
+  </div>
+</article>                    		    	</div>
+        </div>
+</div>
+<script type="text/javascript">
+ap_list_functions.push(function(){
+	if($('#carousel-3161528631').parents('.tab-pane').length)
+	{
+		if(!$('#carousel-3161528631').parents('.tab-pane').hasClass('active'))
+		{
+			var width_owl_active_tab = $('#carousel-3161528631').parents('.tab-pane').siblings('.active').find('.owl-carousel').width();		
+			$('#carousel-3161528631').width(width_owl_active_tab);
+		}
+	}
+	$('#carousel-3161528631').imagesLoaded( function() {
+		$('#carousel-3161528631').owlCarousel({
+			items :				1,
+			itemsDesktop :		[1200,1],
+			itemsDesktopSmall :	[992,1],
+			itemsTablet :		[768,1],
+			itemsMobile :		[576,1],
+			itemsCustom :		false,
+			singleItem :		false,       // true : show only 1 item
+			itemsScaleUp :		false,
+			slideSpeed :200,        //  change speed when drag and drop a item
+			paginationSpeed :	800,       // change speed when go next page
+			autoPlay :			false,       // time to show each item
+			stopOnHover :		false,
+			navigation :		false,
+			navigationText :	["&lsaquo;", "&rsaquo;"],
+			scrollPerPage :		false,
+			pagination :		false,       // show bullist
+			paginationNumbers :	false,       // show number
+			responsive :		true,
+			responsiveRefreshRate :	0,
+			lazyLoad :			false,
+			lazyFollow :		false,       // true : go to page 7th and load all images page 1...7. false : go to page 7th and load only images of page 7th
+			lazyEffect :		"fade",
+			autoHeight :		false,
+			mouseDrag :			true,
+			touchDrag :			true,
+			addClassActive :	true,
+			direction:			false,
+			afterInit:			OwlLoaded,
+			afterAction :		SetOwlCarouselFirstLast,
+		});
+	});
+});
+function OwlLoaded(el){
+	el.removeClass('owl-loading').addClass('owl-loaded').parents('.owl-row').addClass('hide-loading');
+	if ($(el).parents('.tab-pane').length && !$(el).parents('.tab-pane').hasClass('active'))
+		el.width('100%');
+};
+
+</script>    				                			        </div>
+            </div>
+
+    </div>            </div>
+    <!-- @file modules\appagebuilder\views\templates\hook\ApRow -->
+    <div        class="row box-lookbook box-product8 ApRow  has-bg bg-boxed"
+                            style="background: no-repeat; background-size: 100px;"        data-bg_data=" no-repeat; background-size: 100px"        >
+                                            <!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 col-sp-12  ApColumn "
+	    >
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApImage -->
+<div id="image-form_4356142554011798" class="block ApImage">
+	
+
+            
+                                    <img class="img-fluid "
+             src="https://enandn.com/themes/at_fashionstyle/assets/img/modules/appagebuilder/images/lave-vaisselle-whirlpool.webp"
+                                    title=""
+            alt="lave vaisselle whirlpool"
+	                                                    />
+
+            	
+        </div>
+    </div><!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 col-sp-12 lookbook_product ApColumn "
+	    >
+        <h4 class="title_block title-ap-column"><br>  Lave-vaisselle | <br> Offres spéciales</h4>
+                <div class="sub-title-widget sub-title-ap-column">Réglez et profitez</div>
+                <!-- @file modules\appagebuilder\views\templates\hook\ApProductCarousel -->
+    <div class="block products_block exclusive appagebuilder ApProductCarousel">
+                                <div class="block_content">	
+			                    				    					    					<!-- @file modules\appagebuilder\views\templates\hook\ProductOwlCarousel -->
+<div class="owl-row">
+	<div class="timeline-wrapper clearfix prepare"
+		data-item="1" 
+		data-xl="1" 
+		data-lg="1" 
+		data-md="1" 
+		data-sm="1" 
+		data-m="1"
+	>
+					
+			<div class="timeline-parent">
+									<div class="timeline-item">
+						<div class="animated-background">					
+							<div class="background-masker content-top"></div>							
+							<div class="background-masker content-second-line"></div>							
+							<div class="background-masker content-third-line"></div>							
+							<div class="background-masker content-fourth-line"></div>
+						</div>
+					</div>
+							</div>
+			</div>
+    <div id="carousel-3323014349" class="owl-carousel owl-theme owl-loading plist-style-10">
+            	<div class="item first">
+    		                                    <article class="product-miniature js-product-miniature" data-id-product="991" data-id-product-attribute="0" itemscope itemtype="http://schema.org/Product">
+  <div class="thumbnail-container">
+    <div class="product-image">
+
+
+        			    	<a href="https://enandn.com/fr/posable/991-lave-vaisselle-whirlpool-15-couverts-w7f-hs41-x.html" class="thumbnail product-thumbnail">
+				  <img
+					class="img-fluid"
+					src = "https://enandn.com/5693-home_default/lave-vaisselle-whirlpool-15-couverts-w7f-hs41-x.jpg"
+					itemprop="image"
+					alt = "Lave-vaisselle Whirlpool 15 couverts W7F HS41 X"
+					data-full-size-image-url = "https://enandn.com/5693-large_default/lave-vaisselle-whirlpool-15-couverts-w7f-hs41-x.jpg"
+					loading="lazy"
+				  >
+				  					<span class="product-additional" data-idproduct="991"></span>
+				  				</a>
+
+		      
+
+
+
+<ul class="product-flags">
+  	<li class="product-flag out_of_stock">Rupture de stock</li>
+  </ul>
+
+<div class="pro3-btn">
+<div class="quickview no-variants hidden-sm-down">
+<a
+  href="#"
+  class="quick-view"
+  data-link-action="quickview" title="Vue rapide"
+>
+	<span class="leo-quickview-bt-loading cssload-speeding-wheel"></span>
+	<span class="leo-quickview-bt-content">
+		<i class="material-icons search">&#xE8B6;</i>
+		<span>Vue rapide</span>
+	</span>
+</a>
+</div>
+<div class="button-container cart">
+	<form action="https://enandn.com/panier" method="post">
+		<input type="hidden" name="token" value="54116a3c12e8b2eefd9c41ea735f0af5">
+		<input type="hidden" value="0" class="quantity_product quantity_product_991" name="quantity_product">
+		<input type="hidden" value="1" class="minimal_quantity minimal_quantity_991" name="minimal_quantity">
+		<input type="hidden" value="0" class="id_product_attribute id_product_attribute_991" name="id_product_attribute">
+		<input type="hidden" value="991" class="id_product" name="id_product">
+		<input type="hidden" name="id_customization" value="" class="product_customization_id">
+			
+		<input type="hidden" class="input-group form-control qty qty_product qty_product_991" name="qty" value="1" data-min="1">
+		  <button class="btn btn-product add-to-cart leo-bt-cart leo-bt-cart_991 disabled" data-button-action="add-to-cart" type="submit">
+			<span class="leo-loading cssload-speeding-wheel"></span>
+			<span class="leo-bt-cart-content">
+				<i class="icon-btn-product icon-cart material-icons shopping-cart">&#xE547;</i>
+				<span class="name-btn-product">Chariot</span>
+			</span>
+		  </button>
+	</form>
+</div>
+
+
+<div class="wishlist">
+			<button type="button" class="leo-wishlist-button btn-product btn-primary btn" data-id-wishlist="" data-id-product="991" data-id-product-attribute="0" title="Liste de souhaits">
+			<span class="leo-wishlist-bt-loading cssload-speeding-wheel"></span>
+			<span class="leo-wishlist-bt-content">
+				<i class="icon-btn-product icon-wishlist material-icons">&#xE87D;</i>
+				<span class="name-btn-product hidden hide text-remove">Supprimer du panier</span>
+				<span class="name-btn-product text-add">Liste de souhaits</span>
+			</span>
+		</button>
+	</div>
+</div>
+<div class="highlighted-informations no-variants hidden-sm-down">
+	
+	  	
+  </div></div>
+    <div class="product-meta">	<div class="category-default">
+		<a href="https://enandn.com/fr/122-posable" title="Posable">Posable</a>
+	</div>
+
+  <h3 class="h3 product-title" itemprop="name"><a href="https://enandn.com/fr/posable/991-lave-vaisselle-whirlpool-15-couverts-w7f-hs41-x.html">Lave-vaisselle Whirlpool 15 couverts W7F HS41 X</a></h3>
+  
+  <meta itemprop="sku" content="W7FHS41X" />
+  <meta itemprop="mpn" content="W7FHS41X" />
+  <meta itemprop="description" content=" 
+  Lave-vaisselle posable Whirlpool W7F HS41 X – 15 couverts, 60 cm, MaxiSpace, PowerClean Pro, 6TH SENSE, NaturalDry, Aquastop, raccordable eau chaude 60°C..." />
+
+    <div itemprop="aggregateRating" itemscope itemtype="http://schema.org/AggregateRating">
+    <meta itemprop="ratingValue" content="5" />
+    <meta itemprop="bestRating" content="5" />
+    <meta itemprop="worstRating" content="1" />
+    <meta itemprop="reviewCount" content="1" />
+  </div>
+
+
+
+      <div class="product-price-and-shipping ">
+            
+      <span class="sr-only">Prix</span>
+      <span class="price" itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+        <span itemprop="priceCurrency" content="MAD"></span><span itemprop="price" content="8400">8 400,00 MAD</span>
+        <meta itemprop="priceValidUntil" content="2026-12-31" />
+        <link itemprop="availability" href="https://schema.org/InStock" />
+
+        <div itemprop="hasMerchantReturnPolicy" itemscope itemtype="https://schema.org/MerchantReturnPolicy">
+          <meta itemprop="applicableCountry" content="MA">
+          <meta itemprop="returnPolicyCategory" content="https://schema.org/MerchantReturnFiniteReturnWindow">
+          <meta itemprop="merchantReturnDays" content="15">
+          <meta itemprop="returnMethod" content="https://schema.org/ReturnByMail">
+          <meta itemprop="returnFees" content="https://schema.org/FreeReturn">
+        </div>
+
+        <div itemprop="shippingDetails" itemscope itemtype="https://schema.org/OfferShippingDetails">
+          <div itemprop="shippingRate" itemscope itemtype="https://schema.org/MonetaryAmount">
+            <meta itemprop="value" content="0">
+            <meta itemprop="currency" content="MAD">
+          </div>
+          <div itemprop="shippingDestination" itemscope itemtype="https://schema.org/DefinedRegion">
+            <meta itemprop="addressCountry" content="MA">
+          </div>
+          <div itemprop="deliveryTime" itemscope itemtype="https://schema.org/ShippingDeliveryTime">
+            <div itemprop="handlingTime" itemscope itemtype="https://schema.org/QuantitativeValue">
+              <meta itemprop="minValue" content="0">
+              <meta itemprop="maxValue" content="1">
+              <meta itemprop="unitCode" content="DAY">
+            </div>
+            <div itemprop="transitTime" itemscope itemtype="https://schema.org/QuantitativeValue">
+              <meta itemprop="minValue" content="1">
+              <meta itemprop="maxValue" content="3">
+              <meta itemprop="unitCode" content="DAY">
+            </div>
+          </div>
+        </div>
+      </span>
+      
+      
+    </div>
+  
+</div>
+  </div>
+</article>                    		    	</div>
+        </div>
+</div>
+<script type="text/javascript">
+ap_list_functions.push(function(){
+	if($('#carousel-3323014349').parents('.tab-pane').length)
+	{
+		if(!$('#carousel-3323014349').parents('.tab-pane').hasClass('active'))
+		{
+			var width_owl_active_tab = $('#carousel-3323014349').parents('.tab-pane').siblings('.active').find('.owl-carousel').width();		
+			$('#carousel-3323014349').width(width_owl_active_tab);
+		}
+	}
+	$('#carousel-3323014349').imagesLoaded( function() {
+		$('#carousel-3323014349').owlCarousel({
+			items :				1,
+			itemsDesktop :		[1200,1],
+			itemsDesktopSmall :	[992,1],
+			itemsTablet :		[768,1],
+			itemsMobile :		[576,1],
+			itemsCustom :		false,
+			singleItem :		false,       // true : show only 1 item
+			itemsScaleUp :		false,
+			slideSpeed :200,        //  change speed when drag and drop a item
+			paginationSpeed :	800,       // change speed when go next page
+			autoPlay :			false,       // time to show each item
+			stopOnHover :		false,
+			navigation :		false,
+			navigationText :	["&lsaquo;", "&rsaquo;"],
+			scrollPerPage :		false,
+			pagination :		false,       // show bullist
+			paginationNumbers :	false,       // show number
+			responsive :		true,
+			responsiveRefreshRate :	0,
+			lazyLoad :			false,
+			lazyFollow :		false,       // true : go to page 7th and load all images page 1...7. false : go to page 7th and load only images of page 7th
+			lazyEffect :		"fade",
+			autoHeight :		false,
+			mouseDrag :			true,
+			touchDrag :			true,
+			addClassActive :	true,
+			direction:			false,
+			afterInit:			OwlLoaded,
+			afterAction :		SetOwlCarouselFirstLast,
+		});
+	});
+});
+function OwlLoaded(el){
+	el.removeClass('owl-loading').addClass('owl-loaded').parents('.owl-row').addClass('hide-loading');
+	if ($(el).parents('.tab-pane').length && !$(el).parents('.tab-pane').hasClass('active'))
+		el.width('100%');
+};
+
+</script>    				                			        </div>
+            </div>
+
+    </div>            </div>
+    <!-- @file modules\appagebuilder\views\templates\hook\ApRow -->
+    <div        class="row box-lookbook box-product8 ApRow  has-bg bg-boxed"
+                            style="background: #ffffff no-repeat;"        data-bg_data=" #ffffff no-repeat"        >
+                                            <!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 col-sp-12  ApColumn "
+	    >
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApImage -->
+<div id="image-form_5906752386136280" class="block ApImage">
+	
+
+            
+                                    <img class="img-fluid "
+             src="https://enandn.com/themes/at_fashionstyle/assets/img/modules/appagebuilder/images/tivoli (1).jpg"
+                                    title=""
+            alt="tivoli"
+	                                                    />
+
+            	
+        </div>
+    </div><!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 col-sp-12 lookbook_product ApColumn "
+	    >
+        <h4 class="title_block title-ap-column"><br>  Four à gaz |<br> Offres spéciales</h4>
+                <div class="sub-title-widget sub-title-ap-column">Le pain comme avant</div>
+                <!-- @file modules\appagebuilder\views\templates\hook\ApProductCarousel -->
+    <div class="block products_block exclusive appagebuilder ApProductCarousel">
+                                <div class="block_content">	
+			                    				    					    					<!-- @file modules\appagebuilder\views\templates\hook\ProductOwlCarousel -->
+<div class="owl-row">
+	<div class="timeline-wrapper clearfix prepare"
+		data-item="1" 
+		data-xl="1" 
+		data-lg="1" 
+		data-md="1" 
+		data-sm="1" 
+		data-m="1"
+	>
+					
+			<div class="timeline-parent">
+									<div class="timeline-item">
+						<div class="animated-background">					
+							<div class="background-masker content-top"></div>							
+							<div class="background-masker content-second-line"></div>							
+							<div class="background-masker content-third-line"></div>							
+							<div class="background-masker content-fourth-line"></div>
+						</div>
+					</div>
+							</div>
+			</div>
+    <div id="carousel-1841934629" class="owl-carousel owl-theme owl-loading plist-style-10">
+            	<div class="item first">
+    		                                    <article class="product-miniature js-product-miniature" data-id-product="1062" data-id-product-attribute="0" itemscope itemtype="http://schema.org/Product">
+  <div class="thumbnail-container">
+    <div class="product-image">
+
+
+        			    	<a href="https://enandn.com/fr/gaz/1062-four-a-gaz-tivoli-60-cm-noir-cache-bouteille.html" class="thumbnail product-thumbnail">
+				  <img
+					class="img-fluid"
+					src = "https://enandn.com/6312-home_default/four-a-gaz-tivoli-60-cm-noir-cache-bouteille.jpg"
+					itemprop="image"
+					alt = "Four à gaz Tivoli 60 cm noir avec cache bouteille de gaz"
+					data-full-size-image-url = "https://enandn.com/6312-large_default/four-a-gaz-tivoli-60-cm-noir-cache-bouteille.jpg"
+					loading="lazy"
+				  >
+				  					<span class="product-additional" data-idproduct="1062"></span>
+				  				</a>
+
+		      
+
+
+
+<ul class="product-flags">
+  	<li class="product-flag out_of_stock">Rupture de stock</li>
+  </ul>
+
+<div class="pro3-btn">
+<div class="quickview no-variants hidden-sm-down">
+<a
+  href="#"
+  class="quick-view"
+  data-link-action="quickview" title="Vue rapide"
+>
+	<span class="leo-quickview-bt-loading cssload-speeding-wheel"></span>
+	<span class="leo-quickview-bt-content">
+		<i class="material-icons search">&#xE8B6;</i>
+		<span>Vue rapide</span>
+	</span>
+</a>
+</div>
+<div class="button-container cart">
+	<form action="https://enandn.com/panier" method="post">
+		<input type="hidden" name="token" value="54116a3c12e8b2eefd9c41ea735f0af5">
+		<input type="hidden" value="0" class="quantity_product quantity_product_1062" name="quantity_product">
+		<input type="hidden" value="1" class="minimal_quantity minimal_quantity_1062" name="minimal_quantity">
+		<input type="hidden" value="0" class="id_product_attribute id_product_attribute_1062" name="id_product_attribute">
+		<input type="hidden" value="1062" class="id_product" name="id_product">
+		<input type="hidden" name="id_customization" value="" class="product_customization_id">
+			
+		<input type="hidden" class="input-group form-control qty qty_product qty_product_1062" name="qty" value="1" data-min="1">
+		  <button class="btn btn-product add-to-cart leo-bt-cart leo-bt-cart_1062 disabled" data-button-action="add-to-cart" type="submit">
+			<span class="leo-loading cssload-speeding-wheel"></span>
+			<span class="leo-bt-cart-content">
+				<i class="icon-btn-product icon-cart material-icons shopping-cart">&#xE547;</i>
+				<span class="name-btn-product">Chariot</span>
+			</span>
+		  </button>
+	</form>
+</div>
+
+
+<div class="wishlist">
+			<button type="button" class="leo-wishlist-button btn-product btn-primary btn" data-id-wishlist="" data-id-product="1062" data-id-product-attribute="0" title="Liste de souhaits">
+			<span class="leo-wishlist-bt-loading cssload-speeding-wheel"></span>
+			<span class="leo-wishlist-bt-content">
+				<i class="icon-btn-product icon-wishlist material-icons">&#xE87D;</i>
+				<span class="name-btn-product hidden hide text-remove">Supprimer du panier</span>
+				<span class="name-btn-product text-add">Liste de souhaits</span>
+			</span>
+		</button>
+	</div>
+</div>
+<div class="highlighted-informations no-variants hidden-sm-down">
+	
+	  	
+  </div></div>
+    <div class="product-meta">	<div class="category-default">
+		<a href="https://enandn.com/fr/92-gaz" title="Gaz">Gaz</a>
+	</div>
+
+  <h3 class="h3 product-title" itemprop="name"><a href="https://enandn.com/fr/gaz/1062-four-a-gaz-tivoli-60-cm-noir-cache-bouteille.html">Four à gaz Tivoli 60 cm noir avec cache...</a></h3>
+  
+  <meta itemprop="sku" content="F60ACN" />
+  <meta itemprop="mpn" content="F60ACN" />
+  <meta itemprop="description" content=" 
+ Le  Four à gaz Tivoli 60 cm noir avec cache-bouteille  propose une architecture verticale à 4 portes en finition noire émaillée — acier, fonte et verre..." />
+
+    <div itemprop="aggregateRating" itemscope itemtype="http://schema.org/AggregateRating">
+    <meta itemprop="ratingValue" content="5" />
+    <meta itemprop="bestRating" content="5" />
+    <meta itemprop="worstRating" content="1" />
+    <meta itemprop="reviewCount" content="1" />
+  </div>
+
+
+
+      <div class="product-price-and-shipping ">
+            
+      <span class="sr-only">Prix</span>
+      <span class="price" itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+        <span itemprop="priceCurrency" content="MAD"></span><span itemprop="price" content="2100">2 100,00 MAD</span>
+        <meta itemprop="priceValidUntil" content="2026-12-31" />
+        <link itemprop="availability" href="https://schema.org/InStock" />
+
+        <div itemprop="hasMerchantReturnPolicy" itemscope itemtype="https://schema.org/MerchantReturnPolicy">
+          <meta itemprop="applicableCountry" content="MA">
+          <meta itemprop="returnPolicyCategory" content="https://schema.org/MerchantReturnFiniteReturnWindow">
+          <meta itemprop="merchantReturnDays" content="15">
+          <meta itemprop="returnMethod" content="https://schema.org/ReturnByMail">
+          <meta itemprop="returnFees" content="https://schema.org/FreeReturn">
+        </div>
+
+        <div itemprop="shippingDetails" itemscope itemtype="https://schema.org/OfferShippingDetails">
+          <div itemprop="shippingRate" itemscope itemtype="https://schema.org/MonetaryAmount">
+            <meta itemprop="value" content="0">
+            <meta itemprop="currency" content="MAD">
+          </div>
+          <div itemprop="shippingDestination" itemscope itemtype="https://schema.org/DefinedRegion">
+            <meta itemprop="addressCountry" content="MA">
+          </div>
+          <div itemprop="deliveryTime" itemscope itemtype="https://schema.org/ShippingDeliveryTime">
+            <div itemprop="handlingTime" itemscope itemtype="https://schema.org/QuantitativeValue">
+              <meta itemprop="minValue" content="0">
+              <meta itemprop="maxValue" content="1">
+              <meta itemprop="unitCode" content="DAY">
+            </div>
+            <div itemprop="transitTime" itemscope itemtype="https://schema.org/QuantitativeValue">
+              <meta itemprop="minValue" content="1">
+              <meta itemprop="maxValue" content="3">
+              <meta itemprop="unitCode" content="DAY">
+            </div>
+          </div>
+        </div>
+      </span>
+      
+      
+    </div>
+  
+</div>
+  </div>
+</article>                    		    	</div>
+        </div>
+</div>
+<script type="text/javascript">
+ap_list_functions.push(function(){
+	if($('#carousel-1841934629').parents('.tab-pane').length)
+	{
+		if(!$('#carousel-1841934629').parents('.tab-pane').hasClass('active'))
+		{
+			var width_owl_active_tab = $('#carousel-1841934629').parents('.tab-pane').siblings('.active').find('.owl-carousel').width();		
+			$('#carousel-1841934629').width(width_owl_active_tab);
+		}
+	}
+	$('#carousel-1841934629').imagesLoaded( function() {
+		$('#carousel-1841934629').owlCarousel({
+			items :				1,
+			itemsDesktop :		[1200,1],
+			itemsDesktopSmall :	[992,1],
+			itemsTablet :		[768,1],
+			itemsMobile :		[576,1],
+			itemsCustom :		false,
+			singleItem :		false,       // true : show only 1 item
+			itemsScaleUp :		false,
+			slideSpeed :200,        //  change speed when drag and drop a item
+			paginationSpeed :	800,       // change speed when go next page
+			autoPlay :			false,       // time to show each item
+			stopOnHover :		false,
+			navigation :		false,
+			navigationText :	["&lsaquo;", "&rsaquo;"],
+			scrollPerPage :		false,
+			pagination :		false,       // show bullist
+			paginationNumbers :	false,       // show number
+			responsive :		true,
+			responsiveRefreshRate :	0,
+			lazyLoad :			false,
+			lazyFollow :		false,       // true : go to page 7th and load all images page 1...7. false : go to page 7th and load only images of page 7th
+			lazyEffect :		"fade",
+			autoHeight :		false,
+			mouseDrag :			true,
+			touchDrag :			true,
+			addClassActive :	true,
+			direction:			false,
+			afterInit:			OwlLoaded,
+			afterAction :		SetOwlCarouselFirstLast,
+		});
+	});
+});
+function OwlLoaded(el){
+	el.removeClass('owl-loading').addClass('owl-loaded').parents('.owl-row').addClass('hide-loading');
+	if ($(el).parents('.tab-pane').length && !$(el).parents('.tab-pane').hasClass('active'))
+		el.width('100%');
+};
+
+</script>    				                			        </div>
+            </div>
+
+    </div>            </div>
+    <!-- @file modules\appagebuilder\views\templates\hook\ApRow -->
+    <div        class="row box-lookbook box-product8 ApRow  has-bg bg-boxed"
+                            style="background: #ffffff no-repeat;"        data-bg_data=" #ffffff no-repeat"        >
+                                            <!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 col-sp-12  ApColumn "
+	    >
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApImage -->
+<div id="image-form_5601610205911662" class="block ApImage">
+	
+
+            
+                                    <img class="img-fluid "
+             src="https://enandn.com/themes/at_fashionstyle/assets/img/modules/appagebuilder/images/Moulinex.jpg"
+                                    title=""
+            alt="mouliex"
+	                                                    />
+
+            	
+        </div>
+    </div><!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 col-sp-12 lookbook_product ApColumn "
+	    >
+        <h4 class="title_block title-ap-column"><br>  Blender Moulinex|<br> Offres spéciales</h4>
+                <div class="sub-title-widget sub-title-ap-column">Le goût du frais</div>
+                <!-- @file modules\appagebuilder\views\templates\hook\ApProductCarousel -->
+    <div class="block products_block exclusive appagebuilder ApProductCarousel">
+                                <div class="block_content">	
+			                    				    					    					<!-- @file modules\appagebuilder\views\templates\hook\ProductOwlCarousel -->
+<div class="owl-row">
+	<div class="timeline-wrapper clearfix prepare"
+		data-item="1" 
+		data-xl="1" 
+		data-lg="1" 
+		data-md="1" 
+		data-sm="1" 
+		data-m="1"
+	>
+					
+			<div class="timeline-parent">
+									<div class="timeline-item">
+						<div class="animated-background">					
+							<div class="background-masker content-top"></div>							
+							<div class="background-masker content-second-line"></div>							
+							<div class="background-masker content-third-line"></div>							
+							<div class="background-masker content-fourth-line"></div>
+						</div>
+					</div>
+							</div>
+			</div>
+    <div id="carousel-3826946290" class="owl-carousel owl-theme owl-loading plist-style-10">
+            	<div class="item first">
+    		                                    <article class="product-miniature js-product-miniature" data-id-product="1183" data-id-product-attribute="0" itemscope itemtype="http://schema.org/Product">
+  <div class="thumbnail-container">
+    <div class="product-image">
+
+
+        			    	<a href="https://enandn.com/fr/petit-electromenager/1183-blender-moulinex-lm241b25.html" class="thumbnail product-thumbnail">
+				  <img
+					class="img-fluid"
+					src = "https://enandn.com/7186-home_default/blender-moulinex-lm241b25.jpg"
+					itemprop="image"
+					alt = "Blender Moulinex Geniune 1,5 litres LM241B25"
+					data-full-size-image-url = "https://enandn.com/7186-large_default/blender-moulinex-lm241b25.jpg"
+					loading="lazy"
+				  >
+				  					<span class="product-additional" data-idproduct="1183"></span>
+				  				</a>
+
+		      
+
+
+
+<ul class="product-flags">
+  	<li class="product-flag out_of_stock">Rupture de stock</li>
+  </ul>
+
+<div class="pro3-btn">
+<div class="quickview no-variants hidden-sm-down">
+<a
+  href="#"
+  class="quick-view"
+  data-link-action="quickview" title="Vue rapide"
+>
+	<span class="leo-quickview-bt-loading cssload-speeding-wheel"></span>
+	<span class="leo-quickview-bt-content">
+		<i class="material-icons search">&#xE8B6;</i>
+		<span>Vue rapide</span>
+	</span>
+</a>
+</div>
+<div class="button-container cart">
+	<form action="https://enandn.com/panier" method="post">
+		<input type="hidden" name="token" value="54116a3c12e8b2eefd9c41ea735f0af5">
+		<input type="hidden" value="0" class="quantity_product quantity_product_1183" name="quantity_product">
+		<input type="hidden" value="1" class="minimal_quantity minimal_quantity_1183" name="minimal_quantity">
+		<input type="hidden" value="0" class="id_product_attribute id_product_attribute_1183" name="id_product_attribute">
+		<input type="hidden" value="1183" class="id_product" name="id_product">
+		<input type="hidden" name="id_customization" value="" class="product_customization_id">
+			
+		<input type="hidden" class="input-group form-control qty qty_product qty_product_1183" name="qty" value="1" data-min="1">
+		  <button class="btn btn-product add-to-cart leo-bt-cart leo-bt-cart_1183 disabled" data-button-action="add-to-cart" type="submit">
+			<span class="leo-loading cssload-speeding-wheel"></span>
+			<span class="leo-bt-cart-content">
+				<i class="icon-btn-product icon-cart material-icons shopping-cart">&#xE547;</i>
+				<span class="name-btn-product">Chariot</span>
+			</span>
+		  </button>
+	</form>
+</div>
+
+
+<div class="wishlist">
+			<button type="button" class="leo-wishlist-button btn-product btn-primary btn" data-id-wishlist="" data-id-product="1183" data-id-product-attribute="0" title="Liste de souhaits">
+			<span class="leo-wishlist-bt-loading cssload-speeding-wheel"></span>
+			<span class="leo-wishlist-bt-content">
+				<i class="icon-btn-product icon-wishlist material-icons">&#xE87D;</i>
+				<span class="name-btn-product hidden hide text-remove">Supprimer du panier</span>
+				<span class="name-btn-product text-add">Liste de souhaits</span>
+			</span>
+		</button>
+	</div>
+</div>
+<div class="highlighted-informations no-variants hidden-sm-down">
+	
+	  	
+  </div></div>
+    <div class="product-meta">	<div class="category-default">
+		<a href="https://enandn.com/fr/13-petit-electromenager" title="Petit electroménager">Petit electroménager</a>
+	</div>
+
+  <h3 class="h3 product-title" itemprop="name"><a href="https://enandn.com/fr/petit-electromenager/1183-blender-moulinex-lm241b25.html">Blender Moulinex Geniune 1,5 litres LM241B25</a></h3>
+  
+  <meta itemprop="sku" content="LM241B25" />
+  <meta itemprop="mpn" content="LM241B25" />
+  <meta itemprop="description" content=" 
+  Blender Moulinex Genuine LM241B25 – 1,5 L, 500 W, Fabriqué en France , Lames Zelkrom inox (ultra-résistantes), Moulin à épices en inox inclus, Capacité..." />
+
+    <div itemprop="aggregateRating" itemscope itemtype="http://schema.org/AggregateRating">
+    <meta itemprop="ratingValue" content="5" />
+    <meta itemprop="bestRating" content="5" />
+    <meta itemprop="worstRating" content="1" />
+    <meta itemprop="reviewCount" content="1" />
+  </div>
+
+
+
+      <div class="product-price-and-shipping ">
+            
+      <span class="sr-only">Prix</span>
+      <span class="price" itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+        <span itemprop="priceCurrency" content="MAD"></span><span itemprop="price" content="600">600,00 MAD</span>
+        <meta itemprop="priceValidUntil" content="2026-12-31" />
+        <link itemprop="availability" href="https://schema.org/InStock" />
+
+        <div itemprop="hasMerchantReturnPolicy" itemscope itemtype="https://schema.org/MerchantReturnPolicy">
+          <meta itemprop="applicableCountry" content="MA">
+          <meta itemprop="returnPolicyCategory" content="https://schema.org/MerchantReturnFiniteReturnWindow">
+          <meta itemprop="merchantReturnDays" content="15">
+          <meta itemprop="returnMethod" content="https://schema.org/ReturnByMail">
+          <meta itemprop="returnFees" content="https://schema.org/FreeReturn">
+        </div>
+
+        <div itemprop="shippingDetails" itemscope itemtype="https://schema.org/OfferShippingDetails">
+          <div itemprop="shippingRate" itemscope itemtype="https://schema.org/MonetaryAmount">
+            <meta itemprop="value" content="0">
+            <meta itemprop="currency" content="MAD">
+          </div>
+          <div itemprop="shippingDestination" itemscope itemtype="https://schema.org/DefinedRegion">
+            <meta itemprop="addressCountry" content="MA">
+          </div>
+          <div itemprop="deliveryTime" itemscope itemtype="https://schema.org/ShippingDeliveryTime">
+            <div itemprop="handlingTime" itemscope itemtype="https://schema.org/QuantitativeValue">
+              <meta itemprop="minValue" content="0">
+              <meta itemprop="maxValue" content="1">
+              <meta itemprop="unitCode" content="DAY">
+            </div>
+            <div itemprop="transitTime" itemscope itemtype="https://schema.org/QuantitativeValue">
+              <meta itemprop="minValue" content="1">
+              <meta itemprop="maxValue" content="3">
+              <meta itemprop="unitCode" content="DAY">
+            </div>
+          </div>
+        </div>
+      </span>
+      
+      
+    </div>
+  
+</div>
+  </div>
+</article>                    		    	</div>
+        </div>
+</div>
+<script type="text/javascript">
+ap_list_functions.push(function(){
+	if($('#carousel-3826946290').parents('.tab-pane').length)
+	{
+		if(!$('#carousel-3826946290').parents('.tab-pane').hasClass('active'))
+		{
+			var width_owl_active_tab = $('#carousel-3826946290').parents('.tab-pane').siblings('.active').find('.owl-carousel').width();		
+			$('#carousel-3826946290').width(width_owl_active_tab);
+		}
+	}
+	$('#carousel-3826946290').imagesLoaded( function() {
+		$('#carousel-3826946290').owlCarousel({
+			items :				1,
+			itemsDesktop :		[1200,1],
+			itemsDesktopSmall :	[992,1],
+			itemsTablet :		[768,1],
+			itemsMobile :		[576,1],
+			itemsCustom :		false,
+			singleItem :		false,       // true : show only 1 item
+			itemsScaleUp :		false,
+			slideSpeed :200,        //  change speed when drag and drop a item
+			paginationSpeed :	800,       // change speed when go next page
+			autoPlay :			false,       // time to show each item
+			stopOnHover :		false,
+			navigation :		false,
+			navigationText :	["&lsaquo;", "&rsaquo;"],
+			scrollPerPage :		false,
+			pagination :		false,       // show bullist
+			paginationNumbers :	false,       // show number
+			responsive :		true,
+			responsiveRefreshRate :	0,
+			lazyLoad :			false,
+			lazyFollow :		false,       // true : go to page 7th and load all images page 1...7. false : go to page 7th and load only images of page 7th
+			lazyEffect :		"fade",
+			autoHeight :		false,
+			mouseDrag :			true,
+			touchDrag :			true,
+			addClassActive :	true,
+			direction:			false,
+			afterInit:			OwlLoaded,
+			afterAction :		SetOwlCarouselFirstLast,
+		});
+	});
+});
+function OwlLoaded(el){
+	el.removeClass('owl-loading').addClass('owl-loaded').parents('.owl-row').addClass('hide-loading');
+	if ($(el).parents('.tab-pane').length && !$(el).parents('.tab-pane').hasClass('active'))
+		el.width('100%');
+};
+
+</script>    				                			        </div>
+            </div>
+
+    </div>            </div>
+    <!-- @file modules\appagebuilder\views\templates\hook\ApRow -->
+<div class="wrapper"
+            style="background: #ffffff no-repeat; background-size: contain"
+                        >
+
+<div class="container">
+    <div        class="row box-manu pd-top pd-bottom ApRow  has-bg bg-fullwidth-container"
+                            style="margin-top: 0px;margin-bottom: 17px;padding-top: 0px;padding-bottom: 17px;"                >
+                                            <!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12 col-sp-12  ApColumn "
+	    >
+        <h4 class="title_block title-ap-column"><br></h4>
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApManuFacturersCarousel -->
+    <div class="block manufacturers_block exclusive appagebuilder ApManuFacturersCarousel">
+                                <div class="block_content">
+                                                                                                <div class="owl-row">
+    <div id="carousel-3889539075" class="owl-carousel owl-theme ApManuFacturersCarousel">
+                    <div class="item first">
+                <div class="manufacturer-container box-content">
+                    <div class="manufacturer-image">
+                        <a href="https://enandn.com/fr/brand/10-samsung" title="Samsung">
+                            <img 
+                                class="img-fluid " 
+                                src="/img/m/10-manu_default.jpg" 
+                                alt="Samsung"
+                                width="75"
+                                height="75"
+                                loading="lazy"
+                            />
+                        </a>
+                    </div>
+                </div>
+            </div>
+                    <div class="item">
+                <div class="manufacturer-container box-content">
+                    <div class="manufacturer-image">
+                        <a href="https://enandn.com/fr/brand/11-lg" title="LG">
+                            <img 
+                                class="img-fluid " 
+                                src="/img/m/11-manu_default.jpg" 
+                                alt="LG"
+                                width="75"
+                                height="75"
+                                loading="lazy"
+                            />
+                        </a>
+                    </div>
+                </div>
+            </div>
+                    <div class="item">
+                <div class="manufacturer-container box-content">
+                    <div class="manufacturer-image">
+                        <a href="https://enandn.com/fr/brand/12-arthur-martin" title="Arthur Martin">
+                            <img 
+                                class="img-fluid " 
+                                src="/img/m/12-manu_default.jpg" 
+                                alt="Arthur Martin"
+                                width="75"
+                                height="75"
+                                loading="lazy"
+                            />
+                        </a>
+                    </div>
+                </div>
+            </div>
+                    <div class="item">
+                <div class="manufacturer-container box-content">
+                    <div class="manufacturer-image">
+                        <a href="https://enandn.com/fr/brand/13-bosch" title="Bosch">
+                            <img 
+                                class="img-fluid " 
+                                src="/img/m/13-manu_default.jpg" 
+                                alt="Bosch"
+                                width="75"
+                                height="75"
+                                loading="lazy"
+                            />
+                        </a>
+                    </div>
+                </div>
+            </div>
+                    <div class="item">
+                <div class="manufacturer-container box-content">
+                    <div class="manufacturer-image">
+                        <a href="https://enandn.com/fr/brand/18-whirlpool" title="Whirlpool">
+                            <img 
+                                class="img-fluid " 
+                                src="/img/m/18-manu_default.jpg" 
+                                alt="Whirlpool"
+                                width="75"
+                                height="75"
+                                loading="lazy"
+                            />
+                        </a>
+                    </div>
+                </div>
+            </div>
+                    <div class="item">
+                <div class="manufacturer-container box-content">
+                    <div class="manufacturer-image">
+                        <a href="https://enandn.com/fr/brand/21-stiebel-eltron" title="Stiebel eltron">
+                            <img 
+                                class="img-fluid " 
+                                src="/img/m/21-manu_default.jpg" 
+                                alt="Stiebel eltron"
+                                width="75"
+                                height="75"
+                                loading="lazy"
+                            />
+                        </a>
+                    </div>
+                </div>
+            </div>
+                    <div class="item">
+                <div class="manufacturer-container box-content">
+                    <div class="manufacturer-image">
+                        <a href="https://enandn.com/fr/brand/41-tivoli" title="Tivoli">
+                            <img 
+                                class="img-fluid " 
+                                src="/img/m/41-manu_default.jpg" 
+                                alt="Tivoli"
+                                width="75"
+                                height="75"
+                                loading="lazy"
+                            />
+                        </a>
+                    </div>
+                </div>
+            </div>
+                    <div class="item">
+                <div class="manufacturer-container box-content">
+                    <div class="manufacturer-image">
+                        <a href="https://enandn.com/fr/brand/42-indesit" title="Indesit">
+                            <img 
+                                class="img-fluid " 
+                                src="/img/m/42-manu_default.jpg" 
+                                alt="Indesit"
+                                width="75"
+                                height="75"
+                                loading="lazy"
+                            />
+                        </a>
+                    </div>
+                </div>
+            </div>
+                    <div class="item">
+                <div class="manufacturer-container box-content">
+                    <div class="manufacturer-image">
+                        <a href="https://enandn.com/fr/brand/43-beko" title="Beko">
+                            <img 
+                                class="img-fluid " 
+                                src="/img/m/43-manu_default.jpg" 
+                                alt="Beko"
+                                width="75"
+                                height="75"
+                                loading="lazy"
+                            />
+                        </a>
+                    </div>
+                </div>
+            </div>
+                    <div class="item">
+                <div class="manufacturer-container box-content">
+                    <div class="manufacturer-image">
+                        <a href="https://enandn.com/fr/brand/44-fitco" title="Fitco">
+                            <img 
+                                class="img-fluid " 
+                                src="/img/m/44-manu_default.jpg" 
+                                alt="Fitco"
+                                width="75"
+                                height="75"
+                                loading="lazy"
+                            />
+                        </a>
+                    </div>
+                </div>
+            </div>
+            </div>
+</div>
+
+<script type="text/javascript">
+	products_list_functions.push(
+		function(){
+			$('#carousel-3889539075').owlCarousel({
+				items : 6,
+				itemsDesktop : [1200,5],
+				itemsDesktopSmall : [992,4],
+				itemsTablet : [768,3],
+				itemsMobile : [480,2],
+				autoPlay : false,
+				navigation : false,
+				pagination : false,
+				lazyLoad : false			});
+		}
+	);
+</script>                                                        </div>
+            </div>
+
+    </div>            </div>
+</div>
+</div>
+        
+	<script>
+		ap_list_functions.push(function(){
+			$.stellar({horizontalScrolling:false}); 
+		});
+	</script>
+    
+    <!-- @file modules\appagebuilder\views\templates\hook\ApRow -->
+    <div        class="row box-insta ApRow  has-bg bg-boxed"
+                            style="background: no-repeat;"        data-bg_data=" no-repeat"        >
+                                            <!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12 col-sp-12  ApColumn "
+	    >
+                    
+    </div>            </div>
+    
+          
+        
+      </section>
+    
+
+    
+      <div class="page-footer">
+        
+          <!-- Footer content -->
+        
+      </div>
+    
+
+  </main>
+
+
+    
+  </div>
+
+
+            
+          </div>
+            
+      </section>
+
+      <footer id="footer" class="footer-container js-footer">
+        
+          
+  <div class="footer-top">
+          <div class="inner"></div>
+      </div>
+
+
+  <div class="footer-center">
+          <div class="inner"><!-- @file modules\appagebuilder\views\templates\hook\ApRow -->
+<div class="wrapper"
+            style="background: #006292 no-repeat; background-size: 100%"
+                        >
+
+<div class="container">
+    <div        class="row box-footer-center pd-top pd-bottom ApRow  has-bg bg-fullwidth-container"
+                            style="padding-top: 18px;padding-bottom: 18px;"                >
+                                            <!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-2-4 col-lg-2-4 col-md-3 col-sm-6 col-xs-6 col-sp-12 footer-link ApColumn "
+	    >
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApBlockLink -->
+            <div class="block block-toggler ApLink ApBlockLink accordion_small_screen">
+                            <div class="title clearfix" data-target="#footer-link-form_20147002618865248" data-toggle="collapse">
+                    <h3 class="title_block">
+	                Pour les curieux
+                    </h3>
+                    <span class="float-xs-right">
+                      <span class="navbar-toggler collapse-icons">
+                        <i class="material-icons add">&#xE313;</i>
+                        <i class="material-icons remove">&#xE316;</i>
+                      </span>
+                    </span>
+                </div>
+                                                    <ul class="collapse" id="footer-link-form_20147002618865248">
+                                                                        <li><a href="https://enandn.com/fr/content/7-conditions-de-garantie" target="_self">Conditions de garantie</a></li>
+                                                                                                <li><a href="https://enandn.com/fr/content/1-livraison" target="_self">Politique de livraison</a></li>
+                                                                                                <li><a href="https://enandn.com/fr/content/9-politique-de-paiement" target="_self">Politique de paiement</a></li>
+                                                                                                <li><a href="https://enandn.com/fr/content/10-politique-de-retour" target="_self">Politique de retour</a></li>
+                                                                                                <li><a href="https://enandn.com/fr/content/3-cgv" target="_self">Conditions générales de vente</a></li>
+                                                            </ul>
+                    </div>
+    
+    </div><!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-2-4 col-lg-2-4 col-md-3 col-sm-6 col-xs-6 col-sp-12 footer-link ApColumn "
+	    >
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApBlockLink -->
+            <div class="block block-toggler ApLink ApBlockLink accordion_small_screen">
+                            <div class="title clearfix" data-target="#footer-link-form_11569450598090548" data-toggle="collapse">
+                    <h3 class="title_block">
+	                Notre catalogue
+                    </h3>
+                    <span class="float-xs-right">
+                      <span class="navbar-toggler collapse-icons">
+                        <i class="material-icons add">&#xE313;</i>
+                        <i class="material-icons remove">&#xE316;</i>
+                      </span>
+                    </span>
+                </div>
+                                                    <ul class="collapse" id="footer-link-form_11569450598090548">
+                                                                        <li><a href="https://enandn.com/meilleures-ventes" target="_self">Meilleures ventes</a></li>
+                                                                                                <li><a href="https://enandn.com/nouveaux-produits" target="_self">Nouveaux produits </a></li>
+                                                                                                <li><a href="https://enandn.com/promotions" target="_self">Promotions</a></li>
+                                                            </ul>
+                    </div>
+    
+    </div><!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-2-4 col-lg-2-4 col-md-3 col-sm-6 col-xs-6 col-sp-12 footer-link ApColumn "
+	    >
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApBlockLink -->
+            <div class="block block-toggler ApLink ApBlockLink accordion_small_screen">
+                            <div class="title clearfix" data-target="#footer-link-form_5649399302741855" data-toggle="collapse">
+                    <h3 class="title_block">
+	                Mon compte
+                    </h3>
+                    <span class="float-xs-right">
+                      <span class="navbar-toggler collapse-icons">
+                        <i class="material-icons add">&#xE313;</i>
+                        <i class="material-icons remove">&#xE316;</i>
+                      </span>
+                    </span>
+                </div>
+                                                    <ul class="collapse" id="footer-link-form_5649399302741855">
+                                                                        <li><a href="https://enandn.com/mon-compte" target="_self">Mon profil</a></li>
+                                                                                                <li><a href="https://enandn.com/fr/module/leofeature/mywishlist" target="_self">Ma liste d&#039;envies</a></li>
+                                                                                                <li><a href="https://enandn.com/historique-commandes" target="_self">Historique des commandes</a></li>
+                                                            </ul>
+                    </div>
+    
+    </div><!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-2-4 col-lg-2-4 col-md-3 col-sm-6 col-xs-6 col-sp-12 footer-link ApColumn "
+	    >
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApBlockLink -->
+            <div class="block block-toggler ApLink ApBlockLink accordion_small_screen">
+                            <div class="title clearfix" data-target="#footer-link-form_19245276734811252" data-toggle="collapse">
+                    <h3 class="title_block">
+	                Contactez-nous
+                    </h3>
+                    <span class="float-xs-right">
+                      <span class="navbar-toggler collapse-icons">
+                        <i class="material-icons add">&#xE313;</i>
+                        <i class="material-icons remove">&#xE316;</i>
+                      </span>
+                    </span>
+                </div>
+                                                    <ul class="collapse" id="footer-link-form_19245276734811252">
+                                                                        <li><a href="contact@enandn.com﻿" target="_self">contact@enandn.com﻿</a></li>
+                                                                                                <li><a href="#" target="_self">06 63 39 29 32</a></li>
+                                                            </ul>
+                    </div>
+    
+    </div>            </div>
+</div>
+</div>
+        
+	<script>
+		ap_list_functions.push(function(){
+			$.stellar({horizontalScrolling:false}); 
+		});
+	</script>
+    
+    </div>
+      </div>
+
+
+  <div class="footer-bottom">
+          <div class="inner"><!-- @file modules\appagebuilder\views\templates\hook\ApRow -->
+<div class="wrapper"
+            style="background: #034694 no-repeat; background-size: 100%"
+                        >
+
+<div class="container">
+    <div        class="row box-footer-after ApRow  has-bg bg-fullwidth-container"
+                            style="padding-top: 10px;padding-bottom: 10px;"                >
+                                            <!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-4 col-lg-4 col-md-4 col-sm-6 col-xs-6 col-sp-12 footer-copyright ApColumn "
+	    >
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApGeneral -->
+<div     class="block ApRawHtml">
+	                    <p>© 2026 - N&N électroménager - Tous droits réservés.</p>    	</div>
+    </div><!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-xs-12 col-sp-12 footer-logo ApColumn "
+	    >
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApImage -->
+<div id="image-form_12994326815637562" class="block ApImage">
+	
+
+            
+                                    <img class="img-fluid "
+             src="https://enandn.com/themes/at_fashionstyle/assets/img/modules/appagebuilder/images/electro.webp"
+                                    title=""
+            alt="n&amp;n electro"
+	    width="60"            height="60"            style="width:60px;height:60px;"                        />
+
+            	
+        </div>
+    </div><!-- @file modules\appagebuilder\views\templates\hook\ApColumn -->
+<div    class="col-xl-4 col-lg-4 col-md-4 col-sm-6 col-xs-6 col-sp-12 footer-card ApColumn "
+	    >
+                    <!-- @file modules\appagebuilder\views\templates\hook\ApImage -->
+<div id="image-form_1200973512209426" class="block ApImage">
+	
+
+            
+    	
+        </div>
+    </div>            </div>
+</div>
+</div>
+        
+	<script>
+		ap_list_functions.push(function(){
+			$.stellar({horizontalScrolling:false}); 
+		});
+	</script>
+    
+    </div>
+      </div>
+
+        
+      </footer>
+                      <div id="back-top" class="progress-wrap"> 
+            <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+              <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+            </svg>
+          </div>
+      
+    </main>
+
+    
+      
+<template id="password-feedback">
+  <div
+    class="password-strength-feedback mt-1"
+    style="display: none;"
+  >
+    <div class="progress-container">
+      <div class="progress mb-1">
+        <div class="progress-bar" role="progressbar" value="50" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+    </div>
+    <script class="js-hint-password">
+              {"0":"Tr\u00e8s faible","1":"Faible","2":"Moyenne","3":"Fort","4":"Tr\u00e8s fort","Straight rows of keys are easy to guess":"Les suites de touches sur le clavier sont faciles \u00e0 deviner","Short keyboard patterns are easy to guess":"Les mod\u00e8les courts sur le clavier sont faciles \u00e0 deviner.","Use a longer keyboard pattern with more turns":"Utilisez une combinaison de touches plus longue et plus complexe.","Repeats like \"aaa\" are easy to guess":"Les r\u00e9p\u00e9titions (ex. : \"aaa\") sont faciles \u00e0 deviner.","Repeats like \"abcabcabc\" are only slightly harder to guess than \"abc\"":"Les r\u00e9p\u00e9titions (ex. : \"abcabcabc\") sont seulement un peu plus difficiles \u00e0 deviner que \"abc\".","Sequences like abc or 6543 are easy to guess":"Les s\u00e9quences (ex. : abc ou 6543) sont faciles \u00e0 deviner.","Recent years are easy to guess":"Les ann\u00e9es r\u00e9centes sont faciles \u00e0 deviner.","Dates are often easy to guess":"Les dates sont souvent faciles \u00e0 deviner.","This is a top-10 common password":"Ce mot de passe figure parmi les 10 mots de passe les plus courants.","This is a top-100 common password":"Ce mot de passe figure parmi les 100 mots de passe les plus courants.","This is a very common password":"Ceci est un mot de passe tr\u00e8s courant.","This is similar to a commonly used password":"Ce mot de passe est similaire \u00e0 un mot de passe couramment utilis\u00e9.","A word by itself is easy to guess":"Un mot seul est facile \u00e0 deviner.","Names and surnames by themselves are easy to guess":"Les noms et les surnoms seuls sont faciles \u00e0 deviner.","Common names and surnames are easy to guess":"Les noms et les pr\u00e9noms courants sont faciles \u00e0 deviner.","Use a few words, avoid common phrases":"Utilisez quelques mots, \u00e9vitez les phrases courantes.","No need for symbols, digits, or uppercase letters":"Pas besoin de symboles, de chiffres ou de majuscules.","Avoid repeated words and characters":"\u00c9viter de r\u00e9p\u00e9ter les mots et les caract\u00e8res.","Avoid sequences":"\u00c9viter les s\u00e9quences.","Avoid recent years":"\u00c9vitez les ann\u00e9es r\u00e9centes.","Avoid years that are associated with you":"\u00c9vitez les ann\u00e9es qui vous sont associ\u00e9es.","Avoid dates and years that are associated with you":"\u00c9vitez les dates et les ann\u00e9es qui vous sont associ\u00e9es.","Capitalization doesn't help very much":"Les majuscules ne sont pas tr\u00e8s utiles.","All-uppercase is almost as easy to guess as all-lowercase":"Un mot de passe tout en majuscules est presque aussi facile \u00e0 deviner qu'un mot de passe tout en minuscules.","Reversed words aren't much harder to guess":"Les mots invers\u00e9s ne sont pas beaucoup plus difficiles \u00e0 deviner.","Predictable substitutions like '@' instead of 'a' don't help very much":"Les substitutions pr\u00e9visibles comme '\"@\" au lieu de \"a\" n'aident pas beaucoup.","Add another word or two. Uncommon words are better.":"Ajoutez un autre mot ou deux. Pr\u00e9f\u00e9rez les mots peu courants."}
+          </script>
+
+    <div class="password-strength-text"></div>
+    <div class="password-requirements">
+      <p class="password-requirements-length" data-translation="Entrez un mot de passe entre %s et %s caractères.">
+        <i class="material-icons">check_circle</i>
+        <span></span>
+      </p>
+      <p class="password-requirements-score" data-translation="Le score minimum doit être: %s.">
+        <i class="material-icons">check_circle</i>
+        <span></span>
+      </p>
+    </div>
+  </div>
+</template>
+      
+    <script src="https://enandn.com/themes/at_fashionstyle/assets/cache/bottom-1368531063.js"  defer></script>
+
+
+<script>
+  
+  /* Paramètres thèmes Leo - N&N électro */
+  var choosefile_text = "Choisir le fichier";
+  var turnoff_popup_text = "Ne pas montrer ce pop-up.";
+
+  var size_item_quickview = 82;
+  var style_scroll_quickview = 'vertical';
+
+  var size_item_page = 113;
+  var style_scroll_page = 'horizontal';
+
+  var size_item_quickview_attr = 101;
+  var style_scroll_quickview_attr = 'vertical';
+
+  var size_item_popup = 160;
+  var style_scroll_popup = 'vertical';
+</script>    
+
+    
+      <div data-type="slidebar_bottom" style="position: fixed; bottom:0px; left:0px" class="leo-fly-cart solo type-fixed enable-slidebar">
+	<div class="leo-fly-cart-icon-wrapper">
+		<button type="button" class="leo-fly-cart-icon" data-type="slidebar_bottom"><i class="material-icons">&#xE8CC;</i></button>
+		<span class="leo-fly-cart-total"></span>
+	</div>
+		<div class="leo-fly-cart-cssload-loader"></div>
+</div>	<div class="leo-fly-cart-mask"></div>
+
+<div class="leo-fly-cart-slidebar slidebar_bottom">
+	
+	<div class="leo-fly-cart disable-dropdown">
+		<div class="leo-fly-cart-wrapper">
+			<div class="leo-fly-cart-icon-wrapper">
+				<button type="button" class="leo-fly-cart-icon"><i class="material-icons">&#xE8CC;</i></button>
+				<span class="leo-fly-cart-total"></span>
+			</div>
+						<div class="leo-fly-cart-cssload-loader"></div>
+		</div>
+	</div>
+
+</div><div class="modal leo-quicklogin-modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="leo-quicklogin-form row">
+			<ul class="lql-action lql-inactive">
+			<li class="lql-action-bt">
+				<p class="lql-bt lql-bt-login">Se connecter</p>
+			</li>
+			<li class="lql-action-bt">
+				<p class="lql-bt lql-bt-register">S'enregistrer</p>
+			</li>
+		</ul>
+		<div class="leo-form leo-login-form col-sm-6 leo-form-active">
+		<h3 class="leo-login-title">			
+			<span class="title-both">
+				Compte existant
+			</span>
+			<span class="title-only">
+				Se connecter à votre compte
+			</span>		
+		</h3>
+		<form class="lql-form-content leo-login-form-content" action="#" method="post">
+			<div class="form-group lql-form-mesg has-success">					
+			</div>			
+			<div class="form-group lql-form-mesg has-danger">					
+			</div>
+			<div class="form-group lql-form-content-element">
+				<input type="email" class="form-control lql-email-login" name="lql-email-login" required="" placeholder="E-mail">
+			</div>
+			<div class="form-group lql-form-content-element">
+				<input type="password" class="form-control lql-pass-login" name="lql-pass-login" required="" placeholder="Mot de passe">
+			</div>
+			<div class="form-group row lql-form-content-element">				
+				<div class="col-xs-6">
+											<input type="checkbox" class="lql-rememberme" name="lql-rememberme">
+						<label class="form-control-label"><span>Se souvenir de moi</span></label>
+									</div>				
+				<div class="col-xs-6 text-sm-right">
+					<a role="button" href="#" class="leoquicklogin-forgotpass">Mot de passe oublié ?</a>
+				</div>
+			</div>
+			<div class="form-group text-right">
+				<button type="submit" class="form-control-submit lql-form-bt lql-login-bt btn btn-primary">			
+					<span class="leoquicklogin-loading leoquicklogin-cssload-speeding-wheel"></span>
+					<i class="leoquicklogin-icon leoquicklogin-success-icon material-icons">&#xE876;</i>
+					<i class="leoquicklogin-icon leoquicklogin-fail-icon material-icons">&#xE033;</i>
+					<span class="lql-bt-txt">					
+						Se connecter
+					</span>
+				</button>
+			</div>
+			<div class="form-group lql-callregister">
+				<a role="button" href="#" class="lql-callregister-action">Pas de compte ? Créer-en un</a>
+			</div>
+		</form>
+		<div class="leo-resetpass-form">
+			<h3>Réinitialiser le mot de passe</h3>
+			<form class="lql-form-content leo-resetpass-form-content" action="#" method="post">
+				<div class="form-group lql-form-mesg has-success">					
+				</div>			
+				<div class="form-group lql-form-mesg has-danger">					
+				</div>
+				<div class="form-group lql-form-content-element">
+					<input type="email" class="form-control lql-email-reset" name="lql-email-reset" required="" placeholder="E-mail">
+				</div>
+				<div class="form-group">					
+					<button type="submit" class="form-control-submit lql-form-bt leoquicklogin-reset-pass-bt btn btn-primary">			
+						<span class="leoquicklogin-loading leoquicklogin-cssload-speeding-wheel"></span>
+						<i class="leoquicklogin-icon leoquicklogin-success-icon material-icons">&#xE876;</i>
+						<i class="leoquicklogin-icon leoquicklogin-fail-icon material-icons">&#xE033;</i>
+						<span class="lql-bt-txt">					
+							Réinitialiser le mot de passe
+						</span>
+					</button>
+				</div>
+				
+			</form>
+		</div>
+	</div>
+	<div class="leo-form leo-register-form col-sm-6 leo-form-active">
+		<h3 class="leo-register-title">
+			Registre du nouveau compte
+		</h3>
+		<form class="lql-form-content leo-register-form-content" action="#" method="post">
+			<div class="form-group lql-form-mesg has-success">					
+			</div>			
+			<div class="form-group lql-form-mesg has-danger">					
+			</div>
+			<div class="form-group lql-form-content-element">
+				<input type="text" class="form-control lql-register-firstname" name="lql-register-firstname"  placeholder="Prénom">
+			</div>
+			<div class="form-group lql-form-content-element">
+				<input type="text" class="form-control lql-register-lastname" name="lql-register-lastname" required="" placeholder="Nom">
+			</div>
+			<div class="form-group lql-form-content-element">
+				<input type="email" class="form-control lql-register-email" name="lql-register-email" required="" placeholder="E-mail">
+			</div>
+			<div class="form-group lql-form-content-element">
+				<input type="password" class="form-control lql-register-pass" name="lql-register-pass" required="" placeholder="Mot de passe">
+			</div>
+						<div class="form-group text-right">				
+				<button type="submit" name="submit" class="form-control-submit lql-form-bt lql-register-bt btn btn-primary">			
+					<span class="leoquicklogin-loading leoquicklogin-cssload-speeding-wheel"></span>
+					<i class="leoquicklogin-icon leoquicklogin-success-icon material-icons">&#xE876;</i>
+					<i class="leoquicklogin-icon leoquicklogin-fail-icon material-icons">&#xE033;</i>
+					<span class="lql-bt-txt">					
+						Créer un compte
+					</span>
+				</button>
+			</div>
+			<div class="form-group lql-calllogin">
+				<div>Avez-vous déjà un compte ?</div>
+				<a role="button" href="#" class="lql-calllogin-action">se connecter</a>
+				ou
+				<a role="button" href="#" class="lql-calllogin-action lql-callreset-action">Réinitialiser le mot de passe</a>
+			</div>
+		</form>
+	</div>
+</div>
+
+            </div> 
+            <div class="modal-footer"></div>
+        </div>
+    </div>
+</div>
+    
+  </body>
+
+</html>

@@ -1,0 +1,84 @@
+{
+  "timestamp_recheck_candidates": 35,
+  "inventory_rows": 19440,
+  "unresolved_inventory_rows": 15677,
+  "known_or_ineligible": 2623,
+  "distinct_identified_new_urls": 935,
+  "ambiguous_urls": 13,
+  "second_offer_groups": 10,
+  "new_intersection_groups": 26,
+  "third_offer_groups": 9,
+  "groups_deferred_by_limit": 9,
+  "seeds": 71,
+  "rechecks": 6,
+  "by_retailer": {
+    "electroplace": 20,
+    "electromall": 19,
+    "electroplus": 14,
+    "electro_bousfiha": 9,
+    "tangerois": 9
+  },
+  "by_category": {
+    "washing_machine": 6,
+    "dishwasher": 1,
+    "oven": 4,
+    "refrigerator": 8,
+    "vacuum_cleaner": 20,
+    "iron": 4,
+    "microwave": 6,
+    "air_fryer": 6,
+    "blender": 6,
+    "coffee_machine": 4,
+    "freezer": 2,
+    "air_conditioner": 4
+  },
+  "db": "data/processed/overall_coverage_20261215/supplement.sqlite",
+  "input_sha256": "9ffa78ca1377fbfcce33555ecb3cb50bfed556e2752dce490e435606cb4d511d",
+  "discovery": [
+    {
+      "retailer_id": "electro_bousfiha",
+      "requests": 5,
+      "errors": 1,
+      "stopped_on_403_429": false,
+      "robots_loaded": true,
+      "links": 120
+    },
+    {
+      "retailer_id": "tangerois",
+      "requests": 5,
+      "errors": 0,
+      "stopped_on_403_429": false,
+      "robots_loaded": true,
+      "links": 367
+    },
+    {
+      "retailer_id": "electroplus",
+      "requests": 5,
+      "errors": 0,
+      "stopped_on_403_429": false,
+      "robots_loaded": true,
+      "links": 109
+    },
+    {
+      "retailer_id": "electromall",
+      "requests": 7,
+      "errors": 0,
+      "stopped_on_403_429": false,
+      "robots_loaded": true,
+      "links": 666
+    },
+    {
+      "retailer_id": "electroplace",
+      "requests": 5,
+      "errors": 0,
+      "stopped_on_403_429": false,
+      "robots_loaded": true,
+      "links": 87
+    }
+  ],
+  "generated_at_utc": "2026-12-16T11:50:49Z",
+  "inventory": [
+    "data/processed/acquisition_500_run13_20261215/live_inventory.csv"
+  ],
+  "category_cache": []
+}

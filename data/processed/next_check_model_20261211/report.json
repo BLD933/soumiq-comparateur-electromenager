@@ -1,0 +1,124 @@
+{
+  "status": "exploratory_not_validated",
+  "rule_version": "listing_next_check_10pct_3d_v1",
+  "target": "next recorded check price drop of at least 10% (next_price_cents * 10 denominator rule via drop_fraction=0.90) within max_gap_days=3",
+  "parameters": {
+    "max_gap_days": 3,
+    "drop_fraction": 0.9
+  },
+  "database_path": "data/processed/catalog_expanded_run2.sqlite",
+  "model_path": "models/next_check_price_drop_exploratory.joblib",
+  "selected_model": "logistic_regression",
+  "features": {
+    "numeric": [
+      "log_price",
+      "n_prior_checks",
+      "n_prior_valid",
+      "days_since_first_seen",
+      "prev_gap_days",
+      "prev_change_pct",
+      "price_vs_prior_mean_pct",
+      "price_vs_prior_min_pct",
+      "days_since_last_change",
+      "promotion_flag_latest"
+    ],
+    "categorical": [
+      "retailer_id",
+      "category"
+    ],
+    "definitions": {
+      "log_price": "natural log of baseline valid price in MAD cents",
+      "n_prior_checks": "daily-collapsed checks for listing with date on or before baseline (including baseline, prior to next check)",
+      "n_prior_valid": "valid (available, positive integer-cent) daily checks on or before baseline",
+      "days_since_first_seen": "baseline date minus first daily-record date for listing",
+      "prev_gap_days": "baseline date minus previous daily-record date; NaN if none",
+      "prev_change_pct": "100*(baseline-prev daily price)/prev daily price; NaN if previous/current invalid or no previous",
+      "price_vs_prior_mean_pct": "100*(baseline-mean valid price on or before baseline)/mean; NaN if no valid price",
+      "price_vs_prior_min_pct": "100*(baseline-min valid price on or before baseline)/min; NaN if no valid price",
+      "days_since_last_change": "days from baseline to most recent valid-price change on or before baseline; NaN if never changed",
+      "promotion_flag_latest": "promotion flag of latest daily record at baseline, numeric (1/0), NaN if missing/unparseable",
+      "retailer_id": "listing retailer_id as recorded, 'missing' if absent",
+      "category": "listing raw_category as recorded, 'missing' if absent/empty"
+    },
+    "forbidden": [
+      "gap_days",
+      "title",
+      "url",
+      "next_* (any column starting with next_)"
+    ]
+  },
+  "counts": {
+    "total_baselines": 2473,
+    "labeled_rows": 269,
+    "positive": 34,
+    "negative": 235,
+    "unknown_rows": 2204,
+    "distinct_listings_total": 2024,
+    "distinct_listings_labeled": 204,
+    "distinct_listings_positive": 31,
+    "distinct_listings_negative": 186
+  },
+  "dates": {
+    "baseline_date_labeled": {
+      "min": "2026-12-01",
+      "max": "2026-12-03"
+    },
+    "next_check_date_labeled": {
+      "min": "2026-12-02",
+      "max": "2026-12-04"
+    },
+    "baseline_date_all": {
+      "min": "2026-12-01",
+      "max": "2026-12-10"
+    }
+  },
+  "cross_validation": {
+    "method": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42) by listing_id",
+    "group_column": "listing_id",
+    "metrics": "pooled out-of-fold predictions"
+  },
+  "metrics": {
+    "dummy_prior": {
+      "average_precision": 0.11306183908580114,
+      "roc_auc": 0.442866082603254,
+      "brier": 0.11068647008735058,
+      "precision_at_0.5": 0.0,
+      "recall_at_0.5": 0.0,
+      "f1_at_0.5": 0.0
+    },
+    "logistic_regression": {
+      "average_precision": 0.6695898868245215,
+      "roc_auc": 0.8842928660826033,
+      "brier": 0.0638683463241749,
+      "precision_at_0.5": 1.0,
+      "recall_at_0.5": 0.47058823529411764,
+      "f1_at_0.5": 0.64
+    },
+    "hist_gradient_boosting": {
+      "average_precision": 0.7088841341005592,
+      "roc_auc": 0.9078222778473091,
+      "brier": 0.06656192577738212,
+      "precision_at_0.5": 0.6666666666666666,
+      "recall_at_0.5": 0.47058823529411764,
+      "f1_at_0.5": 0.5517241379310345
+    }
+  },
+  "self_check": {
+    "row_index": 0,
+    "listing_id": "eb_a4d2a786742c",
+    "baseline_date_utc": "2026-12-01",
+    "predicted_label": 0,
+    "prob_positive": 0.024587421813177437,
+    "true_label": 0
+  },
+  "limitations": [
+    "Exploratory only (status exploratory_not_validated): tiny labeled sample with very few positives; metrics are unstable and support no buy/wait recommendation.",
+    "Same-listing next-recorded-check target only, not the original 15-day cross-retailer market-minimum target; no canonical product identity is inferred.",
+    "Database snapshot spans only a few dates; temporal drift, seasonality, and future retailer behaviour are untested. No holdout by time was performed.",
+    "Only available-to-available pairs with valid positive integer-cent prices and gap of at most 3 days are labeled; all other baselines are unknown and excluded from training.",
+    "Preprocessing (median/constant imputation, scaling, one-hot) is fit on training folds only for OOF metrics; final pipeline is refit on all labeled rows.",
+    "promotion_flag is missing in this snapshot, so promotion_flag_latest is effectively uninformative here.",
+    "Prices are used exactly as recorded in MAD cents; no tax, shipping, promotion, or currency normalization is applied.",
+    "Listing metadata is joined as recorded stable listing fields only; no title/url features are used."
+  ]
+}

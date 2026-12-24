@@ -1,0 +1,104 @@
+identity,scope,host_set,targets,origin,live_inventory_key
+beko|refrigerator|b1rcna400s,core,electro_bousfiha,1,run13_singleton,0
+bosch|refrigerator|kgn362ldf,core,electro_bousfiha,1,run13_singleton,0
+candy|refrigerator|cnbqt3518e,core,electro_bousfiha,1,run13_singleton,0
+haier|refrigerator|hbqw5719e,core,electro_bousfiha,1,run13_singleton,0
+samsung|refrigerator|rs57dg4000m9,core,electro_bousfiha,1,run13_singleton,0
+schneider|refrigerator|schkd320rwh,core,electro_bousfiha,1,run13_singleton,0
+schneider|washing machine|mg7012386b,core,electro_bousfiha,1,run13_singleton,0
+siera|dishwasher|x13silver,core,electroplace,1,run13_singleton,1
+beko|refrigerator|bcna300e3w,core,electromall,1,run13_singleton,1
+candy|refrigerator|cncq2t618exma,core,electromall,1,run13_singleton,0
+candy|washing machine|ey27sb7gs,core,electromall,1,run13_singleton,0
+samsung|refrigerator|rb34c673eb1,core,electromall,1,run13_singleton,1
+whirlpool|refrigerator|wtms551251xna,core,electromall,1,run13_singleton,1
+arthur martin|washing machine|awf8023p5sc,core,electroplace,1,run13_singleton,1
+beko|refrigerator|rcne730e40sxbr,core,electroplace,1,run13_singleton,1
+beko|washing machine|bm1wft39200bs,core,electroplace,1,run13_singleton,1
+haier|washing machine|hw100b14959s8u1f,core,electroplace,1,run13_singleton,1
+midea|washing machine|mf100w70t,core,electroplace,1,run13_singleton,1
+samsung|refrigerator|rs70f64k1fma,core,electroplace,1,run13_singleton,1
+whirlpool|refrigerator|wbmf606372bna,core,electroplace,1,run13_singleton,1
+whirlpool|refrigerator|whc18t111,core,electroplace,1,run13_singleton,1
+whirlpool|refrigerator|wtmf706462,core,electroplace,1,run13_singleton,1
+whirlpool|washing machine|w6w945sbfr,core,electroplace,1,run13_singleton,1
+candy|washing machine|hcu12102drre1s,core,electroplace,1,run13_singleton,1
+haier|washing machine|hw80bp14929as,core,electroplace,1,run13_singleton,1
+haier|washing machine|hw90b14959s8u1f,core,electroplace,1,run13_singleton,1
+taurus|oven|harmony60l,core,electroplace,1,run13_singleton,1
+whirlpool|oven|omk58hr0x,core,tangerois,1,run13_singleton,0
+whirlpool|refrigerator|wbms551272xna,core,electromall,1,run13_singleton,1
+whirlpool|washing machine|w688ssilencefr,core,electroplace,1,run13_singleton,1
+candy|refrigerator|cncq2t518ex,core,electro_bousfiha,1,existing_usable_anchor,1
+schneider|refrigerator|schks90rhlr,core,electro_bousfiha,1,existing_usable_anchor,0
+arthur martin|washing machine|awf1023p5sc,core,electroplace,1,existing_usable_anchor,1
+bosch|blender|msm24100,additional,electromall,1,existing_usable_anchor,1
+bosch|microwave|bfl520ms0,additional,electroplace,1,existing_usable_anchor,1
+bosch|washing machine|wga254axeg,core,electroplace,1,existing_usable_anchor,1
+candy|microwave|ca38fl7nwbx,additional,electroplace,1,existing_usable_anchor,1
+daiko|air conditioner|acw12qinv410bk,additional,electromall,1,existing_usable_anchor,1
+haier|microwave|hwo38mg6hxb,additional,electroplace,1,existing_usable_anchor,1
+samsung|washing machine|ww11b1744dgb,core,electroplace,1,existing_usable_anchor,1
+samsung|washing machine|ww80t3040bs,core,electroplace,1,existing_usable_anchor,1
+samsung|washing machine|ww90dg5u34ab,core,electroplace,1,existing_usable_anchor,1
+tefal|air fryer|ey855d10,additional,electroplace,1,existing_usable_anchor,1
+whirlpool|refrigerator|wbmf605372xna,core,electroplace,1,existing_usable_anchor,1
+whirlpool|refrigerator|wbmf706564xna,core,electroplace,1,existing_usable_anchor,1
+whirlpool|refrigerator|wtms601301bna,core,electroplace,1,existing_usable_anchor,1
+whirlpool|washing machine|ffwb8248sbsvna,core,electroplace,1,existing_usable_anchor,1
+whirlpool|washing machine|wmta7122sna,core,electroplace,1,existing_usable_anchor,1
+whirlpool|washing machine|wmte8123sna,core,electroplace,1,existing_usable_anchor,1
+bosch|washing machine|wga254xvma,core,tangerois,1,existing_usable_anchor,0
+candy|washing machine|cs1292drre1s,core,electroplace,1,existing_usable_anchor,1
+franke|oven|fma86hxs,core,electroplace,1,existing_usable_anchor,1
+franke|oven|fmy99hsxs,core,electroplace,1,existing_usable_anchor,1
+lg|washing machine|f4v9rwp2e,core,electromall,1,existing_usable_anchor,1
+aeg|vacuum cleaner|40min,additional,electro_bousfiha+tangerois,2,both_retailers_needed_new_key,1
+aeg|vacuum cleaner|45min,additional,electromall+tangerois,2,both_retailers_needed_new_key,1
+aeg|vacuum cleaner|60min,additional,electroplace+tangerois,2,both_retailers_needed_new_key,1
+arthur martin|microwave|amm20k22b,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+beko|air conditioner|behpe090i,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+beko|air conditioner|behpe180i,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+braun|iron|freestyle3,additional,electro_bousfiha+tangerois,2,both_retailers_needed_new_key,1
+braun|iron|freestyle5,additional,electro_bousfiha+tangerois,2,both_retailers_needed_new_key,1
+braun|iron|texstyle1,additional,electro_bousfiha+electromall,2,both_retailers_needed_new_key,1
+delonghi|coffee machine|ec685m,additional,electroplace+electroplus,2,both_retailers_needed_new_key,1
+lg|air conditioner|d10awhi,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+lg|air conditioner|d13ajhi,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+lg|air conditioner|d19akhi,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+lg|air conditioner|d24akhi,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+lg|washing machine|1200t,core,electro_bousfiha+electroplace,2,both_retailers_needed_new_key,1
+midea|washing machine|1400trmin,core,electro_bousfiha+electroplace,2,both_retailers_needed_new_key,1
+moulinex|blender|1acc,additional,electro_bousfiha+tangerois,2,both_retailers_needed_new_key,1
+nespresso|coffee machine|c113,additional,electro_bousfiha+electroplace,2,both_retailers_needed_new_key,1
+nespresso|coffee machine|d123,additional,electro_bousfiha+tangerois,2,both_retailers_needed_new_key,1
+nespresso|coffee machine|f541,additional,electro_bousfiha+electroplace,2,both_retailers_needed_new_key,1
+nespresso|coffee machine|gcv2,additional,electro_bousfiha+electroplace,2,both_retailers_needed_new_key,1
+samsung|washing machine|1200t,core,electro_bousfiha+electroplace,2,both_retailers_needed_new_key,1
+schneider|freezer|cfs650,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+schneider|washing machine|1400t,core,electro_bousfiha+electroplace,2,both_retailers_needed_new_key,1
+siera|freezer|chd190ss,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+solac|vacuum cleaner|296v,additional,electro_bousfiha+tangerois,2,both_retailers_needed_new_key,1
+tcl|air conditioner|tac09chsdzg11ii,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+whirlpool|oven|6eme,core,electro_bousfiha+electroplace,2,both_retailers_needed_new_key,1
+whirlpool|refrigerator|wtt551112bna,core,electromall+electroplace,2,both_retailers_needed_new_key,1
+bosch|coffee machine|tka6a044,additional,electromall+tangerois,2,both_retailers_needed_new_key,1
+braun|blender|1mini,additional,electro_bousfiha+tangerois,2,both_retailers_needed_new_key,1
+candy|microwave|cmg2071ds,additional,electroplace+electroplus,2,both_retailers_needed_new_key,1
+dyson|vacuum cleaner|gen5detect,additional,electroplace+electroplus,2,both_retailers_needed_new_key,1
+rowenta|vacuum cleaner|ro4b63ea,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+rowenta|vacuum cleaner|ro7c71ea,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+samsung|vacuum cleaner|vc18m2120sb,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+samsung|vacuum cleaner|vs20c8524tb,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+schneider|air fryer|4l4l,additional,electro_bousfiha+electroplace,2,both_retailers_needed_new_key,1
+schneider|air fryer|6l6l,additional,electro_bousfiha+electroplace,2,both_retailers_needed_new_key,1
+schneider|microwave|25bls,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+schneider|vacuum cleaner|vbc3a,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+taurus|vacuum cleaner|hvca221b,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+tefal|air fryer|ey245810,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+tefal|air fryer|ey942he0,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+whirlpool|freezer|wuff602292,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+whirlpool|microwave|mwp101w,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+whirlpool|microwave|mwp103b,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+whirlpool|microwave|mwp253sb,additional,electromall+electroplace,2,both_retailers_needed_new_key,1
+whirlpool|microwave|mwp3391sx,additional,electromall+electroplace,2,both_retailers_needed_new_key,1

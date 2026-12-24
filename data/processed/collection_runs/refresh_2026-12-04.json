@@ -1,0 +1,79 @@
+[
+  {
+    "retailer_id": "electro_bousfiha",
+    "source_url": "https://electrobousfiha.com/",
+    "run_at_utc": "2026-12-04T15:08:43Z",
+    "request_status": "partial",
+    "availability_status": "unknown",
+    "listing_count": 5,
+    "observation_count": 6,
+    "error": "https://electrobousfiha.com/accueil/20434-casque-logitech-h340-pour-pc-avec-microphone.html: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "tangerois",
+    "source_url": "https://tangerois.ma/",
+    "run_at_utc": "2026-12-04T15:08:43Z",
+    "request_status": "success",
+    "availability_status": "unknown",
+    "listing_count": 7,
+    "observation_count": 7,
+    "error": null,
+    "raw_path": null
+  },
+  {
+    "retailer_id": "switch_electro",
+    "source_url": "https://switchelectro.ma/",
+    "run_at_utc": "2026-12-04T15:08:43Z",
+    "request_status": "partial",
+    "availability_status": "unknown",
+    "listing_count": 80,
+    "observation_count": 81,
+    "error": "https://switchelectro.ma/products/lave-vaisselle-schneider-6-couverts-8-programmes-table-top-silver-wqp6-3602h: HTTPError: 404 Client Error: Not Found for url: https://switchelectro.ma/products/lave-vaisselle-schneider-6-couverts-8-programmes-table-top-silver-wqp6-3602h",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "electroplus",
+    "source_url": "https://electroplus.ma/",
+    "run_at_utc": "2026-12-04T15:08:43Z",
+    "request_status": "success",
+    "availability_status": "unknown",
+    "listing_count": 60,
+    "observation_count": 60,
+    "error": null,
+    "raw_path": null
+  },
+  {
+    "retailer_id": "electrokoban",
+    "source_url": "https://electrokoban.ma/",
+    "run_at_utc": "2026-12-04T15:08:43Z",
+    "request_status": "success",
+    "availability_status": "unknown",
+    "listing_count": 27,
+    "observation_count": 27,
+    "error": null,
+    "raw_path": null
+  },
+  {
+    "retailer_id": "electromall",
+    "source_url": "https://electromall.ma/",
+    "run_at_utc": "2026-12-04T15:08:43Z",
+    "request_status": "partial",
+    "availability_status": "unknown",
+    "listing_count": 49,
+    "observation_count": 50,
+    "error": "https://electromall.ma/product-category/produit/: ValueError: no unambiguous primary product offer",
+    "raw_path": null
+  },
+  {
+    "retailer_id": "leprix",
+    "source_url": "https://www.leprix.ma/",
+    "run_at_utc": "2026-12-04T15:08:43Z",
+    "request_status": "success",
+    "availability_status": "unknown",
+    "listing_count": 129,
+    "observation_count": 129,
+    "error": null,
+    "raw_path": null
+  }
+]

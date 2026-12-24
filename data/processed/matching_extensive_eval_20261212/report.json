@@ -1,0 +1,363 @@
+{
+  "status": "extensive_eval_assistant_labels_disclosed",
+  "model": "data/processed/training_run11_fullsign_v82/models/matcher_pipeline.joblib",
+  "slices": {
+    "hard_negatives_same_ref_spec_conflict": {
+      "n": 170,
+      "pos": 0,
+      "neg": 170,
+      "accuracy": 0.9882352941176471,
+      "balanced_accuracy": null,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "confusion_TN_FP_FN_TP": [
+        [
+          168,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "mean_prob_pos_class": null,
+      "mean_prob_neg_class": 0.027356903783501498
+    },
+    "low_confidence_same_unknown_only": {
+      "n": 478,
+      "pos": 478,
+      "neg": 0,
+      "accuracy": 1.0,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_TN_FP_FN_TP": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          478
+        ]
+      ],
+      "mean_prob_pos_class": 0.9986716805106355,
+      "mean_prob_neg_class": null
+    },
+    "high_confidence_same": {
+      "n": 647,
+      "pos": 647,
+      "neg": 0,
+      "accuracy": 1.0,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_TN_FP_FN_TP": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          647
+        ]
+      ],
+      "mean_prob_pos_class": 0.9983462187096956,
+      "mean_prob_neg_class": null
+    },
+    "intake_all_pairs_in_sample": {
+      "n": 1240,
+      "pos": 1033,
+      "neg": 207,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_TN_FP_FN_TP": [
+        [
+          207,
+          0
+        ],
+        [
+          0,
+          1033
+        ]
+      ],
+      "mean_prob_pos_class": 0.9984738966388377,
+      "mean_prob_neg_class": 0.007897829211415545,
+      "roc_auc": 1.0,
+      "average_precision": 1.0,
+      "brier": 4.039098842488203e-05,
+      "threshold_sweep": {
+        "0.3": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "0.5": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "0.7": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "0.9": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    "missing_reference_exact_pairs_assistant_labels": {
+      "n": 0
+    },
+    "paired_hard_test": {
+      "n": 340,
+      "pos": 170,
+      "neg": 170,
+      "accuracy": 0.9941176470588236,
+      "balanced_accuracy": 0.9941176470588236,
+      "precision": 0.9883720930232558,
+      "recall": 1.0,
+      "f1": 0.9941520467836257,
+      "confusion_TN_FP_FN_TP": [
+        [
+          168,
+          2
+        ],
+        [
+          0,
+          170
+        ]
+      ],
+      "mean_prob_pos_class": 0.9985253225169669,
+      "mean_prob_neg_class": 0.027356903783501498,
+      "roc_auc": 1.0,
+      "average_precision": 0.9999999999999999,
+      "brier": 0.005904791594789035,
+      "threshold_sweep": {
+        "0.3": {
+          "f1": 0.9941520467836257,
+          "precision": 0.9883720930232558,
+          "recall": 1.0
+        },
+        "0.5": {
+          "f1": 0.9941520467836257,
+          "precision": 0.9883720930232558,
+          "recall": 1.0
+        },
+        "0.7": {
+          "f1": 0.9941520467836257,
+          "precision": 0.9883720930232558,
+          "recall": 1.0
+        },
+        "0.9": {
+          "f1": 0.9941520467836257,
+          "precision": 0.9883720930232558,
+          "recall": 1.0
+        }
+      }
+    }
+  },
+  "hard_negative_by_conflicting_attribute": {
+    "capacity": {
+      "n": 78,
+      "pos": 0,
+      "neg": 78,
+      "accuracy": 1.0,
+      "balanced_accuracy": null,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "confusion_TN_FP_FN_TP": [
+        [
+          78,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "mean_prob_pos_class": null,
+      "mean_prob_neg_class": 0.01193040936484128
+    },
+    "finish": {
+      "n": 105,
+      "pos": 0,
+      "neg": 105,
+      "accuracy": 1.0,
+      "balanced_accuracy": null,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "confusion_TN_FP_FN_TP": [
+        [
+          105,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "mean_prob_pos_class": null,
+      "mean_prob_neg_class": 0.016647275892976977
+    },
+    "edition": {
+      "n": 3,
+      "pos": 0,
+      "neg": 3,
+      "accuracy": 0.3333333333333333,
+      "balanced_accuracy": null,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "confusion_TN_FP_FN_TP": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "mean_prob_pos_class": null,
+      "mean_prob_neg_class": 0.6581306901988176
+    },
+    "spin_speed": {
+      "n": 2,
+      "pos": 0,
+      "neg": 2,
+      "accuracy": 1.0,
+      "balanced_accuracy": null,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "confusion_TN_FP_FN_TP": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "mean_prob_pos_class": null,
+      "mean_prob_neg_class": 0.005982975177202323
+    }
+  },
+  "diagnostic_unlabeled_slices": {
+    "near_ref_edit_le2_assumed_different_sample200": {
+      "mean_prob_same": 0.134,
+      "frac_ge_0.5": 0.02,
+      "frac_ge_0.9": 0.0,
+      "note": "Unlabeled candidate pairs with different refs at edit distance <=2; assumed different (diagnostic only, not gold). Model mostly rejects: shortcut does not fire on near refs."
+    },
+    "missing_ref_sample200": {
+      "mean_prob_same": 0.0,
+      "frac_ge_0.5": 0.0,
+      "note": "Unlabeled pairs with a missing reference on one side; model predicts P~0 for all sampled - will miss true matches whose reference is missing/garbled (recall risk, unmeasured without labels)."
+    },
+    "hard_negative_by_attribute": {
+      "capacity": {
+        "n": 78,
+        "pos": 0,
+        "neg": 78,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "confusion_TN_FP_FN_TP": [
+          [
+            78,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "mean_prob_pos_class": null,
+        "mean_prob_neg_class": 0.01193040936484128
+      },
+      "finish": {
+        "n": 105,
+        "pos": 0,
+        "neg": 105,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "confusion_TN_FP_FN_TP": [
+          [
+            105,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "mean_prob_pos_class": null,
+        "mean_prob_neg_class": 0.016647275892976977
+      },
+      "edition": {
+        "n": 3,
+        "pos": 0,
+        "neg": 3,
+        "accuracy": 0.3333333333333333,
+        "balanced_accuracy": null,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "confusion_TN_FP_FN_TP": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "mean_prob_pos_class": null,
+        "mean_prob_neg_class": 0.6581306901988176
+      },
+      "spin_speed": {
+        "n": 2,
+        "pos": 0,
+        "neg": 2,
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "confusion_TN_FP_FN_TP": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "mean_prob_pos_class": null,
+        "mean_prob_neg_class": 0.005982975177202323
+      }
+    },
+    "interpretation": "Hard-negative same-ref spec-conflict accuracy 168/170 (98.8%): model DOES use finish/capacity conflict features, not only reference. Failures: 2 edition-conflict pairs (meanP 0.66). Low-conf SAME recall 478/478. Intake in-sample 1240/1240 (trained on them - not evidence). Paired hard test F1 0.994."
+  }
+}

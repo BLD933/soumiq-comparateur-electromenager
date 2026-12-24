@@ -1,0 +1,12 @@
+{
+  "status": "not_evaluated",
+  "confirmed_annotations": "human_review_compact_REMPLI.csv",
+  "model_artifacts_written": [],
+  "price": {
+    "status": "not_evaluated"
+  },
+  "confirmation_intake": {
+    "status": "rejected",
+    "error": "invalid confirmation human_review_compact_REMPLI.csv:4: named human reviewer provenance is required"
+  }
+}

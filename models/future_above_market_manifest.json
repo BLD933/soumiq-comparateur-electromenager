@@ -1,0 +1,565 @@
+{
+  "status": "exploratory_future_retailer_position_not_drop_prediction",
+  "target": "future_above_market_10pct_next_check_v1",
+  "rule_version": "future_above_market_10pct_next_check_v1",
+  "target_definition": "y=1 iff next_price_cents(t') * 10 >= future_competitor_min_price_cents(t') * 11 (own price at recorded next check t', gap 1-3d, >= 1.10x the cross-retailer competitor minimum at t'); NULL (excluded, never 0) if competitor minimum at t' unavailable or competitor_count(t') < 1",
+  "competitor_scope": "Intake groups from data/processed/matching_review_needed_20261211/confirmed_annotations_merged_run11_fullsign.csv via load_intake_groups (canonical_group_id -> member listing_ids). Competitors of a listing are the OTHER members of every intake group containing it. Each competitor price as-of date d is its latest valid daily-collapsed price at/before d (availability_status=='available', positive price, latest record per (listing, UTC day) after quarantine_observations removing electrokoban_v1/electromall_v1). competitor_min_price_cents at d is the minimum over priced competitors as-of d; competitor_count is their number; both undefined (NaN) for singleton/no-group listings or when no competitor is priced as-of. The label evaluates this identical computation at t' (next check date), not at t.",
+  "database_path": "data/processed/catalog_expanded_run14.sqlite",
+  "model_path": "models/future_above_market_v1.joblib",
+  "selected_model": "logistic_regression",
+  "selection_rule": "highest grouped-OOF average precision on train among non-dummy candidates; shipped artifact refit on all labeled rows",
+  "temporal_split": {
+    "cutoff_inclusive": "2026-12-11",
+    "train": {
+      "pairs": 137,
+      "positive": 22,
+      "negative": 115,
+      "distinct_listings": 131,
+      "distinct_positive_listings": 22,
+      "distinct_negative_listings": 109
+    },
+    "test": {
+      "pairs": 74,
+      "positive": 21,
+      "negative": 53,
+      "distinct_listings": 74,
+      "distinct_positive_listings": 21,
+      "distinct_negative_listings": 53
+    }
+  },
+  "counts": {
+    "next_check_pairs_total": 742,
+    "labeled_future_pairs": 211,
+    "positive": 43,
+    "negative": 168,
+    "null_future_label_excluded": 531,
+    "distinct_positive_listings": 29,
+    "distinct_negative_listings": 129,
+    "distinct_listings_labeled": 158
+  },
+  "gate": {
+    "rule": ">= 20 positives AND >= 5 positives per temporal split",
+    "cutoff": "2026-12-11",
+    "n_positive": 43,
+    "train_positive": 22,
+    "test_positive": 21,
+    "passed": true
+  },
+  "features": [
+    "log_price",
+    "n_prior_checks",
+    "n_prior_valid",
+    "days_since_first_seen",
+    "prev_gap_days",
+    "prev_change_pct",
+    "price_vs_prior_mean_pct",
+    "price_vs_prior_min_pct",
+    "days_since_last_change",
+    "promotion_flag_latest",
+    "capacity_value",
+    "retailer_id",
+    "category",
+    "brand",
+    "energy_class"
+  ],
+  "numeric_features": [
+    "log_price",
+    "n_prior_checks",
+    "n_prior_valid",
+    "days_since_first_seen",
+    "prev_gap_days",
+    "prev_change_pct",
+    "price_vs_prior_mean_pct",
+    "price_vs_prior_min_pct",
+    "days_since_last_change",
+    "promotion_flag_latest",
+    "capacity_value"
+  ],
+  "categorical_features": [
+    "retailer_id",
+    "category",
+    "brand",
+    "energy_class"
+  ],
+  "excluded_features": [
+    "competitor_min_price_cents",
+    "competitor_mean_price_cents",
+    "price_above_market_pct",
+    "price_rank_among_competitors",
+    "market_price_dispersion_pct",
+    "competitor_count",
+    "competitor_recent_drop"
+  ],
+  "ablation": {
+    "label": "autocorrelation leakage — sensitivity only",
+    "features": [
+      "log_price",
+      "n_prior_checks",
+      "n_prior_valid",
+      "days_since_first_seen",
+      "prev_gap_days",
+      "prev_change_pct",
+      "price_vs_prior_mean_pct",
+      "price_vs_prior_min_pct",
+      "days_since_last_change",
+      "promotion_flag_latest",
+      "capacity_value",
+      "retailer_id",
+      "category",
+      "brand",
+      "energy_class",
+      "competitor_min_price_cents",
+      "competitor_mean_price_cents",
+      "price_above_market_pct",
+      "price_rank_among_competitors",
+      "market_price_dispersion_pct",
+      "competitor_count",
+      "competitor_recent_drop"
+    ],
+    "note": "adds baseline (at t) competitor features; quantifies persistence/autocorrelation only, never headline"
+  },
+  "metrics_headline": {
+    "grouped_oof_train": {
+      "dummy_prior": {
+        "roc_auc": 0.38438735177865613,
+        "average_precision": 0.1351961008762823,
+        "f1_at_0.5": 0.0,
+        "precision_at_0.5": 0.0,
+        "recall_at_0.5": 0.0,
+        "balanced_accuracy_at_0.5": 0.5,
+        "brier": 0.1371123177741807,
+        "confusion_at_0.5": [
+          [
+            115,
+            0
+          ],
+          [
+            22,
+            0
+          ]
+        ],
+        "n": 137,
+        "n_positive": 22
+      },
+      "logistic_regression": {
+        "roc_auc": 0.7415019762845849,
+        "average_precision": 0.3026719867512607,
+        "f1_at_0.5": 0.07407407407407407,
+        "precision_at_0.5": 0.2,
+        "recall_at_0.5": 0.045454545454545456,
+        "balanced_accuracy_at_0.5": 0.5053359683794466,
+        "brier": 0.12724773892009586,
+        "confusion_at_0.5": [
+          [
+            111,
+            4
+          ],
+          [
+            21,
+            1
+          ]
+        ],
+        "n": 137,
+        "n_positive": 22
+      },
+      "hist_gradient_boosting": {
+        "roc_auc": 0.5932806324110672,
+        "average_precision": 0.1993602620263928,
+        "f1_at_0.5": 0.06666666666666667,
+        "precision_at_0.5": 0.125,
+        "recall_at_0.5": 0.045454545454545456,
+        "balanced_accuracy_at_0.5": 0.49229249011857706,
+        "brier": 0.16214008656654785,
+        "confusion_at_0.5": [
+          [
+            108,
+            7
+          ],
+          [
+            21,
+            1
+          ]
+        ],
+        "n": 137,
+        "n_positive": 22
+      }
+    },
+    "temporal_test": {
+      "dummy_prior": {
+        "roc_auc": 0.5,
+        "average_precision": 0.28378378378378377,
+        "f1_at_0.5": 0.0,
+        "precision_at_0.5": 0.0,
+        "recall_at_0.5": 0.0,
+        "balanced_accuracy_at_0.5": 0.5,
+        "brier": 0.21842874895781283,
+        "confusion_at_0.5": [
+          [
+            53,
+            0
+          ],
+          [
+            21,
+            0
+          ]
+        ],
+        "n": 74,
+        "n_positive": 21
+      },
+      "logistic_regression": {
+        "roc_auc": 0.5624438454627133,
+        "average_precision": 0.5212370942303756,
+        "f1_at_0.5": 0.3287671232876712,
+        "precision_at_0.5": 0.23076923076923078,
+        "recall_at_0.5": 0.5714285714285714,
+        "balanced_accuracy_at_0.5": 0.40835579514824794,
+        "brier": 0.6307741453995532,
+        "confusion_at_0.5": [
+          [
+            13,
+            40
+          ],
+          [
+            9,
+            12
+          ]
+        ],
+        "n": 74,
+        "n_positive": 21
+      },
+      "hist_gradient_boosting": {
+        "roc_auc": 0.8328840970350404,
+        "average_precision": 0.7218952688546425,
+        "f1_at_0.5": 0.5294117647058824,
+        "precision_at_0.5": 0.6923076923076923,
+        "recall_at_0.5": 0.42857142857142855,
+        "balanced_accuracy_at_0.5": 0.6765498652291105,
+        "brier": 0.13991392968741015,
+        "confusion_at_0.5": [
+          [
+            49,
+            4
+          ],
+          [
+            12,
+            9
+          ]
+        ],
+        "n": 74,
+        "n_positive": 21
+      }
+    }
+  },
+  "metrics_ablation_leakage_sensitivity_only": {
+    "grouped_oof_train": {
+      "dummy_prior": {
+        "roc_auc": 0.38438735177865613,
+        "average_precision": 0.1351961008762823,
+        "f1_at_0.5": 0.0,
+        "precision_at_0.5": 0.0,
+        "recall_at_0.5": 0.0,
+        "balanced_accuracy_at_0.5": 0.5,
+        "brier": 0.1371123177741807,
+        "confusion_at_0.5": [
+          [
+            115,
+            0
+          ],
+          [
+            22,
+            0
+          ]
+        ],
+        "n": 137,
+        "n_positive": 22
+      },
+      "logistic_regression": {
+        "roc_auc": 0.8826086956521739,
+        "average_precision": 0.6881728058437573,
+        "f1_at_0.5": 0.5945945945945946,
+        "precision_at_0.5": 0.7333333333333333,
+        "recall_at_0.5": 0.5,
+        "balanced_accuracy_at_0.5": 0.7326086956521739,
+        "brier": 0.08817003719926235,
+        "confusion_at_0.5": [
+          [
+            111,
+            4
+          ],
+          [
+            11,
+            11
+          ]
+        ],
+        "n": 137,
+        "n_positive": 22
+      },
+      "hist_gradient_boosting": {
+        "roc_auc": 0.8841897233201581,
+        "average_precision": 0.5910247948630024,
+        "f1_at_0.5": 0.5128205128205128,
+        "precision_at_0.5": 0.5882352941176471,
+        "recall_at_0.5": 0.45454545454545453,
+        "balanced_accuracy_at_0.5": 0.6968379446640316,
+        "brier": 0.10411179821709542,
+        "confusion_at_0.5": [
+          [
+            108,
+            7
+          ],
+          [
+            12,
+            10
+          ]
+        ],
+        "n": 137,
+        "n_positive": 22
+      }
+    },
+    "temporal_test": {
+      "dummy_prior": {
+        "roc_auc": 0.5,
+        "average_precision": 0.28378378378378377,
+        "f1_at_0.5": 0.0,
+        "precision_at_0.5": 0.0,
+        "recall_at_0.5": 0.0,
+        "balanced_accuracy_at_0.5": 0.5,
+        "brier": 0.21842874895781283,
+        "confusion_at_0.5": [
+          [
+            53,
+            0
+          ],
+          [
+            21,
+            0
+          ]
+        ],
+        "n": 74,
+        "n_positive": 21
+      },
+      "logistic_regression": {
+        "roc_auc": 0.6864330637915543,
+        "average_precision": 0.6861082727247128,
+        "f1_at_0.5": 0.49382716049382713,
+        "precision_at_0.5": 0.3333333333333333,
+        "recall_at_0.5": 0.9523809523809523,
+        "balanced_accuracy_at_0.5": 0.5988319856244384,
+        "brier": 0.5543966984253601,
+        "confusion_at_0.5": [
+          [
+            13,
+            40
+          ],
+          [
+            1,
+            20
+          ]
+        ],
+        "n": 74,
+        "n_positive": 21
+      },
+      "hist_gradient_boosting": {
+        "roc_auc": 0.9869721473495059,
+        "average_precision": 0.9722190090611142,
+        "f1_at_0.5": 0.9047619047619048,
+        "precision_at_0.5": 0.9047619047619048,
+        "recall_at_0.5": 0.9047619047619048,
+        "balanced_accuracy_at_0.5": 0.9335130278526504,
+        "brier": 0.04369313025112133,
+        "confusion_at_0.5": [
+          [
+            51,
+            2
+          ],
+          [
+            2,
+            19
+          ]
+        ],
+        "n": 74,
+        "n_positive": 21
+      }
+    }
+  },
+  "per_retailer_test_selected_temporal": {
+    "electro_bousfiha": {
+      "n": 2,
+      "n_positive": 0,
+      "n_negative": 2,
+      "metrics": null,
+      "note": "ROC-AUC/AP not computable: single class or n<2 in this retailer slice"
+    },
+    "electromall": {
+      "n": 17,
+      "n_positive": 2,
+      "n_negative": 15,
+      "metrics": {
+        "roc_auc": 0.7333333333333334,
+        "average_precision": 0.26785714285714285,
+        "f1_at_0.5": 0.23529411764705882,
+        "precision_at_0.5": 0.13333333333333333,
+        "recall_at_0.5": 1.0,
+        "balanced_accuracy_at_0.5": 0.5666666666666667,
+        "brier": 0.7668511071762387,
+        "confusion_at_0.5": [
+          [
+            2,
+            13
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "n": 17,
+        "n_positive": 2
+      }
+    },
+    "electromax": {
+      "n": 7,
+      "n_positive": 3,
+      "n_negative": 4,
+      "metrics": {
+        "roc_auc": 0.6666666666666666,
+        "average_precision": 0.7,
+        "f1_at_0.5": 0.0,
+        "precision_at_0.5": 0.0,
+        "recall_at_0.5": 0.0,
+        "balanced_accuracy_at_0.5": 0.5,
+        "brier": 0.3351242692150544,
+        "confusion_at_0.5": [
+          [
+            4,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "n": 7,
+        "n_positive": 3
+      }
+    },
+    "electroplace": {
+      "n": 12,
+      "n_positive": 6,
+      "n_negative": 6,
+      "metrics": {
+        "roc_auc": 0.9166666666666667,
+        "average_precision": 0.9150793650793649,
+        "f1_at_0.5": 0.0,
+        "precision_at_0.5": 0.0,
+        "recall_at_0.5": 0.0,
+        "balanced_accuracy_at_0.5": 0.5,
+        "brier": 0.35227226850057075,
+        "confusion_at_0.5": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ],
+        "n": 12,
+        "n_positive": 6
+      }
+    },
+    "electroplus": {
+      "n": 10,
+      "n_positive": 0,
+      "n_negative": 10,
+      "metrics": null,
+      "note": "ROC-AUC/AP not computable: single class or n<2 in this retailer slice"
+    },
+    "switch_electro": {
+      "n": 20,
+      "n_positive": 7,
+      "n_negative": 13,
+      "metrics": {
+        "roc_auc": 0.956043956043956,
+        "average_precision": 0.9480519480519478,
+        "f1_at_0.5": 0.5185185185185185,
+        "precision_at_0.5": 0.35,
+        "recall_at_0.5": 1.0,
+        "balanced_accuracy_at_0.5": 0.5,
+        "brier": 0.6499946704847412,
+        "confusion_at_0.5": [
+          [
+            0,
+            13
+          ],
+          [
+            0,
+            7
+          ]
+        ],
+        "n": 20,
+        "n_positive": 7
+      }
+    },
+    "tangerois": {
+      "n": 6,
+      "n_positive": 3,
+      "n_negative": 3,
+      "metrics": {
+        "roc_auc": 0.4444444444444444,
+        "average_precision": 0.6666666666666667,
+        "f1_at_0.5": 0.6666666666666666,
+        "precision_at_0.5": 0.5,
+        "recall_at_0.5": 1.0,
+        "balanced_accuracy_at_0.5": 0.5,
+        "brier": 0.49999044507792934,
+        "confusion_at_0.5": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "n": 6,
+        "n_positive": 3
+      }
+    }
+  },
+  "grouped_cv": {
+    "method": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42) by listing_id within train",
+    "requested_n_splits": 5,
+    "used_n_splits": 5
+  },
+  "protocol": {
+    "preprocessing": "median imputation (+scaling for logistic), constant imputation + one-hot for categoricals; fit on training folds/rows only",
+    "models": [
+      "dummy_prior",
+      "logistic_regression",
+      "hist_gradient_boosting"
+    ]
+  },
+  "non_claims": [
+    "not a price-drop prediction",
+    "",
+    "predicts future cross-retailer position risk only",
+    "intake-restricted population with competitor data",
+    "exploratory_not_validated"
+  ],
+  "fence": "",
+  "self_check": {
+    "listing_id": "dg_0d2435f6edff",
+    "baseline_date_utc": "2026-12-11",
+    "prob_positive": 0.19349615476330403,
+    "true_label": 0
+  },
+  "limitations": [
+    "Exploratory only (exploratory_not_validated): small labeled sample (see counts); metrics unstable, support no buy/wait or drop recommendation.",
+    "Population is intake-restricted: only listings in signed intake groups with competitor data at t' receive a label; other listings are excluded (NULL), never 0.",
+    "Temporal test is a single cutoff split on a snapshot spanning a few dates; drift/seasonality untested.",
+    "Competitor as-of price may be stale (latest valid price at/before t'); no same-day competitor observation is required by the reused computation.",
+    "Shipped artifact is refit on all labeled rows (train+temporal test) after protocol evaluation; temporal metrics correspond to the train-fit clones."
+  ]
+}

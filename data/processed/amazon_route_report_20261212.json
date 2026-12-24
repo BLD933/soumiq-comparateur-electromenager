@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-12",
+  "ua": "ApplianceCompareBot/1.0 (+https://www.ehtp.ac.ma/)",
+  "method": "curl/urllib with identified UA, >=5s between Amazon requests, 1 search URL per host, stopped host after 503. No CAPTCHA/botwall bypass, no fake browser UA, no proxy rotation. Live Amazon pages NOT used as dataset (see Conditions of Use verdict).",
+  "routes": [
+    {
+      "route": "amazon.com robots",
+      "url": "https://www.amazon.com/robots.txt",
+      "robots_status": 200,
+      "http_status": 200,
+      "data_visible": null,
+      "notes": "No blanket Disallow for /s or /dp/<ASIN>; only subpaths e.g. /dp/product-availability/, /dp/rate-this-item/, /dp/twister-update/, /dp/e-mail-friend/, /gp/offer-listing/. No */s?k=* price-filter disallow seen in sampled rules.",
+      "license_credential": "n/a",
+      "verdict": "Robots alone does not authorise scraping (see Conditions)."
+    },
+    {
+      "route": "amazon.com search",
+      "url": "https://www.amazon.com/s?k=washing+machine+Bosch",
+      "robots_status": "allowed (no blanket /s disallow)",
+      "http_status": 200,
+      "data_visible": "Y server-side (~200k sampled): data-asin/s-search-result present, ASINs e.g. B085568CW8, price markup present, no captcha text",
+      "license_credential": "Amazon Conditions of Use prohibit: 'any collection and use of any product listings, descriptions, or prices; any data mining, robots, or similar data gathering' without express written consent (https://www.amazon.com/gp/help/customer/display.html?nodeId=508088, LICENSE AND ACCESS)",
+      "verdict": "TECHNICALLY visible on this single probe but NOT a legitimate bulk route without Amazon agreement. Do not build dataset by scraping .com."
+    },
+    {
+      "route": "amazon.fr robots+search",
+      "url": "https://www.amazon.fr/robots.txt ; https://www.amazon.fr/s?k=washing+machine+Bosch",
+      "robots_status": "200; Disallow: */s?k=*&rh=n*p_*p_*p_ (price-filtered search), /dp/product-availability/, /dp/rate-this-item/ etc; no blanket /s or /dp",
+      "http_status": "robots 200, search 503",
+      "data_visible": "N (503 error page 'Toutes nos excuses', len 2087, no ASIN/product markup)",
+      "license_credential": "Same Conditions prohibition",
+      "verdict": "BLOCKED for identified bot. Stop host per instruction. No bypass attempted."
+    },
+    {
+      "route": "amazon.es robots+search",
+      "url": "https://www.amazon.es/robots.txt ; https://www.amazon.es/s?k=washing+machine+Bosch",
+      "robots_status": "200; Disallow: */s?k=*&rh=n*p_*p_*p_, /dp/product-availability/, /dp/rate-this-item/ etc",
+      "http_status": "robots 200, search 503",
+      "data_visible": "N (503 'Lo sentimos', len 1990; page comment directs automated-data access to api-services-support@amazon.com)",
+      "license_credential": "Same Conditions prohibition; Amazon itself points to API contact",
+      "verdict": "BLOCKED. No bypass."
+    },
+    {
+      "route": "amazon.de robots+search",
+      "url": "https://www.amazon.de/robots.txt ; https://www.amazon.de/s?k=washing+machine+Bosch",
+      "robots_status": "200; /dp/product-availability/, /dp/rate-this-item/ etc; no blanket /s in sampled rules",
+      "http_status": "robots 200, search 503",
+      "data_visible": "N (503 'Tut uns Leid!', len 2292, no ASIN)",
+      "license_credential": "Same Conditions prohibition",
+      "verdict": "BLOCKED. No bypass."
+    },
+    {
+      "route": "amazon.ma (Morocco)",
+      "url": "https://www.amazon.ma/",
+      "robots_status": "DNS NXDOMAIN (verified by main 2026-12-12, not re-probed)",
+      "http_status": null,
+      "data_visible": "N",
+      "verdict": "No storefront exists."
+    },
+    {
+      "route": "PA-API 5.0",
+      "url": "https://webservices.amazon.com/paapi5/documentation/faq.html",
+      "http_status": 200,
+      "data_visible": "Y via API (titles/prices/ASIN) IF credentialed",
+      "license_credential": "Requires Amazon Associates/partner account + Access Key/Secret + PartnerTag; signed requests. Docs state: 'PA-API will be deprecated on May 15th, 2026. Please migrate to Creators API.'",
+      "verdict": "Legitimate ONLY with accepted Associates credentials. No credentials available in project -> not usable now."
+    },
+    {
+      "route": "Amazon Creators API",
+      "url": "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/onboarding/register-for-creators-api",
+      "http_status": 200,
+      "data_visible": "Y via API IF credentialed",
+      "license_credential": "Official onboarding: 'must have an Amazon Associates account that has been reviewed and received final acceptance... only to associates who have referred qualified sales and have been accepted'; primary account owner creates app, gets Credential ID/Secret. Qualified-sales gate.",
+      "verdict": "Legitimate successor route, but credential+acceptance gated. Not usable without credentials/agreement."
+    },
+    {
+      "route": "Affiliate sitelinks / Associates",
+      "url": "https://affiliate-program.amazon.com/",
+      "data_visible": "Links only, not bulk titles/prices/ASIN dataset",
+      "license_credential": "Associates Operating Agreement; product data use restricted to advertising Amazon products",
+      "verdict": "Not a dataset route."
+    },
+    {
+      "route": "Amazon Reviews 2023 — Appliances meta (McAuley Lab)",
+      "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Appliances.jsonl.gz (66,406,659 bytes, HTTP 200) ; landing https://amazon-reviews-2023.github.io/",
+      "http_status": 200,
+      "data_visible": "Y: parent_asin, title, price (USD at crawl time, often null), store/brand, categories, details. Category stats on landing page: Appliances 1.8M users / 94.3K items / 2.1M ratings",
+      "license_credential": "NO explicit license (CC-BY etc.) found on HF card/GitHub/UCSD pages checked. Public research dataset, citation Hou et al. arXiv:2403.03952 required/requested.",
+      "verdict": "CLOSEST LEGITIMATE ALTERNATIVE for a small research/test sample (streamed <50MB, see amazon_sample_20261212.json, 47 products). Caveats: US .com data (not .fr/.es/.de prices), crawl-time <=Sep 2023 prices, many price=null, licence unspecified -> main-agent decision: research/test use with citation, no commercial redistribution."
+    },
+    {
+      "route": "Keepa API",
+      "url": "https://keepa.com/api-docs/ ; https://keepa.com/terms (s.18)",
+      "http_status": 200,
+      "data_visible": "Y via API (price history, ASIN, title) IF paid token plan",
+      "license_credential": "Paid subscription, personal access key, token-metered; own internal business purposes only, no resale/redistribution/publication without prior written consent, no database scraping (Terms s.9(4)-(5), s.18(6)-(7)). Secondary reporting ~\\u20ac49/mo entry tier [INFERENCE from third-party blog, not verified on keepa.com pricing page].",
+      "verdict": "Legitimate commercial route but PAID + credentialed + internal-use only. Not available now."
+    }
+  ],
+  "conclusion": "No legitimate unauthenticated live-Amazon scraping route: .fr/.es/.de return 503 to identified bot, .com returned 200 once but Conditions of Use expressly forbid collection of listings/prices via robots/data-mining without express written consent. Legitimate routes all require credentials/payment/agreement (Creators API [PA-API deprecated 2026-05-15], Keepa paid). Usable-now alternative = public Amazon Reviews 2023 Appliances metadata sample saved to data/processed/amazon_sample_20261212.json with licence caveat above."
+}

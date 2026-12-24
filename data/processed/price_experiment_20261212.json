@@ -1,0 +1,4093 @@
+{
+  "meta": {
+    "experiment": "price-drop class_weight / LR-C / HistGB sample_weight / RF balanced_subsample",
+    "date": "2026-12-12",
+    "database": "data/processed/catalog_expanded_run12.sqlite",
+    "database_read_only": true,
+    "dataset_source": "scripts.train_next_check.build_dataset with in-memory electrokoban_v1-only quarantine (assignment snapshot freeze, Main-confirmed 2026-12-12)",
+    "quarantine_used_in_experiment": [
+      "electrokoban_v1"
+    ],
+    "quarantine_in_current_working_tree_trainer": [
+      "electrokoban_v1",
+      "electromall_v1"
+    ],
+    "features": [
+      "log_price",
+      "n_prior_checks",
+      "n_prior_valid",
+      "days_since_first_seen",
+      "prev_gap_days",
+      "prev_change_pct",
+      "price_vs_prior_mean_pct",
+      "price_vs_prior_min_pct",
+      "days_since_last_change",
+      "promotion_flag_latest",
+      "retailer_id",
+      "category"
+    ],
+    "groups": "canonical_group_id product groups from data/processed/matching_review_needed_20261211/confirmed_annotations_merged_run11_fullsign.csv (440 groups in file; listings absent from it are singleton listing_id groups); StratifiedGroupKFold(5, seed=42) fold 0 = holdout test (train_next_check_full protocol with canonical groups)",
+    "counts": {
+      "labeled": 410,
+      "positive": 12,
+      "negative": 398,
+      "distinct_groups": 330,
+      "holdout_train_rows": 333,
+      "holdout_train_positive": 9,
+      "holdout_test_rows": 77,
+      "holdout_test_positive": 3,
+      "train_test_group_overlap": 0
+    },
+    "protocol": {
+      "oof": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42) on full labeled set; preprocessor+model cloned/fit inside each fold",
+      "holdout": "same splitter, fold 0 = test (train_next_check_full protocol); fit on complement, evaluated once per config",
+      "threshold_grid": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "threshold_selection": "best-F1 threshold from full OOF sweep (0.1-0.9); holdout test NOT used for threshold selection. Nested train-only check also reported for recommended config.",
+      "calibration": "Platt/sigmoid CalibratedClassifierCV with precomputed inner grouped StratifiedGroupKFold(3) splits inside each outer train fold (nested calibrated OOF)",
+      "isotonic": "skipped unless every inner calibration fold has >=10 positives (see calibration_diagnostics)",
+      "sample_weight_balanced": "n/(2*n_class) computed on each training fold only (HistGB); LR/RF use class_weight parameter",
+      "notes": [
+        "Only 12 positives total: all metrics are high-variance; treat ranking as exploratory.",
+        "",
+        "category now joined from run11 scoped prepared_category by FixCategoryJoin (no longer constant 'missing'); retailer_id also informative.",
+        "A first superseded run used listing_id groups (fold0 = 0 positives) and was discarded; canonical groups give fold0 test = 3 positives."
+      ]
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "train_rows": 333,
+        "train_positive": 9,
+        "test_rows": 77,
+        "test_positive": 3,
+        "test_groups": 65
+      },
+      {
+        "fold": 1,
+        "train_rows": 320,
+        "train_positive": 10,
+        "test_rows": 90,
+        "test_positive": 2,
+        "test_groups": 67
+      },
+      {
+        "fold": 2,
+        "train_rows": 336,
+        "train_positive": 12,
+        "test_rows": 74,
+        "test_positive": 0,
+        "test_groups": 66
+      },
+      {
+        "fold": 3,
+        "train_rows": 330,
+        "train_positive": 10,
+        "test_rows": 80,
+        "test_positive": 2,
+        "test_groups": 66
+      },
+      {
+        "fold": 4,
+        "train_rows": 321,
+        "train_positive": 7,
+        "test_rows": 89,
+        "test_positive": 5,
+        "test_groups": 66
+      }
+    ],
+    "calibration_diagnostics": {
+      "method": "Platt/sigmoid CalibratedClassifierCV, inner grouped StratifiedGroupKFold(3, seed=42) precomputed splits per outer train",
+      "inner_calibration_val_positives": [
+        1,
+        3,
+        5,
+        3,
+        6,
+        1,
+        4,
+        3,
+        5,
+        3,
+        3,
+        4,
+        3,
+        3,
+        1
+      ],
+      "inner_val_positive_min": 1,
+      "inner_val_positive_max": 6
+    },
+    "isotonic_used": false,
+    "isotonic_decision": "skipped: inner calibration folds hold 1-6 positives (need >=10 each); total positives = 12 over 5 outer x 3 inner folds makes isotonic unreliable",
+    "models_saved": false
+  },
+  "configs": {
+    "lr_none_C0.01": {
+      "params": {
+        "family": "logistic_regression",
+        "C": 0.01,
+        "class_weight": null
+      },
+      "oof_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9707317073170731,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "brier": 0.028429539322847718,
+        "average_precision": 0.03376101598872404,
+        "roc_auc": 0.5353852596314909,
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "tn": 398
+      },
+      "holdout_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.961038961038961,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "brier": 0.03727002067446446,
+        "average_precision": 0.6388888888888888,
+        "roc_auc": 0.9887387387387387,
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "tn": 74
+      },
+      "holdout_at_oof_best_threshold": {
+        "threshold": 0.1,
+        "accuracy": 0.961038961038961,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "brier": 0.03727002067446446,
+        "average_precision": 0.6388888888888888,
+        "roc_auc": 0.9887387387387387,
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "tn": 74
+      },
+      "threshold_sweep_oof": [
+        {
+          "threshold": 0.1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        }
+      ],
+      "best_threshold_oof": {
+        "threshold": 0.1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "tn": 398
+      },
+      "calibration_oof": {
+        "before": {
+          "brier": 0.028429539322847718,
+          "average_precision": 0.03376101598872404,
+          "roc_auc": 0.5353852596314909
+        },
+        "after_platt": {
+          "brier": 0.02490626772307523,
+          "average_precision": 0.26337089763148114,
+          "roc_auc": 0.8925879396984924
+        },
+        "after_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.9707317073170731,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "brier": 0.02490626772307523,
+          "average_precision": 0.26337089763148114,
+          "roc_auc": 0.8925879396984924,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        "threshold_sweep_oof_calibrated": [
+          {
+            "threshold": 0.1,
+            "precision": 0.37037037037037035,
+            "recall": 0.8333333333333334,
+            "f1": 0.5128205128205128,
+            "tp": 10,
+            "fp": 17,
+            "fn": 2,
+            "tn": 381
+          },
+          {
+            "threshold": 0.2,
+            "precision": 0.18181818181818182,
+            "recall": 0.16666666666666666,
+            "f1": 0.17391304347826086,
+            "tp": 2,
+            "fp": 9,
+            "fn": 10,
+            "tn": 389
+          },
+          {
+            "threshold": 0.3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 4,
+            "fn": 12,
+            "tn": 394
+          },
+          {
+            "threshold": 0.4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 12,
+            "tn": 397
+          },
+          {
+            "threshold": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          }
+        ],
+        "best_threshold_oof_calibrated": {
+          "threshold": 0.1,
+          "precision": 0.37037037037037035,
+          "recall": 0.8333333333333334,
+          "f1": 0.5128205128205128,
+          "tp": 10,
+          "fp": 17,
+          "fn": 2,
+          "tn": 381
+        }
+      }
+    },
+    "lr_none_C0.1": {
+      "params": {
+        "family": "logistic_regression",
+        "C": 0.1,
+        "class_weight": null
+      },
+      "oof_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9707317073170731,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "brier": 0.027106682575698267,
+        "average_precision": 0.17894326904858254,
+        "roc_auc": 0.8814907872696817,
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "tn": 398
+      },
+      "holdout_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.961038961038961,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "brier": 0.03458741354840495,
+        "average_precision": 0.6388888888888888,
+        "roc_auc": 0.9887387387387387,
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "tn": 74
+      },
+      "holdout_at_oof_best_threshold": {
+        "threshold": 0.1,
+        "accuracy": 0.961038961038961,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "brier": 0.03458741354840495,
+        "average_precision": 0.6388888888888888,
+        "roc_auc": 0.9887387387387387,
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "tn": 74
+      },
+      "threshold_sweep_oof": [
+        {
+          "threshold": 0.1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 5,
+          "fn": 12,
+          "tn": 393
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        }
+      ],
+      "best_threshold_oof": {
+        "threshold": 0.1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 5,
+        "fn": 12,
+        "tn": 393
+      },
+      "calibration_oof": {
+        "before": {
+          "brier": 0.027106682575698267,
+          "average_precision": 0.17894326904858254,
+          "roc_auc": 0.8814907872696817
+        },
+        "after_platt": {
+          "brier": 0.024293531110707048,
+          "average_precision": 0.2758287861605544,
+          "roc_auc": 0.8953098827470686
+        },
+        "after_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.9707317073170731,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "brier": 0.024293531110707048,
+          "average_precision": 0.2758287861605544,
+          "roc_auc": 0.8953098827470686,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        "threshold_sweep_oof_calibrated": [
+          {
+            "threshold": 0.1,
+            "precision": 0.38461538461538464,
+            "recall": 0.8333333333333334,
+            "f1": 0.5263157894736842,
+            "tp": 10,
+            "fp": 16,
+            "fn": 2,
+            "tn": 382
+          },
+          {
+            "threshold": 0.2,
+            "precision": 0.18181818181818182,
+            "recall": 0.16666666666666666,
+            "f1": 0.17391304347826086,
+            "tp": 2,
+            "fp": 9,
+            "fn": 10,
+            "tn": 389
+          },
+          {
+            "threshold": 0.3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 5,
+            "fn": 12,
+            "tn": 393
+          },
+          {
+            "threshold": 0.4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 12,
+            "tn": 396
+          },
+          {
+            "threshold": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          }
+        ],
+        "best_threshold_oof_calibrated": {
+          "threshold": 0.1,
+          "precision": 0.38461538461538464,
+          "recall": 0.8333333333333334,
+          "f1": 0.5263157894736842,
+          "tp": 10,
+          "fp": 16,
+          "fn": 2,
+          "tn": 382
+        }
+      }
+    },
+    "lr_none_C1": {
+      "params": {
+        "family": "logistic_regression",
+        "C": 1.0,
+        "class_weight": null
+      },
+      "oof_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9707317073170731,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "brier": 0.02315130404316954,
+        "average_precision": 0.28029572551631377,
+        "roc_auc": 0.8953098827470687,
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "tn": 398
+      },
+      "holdout_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.961038961038961,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "brier": 0.023990356336690173,
+        "average_precision": 0.6388888888888888,
+        "roc_auc": 0.9887387387387387,
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "tn": 74
+      },
+      "holdout_at_oof_best_threshold": {
+        "threshold": 0.1,
+        "accuracy": 0.987012987012987,
+        "balanced_accuracy": 0.9932432432432432,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571428571428571,
+        "brier": 0.023990356336690173,
+        "average_precision": 0.6388888888888888,
+        "roc_auc": 0.9887387387387387,
+        "tp": 3,
+        "fp": 1,
+        "fn": 0,
+        "tn": 73
+      },
+      "threshold_sweep_oof": [
+        {
+          "threshold": 0.1,
+          "precision": 0.43478260869565216,
+          "recall": 0.8333333333333334,
+          "f1": 0.5714285714285714,
+          "tp": 10,
+          "fp": 13,
+          "fn": 2,
+          "tn": 385
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.3333333333333333,
+          "recall": 0.4166666666666667,
+          "f1": 0.37037037037037035,
+          "tp": 5,
+          "fp": 10,
+          "fn": 7,
+          "tn": 388
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 7,
+          "fn": 12,
+          "tn": 391
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 12,
+          "tn": 396
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        }
+      ],
+      "best_threshold_oof": {
+        "threshold": 0.1,
+        "precision": 0.43478260869565216,
+        "recall": 0.8333333333333334,
+        "f1": 0.5714285714285714,
+        "tp": 10,
+        "fp": 13,
+        "fn": 2,
+        "tn": 385
+      },
+      "calibration_oof": {
+        "before": {
+          "brier": 0.02315130404316954,
+          "average_precision": 0.28029572551631377,
+          "roc_auc": 0.8953098827470687
+        },
+        "after_platt": {
+          "brier": 0.023772847439679674,
+          "average_precision": 0.2795228071584741,
+          "roc_auc": 0.8938442211055275
+        },
+        "after_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.9707317073170731,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "brier": 0.023772847439679674,
+          "average_precision": 0.2795228071584741,
+          "roc_auc": 0.8938442211055275,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        "threshold_sweep_oof_calibrated": [
+          {
+            "threshold": 0.1,
+            "precision": 0.38461538461538464,
+            "recall": 0.8333333333333334,
+            "f1": 0.5263157894736842,
+            "tp": 10,
+            "fp": 16,
+            "fn": 2,
+            "tn": 382
+          },
+          {
+            "threshold": 0.2,
+            "precision": 0.23076923076923078,
+            "recall": 0.25,
+            "f1": 0.24,
+            "tp": 3,
+            "fp": 10,
+            "fn": 9,
+            "tn": 388
+          },
+          {
+            "threshold": 0.3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 7,
+            "fn": 12,
+            "tn": 391
+          },
+          {
+            "threshold": 0.4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 12,
+            "tn": 396
+          },
+          {
+            "threshold": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          }
+        ],
+        "best_threshold_oof_calibrated": {
+          "threshold": 0.1,
+          "precision": 0.38461538461538464,
+          "recall": 0.8333333333333334,
+          "f1": 0.5263157894736842,
+          "tp": 10,
+          "fp": 16,
+          "fn": 2,
+          "tn": 382
+        }
+      }
+    },
+    "lr_none_C10": {
+      "params": {
+        "family": "logistic_regression",
+        "C": 10.0,
+        "class_weight": null
+      },
+      "oof_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9609756097560975,
+        "balanced_accuracy": 0.4949748743718593,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "brier": 0.022133995019013662,
+        "average_precision": 0.29343848438399195,
+        "roc_auc": 0.8875628140703518,
+        "tp": 0,
+        "fp": 4,
+        "fn": 12,
+        "tn": 394
+      },
+      "holdout_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.961038961038961,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "brier": 0.019255015016022167,
+        "average_precision": 0.9166666666666665,
+        "roc_auc": 0.9977477477477477,
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "tn": 74
+      },
+      "holdout_at_oof_best_threshold": {
+        "threshold": 0.2,
+        "accuracy": 0.974025974025974,
+        "balanced_accuracy": 0.9864864864864865,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "brier": 0.019255015016022167,
+        "average_precision": 0.9166666666666665,
+        "roc_auc": 0.9977477477477477,
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "tn": 72
+      },
+      "threshold_sweep_oof": [
+        {
+          "threshold": 0.1,
+          "precision": 0.4,
+          "recall": 0.8333333333333334,
+          "f1": 0.5405405405405406,
+          "tp": 10,
+          "fp": 15,
+          "fn": 2,
+          "tn": 383
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.4166666666666667,
+          "recall": 0.8333333333333334,
+          "f1": 0.5555555555555556,
+          "tp": 10,
+          "fp": 14,
+          "fn": 2,
+          "tn": 384
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.375,
+          "recall": 0.5,
+          "f1": 0.42857142857142855,
+          "tp": 6,
+          "fp": 10,
+          "fn": 6,
+          "tn": 388
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.2222222222222222,
+          "recall": 0.16666666666666666,
+          "f1": 0.19047619047619047,
+          "tp": 2,
+          "fp": 7,
+          "fn": 10,
+          "tn": 391
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 4,
+          "fn": 12,
+          "tn": 394
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        }
+      ],
+      "best_threshold_oof": {
+        "threshold": 0.2,
+        "precision": 0.4166666666666667,
+        "recall": 0.8333333333333334,
+        "f1": 0.5555555555555556,
+        "tp": 10,
+        "fp": 14,
+        "fn": 2,
+        "tn": 384
+      },
+      "calibration_oof": {
+        "before": {
+          "brier": 0.022133995019013662,
+          "average_precision": 0.29343848438399195,
+          "roc_auc": 0.8875628140703518
+        },
+        "after_platt": {
+          "brier": 0.0247062158272781,
+          "average_precision": 0.2618757490064414,
+          "roc_auc": 0.8835845896147403
+        },
+        "after_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.9707317073170731,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "brier": 0.0247062158272781,
+          "average_precision": 0.2618757490064414,
+          "roc_auc": 0.8835845896147403,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        "threshold_sweep_oof_calibrated": [
+          {
+            "threshold": 0.1,
+            "precision": 0.4,
+            "recall": 0.8333333333333334,
+            "f1": 0.5405405405405406,
+            "tp": 10,
+            "fp": 15,
+            "fn": 2,
+            "tn": 383
+          },
+          {
+            "threshold": 0.2,
+            "precision": 0.18181818181818182,
+            "recall": 0.16666666666666666,
+            "f1": 0.17391304347826086,
+            "tp": 2,
+            "fp": 9,
+            "fn": 10,
+            "tn": 389
+          },
+          {
+            "threshold": 0.3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 6,
+            "fn": 12,
+            "tn": 392
+          },
+          {
+            "threshold": 0.4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          }
+        ],
+        "best_threshold_oof_calibrated": {
+          "threshold": 0.1,
+          "precision": 0.4,
+          "recall": 0.8333333333333334,
+          "f1": 0.5405405405405406,
+          "tp": 10,
+          "fp": 15,
+          "fn": 2,
+          "tn": 383
+        }
+      }
+    },
+    "lr_balanced_C0.01": {
+      "params": {
+        "family": "logistic_regression",
+        "C": 0.01,
+        "class_weight": "balanced"
+      },
+      "oof_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.8536585365853658,
+        "balanced_accuracy": 0.8438023450586265,
+        "precision": 0.14705882352941177,
+        "recall": 0.8333333333333334,
+        "f1": 0.25,
+        "brier": 0.16935420971539109,
+        "average_precision": 0.3004258266889918,
+        "roc_auc": 0.893425460636516,
+        "tp": 10,
+        "fp": 58,
+        "fn": 2,
+        "tn": 340
+      },
+      "holdout_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.8571428571428571,
+        "balanced_accuracy": 0.9256756756756757,
+        "precision": 0.21428571428571427,
+        "recall": 1.0,
+        "f1": 0.35294117647058826,
+        "brier": 0.16849508534402707,
+        "average_precision": 0.6388888888888888,
+        "roc_auc": 0.9887387387387387,
+        "tp": 3,
+        "fp": 11,
+        "fn": 0,
+        "tn": 63
+      },
+      "holdout_at_oof_best_threshold": {
+        "threshold": 0.6,
+        "accuracy": 0.987012987012987,
+        "balanced_accuracy": 0.9932432432432432,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571428571428571,
+        "brier": 0.16849508534402707,
+        "average_precision": 0.6388888888888888,
+        "roc_auc": 0.9887387387387387,
+        "tp": 3,
+        "fp": 1,
+        "fn": 0,
+        "tn": 73
+      },
+      "threshold_sweep_oof": [
+        {
+          "threshold": 0.1,
+          "precision": 0.029556650246305417,
+          "recall": 1.0,
+          "f1": 0.05741626794258373,
+          "tp": 12,
+          "fp": 394,
+          "fn": 0,
+          "tn": 4
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.031413612565445025,
+          "recall": 1.0,
+          "f1": 0.06091370558375635,
+          "tp": 12,
+          "fp": 370,
+          "fn": 0,
+          "tn": 28
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.03333333333333333,
+          "recall": 1.0,
+          "f1": 0.06451612903225806,
+          "tp": 12,
+          "fp": 348,
+          "fn": 0,
+          "tn": 50
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.05612244897959184,
+          "recall": 0.9166666666666666,
+          "f1": 0.10576923076923077,
+          "tp": 11,
+          "fp": 185,
+          "fn": 1,
+          "tn": 213
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.14705882352941177,
+          "recall": 0.8333333333333334,
+          "f1": 0.25,
+          "tp": 10,
+          "fp": 58,
+          "fn": 2,
+          "tn": 340
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.45454545454545453,
+          "recall": 0.8333333333333334,
+          "f1": 0.5882352941176471,
+          "tp": 10,
+          "fp": 12,
+          "fn": 2,
+          "tn": 386
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        }
+      ],
+      "best_threshold_oof": {
+        "threshold": 0.6,
+        "precision": 0.45454545454545453,
+        "recall": 0.8333333333333334,
+        "f1": 0.5882352941176471,
+        "tp": 10,
+        "fp": 12,
+        "fn": 2,
+        "tn": 386
+      },
+      "calibration_oof": {
+        "before": {
+          "brier": 0.16935420971539109,
+          "average_precision": 0.3004258266889918,
+          "roc_auc": 0.893425460636516
+        },
+        "after_platt": {
+          "brier": 0.02459812281673055,
+          "average_precision": 0.2736974152796034,
+          "roc_auc": 0.894681742043551
+        },
+        "after_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.9707317073170731,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "brier": 0.02459812281673055,
+          "average_precision": 0.2736974152796034,
+          "roc_auc": 0.894681742043551,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        "threshold_sweep_oof_calibrated": [
+          {
+            "threshold": 0.1,
+            "precision": 0.38461538461538464,
+            "recall": 0.8333333333333334,
+            "f1": 0.5263157894736842,
+            "tp": 10,
+            "fp": 16,
+            "fn": 2,
+            "tn": 382
+          },
+          {
+            "threshold": 0.2,
+            "precision": 0.18181818181818182,
+            "recall": 0.16666666666666666,
+            "f1": 0.17391304347826086,
+            "tp": 2,
+            "fp": 9,
+            "fn": 10,
+            "tn": 389
+          },
+          {
+            "threshold": 0.3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 4,
+            "fn": 12,
+            "tn": 394
+          },
+          {
+            "threshold": 0.4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 12,
+            "tn": 397
+          },
+          {
+            "threshold": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          }
+        ],
+        "best_threshold_oof_calibrated": {
+          "threshold": 0.1,
+          "precision": 0.38461538461538464,
+          "recall": 0.8333333333333334,
+          "f1": 0.5263157894736842,
+          "tp": 10,
+          "fp": 16,
+          "fn": 2,
+          "tn": 382
+        }
+      }
+    },
+    "lr_balanced_C0.1": {
+      "params": {
+        "family": "logistic_regression",
+        "C": 0.1,
+        "class_weight": "balanced"
+      },
+      "oof_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.8878048780487805,
+        "balanced_accuracy": 0.8613902847571189,
+        "precision": 0.18518518518518517,
+        "recall": 0.8333333333333334,
+        "f1": 0.30303030303030304,
+        "brier": 0.09382664576135889,
+        "average_precision": 0.28964600939276236,
+        "roc_auc": 0.8940536013400334,
+        "tp": 10,
+        "fp": 44,
+        "fn": 2,
+        "tn": 354
+      },
+      "holdout_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.8961038961038961,
+        "balanced_accuracy": 0.9459459459459459,
+        "precision": 0.2727272727272727,
+        "recall": 1.0,
+        "f1": 0.42857142857142855,
+        "brier": 0.08944095769098241,
+        "average_precision": 0.6388888888888888,
+        "roc_auc": 0.9887387387387387,
+        "tp": 3,
+        "fp": 8,
+        "fn": 0,
+        "tn": 66
+      },
+      "holdout_at_oof_best_threshold": {
+        "threshold": 0.8,
+        "accuracy": 0.987012987012987,
+        "balanced_accuracy": 0.9932432432432432,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571428571428571,
+        "brier": 0.08944095769098241,
+        "average_precision": 0.6388888888888888,
+        "roc_auc": 0.9887387387387387,
+        "tp": 3,
+        "fp": 1,
+        "fn": 0,
+        "tn": 73
+      },
+      "threshold_sweep_oof": [
+        {
+          "threshold": 0.1,
+          "precision": 0.034375,
+          "recall": 0.9166666666666666,
+          "f1": 0.06626506024096386,
+          "tp": 11,
+          "fp": 309,
+          "fn": 1,
+          "tn": 89
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.0582010582010582,
+          "recall": 0.9166666666666666,
+          "f1": 0.10945273631840796,
+          "tp": 11,
+          "fp": 178,
+          "fn": 1,
+          "tn": 220
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.08661417322834646,
+          "recall": 0.9166666666666666,
+          "f1": 0.15827338129496402,
+          "tp": 11,
+          "fp": 116,
+          "fn": 1,
+          "tn": 282
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.1282051282051282,
+          "recall": 0.8333333333333334,
+          "f1": 0.2222222222222222,
+          "tp": 10,
+          "fp": 68,
+          "fn": 2,
+          "tn": 330
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.18518518518518517,
+          "recall": 0.8333333333333334,
+          "f1": 0.30303030303030304,
+          "tp": 10,
+          "fp": 44,
+          "fn": 2,
+          "tn": 354
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.2631578947368421,
+          "recall": 0.8333333333333334,
+          "f1": 0.4,
+          "tp": 10,
+          "fp": 28,
+          "fn": 2,
+          "tn": 370
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.4,
+          "recall": 0.8333333333333334,
+          "f1": 0.5405405405405406,
+          "tp": 10,
+          "fp": 15,
+          "fn": 2,
+          "tn": 383
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.45454545454545453,
+          "recall": 0.8333333333333334,
+          "f1": 0.5882352941176471,
+          "tp": 10,
+          "fp": 12,
+          "fn": 2,
+          "tn": 386
+        },
+        {
+          "threshold": 0.9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        }
+      ],
+      "best_threshold_oof": {
+        "threshold": 0.8,
+        "precision": 0.45454545454545453,
+        "recall": 0.8333333333333334,
+        "f1": 0.5882352941176471,
+        "tp": 10,
+        "fp": 12,
+        "fn": 2,
+        "tn": 386
+      },
+      "calibration_oof": {
+        "before": {
+          "brier": 0.09382664576135889,
+          "average_precision": 0.28964600939276236,
+          "roc_auc": 0.8940536013400334
+        },
+        "after_platt": {
+          "brier": 0.024774463744157312,
+          "average_precision": 0.275188770694156,
+          "roc_auc": 0.8942629815745393
+        },
+        "after_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.9707317073170731,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "brier": 0.024774463744157312,
+          "average_precision": 0.275188770694156,
+          "roc_auc": 0.8942629815745393,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        "threshold_sweep_oof_calibrated": [
+          {
+            "threshold": 0.1,
+            "precision": 0.3333333333333333,
+            "recall": 0.8333333333333334,
+            "f1": 0.47619047619047616,
+            "tp": 10,
+            "fp": 20,
+            "fn": 2,
+            "tn": 378
+          },
+          {
+            "threshold": 0.2,
+            "precision": 0.18181818181818182,
+            "recall": 0.16666666666666666,
+            "f1": 0.17391304347826086,
+            "tp": 2,
+            "fp": 9,
+            "fn": 10,
+            "tn": 389
+          },
+          {
+            "threshold": 0.3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 4,
+            "fn": 12,
+            "tn": 394
+          },
+          {
+            "threshold": 0.4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 12,
+            "tn": 396
+          },
+          {
+            "threshold": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          }
+        ],
+        "best_threshold_oof_calibrated": {
+          "threshold": 0.1,
+          "precision": 0.3333333333333333,
+          "recall": 0.8333333333333334,
+          "f1": 0.47619047619047616,
+          "tp": 10,
+          "fp": 20,
+          "fn": 2,
+          "tn": 378
+        }
+      }
+    },
+    "lr_balanced_C1": {
+      "params": {
+        "family": "logistic_regression",
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "oof_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9073170731707317,
+        "balanced_accuracy": 0.8714405360134003,
+        "precision": 0.21739130434782608,
+        "recall": 0.8333333333333334,
+        "f1": 0.3448275862068966,
+        "brier": 0.07337934613325896,
+        "average_precision": 0.23331936025234012,
+        "roc_auc": 0.877931323283082,
+        "tp": 10,
+        "fp": 36,
+        "fn": 2,
+        "tn": 362
+      },
+      "holdout_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9090909090909091,
+        "balanced_accuracy": 0.9527027027027026,
+        "precision": 0.3,
+        "recall": 1.0,
+        "f1": 0.46153846153846156,
+        "brier": 0.06913406805915982,
+        "average_precision": 0.4777777777777778,
+        "roc_auc": 0.9752252252252251,
+        "tp": 3,
+        "fp": 7,
+        "fn": 0,
+        "tn": 67
+      },
+      "holdout_at_oof_best_threshold": {
+        "threshold": 0.8,
+        "accuracy": 0.974025974025974,
+        "balanced_accuracy": 0.9864864864864865,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "brier": 0.06913406805915982,
+        "average_precision": 0.4777777777777778,
+        "roc_auc": 0.9752252252252251,
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "tn": 72
+      },
+      "threshold_sweep_oof": [
+        {
+          "threshold": 0.1,
+          "precision": 0.08148148148148149,
+          "recall": 0.9166666666666666,
+          "f1": 0.14965986394557823,
+          "tp": 11,
+          "fp": 124,
+          "fn": 1,
+          "tn": 274
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.1111111111111111,
+          "recall": 0.8333333333333334,
+          "f1": 0.19607843137254902,
+          "tp": 10,
+          "fp": 80,
+          "fn": 2,
+          "tn": 318
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.12195121951219512,
+          "recall": 0.8333333333333334,
+          "f1": 0.2127659574468085,
+          "tp": 10,
+          "fp": 72,
+          "fn": 2,
+          "tn": 326
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.16129032258064516,
+          "recall": 0.8333333333333334,
+          "f1": 0.2702702702702703,
+          "tp": 10,
+          "fp": 52,
+          "fn": 2,
+          "tn": 346
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.21739130434782608,
+          "recall": 0.8333333333333334,
+          "f1": 0.3448275862068966,
+          "tp": 10,
+          "fp": 36,
+          "fn": 2,
+          "tn": 362
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.2564102564102564,
+          "recall": 0.8333333333333334,
+          "f1": 0.39215686274509803,
+          "tp": 10,
+          "fp": 29,
+          "fn": 2,
+          "tn": 369
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.38461538461538464,
+          "recall": 0.8333333333333334,
+          "f1": 0.5263157894736842,
+          "tp": 10,
+          "fp": 16,
+          "fn": 2,
+          "tn": 382
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.4,
+          "recall": 0.8333333333333334,
+          "f1": 0.5405405405405406,
+          "tp": 10,
+          "fp": 15,
+          "fn": 2,
+          "tn": 383
+        },
+        {
+          "threshold": 0.9,
+          "precision": 0.4,
+          "recall": 0.8333333333333334,
+          "f1": 0.5405405405405406,
+          "tp": 10,
+          "fp": 15,
+          "fn": 2,
+          "tn": 383
+        }
+      ],
+      "best_threshold_oof": {
+        "threshold": 0.8,
+        "precision": 0.4,
+        "recall": 0.8333333333333334,
+        "f1": 0.5405405405405406,
+        "tp": 10,
+        "fp": 15,
+        "fn": 2,
+        "tn": 383
+      },
+      "calibration_oof": {
+        "before": {
+          "brier": 0.07337934613325896,
+          "average_precision": 0.23331936025234012,
+          "roc_auc": 0.877931323283082
+        },
+        "after_platt": {
+          "brier": 0.02565348882219572,
+          "average_precision": 0.24454101171588033,
+          "roc_auc": 0.8831658291457286
+        },
+        "after_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.9707317073170731,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "brier": 0.02565348882219572,
+          "average_precision": 0.24454101171588033,
+          "roc_auc": 0.8831658291457286,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        "threshold_sweep_oof_calibrated": [
+          {
+            "threshold": 0.1,
+            "precision": 0.37037037037037035,
+            "recall": 0.8333333333333334,
+            "f1": 0.5128205128205128,
+            "tp": 10,
+            "fp": 17,
+            "fn": 2,
+            "tn": 381
+          },
+          {
+            "threshold": 0.2,
+            "precision": 0.15384615384615385,
+            "recall": 0.16666666666666666,
+            "f1": 0.16,
+            "tp": 2,
+            "fp": 11,
+            "fn": 10,
+            "tn": 387
+          },
+          {
+            "threshold": 0.3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 4,
+            "fn": 12,
+            "tn": 394
+          },
+          {
+            "threshold": 0.4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 12,
+            "tn": 396
+          },
+          {
+            "threshold": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          }
+        ],
+        "best_threshold_oof_calibrated": {
+          "threshold": 0.1,
+          "precision": 0.37037037037037035,
+          "recall": 0.8333333333333334,
+          "f1": 0.5128205128205128,
+          "tp": 10,
+          "fp": 17,
+          "fn": 2,
+          "tn": 381
+        }
+      }
+    },
+    "lr_balanced_C10": {
+      "params": {
+        "family": "logistic_regression",
+        "C": 10.0,
+        "class_weight": "balanced"
+      },
+      "oof_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.8780487804878049,
+        "balanced_accuracy": 0.8563651591289783,
+        "precision": 0.1724137931034483,
+        "recall": 0.8333333333333334,
+        "f1": 0.2857142857142857,
+        "brier": 0.06981285753434588,
+        "average_precision": 0.23171283392720454,
+        "roc_auc": 0.8731155778894473,
+        "tp": 10,
+        "fp": 48,
+        "fn": 2,
+        "tn": 350
+      },
+      "holdout_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.8831168831168831,
+        "balanced_accuracy": 0.9391891891891893,
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1": 0.4,
+        "brier": 0.06266030030000569,
+        "average_precision": 0.4777777777777778,
+        "roc_auc": 0.9752252252252251,
+        "tp": 3,
+        "fp": 9,
+        "fn": 0,
+        "tn": 65
+      },
+      "holdout_at_oof_best_threshold": {
+        "threshold": 0.8,
+        "accuracy": 0.974025974025974,
+        "balanced_accuracy": 0.9864864864864865,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "brier": 0.06266030030000569,
+        "average_precision": 0.4777777777777778,
+        "roc_auc": 0.9752252252252251,
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "tn": 72
+      },
+      "threshold_sweep_oof": [
+        {
+          "threshold": 0.1,
+          "precision": 0.12345679012345678,
+          "recall": 0.8333333333333334,
+          "f1": 0.21505376344086022,
+          "tp": 10,
+          "fp": 71,
+          "fn": 2,
+          "tn": 327
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.15151515151515152,
+          "recall": 0.8333333333333334,
+          "f1": 0.2564102564102564,
+          "tp": 10,
+          "fp": 56,
+          "fn": 2,
+          "tn": 342
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.1724137931034483,
+          "recall": 0.8333333333333334,
+          "f1": 0.2857142857142857,
+          "tp": 10,
+          "fp": 48,
+          "fn": 2,
+          "tn": 350
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.1724137931034483,
+          "recall": 0.8333333333333334,
+          "f1": 0.2857142857142857,
+          "tp": 10,
+          "fp": 48,
+          "fn": 2,
+          "tn": 350
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.1724137931034483,
+          "recall": 0.8333333333333334,
+          "f1": 0.2857142857142857,
+          "tp": 10,
+          "fp": 48,
+          "fn": 2,
+          "tn": 350
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.2564102564102564,
+          "recall": 0.8333333333333334,
+          "f1": 0.39215686274509803,
+          "tp": 10,
+          "fp": 29,
+          "fn": 2,
+          "tn": 369
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.38461538461538464,
+          "recall": 0.8333333333333334,
+          "f1": 0.5263157894736842,
+          "tp": 10,
+          "fp": 16,
+          "fn": 2,
+          "tn": 382
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.4,
+          "recall": 0.8333333333333334,
+          "f1": 0.5405405405405406,
+          "tp": 10,
+          "fp": 15,
+          "fn": 2,
+          "tn": 383
+        },
+        {
+          "threshold": 0.9,
+          "precision": 0.4,
+          "recall": 0.8333333333333334,
+          "f1": 0.5405405405405406,
+          "tp": 10,
+          "fp": 15,
+          "fn": 2,
+          "tn": 383
+        }
+      ],
+      "best_threshold_oof": {
+        "threshold": 0.8,
+        "precision": 0.4,
+        "recall": 0.8333333333333334,
+        "f1": 0.5405405405405406,
+        "tp": 10,
+        "fp": 15,
+        "fn": 2,
+        "tn": 383
+      },
+      "calibration_oof": {
+        "before": {
+          "brier": 0.06981285753434588,
+          "average_precision": 0.23171283392720454,
+          "roc_auc": 0.8731155778894473
+        },
+        "after_platt": {
+          "brier": 0.026240402521158317,
+          "average_precision": 0.2315986658347182,
+          "roc_auc": 0.8773031825795645
+        },
+        "after_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.9707317073170731,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "brier": 0.026240402521158317,
+          "average_precision": 0.2315986658347182,
+          "roc_auc": 0.8773031825795645,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        "threshold_sweep_oof_calibrated": [
+          {
+            "threshold": 0.1,
+            "precision": 0.3448275862068966,
+            "recall": 0.8333333333333334,
+            "f1": 0.4878048780487805,
+            "tp": 10,
+            "fp": 19,
+            "fn": 2,
+            "tn": 379
+          },
+          {
+            "threshold": 0.2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 8,
+            "fn": 12,
+            "tn": 390
+          },
+          {
+            "threshold": 0.3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 4,
+            "fn": 12,
+            "tn": 394
+          },
+          {
+            "threshold": 0.4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          }
+        ],
+        "best_threshold_oof_calibrated": {
+          "threshold": 0.1,
+          "precision": 0.3448275862068966,
+          "recall": 0.8333333333333334,
+          "f1": 0.4878048780487805,
+          "tp": 10,
+          "fp": 19,
+          "fn": 2,
+          "tn": 379
+        }
+      }
+    },
+    "histgb_none": {
+      "params": {
+        "family": "hist_gradient_boosting",
+        "class_weight": null,
+        "via": "n/a"
+      },
+      "oof_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9682926829268292,
+        "balanced_accuracy": 0.6603852596314908,
+        "precision": 0.4444444444444444,
+        "recall": 0.3333333333333333,
+        "f1": 0.38095238095238093,
+        "brier": 0.024520789522267158,
+        "average_precision": 0.3299021752847158,
+        "roc_auc": 0.8963567839195979,
+        "tp": 4,
+        "fp": 5,
+        "fn": 8,
+        "tn": 393
+      },
+      "holdout_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.961038961038961,
+        "balanced_accuracy": 0.8198198198198199,
+        "precision": 0.5,
+        "recall": 0.6666666666666666,
+        "f1": 0.5714285714285714,
+        "brier": 0.027518948039639442,
+        "average_precision": 0.4777777777777778,
+        "roc_auc": 0.9752252252252253,
+        "tp": 2,
+        "fp": 2,
+        "fn": 1,
+        "tn": 72
+      },
+      "holdout_at_oof_best_threshold": {
+        "threshold": 0.2,
+        "accuracy": 0.974025974025974,
+        "balanced_accuracy": 0.9864864864864865,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "brier": 0.027518948039639442,
+        "average_precision": 0.4777777777777778,
+        "roc_auc": 0.9752252252252253,
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "tn": 72
+      },
+      "threshold_sweep_oof": [
+        {
+          "threshold": 0.1,
+          "precision": 0.3888888888888889,
+          "recall": 0.5833333333333334,
+          "f1": 0.4666666666666667,
+          "tp": 7,
+          "fp": 11,
+          "fn": 5,
+          "tn": 387
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.4375,
+          "recall": 0.5833333333333334,
+          "f1": 0.5,
+          "tp": 7,
+          "fp": 9,
+          "fn": 5,
+          "tn": 389
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.4375,
+          "recall": 0.5833333333333334,
+          "f1": 0.5,
+          "tp": 7,
+          "fp": 9,
+          "fn": 5,
+          "tn": 389
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.4,
+          "recall": 0.3333333333333333,
+          "f1": 0.36363636363636365,
+          "tp": 4,
+          "fp": 6,
+          "fn": 8,
+          "tn": 392
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.4444444444444444,
+          "recall": 0.3333333333333333,
+          "f1": 0.38095238095238093,
+          "tp": 4,
+          "fp": 5,
+          "fn": 8,
+          "tn": 393
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.3333333333333333,
+          "tp": 3,
+          "fp": 3,
+          "fn": 9,
+          "tn": 395
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.3333333333333333,
+          "tp": 3,
+          "fp": 3,
+          "fn": 9,
+          "tn": 395
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.6,
+          "recall": 0.25,
+          "f1": 0.35294117647058826,
+          "tp": 3,
+          "fp": 2,
+          "fn": 9,
+          "tn": 396
+        },
+        {
+          "threshold": 0.9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 12,
+          "tn": 397
+        }
+      ],
+      "best_threshold_oof": {
+        "threshold": 0.2,
+        "precision": 0.4375,
+        "recall": 0.5833333333333334,
+        "f1": 0.5,
+        "tp": 7,
+        "fp": 9,
+        "fn": 5,
+        "tn": 389
+      },
+      "calibration_oof": {
+        "before": {
+          "brier": 0.024520789522267158,
+          "average_precision": 0.3299021752847158,
+          "roc_auc": 0.8963567839195979
+        },
+        "after_platt": {
+          "brier": 0.02609531330320147,
+          "average_precision": 0.2058051557274636,
+          "roc_auc": 0.8838986599664991
+        },
+        "after_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.9707317073170731,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "brier": 0.02609531330320147,
+          "average_precision": 0.2058051557274636,
+          "roc_auc": 0.8838986599664991,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        "threshold_sweep_oof_calibrated": [
+          {
+            "threshold": 0.1,
+            "precision": 0.25,
+            "recall": 0.4166666666666667,
+            "f1": 0.3125,
+            "tp": 5,
+            "fp": 15,
+            "fn": 7,
+            "tn": 383
+          },
+          {
+            "threshold": 0.2,
+            "precision": 0.2222222222222222,
+            "recall": 0.16666666666666666,
+            "f1": 0.19047619047619047,
+            "tp": 2,
+            "fp": 7,
+            "fn": 10,
+            "tn": 391
+          },
+          {
+            "threshold": 0.3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 12,
+            "tn": 397
+          },
+          {
+            "threshold": 0.4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          }
+        ],
+        "best_threshold_oof_calibrated": {
+          "threshold": 0.1,
+          "precision": 0.25,
+          "recall": 0.4166666666666667,
+          "f1": 0.3125,
+          "tp": 5,
+          "fp": 15,
+          "fn": 7,
+          "tn": 383
+        }
+      }
+    },
+    "histgb_balanced": {
+      "params": {
+        "family": "hist_gradient_boosting",
+        "class_weight": "balanced",
+        "via": "sample_weight=n/(2*n_class) fit on train folds only"
+      },
+      "oof_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9634146341463414,
+        "balanced_accuracy": 0.779103852596315,
+        "precision": 0.4117647058823529,
+        "recall": 0.5833333333333334,
+        "f1": 0.4827586206896552,
+        "brier": 0.035752169576331747,
+        "average_precision": 0.32278790725697903,
+        "roc_auc": 0.8943676716917923,
+        "tp": 7,
+        "fp": 10,
+        "fn": 5,
+        "tn": 388
+      },
+      "holdout_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.974025974025974,
+        "balanced_accuracy": 0.9864864864864865,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "brier": 0.025571506271170275,
+        "average_precision": 0.4777777777777778,
+        "roc_auc": 0.9752252252252253,
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "tn": 72
+      },
+      "holdout_at_oof_best_threshold": {
+        "threshold": 0.9,
+        "accuracy": 0.974025974025974,
+        "balanced_accuracy": 0.9864864864864865,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "brier": 0.025571506271170275,
+        "average_precision": 0.4777777777777778,
+        "roc_auc": 0.9752252252252253,
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "tn": 72
+      },
+      "threshold_sweep_oof": [
+        {
+          "threshold": 0.1,
+          "precision": 0.3181818181818182,
+          "recall": 0.5833333333333334,
+          "f1": 0.4117647058823529,
+          "tp": 7,
+          "fp": 15,
+          "fn": 5,
+          "tn": 383
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.3333333333333333,
+          "recall": 0.5833333333333334,
+          "f1": 0.42424242424242425,
+          "tp": 7,
+          "fp": 14,
+          "fn": 5,
+          "tn": 384
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.35,
+          "recall": 0.5833333333333334,
+          "f1": 0.4375,
+          "tp": 7,
+          "fp": 13,
+          "fn": 5,
+          "tn": 385
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.35,
+          "recall": 0.5833333333333334,
+          "f1": 0.4375,
+          "tp": 7,
+          "fp": 13,
+          "fn": 5,
+          "tn": 385
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.4117647058823529,
+          "recall": 0.5833333333333334,
+          "f1": 0.4827586206896552,
+          "tp": 7,
+          "fp": 10,
+          "fn": 5,
+          "tn": 388
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.4117647058823529,
+          "recall": 0.5833333333333334,
+          "f1": 0.4827586206896552,
+          "tp": 7,
+          "fp": 10,
+          "fn": 5,
+          "tn": 388
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.4117647058823529,
+          "recall": 0.5833333333333334,
+          "f1": 0.4827586206896552,
+          "tp": 7,
+          "fp": 10,
+          "fn": 5,
+          "tn": 388
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.4117647058823529,
+          "recall": 0.5833333333333334,
+          "f1": 0.4827586206896552,
+          "tp": 7,
+          "fp": 10,
+          "fn": 5,
+          "tn": 388
+        },
+        {
+          "threshold": 0.9,
+          "precision": 0.4375,
+          "recall": 0.5833333333333334,
+          "f1": 0.5,
+          "tp": 7,
+          "fp": 9,
+          "fn": 5,
+          "tn": 389
+        }
+      ],
+      "best_threshold_oof": {
+        "threshold": 0.9,
+        "precision": 0.4375,
+        "recall": 0.5833333333333334,
+        "f1": 0.5,
+        "tp": 7,
+        "fp": 9,
+        "fn": 5,
+        "tn": 389
+      },
+      "calibration_oof": {
+        "before": {
+          "brier": 0.035752169576331747,
+          "average_precision": 0.32278790725697903,
+          "roc_auc": 0.8943676716917923
+        },
+        "after_platt": {
+          "brier": 0.09766778527260019,
+          "average_precision": 0.2933660902075781,
+          "roc_auc": 0.8363693467336684
+        },
+        "after_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.9073170731707317,
+          "balanced_accuracy": 0.8310301507537688,
+          "precision": 0.20454545454545456,
+          "recall": 0.75,
+          "f1": 0.32142857142857145,
+          "brier": 0.09766778527260019,
+          "average_precision": 0.2933660902075781,
+          "roc_auc": 0.8363693467336684,
+          "tp": 9,
+          "fp": 35,
+          "fn": 3,
+          "tn": 363
+        },
+        "threshold_sweep_oof_calibrated": [
+          {
+            "threshold": 0.1,
+            "precision": 0.036544850498338874,
+            "recall": 0.9166666666666666,
+            "f1": 0.07028753993610223,
+            "tp": 11,
+            "fp": 290,
+            "fn": 1,
+            "tn": 108
+          },
+          {
+            "threshold": 0.2,
+            "precision": 0.04219409282700422,
+            "recall": 0.8333333333333334,
+            "f1": 0.08032128514056225,
+            "tp": 10,
+            "fp": 227,
+            "fn": 2,
+            "tn": 171
+          },
+          {
+            "threshold": 0.3,
+            "precision": 0.072992700729927,
+            "recall": 0.8333333333333334,
+            "f1": 0.1342281879194631,
+            "tp": 10,
+            "fp": 127,
+            "fn": 2,
+            "tn": 271
+          },
+          {
+            "threshold": 0.4,
+            "precision": 0.125,
+            "recall": 0.8333333333333334,
+            "f1": 0.21739130434782608,
+            "tp": 10,
+            "fp": 70,
+            "fn": 2,
+            "tn": 328
+          },
+          {
+            "threshold": 0.5,
+            "precision": 0.20454545454545456,
+            "recall": 0.75,
+            "f1": 0.32142857142857145,
+            "tp": 9,
+            "fp": 35,
+            "fn": 3,
+            "tn": 363
+          },
+          {
+            "threshold": 0.6,
+            "precision": 0.2222222222222222,
+            "recall": 0.5,
+            "f1": 0.3076923076923077,
+            "tp": 6,
+            "fp": 21,
+            "fn": 6,
+            "tn": 377
+          },
+          {
+            "threshold": 0.7,
+            "precision": 0.3125,
+            "recall": 0.4166666666666667,
+            "f1": 0.35714285714285715,
+            "tp": 5,
+            "fp": 11,
+            "fn": 7,
+            "tn": 387
+          },
+          {
+            "threshold": 0.8,
+            "precision": 0.2727272727272727,
+            "recall": 0.25,
+            "f1": 0.2608695652173913,
+            "tp": 3,
+            "fp": 8,
+            "fn": 9,
+            "tn": 390
+          },
+          {
+            "threshold": 0.9,
+            "precision": 0.3333333333333333,
+            "recall": 0.16666666666666666,
+            "f1": 0.2222222222222222,
+            "tp": 2,
+            "fp": 4,
+            "fn": 10,
+            "tn": 394
+          }
+        ],
+        "best_threshold_oof_calibrated": {
+          "threshold": 0.7,
+          "precision": 0.3125,
+          "recall": 0.4166666666666667,
+          "f1": 0.35714285714285715,
+          "tp": 5,
+          "fp": 11,
+          "fn": 7,
+          "tn": 387
+        }
+      }
+    },
+    "rf_none": {
+      "params": {
+        "family": "random_forest",
+        "class_weight": null
+      },
+      "oof_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9634146341463414,
+        "balanced_accuracy": 0.6578726968174204,
+        "precision": 0.36363636363636365,
+        "recall": 0.3333333333333333,
+        "f1": 0.34782608695652173,
+        "brier": 0.02524175501057665,
+        "average_precision": 0.3056084688012951,
+        "roc_auc": 0.8620184254606366,
+        "tp": 4,
+        "fp": 7,
+        "fn": 8,
+        "tn": 391
+      },
+      "holdout_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.961038961038961,
+        "balanced_accuracy": 0.8198198198198199,
+        "precision": 0.5,
+        "recall": 0.6666666666666666,
+        "f1": 0.5714285714285714,
+        "brier": 0.021861997084997305,
+        "average_precision": 0.5888888888888889,
+        "roc_auc": 0.9842342342342343,
+        "tp": 2,
+        "fp": 2,
+        "fn": 1,
+        "tn": 72
+      },
+      "holdout_at_oof_best_threshold": {
+        "threshold": 0.2,
+        "accuracy": 0.974025974025974,
+        "balanced_accuracy": 0.9864864864864865,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "brier": 0.021861997084997305,
+        "average_precision": 0.5888888888888889,
+        "roc_auc": 0.9842342342342343,
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "tn": 72
+      },
+      "threshold_sweep_oof": [
+        {
+          "threshold": 0.1,
+          "precision": 0.3333333333333333,
+          "recall": 0.5833333333333334,
+          "f1": 0.42424242424242425,
+          "tp": 7,
+          "fp": 14,
+          "fn": 5,
+          "tn": 384
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.35,
+          "recall": 0.5833333333333334,
+          "f1": 0.4375,
+          "tp": 7,
+          "fp": 13,
+          "fn": 5,
+          "tn": 385
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.29411764705882354,
+          "recall": 0.4166666666666667,
+          "f1": 0.3448275862068966,
+          "tp": 5,
+          "fp": 12,
+          "fn": 7,
+          "tn": 386
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.36363636363636365,
+          "recall": 0.3333333333333333,
+          "f1": 0.34782608695652173,
+          "tp": 4,
+          "fp": 7,
+          "fn": 8,
+          "tn": 391
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.36363636363636365,
+          "recall": 0.3333333333333333,
+          "f1": 0.34782608695652173,
+          "tp": 4,
+          "fp": 7,
+          "fn": 8,
+          "tn": 391
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.42857142857142855,
+          "recall": 0.25,
+          "f1": 0.3157894736842105,
+          "tp": 3,
+          "fp": 4,
+          "fn": 9,
+          "tn": 394
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.5,
+          "recall": 0.16666666666666666,
+          "f1": 0.25,
+          "tp": 2,
+          "fp": 2,
+          "fn": 10,
+          "tn": 396
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        }
+      ],
+      "best_threshold_oof": {
+        "threshold": 0.2,
+        "precision": 0.35,
+        "recall": 0.5833333333333334,
+        "f1": 0.4375,
+        "tp": 7,
+        "fp": 13,
+        "fn": 5,
+        "tn": 385
+      },
+      "calibration_oof": {
+        "before": {
+          "brier": 0.02524175501057665,
+          "average_precision": 0.3056084688012951,
+          "roc_auc": 0.8620184254606366
+        },
+        "after_platt": {
+          "brier": 0.026390501566918585,
+          "average_precision": 0.2933621752498819,
+          "roc_auc": 0.7933417085427136
+        },
+        "after_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.9707317073170731,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "brier": 0.026390501566918585,
+          "average_precision": 0.2933621752498819,
+          "roc_auc": 0.7933417085427136,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        "threshold_sweep_oof_calibrated": [
+          {
+            "threshold": 0.1,
+            "precision": 0.26666666666666666,
+            "recall": 0.3333333333333333,
+            "f1": 0.2962962962962963,
+            "tp": 4,
+            "fp": 11,
+            "fn": 8,
+            "tn": 387
+          },
+          {
+            "threshold": 0.2,
+            "precision": 0.16666666666666666,
+            "recall": 0.16666666666666666,
+            "f1": 0.16666666666666666,
+            "tp": 2,
+            "fp": 10,
+            "fn": 10,
+            "tn": 388
+          },
+          {
+            "threshold": 0.3,
+            "precision": 0.3333333333333333,
+            "recall": 0.16666666666666666,
+            "f1": 0.2222222222222222,
+            "tp": 2,
+            "fp": 4,
+            "fn": 10,
+            "tn": 394
+          },
+          {
+            "threshold": 0.4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          }
+        ],
+        "best_threshold_oof_calibrated": {
+          "threshold": 0.1,
+          "precision": 0.26666666666666666,
+          "recall": 0.3333333333333333,
+          "f1": 0.2962962962962963,
+          "tp": 4,
+          "fp": 11,
+          "fn": 8,
+          "tn": 387
+        }
+      }
+    },
+    "rf_balanced_subsample": {
+      "params": {
+        "family": "random_forest",
+        "class_weight": "balanced_subsample"
+      },
+      "oof_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9609756097560975,
+        "balanced_accuracy": 0.7778475711892798,
+        "precision": 0.3888888888888889,
+        "recall": 0.5833333333333334,
+        "f1": 0.4666666666666667,
+        "brier": 0.02729213815550311,
+        "average_precision": 0.38586637406229135,
+        "roc_auc": 0.8784547738693468,
+        "tp": 7,
+        "fp": 11,
+        "fn": 5,
+        "tn": 387
+      },
+      "holdout_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.974025974025974,
+        "balanced_accuracy": 0.9864864864864865,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "brier": 0.015902985031115632,
+        "average_precision": 0.7555555555555555,
+        "roc_auc": 0.9887387387387387,
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "tn": 72
+      },
+      "holdout_at_oof_best_threshold": {
+        "threshold": 0.1,
+        "accuracy": 0.974025974025974,
+        "balanced_accuracy": 0.9864864864864865,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "brier": 0.015902985031115632,
+        "average_precision": 0.7555555555555555,
+        "roc_auc": 0.9887387387387387,
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "tn": 72
+      },
+      "threshold_sweep_oof": [
+        {
+          "threshold": 0.1,
+          "precision": 0.36363636363636365,
+          "recall": 0.6666666666666666,
+          "f1": 0.47058823529411764,
+          "tp": 8,
+          "fp": 14,
+          "fn": 4,
+          "tn": 384
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.35,
+          "recall": 0.5833333333333334,
+          "f1": 0.4375,
+          "tp": 7,
+          "fp": 13,
+          "fn": 5,
+          "tn": 385
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.35,
+          "recall": 0.5833333333333334,
+          "f1": 0.4375,
+          "tp": 7,
+          "fp": 13,
+          "fn": 5,
+          "tn": 385
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.3684210526315789,
+          "recall": 0.5833333333333334,
+          "f1": 0.45161290322580644,
+          "tp": 7,
+          "fp": 12,
+          "fn": 5,
+          "tn": 386
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.3888888888888889,
+          "recall": 0.5833333333333334,
+          "f1": 0.4666666666666667,
+          "tp": 7,
+          "fp": 11,
+          "fn": 5,
+          "tn": 387
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.3333333333333333,
+          "recall": 0.4166666666666667,
+          "f1": 0.37037037037037035,
+          "tp": 5,
+          "fp": 10,
+          "fn": 7,
+          "tn": 388
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.4,
+          "recall": 0.3333333333333333,
+          "f1": 0.36363636363636365,
+          "tp": 4,
+          "fp": 6,
+          "fn": 8,
+          "tn": 392
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.5,
+          "recall": 0.16666666666666666,
+          "f1": 0.25,
+          "tp": 2,
+          "fp": 2,
+          "fn": 10,
+          "tn": 396
+        },
+        {
+          "threshold": 0.9,
+          "precision": 1.0,
+          "recall": 0.08333333333333333,
+          "f1": 0.15384615384615385,
+          "tp": 1,
+          "fp": 0,
+          "fn": 11,
+          "tn": 398
+        }
+      ],
+      "best_threshold_oof": {
+        "threshold": 0.1,
+        "precision": 0.36363636363636365,
+        "recall": 0.6666666666666666,
+        "f1": 0.47058823529411764,
+        "tp": 8,
+        "fp": 14,
+        "fn": 4,
+        "tn": 384
+      },
+      "calibration_oof": {
+        "before": {
+          "brier": 0.02729213815550311,
+          "average_precision": 0.38586637406229135,
+          "roc_auc": 0.8784547738693468
+        },
+        "after_platt": {
+          "brier": 0.025137298636276926,
+          "average_precision": 0.31813007451037517,
+          "roc_auc": 0.8099874371859298
+        },
+        "after_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.973170731707317,
+          "balanced_accuracy": 0.5416666666666666,
+          "precision": 1.0,
+          "recall": 0.08333333333333333,
+          "f1": 0.15384615384615385,
+          "brier": 0.025137298636276926,
+          "average_precision": 0.31813007451037517,
+          "roc_auc": 0.8099874371859298,
+          "tp": 1,
+          "fp": 0,
+          "fn": 11,
+          "tn": 398
+        },
+        "threshold_sweep_oof_calibrated": [
+          {
+            "threshold": 0.1,
+            "precision": 0.25,
+            "recall": 0.3333333333333333,
+            "f1": 0.2857142857142857,
+            "tp": 4,
+            "fp": 12,
+            "fn": 8,
+            "tn": 386
+          },
+          {
+            "threshold": 0.2,
+            "precision": 0.3076923076923077,
+            "recall": 0.3333333333333333,
+            "f1": 0.32,
+            "tp": 4,
+            "fp": 9,
+            "fn": 8,
+            "tn": 389
+          },
+          {
+            "threshold": 0.3,
+            "precision": 0.3333333333333333,
+            "recall": 0.16666666666666666,
+            "f1": 0.2222222222222222,
+            "tp": 2,
+            "fp": 4,
+            "fn": 10,
+            "tn": 394
+          },
+          {
+            "threshold": 0.4,
+            "precision": 0.3333333333333333,
+            "recall": 0.08333333333333333,
+            "f1": 0.13333333333333333,
+            "tp": 1,
+            "fp": 2,
+            "fn": 11,
+            "tn": 396
+          },
+          {
+            "threshold": 0.5,
+            "precision": 1.0,
+            "recall": 0.08333333333333333,
+            "f1": 0.15384615384615385,
+            "tp": 1,
+            "fp": 0,
+            "fn": 11,
+            "tn": 398
+          },
+          {
+            "threshold": 0.6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          },
+          {
+            "threshold": 0.9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "tn": 398
+          }
+        ],
+        "best_threshold_oof_calibrated": {
+          "threshold": 0.2,
+          "precision": 0.3076923076923077,
+          "recall": 0.3333333333333333,
+          "f1": 0.32,
+          "tp": 4,
+          "fp": 9,
+          "fn": 8,
+          "tn": 389
+        }
+      }
+    }
+  },
+  "rankings": {
+    "by_oof_best_threshold_f1": [
+      {
+        "config": "lr_balanced_C0.01",
+        "best_threshold": 0.6,
+        "oof_best_f1": 0.5882352941176471
+      },
+      {
+        "config": "lr_balanced_C0.1",
+        "best_threshold": 0.8,
+        "oof_best_f1": 0.5882352941176471
+      },
+      {
+        "config": "lr_none_C1",
+        "best_threshold": 0.1,
+        "oof_best_f1": 0.5714285714285714
+      },
+      {
+        "config": "lr_none_C10",
+        "best_threshold": 0.2,
+        "oof_best_f1": 0.5555555555555556
+      },
+      {
+        "config": "lr_balanced_C1",
+        "best_threshold": 0.8,
+        "oof_best_f1": 0.5405405405405406
+      },
+      {
+        "config": "lr_balanced_C10",
+        "best_threshold": 0.8,
+        "oof_best_f1": 0.5405405405405406
+      },
+      {
+        "config": "histgb_none",
+        "best_threshold": 0.2,
+        "oof_best_f1": 0.5
+      },
+      {
+        "config": "histgb_balanced",
+        "best_threshold": 0.9,
+        "oof_best_f1": 0.5
+      },
+      {
+        "config": "rf_balanced_subsample",
+        "best_threshold": 0.1,
+        "oof_best_f1": 0.47058823529411764
+      },
+      {
+        "config": "rf_none",
+        "best_threshold": 0.2,
+        "oof_best_f1": 0.4375
+      },
+      {
+        "config": "lr_none_C0.1",
+        "best_threshold": 0.1,
+        "oof_best_f1": 0.0
+      },
+      {
+        "config": "lr_none_C0.01",
+        "best_threshold": 0.1,
+        "oof_best_f1": 0.0
+      }
+    ],
+    "by_oof_average_precision": [
+      {
+        "config": "rf_balanced_subsample",
+        "oof_average_precision": 0.38586637406229135
+      },
+      {
+        "config": "histgb_none",
+        "oof_average_precision": 0.3299021752847158
+      },
+      {
+        "config": "histgb_balanced",
+        "oof_average_precision": 0.32278790725697903
+      },
+      {
+        "config": "rf_none",
+        "oof_average_precision": 0.3056084688012951
+      },
+      {
+        "config": "lr_balanced_C0.01",
+        "oof_average_precision": 0.3004258266889918
+      },
+      {
+        "config": "lr_none_C10",
+        "oof_average_precision": 0.29343848438399195
+      },
+      {
+        "config": "lr_balanced_C0.1",
+        "oof_average_precision": 0.28964600939276236
+      },
+      {
+        "config": "lr_none_C1",
+        "oof_average_precision": 0.28029572551631377
+      },
+      {
+        "config": "lr_balanced_C1",
+        "oof_average_precision": 0.23331936025234012
+      },
+      {
+        "config": "lr_balanced_C10",
+        "oof_average_precision": 0.23171283392720454
+      },
+      {
+        "config": "lr_none_C0.1",
+        "oof_average_precision": 0.17894326904858254
+      },
+      {
+        "config": "lr_none_C0.01",
+        "oof_average_precision": 0.03376101598872404
+      }
+    ],
+    "by_oof_f1_at_0.5": [
+      {
+        "config": "histgb_balanced",
+        "oof_f1_at_0.5": 0.4827586206896552
+      },
+      {
+        "config": "rf_balanced_subsample",
+        "oof_f1_at_0.5": 0.4666666666666667
+      },
+      {
+        "config": "histgb_none",
+        "oof_f1_at_0.5": 0.38095238095238093
+      },
+      {
+        "config": "rf_none",
+        "oof_f1_at_0.5": 0.34782608695652173
+      },
+      {
+        "config": "lr_balanced_C1",
+        "oof_f1_at_0.5": 0.3448275862068966
+      },
+      {
+        "config": "lr_balanced_C0.1",
+        "oof_f1_at_0.5": 0.30303030303030304
+      },
+      {
+        "config": "lr_balanced_C10",
+        "oof_f1_at_0.5": 0.2857142857142857
+      },
+      {
+        "config": "lr_balanced_C0.01",
+        "oof_f1_at_0.5": 0.25
+      },
+      {
+        "config": "lr_none_C0.01",
+        "oof_f1_at_0.5": 0.0
+      },
+      {
+        "config": "lr_none_C0.1",
+        "oof_f1_at_0.5": 0.0
+      },
+      {
+        "config": "lr_none_C1",
+        "oof_f1_at_0.5": 0.0
+      },
+      {
+        "config": "lr_none_C10",
+        "oof_f1_at_0.5": 0.0
+      }
+    ],
+    "by_holdout_f1_at_0.5": [
+      {
+        "config": "histgb_balanced",
+        "holdout_f1_at_0.5": 0.75,
+        "holdout_precision": 0.6,
+        "holdout_recall": 1.0
+      },
+      {
+        "config": "rf_balanced_subsample",
+        "holdout_f1_at_0.5": 0.75,
+        "holdout_precision": 0.6,
+        "holdout_recall": 1.0
+      },
+      {
+        "config": "histgb_none",
+        "holdout_f1_at_0.5": 0.5714285714285714,
+        "holdout_precision": 0.5,
+        "holdout_recall": 0.6666666666666666
+      },
+      {
+        "config": "rf_none",
+        "holdout_f1_at_0.5": 0.5714285714285714,
+        "holdout_precision": 0.5,
+        "holdout_recall": 0.6666666666666666
+      },
+      {
+        "config": "lr_balanced_C1",
+        "holdout_f1_at_0.5": 0.46153846153846156,
+        "holdout_precision": 0.3,
+        "holdout_recall": 1.0
+      },
+      {
+        "config": "lr_balanced_C0.1",
+        "holdout_f1_at_0.5": 0.42857142857142855,
+        "holdout_precision": 0.2727272727272727,
+        "holdout_recall": 1.0
+      },
+      {
+        "config": "lr_balanced_C10",
+        "holdout_f1_at_0.5": 0.4,
+        "holdout_precision": 0.25,
+        "holdout_recall": 1.0
+      },
+      {
+        "config": "lr_balanced_C0.01",
+        "holdout_f1_at_0.5": 0.35294117647058826,
+        "holdout_precision": 0.21428571428571427,
+        "holdout_recall": 1.0
+      },
+      {
+        "config": "lr_none_C0.01",
+        "holdout_f1_at_0.5": 0.0,
+        "holdout_precision": 0.0,
+        "holdout_recall": 0.0
+      },
+      {
+        "config": "lr_none_C0.1",
+        "holdout_f1_at_0.5": 0.0,
+        "holdout_precision": 0.0,
+        "holdout_recall": 0.0
+      },
+      {
+        "config": "lr_none_C1",
+        "holdout_f1_at_0.5": 0.0,
+        "holdout_precision": 0.0,
+        "holdout_recall": 0.0
+      },
+      {
+        "config": "lr_none_C10",
+        "holdout_f1_at_0.5": 0.0,
+        "holdout_precision": 0.0,
+        "holdout_recall": 0.0
+      }
+    ]
+  },
+  "nested_train_only_threshold_for_recommended": {
+    "config": "lr_balanced_C0.01",
+    "method": "grouped 5-fold OOF inside holdout-train partition only (StratifiedGroupKFold seed=42 on train rows); threshold = argmax F1 on train-OOF sweep; applied to holdout test probs from train-fit model",
+    "train_oof_threshold_sweep": [
+      {
+        "threshold": 0.1,
+        "precision": 0.02710843373493976,
+        "recall": 1.0,
+        "f1": 0.05278592375366569,
+        "tp": 9,
+        "fp": 323,
+        "fn": 0,
+        "tn": 1
+      },
+      {
+        "threshold": 0.2,
+        "precision": 0.028037383177570093,
+        "recall": 1.0,
+        "f1": 0.05454545454545454,
+        "tp": 9,
+        "fp": 312,
+        "fn": 0,
+        "tn": 12
+      },
+      {
+        "threshold": 0.3,
+        "precision": 0.030303030303030304,
+        "recall": 1.0,
+        "f1": 0.058823529411764705,
+        "tp": 9,
+        "fp": 288,
+        "fn": 0,
+        "tn": 36
+      },
+      {
+        "threshold": 0.4,
+        "precision": 0.035555555555555556,
+        "recall": 0.8888888888888888,
+        "f1": 0.06837606837606838,
+        "tp": 8,
+        "fp": 217,
+        "fn": 1,
+        "tn": 107
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.13114754098360656,
+        "recall": 0.8888888888888888,
+        "f1": 0.22857142857142856,
+        "tp": 8,
+        "fp": 53,
+        "fn": 1,
+        "tn": 271
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.375,
+        "recall": 0.6666666666666666,
+        "f1": 0.48,
+        "tp": 6,
+        "fp": 10,
+        "fn": 3,
+        "tn": 314
+      },
+      {
+        "threshold": 0.7,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "tn": 324
+      },
+      {
+        "threshold": 0.8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "tn": 324
+      },
+      {
+        "threshold": 0.9,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "tn": 324
+      }
+    ],
+    "chosen_threshold": {
+      "threshold": 0.6,
+      "precision": 0.375,
+      "recall": 0.6666666666666666,
+      "f1": 0.48,
+      "tp": 6,
+      "fp": 10,
+      "fn": 3,
+      "tn": 314
+    },
+    "holdout_at_chosen_threshold": {
+      "threshold": 0.6,
+      "accuracy": 0.987012987012987,
+      "balanced_accuracy": 0.9932432432432432,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571,
+      "brier": 0.16849508534402707,
+      "average_precision": 0.6388888888888888,
+      "roc_auc": 0.9887387387387387,
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "tn": 73
+    }
+  },
+  "recommendation": {
+    "config": "lr_balanced_C0.01",
+    "params": {
+      "family": "logistic_regression",
+      "C": 0.01,
+      "class_weight": "balanced"
+    },
+    "threshold": 0.6,
+    "selection_rule": "argmax OOF F1 over (config x threshold grid 0.1-0.9); ties by OOF average precision, then F1@0.5, then balanced accuracy. Holdout test not used for selection.",
+    "oof_at_recommended_threshold": {
+      "precision": 0.45454545454545453,
+      "recall": 0.8333333333333334,
+      "f1": 0.5882352941176471,
+      "tp": 10,
+      "fp": 12,
+      "fn": 2,
+      "tn": 386
+    },
+    "oof_at_0.5": {
+      "threshold": 0.5,
+      "accuracy": 0.8536585365853658,
+      "balanced_accuracy": 0.8438023450586265,
+      "precision": 0.14705882352941177,
+      "recall": 0.8333333333333334,
+      "f1": 0.25,
+      "brier": 0.16935420971539109,
+      "average_precision": 0.3004258266889918,
+      "roc_auc": 0.893425460636516,
+      "tp": 10,
+      "fp": 58,
+      "fn": 2,
+      "tn": 340
+    },
+    "holdout_at_0.5": {
+      "threshold": 0.5,
+      "accuracy": 0.8571428571428571,
+      "balanced_accuracy": 0.9256756756756757,
+      "precision": 0.21428571428571427,
+      "recall": 1.0,
+      "f1": 0.35294117647058826,
+      "brier": 0.16849508534402707,
+      "average_precision": 0.6388888888888888,
+      "roc_auc": 0.9887387387387387,
+      "tp": 3,
+      "fp": 11,
+      "fn": 0,
+      "tn": 63
+    },
+    "holdout_at_recommended_threshold": {
+      "threshold": 0.6,
+      "accuracy": 0.987012987012987,
+      "balanced_accuracy": 0.9932432432432432,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571,
+      "brier": 0.16849508534402707,
+      "average_precision": 0.6388888888888888,
+      "roc_auc": 0.9887387387387387,
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "tn": 73
+    },
+    "nested_train_threshold_crosscheck": {
+      "threshold": 0.6,
+      "precision": 0.375,
+      "recall": 0.6666666666666666,
+      "f1": 0.48,
+      "tp": 6,
+      "fp": 10,
+      "fn": 3,
+      "tn": 314
+    },
+    "calibration_oof": {
+      "before": {
+        "brier": 0.16935420971539109,
+        "average_precision": 0.3004258266889918,
+        "roc_auc": 0.893425460636516
+      },
+      "after_platt": {
+        "brier": 0.02459812281673055,
+        "average_precision": 0.2736974152796034,
+        "roc_auc": 0.894681742043551
+      },
+      "after_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9707317073170731,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "brier": 0.02459812281673055,
+        "average_precision": 0.2736974152796034,
+        "roc_auc": 0.894681742043551,
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "tn": 398
+      },
+      "threshold_sweep_oof_calibrated": [
+        {
+          "threshold": 0.1,
+          "precision": 0.38461538461538464,
+          "recall": 0.8333333333333334,
+          "f1": 0.5263157894736842,
+          "tp": 10,
+          "fp": 16,
+          "fn": 2,
+          "tn": 382
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.18181818181818182,
+          "recall": 0.16666666666666666,
+          "f1": 0.17391304347826086,
+          "tp": 2,
+          "fp": 9,
+          "fn": 10,
+          "tn": 389
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 4,
+          "fn": 12,
+          "tn": 394
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 12,
+          "tn": 397
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        },
+        {
+          "threshold": 0.9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 398
+        }
+      ],
+      "best_threshold_oof_calibrated": {
+        "threshold": 0.1,
+        "precision": 0.38461538461538464,
+        "recall": 0.8333333333333334,
+        "f1": 0.5263157894736842,
+        "tp": 10,
+        "fp": 16,
+        "fn": 2,
+        "tn": 382
+      }
+    },
+    "caveat": "12 positives total / 3 in holdout test: recommendation is exploratory ranking, not a validated choice."
+  }
+}

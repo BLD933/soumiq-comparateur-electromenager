@@ -1,0 +1,18 @@
+{
+  "retailer_id": "electromall",
+  "source_url": "https://electromall.ma/",
+  "run_at_utc": "2026-12-22T08:28:49Z",
+  "selected_listings": 123,
+  "http_requests": 123,
+  "attempted_listings": 123,
+  "successful_parses": 122,
+  "successful_today_listings": 122,
+  "failed_listings": 1,
+  "skipped_listings": 0,
+  "request_status": "partial",
+  "error": "https://electromall.ma/product-category/produit/: ValueError: no unambiguous primary product offer",
+  "observed_date_range_this_run": [
+    "2026-12-22",
+    "2026-12-22"
+  ]
+}

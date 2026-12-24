@@ -1,0 +1,411 @@
+{
+  "stage": "stage1",
+  "generated_at_utc": "2026-12-15T08:22:17Z",
+  "summary": {
+    "accepted": 2407,
+    "available": 1582,
+    "positive_priced": 1599,
+    "quarantine": 592,
+    "raw": 3262,
+    "scoped": 2999,
+    "unavailable": 808,
+    "unknown": 17,
+    "usable": 1582
+  },
+  "hosts": {
+    "electroclub": {
+      "seeds": 44,
+      "attempted": 1,
+      "responses": 2,
+      "counts": {
+        "collection_failed": 1
+      },
+      "collected": 0,
+      "primary_passed": 0,
+      "available_positive": 0,
+      "rechecked_usable": 0,
+      "primary_rejections": [],
+      "non_import_causes": {
+        "HTTPError: 429 Client Error: Too Many Requests for url: https://electroclub.ma/products/lave-linge-candy-7-kg-1200-tr-min-prowash-100-inverter-bpm-vapeur-ey27sb7g-s": 1
+      },
+      "touching_new_strict": 0,
+      "stopped_access": true,
+      "stopped_connection": false,
+      "http_counts": {
+        "301": 1,
+        "429": 1
+      },
+      "not_attempted": 43
+    },
+    "electrokoban": {
+      "seeds": 9,
+      "attempted": 9,
+      "responses": 9,
+      "counts": {
+        "collection_failed": 9
+      },
+      "collected": 0,
+      "primary_passed": 0,
+      "available_positive": 0,
+      "rechecked_usable": 0,
+      "primary_rejections": [],
+      "non_import_causes": {
+        "ValueError: explicit tax-exclusive offer; TTC comparability unresolved": 9
+      },
+      "touching_new_strict": 0,
+      "stopped_access": false,
+      "stopped_connection": false,
+      "http_counts": {
+        "200": 9
+      },
+      "not_attempted": 0
+    },
+    "electromall": {
+      "seeds": 83,
+      "attempted": 83,
+      "responses": 83,
+      "counts": {
+        "accepted": 57,
+        "collection_failed": 24,
+        "scope_excluded": 2
+      },
+      "collected": 57,
+      "primary_passed": 57,
+      "available_positive": 50,
+      "rechecked_usable": 0,
+      "primary_rejections": [],
+      "non_import_causes": {
+        "ValueError: primary product does not support inventory match": 24,
+        "category_unresolved": 2
+      },
+      "touching_new_strict": 13,
+      "stopped_access": false,
+      "stopped_connection": false,
+      "http_counts": {
+        "200": 83
+      },
+      "not_attempted": 0
+    },
+    "electromax": {
+      "seeds": 7,
+      "attempted": 7,
+      "responses": 7,
+      "counts": {
+        "collection_failed": 7
+      },
+      "collected": 0,
+      "primary_passed": 0,
+      "available_positive": 0,
+      "rechecked_usable": 0,
+      "primary_rejections": [],
+      "non_import_causes": {
+        "ValueError: explicit tax-exclusive offer; TTC comparability unresolved": 7
+      },
+      "touching_new_strict": 0,
+      "stopped_access": false,
+      "stopped_connection": false,
+      "http_counts": {
+        "200": 7
+      },
+      "not_attempted": 0
+    },
+    "electroplace": {
+      "seeds": 12,
+      "attempted": 12,
+      "responses": 12,
+      "counts": {
+        "refreshed": 8,
+        "accepted": 3,
+        "collection_failed": 1
+      },
+      "collected": 11,
+      "primary_passed": 11,
+      "available_positive": 11,
+      "rechecked_usable": 8,
+      "primary_rejections": [],
+      "non_import_causes": {
+        "ValueError: primary product does not support inventory match": 1
+      },
+      "touching_new_strict": 10,
+      "stopped_access": false,
+      "stopped_connection": false,
+      "http_counts": {
+        "200": 12
+      },
+      "not_attempted": 0
+    },
+    "electroplus": {
+      "seeds": 54,
+      "attempted": 54,
+      "responses": 54,
+      "counts": {
+        "scope_excluded": 8,
+        "accepted": 37,
+        "collection_failed": 9
+      },
+      "collected": 37,
+      "primary_passed": 37,
+      "available_positive": 26,
+      "rechecked_usable": 0,
+      "primary_rejections": [],
+      "non_import_causes": {
+        "bundle": 8,
+        "ValueError: primary product does not support inventory match": 9
+      },
+      "touching_new_strict": 9,
+      "stopped_access": false,
+      "stopped_connection": false,
+      "http_counts": {
+        "200": 54
+      },
+      "not_attempted": 0
+    },
+    "switch_electro": {
+      "seeds": 42,
+      "attempted": 1,
+      "responses": 1,
+      "counts": {
+        "collection_failed": 1
+      },
+      "collected": 0,
+      "primary_passed": 0,
+      "available_positive": 0,
+      "rechecked_usable": 0,
+      "primary_rejections": [],
+      "non_import_causes": {
+        "HTTPError: 429 Client Error: Too Many Requests for url: https://switchelectro.ma/products/lave-linge-sechant-arthur-martin-7-5-4-5-kg-1200-tr-min-inverter-silver-aww7524adsa": 1
+      },
+      "touching_new_strict": 0,
+      "stopped_access": true,
+      "stopped_connection": false,
+      "http_counts": {
+        "429": 1
+      },
+      "not_attempted": 41
+    },
+    "tangerois": {
+      "seeds": 7,
+      "attempted": 7,
+      "responses": 7,
+      "counts": {
+        "collection_failed": 7
+      },
+      "collected": 0,
+      "primary_passed": 0,
+      "available_positive": 0,
+      "rechecked_usable": 0,
+      "primary_rejections": [],
+      "non_import_causes": {
+        "ValueError: primary product does not support inventory match": 5,
+        "HTTPError: 404 Client Error: Not Found for url: https://tangerois.ma/aspirateurs-sans-sac/89286-aspirateur-sans-sac-rowenta.html": 1,
+        "HTTPError: 404 Client Error: Not Found for url: https://tangerois.ma/congelateur-coffre/76578-congelateur-horizontal-a-whirlpool.html": 1
+      },
+      "touching_new_strict": 0,
+      "stopped_access": false,
+      "stopped_connection": false,
+      "http_counts": {
+        "200": 5,
+        "404": 2
+      },
+      "not_attempted": 0
+    }
+  },
+  "totals": {
+    "seeds": 258,
+    "attempted": 174,
+    "responses": 175,
+    "collected": 105,
+    "primary_passed": 105,
+    "available_positive": 87,
+    "rechecked_usable": 8
+  },
+  "strict_core": 230,
+  "strict_expansion": 11,
+  "strict_total": 241,
+  "new_strict": 23,
+  "new_from_singleton": 7,
+  "retained_baseline": 218,
+  "lost_keys": [
+    [
+      "bosch",
+      "oven",
+      "hbg7341b1"
+    ],
+    [
+      "bosch",
+      "refrigerator",
+      "kgn56lb31u"
+    ],
+    [
+      "lg",
+      "refrigerator",
+      "grb460plgb"
+    ],
+    [
+      "samsung",
+      "refrigerator",
+      "rt35cg5400s9ma"
+    ],
+    [
+      "samsung",
+      "refrigerator",
+      "rt42cg6420s9"
+    ],
+    [
+      "whirlpool",
+      "refrigerator",
+      "wfnf81eox1"
+    ]
+  ],
+  "new_keys": [
+    [
+      "aeg",
+      "washing machine",
+      "lf8394u4o"
+    ],
+    [
+      "arthur martin",
+      "oven",
+      "azb5c50bx"
+    ],
+    [
+      "arthur martin",
+      "washing machine",
+      "awf8024p5sb"
+    ],
+    [
+      "beko",
+      "oven",
+      "bbwmt12300bg"
+    ],
+    [
+      "bosch",
+      "coffee machine",
+      "ctl7181b0"
+    ],
+    [
+      "bosch",
+      "cooktop",
+      "ppq9a6i40"
+    ],
+    [
+      "bosch",
+      "microwave",
+      "bel653ms3"
+    ],
+    [
+      "bosch",
+      "microwave",
+      "bfl524mb2"
+    ],
+    [
+      "bosch",
+      "microwave",
+      "fel023ms1"
+    ],
+    [
+      "bosch",
+      "vacuum cleaner",
+      "bgs21x320"
+    ],
+    [
+      "bosch",
+      "vacuum cleaner",
+      "bwd420hyg"
+    ],
+    [
+      "franke",
+      "oven",
+      "fsm86hexs"
+    ],
+    [
+      "lg",
+      "air conditioner",
+      "tv09sdh0"
+    ],
+    [
+      "lg",
+      "refrigerator",
+      "grb499nqlm"
+    ],
+    [
+      "midea",
+      "refrigerator",
+      "mdrb424fgc46"
+    ],
+    [
+      "moulinex",
+      "oven",
+      "ox484810"
+    ],
+    [
+      "samsung",
+      "microwave",
+      "mg23k3575as"
+    ],
+    [
+      "samsung",
+      "washing machine",
+      "ww80ta046ax"
+    ],
+    [
+      "siera",
+      "cooktop",
+      "px410f"
+    ],
+    [
+      "siera",
+      "dishwasher",
+      "wqp1372x"
+    ],
+    [
+      "siera",
+      "freezer",
+      "chd250ss"
+    ],
+    [
+      "siera",
+      "oven",
+      "fe69x"
+    ],
+    [
+      "siera",
+      "refrigerator",
+      "dp30"
+    ]
+  ],
+  "new_with_collected_offer": 21,
+  "structural_merged_gate": "invalid confirmation data/processed/matching_review_needed_20261211/confirmed_annotations_merged.csv:12: pair must contain two distinct eligible retailer listings",
+  "strict_declarations_retained_memberships": 114,
+  "unconfirmed": 127,
+  "human_confirmations_created": 0,
+  "best_case_gap": 259,
+  "http_counts": {
+    "301": 1,
+    "429": 2,
+    "200": 170,
+    "404": 2
+  },
+  "input_seeds": "data/processed/acquisition_500_run13_20261215/initial_eligible.csv",
+  "unique_seed_keys": 162,
+  "target_key_gains": 21,
+  "observed_429_or_403": [
+    {
+      "retailer_id": "electroclub",
+      "target_url": "https://electroclub.ma/machine-alaver/2072-lave-linge-candy-7-kg-1200-trmin-prowash-100-inverter-bpm-vapeur-ey27sb7g-s.html",
+      "raw_path": "data/raw/acquisition_500_run13_20261215/stage1/electroclub/2026-12-15/081548_98aab86d81f24902ba89029f6fd1f75f.html",
+      "observed_at_utc": "2026-12-15T08:15:48.918986Z",
+      "status": "collection_failed",
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://electroclub.ma/products/lave-linge-candy-7-kg-1200-tr-min-prowash-100-inverter-bpm-vapeur-ey27sb7g-s"
+    },
+    {
+      "retailer_id": "switch_electro",
+      "target_url": "https://switchelectro.ma/products/lave-linge-sechant-arthur-martin-7-5-4-5-kg-1200-tr-min-inverter-silver-aww7524adsa",
+      "raw_path": "data/raw/acquisition_500_run13_20261215/stage1/switch_electro/2026-12-15/081543_1b6dd7e9dd934d53adbf4eb6a72d5cad.html",
+      "observed_at_utc": "2026-12-15T08:15:43.767160Z",
+      "status": "collection_failed",
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://switchelectro.ma/products/lave-linge-sechant-arthur-martin-7-5-4-5-kg-1200-tr-min-inverter-silver-aww7524adsa"
+    }
+  ],
+  "host_metric_note": "touching_new_strict may include both hosts of one new key: deduplicate before counting. Structural human declarations are not authentication."
+}

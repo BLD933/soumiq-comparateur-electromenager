@@ -1,0 +1,17 @@
+{
+  "retailer_id": "electro_bousfiha",
+  "source_url": "https://electrobousfiha.com/",
+  "run_at_utc": "2026-12-07T02:25:11Z",
+  "selected_listings": 10,
+  "http_requests": 10,
+  "attempted_listings": 10,
+  "successful_parses": 9,
+  "failed_listings": 1,
+  "skipped_listings": 0,
+  "request_status": "partial",
+  "error": "https://electrobousfiha.com/2-portes/7995-ref-beko-2-portes-nf-a-455l-silver.html: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+  "observed_date_range_this_run": [
+    "2026-12-07",
+    "2026-12-07"
+  ]
+}

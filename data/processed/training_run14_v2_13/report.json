@@ -1,0 +1,20 @@
+{
+  "status": "insufficient_data",
+  "blocked_reasons": [
+    "confirmation audit gate rejected the annotation CSV; unreviewed rows with blank labels prevent exact-gate validation",
+    "confirmation_gate_error: confirmation group exact_f2ac2f2818d65790a00c has contradictory identity/variant evidence: ['capacity_unknown_both', 'dimensions_unknown_both', 'edition_unknown_both', 'energy_class_unknown_both', 'finish_conflict', 'power_unknown_both', 'spin_speed_unknown_both']"
+  ],
+  "confirmed_annotations": "data/processed/matching_review_needed_20261211/confirmed_annotations_merged_run14_v2.csv",
+  "model_artifacts_written": [],
+  "price": {
+    "status": "insufficient_data",
+    "supported_15_day_labels": 0,
+    "blocked_reasons": [
+      "zero supported 15-day labels"
+    ]
+  },
+  "confirmation_intake": {
+    "status": "rejected",
+    "error": "confirmation group exact_f2ac2f2818d65790a00c has contradictory identity/variant evidence: ['capacity_unknown_both', 'dimensions_unknown_both', 'edition_unknown_both', 'energy_class_unknown_both', 'finish_conflict', 'power_unknown_both', 'spin_speed_unknown_both']"
+  }
+}

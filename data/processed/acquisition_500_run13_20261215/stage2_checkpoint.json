@@ -1,0 +1,592 @@
+{
+  "stage": "stage2",
+  "generated_at_utc": "2026-12-15T08:31:48Z",
+  "summary": {
+    "accepted": 2501,
+    "available": 1668,
+    "positive_priced": 1685,
+    "quarantine": 592,
+    "raw": 3356,
+    "scoped": 3093,
+    "unavailable": 816,
+    "unknown": 17,
+    "usable": 1668
+  },
+  "hosts": {
+    "electro_bousfiha": {
+      "seeds": 27,
+      "attempted": 27,
+      "responses": 27,
+      "counts": {
+        "accepted": 9,
+        "collection_failed": 17,
+        "scope_excluded": 1
+      },
+      "collected": 9,
+      "primary_passed": 9,
+      "available_positive": 9,
+      "rechecked_usable": 0,
+      "primary_rejections": [],
+      "non_import_causes": {
+        "ValueError: primary product does not support inventory match": 16,
+        "ValueError: no unambiguous primary product offer": 1,
+        "bundle": 1
+      },
+      "touching_new_strict": 8,
+      "stopped_access": false,
+      "stopped_connection": false,
+      "http_counts": {
+        "200": 27
+      },
+      "not_attempted": 0
+    },
+    "electromall": {
+      "seeds": 37,
+      "attempted": 37,
+      "responses": 37,
+      "counts": {
+        "accepted": 25,
+        "collection_failed": 11,
+        "scope_excluded": 1
+      },
+      "collected": 25,
+      "primary_passed": 25,
+      "available_positive": 24,
+      "rechecked_usable": 0,
+      "primary_rejections": [],
+      "non_import_causes": {
+        "ValueError: primary product does not support inventory match": 11,
+        "category_unresolved": 1
+      },
+      "touching_new_strict": 20,
+      "stopped_access": false,
+      "stopped_connection": false,
+      "http_counts": {
+        "200": 37
+      },
+      "not_attempted": 0
+    },
+    "electroplace": {
+      "seeds": 73,
+      "attempted": 73,
+      "responses": 73,
+      "counts": {
+        "accepted": 58,
+        "collection_failed": 12,
+        "scope_excluded": 3
+      },
+      "collected": 58,
+      "primary_passed": 58,
+      "available_positive": 53,
+      "rechecked_usable": 0,
+      "primary_rejections": [],
+      "non_import_causes": {
+        "ValueError: primary product does not support inventory match": 12,
+        "category_unresolved": 3
+      },
+      "touching_new_strict": 39,
+      "stopped_access": false,
+      "stopped_connection": false,
+      "http_counts": {
+        "200": 73
+      },
+      "not_attempted": 0
+    },
+    "electroplus": {
+      "seeds": 3,
+      "attempted": 3,
+      "responses": 3,
+      "counts": {
+        "accepted": 2,
+        "collection_failed": 1
+      },
+      "collected": 2,
+      "primary_passed": 2,
+      "available_positive": 0,
+      "rechecked_usable": 0,
+      "primary_rejections": [],
+      "non_import_causes": {
+        "ValueError: primary product does not support inventory match": 1
+      },
+      "touching_new_strict": 0,
+      "stopped_access": false,
+      "stopped_connection": false,
+      "http_counts": {
+        "200": 3
+      },
+      "not_attempted": 0
+    },
+    "tangerois": {
+      "seeds": 12,
+      "attempted": 12,
+      "responses": 12,
+      "counts": {
+        "collection_failed": 12
+      },
+      "collected": 0,
+      "primary_passed": 0,
+      "available_positive": 0,
+      "rechecked_usable": 0,
+      "primary_rejections": [],
+      "non_import_causes": {
+        "HTTPError: 404 Client Error: Not Found for url: https://tangerois.ma/trio/97031-trio-hotte-wslk65lsx-table-cuisson-tgml661ix-four-omk58hr0x-whirlpool.html": 1,
+        "HTTPError: 404 Client Error: Not Found for url: https://tangerois.ma/duo/97348-duo-combine-kgn36vlea-lave-linge-wga254xvma-bosch.html": 1,
+        "ValueError: primary product does not support inventory match": 8,
+        "ValueError: no unambiguous primary product offer": 1,
+        "HTTPError: 404 Client Error: Not Found for url: https://tangerois.ma/pack-petit-dejeuner/92381-trio-cafetiere-tka6a044-bouilloire-twk6a014-toaster-tat6a114-bosch.html": 1
+      },
+      "touching_new_strict": 0,
+      "stopped_access": false,
+      "stopped_connection": false,
+      "http_counts": {
+        "404": 3,
+        "200": 9
+      },
+      "not_attempted": 0
+    }
+  },
+  "totals": {
+    "seeds": 152,
+    "attempted": 152,
+    "responses": 152,
+    "collected": 94,
+    "primary_passed": 94,
+    "available_positive": 86,
+    "rechecked_usable": 0
+  },
+  "strict_core": 266,
+  "strict_expansion": 28,
+  "strict_total": 294,
+  "new_strict": 76,
+  "new_from_singleton": 30,
+  "retained_baseline": 218,
+  "lost_keys": [
+    [
+      "bosch",
+      "oven",
+      "hbg7341b1"
+    ],
+    [
+      "bosch",
+      "refrigerator",
+      "kgn56lb31u"
+    ],
+    [
+      "lg",
+      "refrigerator",
+      "grb460plgb"
+    ],
+    [
+      "samsung",
+      "refrigerator",
+      "rt35cg5400s9ma"
+    ],
+    [
+      "samsung",
+      "refrigerator",
+      "rt42cg6420s9"
+    ],
+    [
+      "whirlpool",
+      "refrigerator",
+      "wfnf81eox1"
+    ]
+  ],
+  "new_keys": [
+    [
+      "aeg",
+      "washing machine",
+      "lf8394u4o"
+    ],
+    [
+      "arthur martin",
+      "microwave",
+      "amm20k22b"
+    ],
+    [
+      "arthur martin",
+      "oven",
+      "azb5c50bx"
+    ],
+    [
+      "arthur martin",
+      "washing machine",
+      "awf1023p5sc"
+    ],
+    [
+      "arthur martin",
+      "washing machine",
+      "awf8023p5sc"
+    ],
+    [
+      "arthur martin",
+      "washing machine",
+      "awf8024p5sb"
+    ],
+    [
+      "beko",
+      "air conditioner",
+      "behpe090i"
+    ],
+    [
+      "beko",
+      "air conditioner",
+      "behpe180i"
+    ],
+    [
+      "beko",
+      "oven",
+      "bbwmt12300bg"
+    ],
+    [
+      "beko",
+      "refrigerator",
+      "b1rcna400s"
+    ],
+    [
+      "beko",
+      "refrigerator",
+      "bcna300e3w"
+    ],
+    [
+      "beko",
+      "washing machine",
+      "bm1wft39200bs"
+    ],
+    [
+      "bosch",
+      "coffee machine",
+      "ctl7181b0"
+    ],
+    [
+      "bosch",
+      "cooktop",
+      "ppq9a6i40"
+    ],
+    [
+      "bosch",
+      "microwave",
+      "bel653ms3"
+    ],
+    [
+      "bosch",
+      "microwave",
+      "bfl524mb2"
+    ],
+    [
+      "bosch",
+      "microwave",
+      "fel023ms1"
+    ],
+    [
+      "bosch",
+      "refrigerator",
+      "kgn362ldf"
+    ],
+    [
+      "bosch",
+      "vacuum cleaner",
+      "bgs21x320"
+    ],
+    [
+      "bosch",
+      "vacuum cleaner",
+      "bwd420hyg"
+    ],
+    [
+      "bosch",
+      "washing machine",
+      "wga254axeg"
+    ],
+    [
+      "candy",
+      "refrigerator",
+      "cnbqt3518e"
+    ],
+    [
+      "candy",
+      "refrigerator",
+      "cncq2t518ex"
+    ],
+    [
+      "candy",
+      "washing machine",
+      "cs1292drre1s"
+    ],
+    [
+      "candy",
+      "washing machine",
+      "ey27sb7gs"
+    ],
+    [
+      "candy",
+      "washing machine",
+      "hcu12102drre1s"
+    ],
+    [
+      "daiko",
+      "air conditioner",
+      "acw12qinv410bk"
+    ],
+    [
+      "franke",
+      "oven",
+      "fsm86hexs"
+    ],
+    [
+      "haier",
+      "microwave",
+      "hwo38mg6hxb"
+    ],
+    [
+      "haier",
+      "washing machine",
+      "hw100b14959s8u1f"
+    ],
+    [
+      "haier",
+      "washing machine",
+      "hw80bp14929as"
+    ],
+    [
+      "haier",
+      "washing machine",
+      "hw90b14959s8u1f"
+    ],
+    [
+      "lg",
+      "air conditioner",
+      "d13ajhi"
+    ],
+    [
+      "lg",
+      "air conditioner",
+      "tv09sdh0"
+    ],
+    [
+      "lg",
+      "refrigerator",
+      "grb499nqlm"
+    ],
+    [
+      "lg",
+      "washing machine",
+      "f4v9rwp2e"
+    ],
+    [
+      "midea",
+      "refrigerator",
+      "mdrb424fgc46"
+    ],
+    [
+      "midea",
+      "washing machine",
+      "mf100w70t"
+    ],
+    [
+      "moulinex",
+      "oven",
+      "ox484810"
+    ],
+    [
+      "rowenta",
+      "vacuum cleaner",
+      "ro4b63ea"
+    ],
+    [
+      "rowenta",
+      "vacuum cleaner",
+      "ro7c71ea"
+    ],
+    [
+      "samsung",
+      "microwave",
+      "mg23k3575as"
+    ],
+    [
+      "samsung",
+      "refrigerator",
+      "rb34c673eb1"
+    ],
+    [
+      "samsung",
+      "refrigerator",
+      "rs57dg4000m9"
+    ],
+    [
+      "samsung",
+      "vacuum cleaner",
+      "vc18m2120sb"
+    ],
+    [
+      "samsung",
+      "vacuum cleaner",
+      "vs20c8524tb"
+    ],
+    [
+      "samsung",
+      "washing machine",
+      "ww11b1744dgb"
+    ],
+    [
+      "samsung",
+      "washing machine",
+      "ww80ta046ax"
+    ],
+    [
+      "samsung",
+      "washing machine",
+      "ww90dg5u34ab"
+    ],
+    [
+      "schneider",
+      "freezer",
+      "cfs650"
+    ],
+    [
+      "schneider",
+      "refrigerator",
+      "schkd320rwh"
+    ],
+    [
+      "schneider",
+      "refrigerator",
+      "schks90rhlr"
+    ],
+    [
+      "schneider",
+      "washing machine",
+      "mg7012386b"
+    ],
+    [
+      "siera",
+      "cooktop",
+      "px410f"
+    ],
+    [
+      "siera",
+      "dishwasher",
+      "wqp1372x"
+    ],
+    [
+      "siera",
+      "dishwasher",
+      "x13silver"
+    ],
+    [
+      "siera",
+      "freezer",
+      "chd250ss"
+    ],
+    [
+      "siera",
+      "oven",
+      "fe69x"
+    ],
+    [
+      "siera",
+      "refrigerator",
+      "dp30"
+    ],
+    [
+      "taurus",
+      "vacuum cleaner",
+      "hvca221b"
+    ],
+    [
+      "tefal",
+      "air fryer",
+      "ey855d10"
+    ],
+    [
+      "tefal",
+      "air fryer",
+      "ey942he0"
+    ],
+    [
+      "whirlpool",
+      "microwave",
+      "mwp101w"
+    ],
+    [
+      "whirlpool",
+      "microwave",
+      "mwp253sb"
+    ],
+    [
+      "whirlpool",
+      "microwave",
+      "mwp3391sx"
+    ],
+    [
+      "whirlpool",
+      "refrigerator",
+      "wbmf606372bna"
+    ],
+    [
+      "whirlpool",
+      "refrigerator",
+      "wbmf706564xna"
+    ],
+    [
+      "whirlpool",
+      "refrigerator",
+      "wbms551272xna"
+    ],
+    [
+      "whirlpool",
+      "refrigerator",
+      "whc18t111"
+    ],
+    [
+      "whirlpool",
+      "refrigerator",
+      "wtmf706462"
+    ],
+    [
+      "whirlpool",
+      "refrigerator",
+      "wtms601301bna"
+    ],
+    [
+      "whirlpool",
+      "washing machine",
+      "ffwb8248sbsvna"
+    ],
+    [
+      "whirlpool",
+      "washing machine",
+      "w688ssilencefr"
+    ],
+    [
+      "whirlpool",
+      "washing machine",
+      "w6w945sbfr"
+    ],
+    [
+      "whirlpool",
+      "washing machine",
+      "wmta7122sna"
+    ],
+    [
+      "whirlpool",
+      "washing machine",
+      "wmte8123sna"
+    ]
+  ],
+  "new_with_collected_offer": 53,
+  "structural_merged_gate": "invalid confirmation data/processed/matching_review_needed_20261211/confirmed_annotations_merged.csv:12: pair must contain two distinct eligible retailer listings",
+  "strict_declarations_retained_memberships": 114,
+  "unconfirmed": 180,
+  "human_confirmations_created": 0,
+  "best_case_gap": 206,
+  "http_counts": {
+    "200": 149,
+    "404": 3
+  },
+  "input_seeds": "data/processed/acquisition_500_run13_20261215/stage2_seeds.csv",
+  "unique_seed_keys": 103,
+  "target_key_gains": 53,
+  "observed_429_or_403": [],
+  "host_metric_note": "touching_new_strict may include both hosts of one new key: deduplicate before counting. Structural human declarations are not authentication."
+}

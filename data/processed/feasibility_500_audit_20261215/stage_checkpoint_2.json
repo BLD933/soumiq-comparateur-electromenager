@@ -1,0 +1,190 @@
+{
+  "stage": "stage_checkpoint_2",
+  "as_of": "2026-12-15",
+  "status": "Manual verified offline fallback. Supersedes stage_checkpoint_1.json in full. No new confirmations.",
+  "supersedes": {
+    "run13": "Fresh strict salvage is 13 tie / 16 existence, not 10 / 16. The tie set intersects accepted salvage on 10 of 13 keys. The earlier 10 is overlap, not incremental.",
+    "run14_recovered": "Interim 20 salvage / 183 strict was existence-only. Tie gives 16 / 179; existence gives 20 / 183."
+  },
+  "report": "data/processed/feasibility_500_audit_20261215/verified_offline_20261215/REPORT.md",
+  "summary": "data/processed/feasibility_500_audit_20261215/verified_offline_20261215/summary.json",
+  "summary_sha256": "6143879b47483ec0bd03e3e20bb8d2f90950b8f4244e762c69b422d1eef2aa1c",
+  "cli": {
+    "status": "incomplete draft; do not use partial outputs",
+    "test_command": ".venv/bin/python -m unittest tests.test_product_ceiling -v",
+    "before_implementation": "Expected import failure: ModuleNotFoundError: No module named 'scripts.audit_product_ceiling' (1 error)",
+    "after_implementation": "Ran 6 tests in 0.001s; OK",
+    "command": "source .venv/bin/activate && PYTHONPATH=. python -u scripts/audit_product_ceiling.py --run14-db /tmp/run14_recovered_18c3afd.sqlite --output-dir data/processed/feasibility_500_audit_20261215/final",
+    "launches": 1,
+    "exit": 1,
+    "elapsed_seconds": 15.11,
+    "failure": "scripts/audit_product_ceiling.py:923 _build_report: KeyError: 'annotation_summary' after both gate stages",
+    "partial_output": "final/ (zero-byte REPORT.md); preserved, not a data source"
+  },
+  "baseline_limit": "Run13 merged file passed structural declarations, not reviewer authentication. All figures beyond this are conditional opportunities, not labels.",
+  "provenance": "See summary.json source_sha256, database snapshots and method; identity_mapping.csv separates snapshots. Original overlap, paired gap export, scoped primary listings, primary quality and merged annotations only; no partial CLI measurements.",
+  "run13": {
+    "source": "data/processed/overlap_coverage_run13_v2_20261215",
+    "db": "f7fe97c34f107d8e0c336a7ae47fba13a140bae29c8085a33f7f89fad639f569",
+    "tiers": {
+      "loose": {
+        "clean": 329,
+        "salvage_tie": 43,
+        "salvage_existence": 43,
+        "pure_tie": 372,
+        "existence": 372,
+        "merged": 121,
+        "merged_clean": 108,
+        "merged_salvage_tie_overlap": 13,
+        "merged_salvage_any_overlap": 13,
+        "fresh_clean": 221,
+        "fresh_salvage_tie": 30,
+        "fresh_salvage_any": 30,
+        "preserving_tie": 372,
+        "preserving_existence": 372
+      },
+      "priced": {
+        "clean": 197,
+        "salvage_tie": 23,
+        "salvage_existence": 29,
+        "pure_tie": 220,
+        "existence": 226,
+        "merged": 121,
+        "merged_clean": 108,
+        "merged_salvage_tie_overlap": 10,
+        "merged_salvage_any_overlap": 13,
+        "fresh_clean": 89,
+        "fresh_salvage_tie": 13,
+        "fresh_salvage_any": 16,
+        "preserving_tie": 223,
+        "preserving_existence": 226
+      },
+      "strict": {
+        "clean": 195,
+        "salvage_tie": 23,
+        "salvage_existence": 29,
+        "pure_tie": 218,
+        "existence": 224,
+        "merged": 120,
+        "merged_clean": 107,
+        "merged_salvage_tie_overlap": 10,
+        "merged_salvage_any_overlap": 13,
+        "fresh_clean": 88,
+        "fresh_salvage_tie": 13,
+        "fresh_salvage_any": 16,
+        "preserving_tie": 221,
+        "preserving_existence": 224
+      }
+    },
+    "strict_tie_misses": {
+      "exact_4c0bd151cbfb5079a3d8": "CAN-azb2h00bk",
+      "exact_bc8dedacfcf9c2afed37": "",
+      "exact_f8f1263ce34cda2c533a": "CAN-f2y1vyp6j",
+      "exact_af67d3db10fbc360841c": "CAN-rt42cg6420s9",
+      "exact_d1790d4ab73b451fef7a": "",
+      "exact_2cbc003ab33163c9a214": ""
+    },
+    "single_retailer": {
+      "identities": 1007,
+      "listings": 1020,
+      "priced_identities": 635,
+      "usable_identities": 621
+    }
+  },
+  "run14_recovered": {
+    "source": "data/processed/overlap_coverage_run14_recovered_v2_20261215",
+    "db": "edfc53a701e33bf6eeda1dbe64c78a9d7112946dfc24d536cfaff8725ac2bd16",
+    "tiers": {
+      "loose": {
+        "clean": 301,
+        "salvage_tie": 34,
+        "salvage_existence": 34,
+        "pure_tie": 335,
+        "existence": 335
+      },
+      "priced": {
+        "clean": 163,
+        "salvage_tie": 16,
+        "salvage_existence": 20,
+        "pure_tie": 179,
+        "existence": 183
+      },
+      "strict": {
+        "clean": 163,
+        "salvage_tie": 16,
+        "salvage_existence": 20,
+        "pure_tie": 179,
+        "existence": 183
+      }
+    },
+    "merged_file_gate": "fail: pair ineligible at line 2",
+    "quality": {
+      "ValueError: raw metadata timestamp differs from latest observation/collection timestamp": 445,
+      "ValueError: primary evidence raw_model disagrees with listing identity": 3,
+      "accepted": 2095,
+      "FileNotFoundError": 337,
+      "ValueError: explicit tax-exclusive offer; TTC comparability unresolved": 21,
+      "ValueError: latest observation failed; no older observation fallback (HTTP 200)": 1
+    }
+  },
+  "gap_queue": {
+    "source": "data/processed/overlap_gap_queue_run13_20261215",
+    "old_pairs": 524,
+    "dispositions": {
+      "fresh_clean": 88,
+      "no_strict_subgroup": 22,
+      "represented_expanded": 60,
+      "fresh_salvage": 16
+    },
+    "memberships_missing_from_usable_offers_only": 82,
+    "selected_pair_intersections_with_merged_negatives": 0,
+    "by_tier": {
+      "fresh_clean": {
+        "identities": 88,
+        "selected_listing_total": 209,
+        "selected_size_distribution": {
+          "2": 62,
+          "3": 19,
+          "4": 7
+        },
+        "spanning": 121,
+        "exhaustive": 161
+      },
+      "fresh_salvage": {
+        "identities": 16,
+        "selected_listing_total": 40,
+        "selected_size_distribution": {
+          "2": 9,
+          "3": 6,
+          "4": 1
+        },
+        "spanning": 24,
+        "exhaustive": 33
+      }
+    },
+    "fresh_identities": 104,
+    "spanning": 145,
+    "exhaustive": 194,
+    "all_eight_fields_blank": true
+  },
+  "acquisition": {
+    "conditions": "Scenario only: retain all 120 strict declarations, independently accept all 104 candidates. Joint yields assumed, not observed.",
+    "usable_singletons": 621,
+    "gap_basis": {
+      "clean": 305,
+      "pure_tie": 282,
+      "existence": 276,
+      "merged": 380,
+      "preserving_tie": 279
+    },
+    "attempts_at_joint_yield_percent": {
+      "50": 552,
+      "60": 460,
+      "80": 345,
+      "100": 276
+    },
+    "wholly_new_qualifying_offers_minimum": 552
+  },
+  "freeze": "2026-12-17",
+  "submission": "2026-12-18"
+}

@@ -1,0 +1,134 @@
+{
+  "db": "data/processed/acquisition_500_run13_20261215/stage2.sqlite",
+  "sha256": "2886088d24b24a1ac69a280f6bea1a0bd7a6d69b4937e4427c9cbce502d09f38",
+  "primary": "data/processed/acquisition_500_run13_20261215/stage2_primary",
+  "scope": "expanded",
+  "categories": [
+    "refrigerator",
+    "dishwasher",
+    "oven",
+    "washing_machine",
+    "air_fryer",
+    "coffee_machine",
+    "vacuum_cleaner",
+    "microwave",
+    "blender",
+    "iron",
+    "cooktop",
+    "air_conditioner",
+    "freezer"
+  ],
+  "primary_counts": {
+    "accepted": 2501,
+    "available": 1668,
+    "positive_priced": 1685,
+    "quarantine": 592,
+    "raw": 3356,
+    "scoped": 3093,
+    "unavailable": 816,
+    "unknown": 17,
+    "usable": 1668
+  },
+  "overlap_dir": "data/processed/acquisition_500_run13_20261215/stage2_expanded_overlap",
+  "merged_declarations_gate": "failed",
+  "failure": "invalid confirmation data/processed/matching_review_needed_20261211/confirmed_annotations_merged.csv:12: pair must contain two distinct eligible retailer listings",
+  "accepted_complete_file_groups": 0,
+  "prior_strict_declarations_passing_gate": 0,
+  "prior_strict_memberships_still_eligible_diagnostic": 114,
+  "strict_statuses": {
+    "preserved_membership_diagnostic_only": 114,
+    "prior_review_opportunity": 101,
+    "incremental_review_opportunity": 76,
+    "prior_membership_changed_needs_new_decision": 3
+  },
+  "strict_ceiling": 294,
+  "clean_parent_strict": 262,
+  "strict_only_via_compatible_subset": 32,
+  "priced_ceiling": 296,
+  "core_strict": 266,
+  "additional_strict": 28,
+  "strict_by_category": {
+    "oven": 52,
+    "washing machine": 81,
+    "refrigerator": 86,
+    "dishwasher": 47,
+    "freezer": 2,
+    "microwave": 9,
+    "air conditioner": 5,
+    "vacuum cleaner": 7,
+    "coffee machine": 1,
+    "air fryer": 2,
+    "cooktop": 2
+  },
+  "retained_vs_run13": 218,
+  "gained_vs_run13": 76,
+  "gained_with_collected_member": 74,
+  "gained_from_singletons": 30,
+  "lost_vs_run13": 6,
+  "lost_keys": [
+    [
+      "bosch",
+      "oven",
+      "hbg7341b1"
+    ],
+    [
+      "bosch",
+      "refrigerator",
+      "kgn56lb31u"
+    ],
+    [
+      "lg",
+      "refrigerator",
+      "grb460plgb"
+    ],
+    [
+      "samsung",
+      "refrigerator",
+      "rt35cg5400s9ma"
+    ],
+    [
+      "samsung",
+      "refrigerator",
+      "rt42cg6420s9"
+    ],
+    [
+      "whirlpool",
+      "refrigerator",
+      "wfnf81eox1"
+    ]
+  ],
+  "delta_vs_run13": 70,
+  "gained_vs_stage1_expanded": 53,
+  "lost_vs_stage1_expanded": 0,
+  "prior_review_reconciliation": {
+    "same_members": 101,
+    "lost_strict": 3
+  },
+  "new_human_confirmations": 0,
+  "gap_if_all_strict_confirmed": 206,
+  "gap_if_only_core_confirmed": 234,
+  "review_identities_excluding_preserved_memberships": 180,
+  "prior_declarations_not_carried_over": true,
+  "review_spanning_pairs": 237,
+  "review_all_pairs": 302,
+  "annotation_columns": [
+    "label",
+    "variant_mismatch",
+    "canonical_group_id",
+    "reviewer",
+    "review_status",
+    "confirmation_basis",
+    "reviewed_at_utc",
+    "review_notes"
+  ],
+  "notes": "Provisional, not authenticated. No historical declaration imported into staging. Review a copy of spanning OR exhaustive, not both. All selected pairs including same-retailer duplicates are checked. A failed file gate requires independent reconciliation of preserved historical memberships as well. Never add snapshots or scopes.",
+  "incremental_spanning_pairs": 91,
+  "groups_by_parent_status": {
+    "clean": 159,
+    "conflicting": 21
+  },
+  "incremental_statuses": {
+    "clean": 71,
+    "conflicting": 5
+  }
+}

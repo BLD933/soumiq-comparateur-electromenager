@@ -1,0 +1,13 @@
+snapshot,category_block,eligible_listings,priced_listings,usable_listings,incomplete_key_excluded,brand_conflict_excluded,other_invalid_key_excluded,retained_listings,all_references,unpriced,priced_only,available,one_retailer_unpriced,one_retailer_priced_only,one_retailer_available,multiple_retailers_unpriced,multiple_retailers_priced_only,multiple_retailers_available,one_usable_retailer,incompatible_retailers,strict_cross_retailer_candidate,available_explicit_raw_model,available_all_pairs_clean,available_clean_raw_model,accepted_strict_declarations
+run13,all,2292,1496,1480,218,2,58,2014,1413,410,14,989,372,14,621,38,0,368,743,22,224,944,921,877,120
+run13,core,2292,1496,1480,218,2,58,2014,1413,410,14,989,372,14,621,38,0,368,743,22,224,944,921,877,120
+frozen_core,all,2349,1550,1534,218,2,58,2071,1414,409,14,991,371,14,585,38,0,406,693,28,270,947,915,872,120
+frozen_core,core,2349,1550,1534,218,2,58,2071,1414,409,14,991,371,14,585,38,0,406,693,28,270,947,915,872,120
+frozen_expanded,all,2501,1685,1668,160,2,94,2245,1550,428,15,1107,388,15,663,40,0,444,782,31,294,1051,1027,972,0
+frozen_expanded,core,2326,1532,1516,142,2,94,2088,1438,417,14,1007,379,14,602,38,0,405,713,28,266,963,933,890,0
+frozen_expanded,additional,175,153,152,18,0,0,157,112,11,1,100,9,1,61,2,0,39,69,3,28,88,94,82,0
+supplement_core,all,2368,1557,1541,218,2,58,2090,1414,409,14,991,371,14,577,38,0,414,687,29,275,948,910,868,120
+supplement_core,core,2368,1557,1541,218,2,58,2090,1414,409,14,991,371,14,577,38,0,414,687,29,275,948,910,868,120
+supplement_expanded,all,2521,1692,1675,160,2,94,2265,1550,428,15,1107,388,15,655,40,0,452,776,32,299,1052,1021,967,0
+supplement_expanded,core,2345,1539,1523,142,2,94,2107,1438,417,14,1007,379,14,594,38,0,413,707,29,271,964,928,886,0
+supplement_expanded,additional,176,153,152,18,0,0,158,112,11,1,100,9,1,61,2,0,39,69,3,28,88,93,81,0

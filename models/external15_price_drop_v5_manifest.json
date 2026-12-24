@@ -1,0 +1,359 @@
+{
+  "family": "household_15d_drop_ge10pct_v5",
+  "status": "trained_reconstructed_definitions_v5",
+  "panel": "data/processed/external15/panel.csv",
+  "panel_sha256": "8bbfa181f504b04ba5f983f38c1e7b2502d2152861c3d562a4161ed6bebb8c5f",
+  "n_baselines": 15997,
+  "positives": 2448,
+  "prevalence": 0.153028692879915,
+  "min_history_observations": 4,
+  "horizon_days": 15,
+  "drop_fraction": 0.9,
+  "numeric_features": [
+    "price_vs_mean7",
+    "price_vs_min7",
+    "price_vs_max7",
+    "price_vs_mean14",
+    "volatility7",
+    "momentum_1d",
+    "momentum_7d",
+    "days_since_last_change",
+    "prev_drop_depth_15",
+    "change_freq_7",
+    "n_obs_7",
+    "weekday_sin",
+    "weekday_cos",
+    "month_sin",
+    "month_cos",
+    "price_vs_mean30",
+    "price_vs_min30",
+    "price_vs_max30",
+    "volatility30",
+    "momentum_14d",
+    "trend30",
+    "price_vs_ewma21",
+    "price_vs_alltime_min",
+    "price_vs_alltime_max",
+    "range_position_alltime",
+    "last_change_pct",
+    "max_down_15"
+  ],
+  "categorical_features": [
+    "country",
+    "category"
+  ],
+  "feature_definitions": {
+    "price_vs_mean7": "baseline price / mean(last up to 7 observation prices) - 1",
+    "price_vs_min7": "baseline price / min(last up to 7 observation prices) - 1",
+    "price_vs_max7": "baseline price / max(last up to 7 observation prices) - 1",
+    "price_vs_mean14": "baseline price / mean(last up to 14 observation prices) - 1",
+    "volatility7": "sample std of daily pct returns inside the last-7-observation window (0 if under 2 returns)",
+    "momentum_1d": "baseline price / previous observation price - 1",
+    "momentum_7d": "baseline price / price 7 observations earlier - 1 (first observation if history is shorter)",
+    "days_since_last_change": "calendar days since the last observation whose price differed from its predecessor; days since first observation if never changed",
+    "prev_drop_depth_15": "1 - min(last up to 15 observation prices) / max(last up to 15 observation prices)",
+    "change_freq_7": "share of adjacent observation pairs with a price change inside the last-7-observation window",
+    "n_obs_7": "number of observations in the last-7-observation window (at most 7)",
+    "weekday_sin/weekday_cos": "sin/cos(2*pi*weekday/7), Monday = 0",
+    "month_sin/month_cos": "sin/cos(2*pi*month/12)",
+    "price_vs_mean30/min30/max30": "baseline price vs mean/min/max of last up to 30 observation prices, - 1",
+    "volatility30": "sample std of daily pct returns inside the last-30-observation window",
+    "momentum_14d": "baseline price / price 14 observations earlier - 1 (first observation if history is shorter)",
+    "trend30": "slope of linear fit on log prices over the last up to 30 observations",
+    "price_vs_ewma21": "baseline price / EWMA(alpha=2/22 over full history) - 1",
+    "price_vs_alltime_min/max": "baseline price / expanding min/max over full history up to baseline - 1",
+    "range_position_alltime": "(price - expanding min) / (expanding max - expanding min); 0.5 when span is 0",
+    "last_change_pct": "pct change of the most recent price change (0 if never changed)",
+    "max_down_15": "most negative daily pct return inside the last up to 15 observations",
+    "history_rule": "windows are observation-count based and truncated when history is short; baselines require at least 4 observations"
+  },
+  "candidates_grouped_cv_average_precision": {
+    "logistic_regression": 0.28479061452436283,
+    "random_forest": 0.3076348733191706,
+    "hist_gradient_boosting": 0.2589660236429985,
+    "rf_lr_soft_vote": 0.3376467813248649,
+    "rf_et_lr_soft_vote": 0.3349737140790528,
+    "rf_et_lr_soft_vote_reg": 0.3594461351135359
+  },
+  "selected_model": "rf_et_lr_soft_vote_reg",
+  "selection_rule": "grouped (product) CV average precision inside the fit segment; winner base model fit on the fit segment, isotonic calibration (prefit) on the calibration segment, holdout evaluated once",
+  "threshold": 0.21000000000000002,
+  "threshold_rule": "maximises F1 on the calibration segment with calibrated probabilities (ties resolved to the smallest threshold); accuracy-max is degenerate at 17% prevalence (all-negative wins)",
+  "high_precision_threshold": 1.0,
+  "high_precision_rule": "maximises recall on the calibration segment subject to precision >= 0.70 (calibrated probabilities)",
+  "high_precision_calibration_metrics": {
+    "n": 4544,
+    "positives": 809,
+    "prevalence": 0.1780369718309859,
+    "accuracy": 0.8224031690140845,
+    "average_precision": 0.35744893021992274,
+    "roc_auc": 0.7193343625842471,
+    "precision": 1.0,
+    "recall": 0.002472187886279357,
+    "f1": 0.004932182490752158,
+    "brier": 0.13016685076203538,
+    "confusion": {
+      "TP": 2,
+      "FP": 0,
+      "FN": 807,
+      "TN": 3735
+    }
+  },
+  "high_precision_holdout_metrics": {
+    "n": 4498,
+    "positives": 774,
+    "prevalence": 0.17207647843485993,
+    "accuracy": 0.82792352156514,
+    "average_precision": 0.39399394388273923,
+    "roc_auc": 0.7564609891284135,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "brier": 0.12215874161313524,
+    "confusion": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 774,
+      "TN": 3724
+    }
+  },
+  "precision_modes": {
+    "0.7": {
+      "precision_target": 0.7,
+      "threshold": 1.0,
+      "calibration": {
+        "n": 4544,
+        "positives": 809,
+        "prevalence": 0.1780369718309859,
+        "accuracy": 0.8224031690140845,
+        "average_precision": 0.35744893021992274,
+        "roc_auc": 0.7193343625842471,
+        "precision": 1.0,
+        "recall": 0.002472187886279357,
+        "f1": 0.004932182490752158,
+        "brier": 0.13016685076203538,
+        "confusion": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 807,
+          "TN": 3735
+        }
+      },
+      "holdout": {
+        "n": 4498,
+        "positives": 774,
+        "prevalence": 0.17207647843485993,
+        "accuracy": 0.82792352156514,
+        "average_precision": 0.39399394388273923,
+        "roc_auc": 0.7564609891284135,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "brier": 0.12215874161313524,
+        "confusion": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 774,
+          "TN": 3724
+        }
+      }
+    },
+    "0.75": {
+      "precision_target": 0.75,
+      "threshold": 1.0,
+      "calibration": {
+        "n": 4544,
+        "positives": 809,
+        "prevalence": 0.1780369718309859,
+        "accuracy": 0.8224031690140845,
+        "average_precision": 0.35744893021992274,
+        "roc_auc": 0.7193343625842471,
+        "precision": 1.0,
+        "recall": 0.002472187886279357,
+        "f1": 0.004932182490752158,
+        "brier": 0.13016685076203538,
+        "confusion": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 807,
+          "TN": 3735
+        }
+      },
+      "holdout": {
+        "n": 4498,
+        "positives": 774,
+        "prevalence": 0.17207647843485993,
+        "accuracy": 0.82792352156514,
+        "average_precision": 0.39399394388273923,
+        "roc_auc": 0.7564609891284135,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "brier": 0.12215874161313524,
+        "confusion": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 774,
+          "TN": 3724
+        }
+      }
+    },
+    "0.8": {
+      "precision_target": 0.8,
+      "threshold": 1.0,
+      "calibration": {
+        "n": 4544,
+        "positives": 809,
+        "prevalence": 0.1780369718309859,
+        "accuracy": 0.8224031690140845,
+        "average_precision": 0.35744893021992274,
+        "roc_auc": 0.7193343625842471,
+        "precision": 1.0,
+        "recall": 0.002472187886279357,
+        "f1": 0.004932182490752158,
+        "brier": 0.13016685076203538,
+        "confusion": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 807,
+          "TN": 3735
+        }
+      },
+      "holdout": {
+        "n": 4498,
+        "positives": 774,
+        "prevalence": 0.17207647843485993,
+        "accuracy": 0.82792352156514,
+        "average_precision": 0.39399394388273923,
+        "roc_auc": 0.7564609891284135,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "brier": 0.12215874161313524,
+        "confusion": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 774,
+          "TN": 3724
+        }
+      }
+    },
+    "0.85": {
+      "precision_target": 0.85,
+      "threshold": 1.0,
+      "calibration": {
+        "n": 4544,
+        "positives": 809,
+        "prevalence": 0.1780369718309859,
+        "accuracy": 0.8224031690140845,
+        "average_precision": 0.35744893021992274,
+        "roc_auc": 0.7193343625842471,
+        "precision": 1.0,
+        "recall": 0.002472187886279357,
+        "f1": 0.004932182490752158,
+        "brier": 0.13016685076203538,
+        "confusion": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 807,
+          "TN": 3735
+        }
+      },
+      "holdout": {
+        "n": 4498,
+        "positives": 774,
+        "prevalence": 0.17207647843485993,
+        "accuracy": 0.82792352156514,
+        "average_precision": 0.39399394388273923,
+        "roc_auc": 0.7564609891284135,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "brier": 0.12215874161313524,
+        "confusion": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 774,
+          "TN": 3724
+        }
+      }
+    }
+  },
+  "splits": {
+    "fit": {
+      "n": 6400,
+      "positives": 787,
+      "day_min": "2018-05-06",
+      "day_max": "2025-06-06"
+    },
+    "calibration": {
+      "n": 4544,
+      "positives": 809,
+      "day_min": "2025-06-22",
+      "day_max": "2026-02-15"
+    },
+    "holdout": {
+      "n": 4498,
+      "positives": 774,
+      "day_min": "2026-03-03",
+      "day_max": "2026-10-17"
+    }
+  },
+  "embargo_days": 15,
+  "holdout_metrics": {
+    "n": 4498,
+    "positives": 774,
+    "prevalence": 0.17207647843485993,
+    "accuracy": 0.7912405513561583,
+    "average_precision": 0.39399394388273923,
+    "roc_auc": 0.7564609891284135,
+    "precision": 0.40963855421686746,
+    "recall": 0.48320413436692505,
+    "f1": 0.44339063426200354,
+    "brier": 0.12215874161313524,
+    "confusion": {
+      "TP": 374,
+      "FP": 539,
+      "FN": 400,
+      "TN": 3185
+    }
+  },
+  "holdout_dummy_metrics": {
+    "n": 4498,
+    "positives": 774,
+    "prevalence": 0.17207647843485993,
+    "accuracy": 0.82792352156514,
+    "average_precision": 0.17207647843485993,
+    "roc_auc": 0.5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "brier": 0.14487773299634907,
+    "confusion": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 774,
+      "TN": 3724
+    }
+  },
+  "calibration_metrics_selected": {
+    "n": 4544,
+    "positives": 809,
+    "prevalence": 0.1780369718309859,
+    "accuracy": 0.7607834507042254,
+    "average_precision": 0.35744893021992274,
+    "roc_auc": 0.7193343625842471,
+    "precision": 0.3740942028985507,
+    "recall": 0.5105067985166872,
+    "f1": 0.4317825405122844,
+    "brier": 0.13016685076203538,
+    "confusion": {
+      "TP": 413,
+      "FP": 691,
+      "FN": 396,
+      "TN": 3044
+    }
+  },
+  "sklearn_version": "1.5.2",
+  "protocol_note": "Reconstructed trainer (original v1 trainer absent from repo). Definitions above are normative for v5: training and application share features_from_daily_series. v5 adds a regularized RF+ET+LR soft-voting candidate (200 trees, max_depth=10, min_samples_leaf=15) chosen by grouped-CV and forward-time split inside the fit segment only (CV AP 0.4210, forward 0.4640 vs v4 0.4097/0.4549; see AUDIT_72_FINDINGS.md). Superseded: v2 artifact (single RF, holdout AP 0.319) and two pre-application v2 threshold runs (accuracy-max 0.89 all-negative; pool-OOF 0.59 recall 0.028), both replaced by calibration-slice F1 thresholding before any holdout evaluation of the shipped artifact."
+}

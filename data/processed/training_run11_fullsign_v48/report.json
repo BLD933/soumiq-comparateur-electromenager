@@ -1,0 +1,20 @@
+{
+  "status": "insufficient_data",
+  "blocked_reasons": [
+    "confirmation audit gate rejected the annotation CSV; unreviewed rows with blank labels prevent exact-gate validation",
+    "confirmation_gate_error: confirmation group exact_31521bacd3541ffc6c4e has disconnected positive memberships"
+  ],
+  "confirmed_annotations": "data/processed/matching_review_needed_20261211/confirmed_annotations_merged_run11_fullsign.csv",
+  "model_artifacts_written": [],
+  "price": {
+    "status": "insufficient_data",
+    "supported_15_day_labels": 0,
+    "blocked_reasons": [
+      "zero supported 15-day labels"
+    ]
+  },
+  "confirmation_intake": {
+    "status": "rejected",
+    "error": "confirmation group exact_31521bacd3541ffc6c4e has disconnected positive memberships"
+  }
+}

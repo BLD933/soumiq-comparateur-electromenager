@@ -1,0 +1,86 @@
+table,field,type,meaning,missing_semantics
+retailers,retailer_id,TEXT,Stable source identifier,required
+retailers,name,TEXT,Human-readable retailer name,required
+retailers,source_url,TEXT,Official source entry URL,required
+retailers,source_type,TEXT,retailer or marketplace or catalogue,required
+retailers,access_checked_at,TEXT,UTC time of latest access review,unknown until checked
+stores,store_id,TEXT,Stable physical-store identifier,required
+stores,retailer_id,TEXT,Owning retailer ID,required
+stores,name,TEXT,Store name,required
+stores,address,TEXT,Reported physical address,unknown until verified
+stores,city,TEXT,Reported city,unknown until verified
+stores,latitude,REAL,Verified latitude in decimal degrees,unknown until verified
+stores,longitude,REAL,Verified longitude in decimal degrees,unknown until verified
+stores,location_source_url,TEXT,URL supporting coordinates,unknown until verified
+stores,location_verified,INTEGER,1 only when coordinates and source checked,0 means unverified
+canonical_products,canonical_product_id,TEXT,Stable canonical identity,required only after accepted match
+canonical_products,brand,TEXT,Normalized brand,unknown when missing
+canonical_products,model_reference,TEXT,Normalized model or commercial reference,unknown when missing
+canonical_products,category,TEXT,Normalized appliance category,unknown when missing
+canonical_products,capacity,REAL,Normalized numeric capacity; mass in kg and volume in litres,unknown when missing
+canonical_products,dimensions,TEXT,Normalized dimensions,unknown when missing
+canonical_products,energy_class,TEXT,Normalized energy class,unknown when missing
+listings,listing_id,TEXT,Stable retailer-specific listing ID,required
+listings,retailer_id,TEXT,Owning retailer ID,required
+listings,seller_id,TEXT,Marketplace seller ID; null for retailer-owned offer,unknown when unavailable
+listings,source_product_id,TEXT,Original source product reference,required
+listings,canonical_product_id,TEXT,Accepted canonical product assignment,unmatched listings retain NULL
+listings,product_url,TEXT,Source listing URL,required
+listings,raw_title,TEXT,Original product title,unknown when missing
+listings,raw_brand,TEXT,Original brand,unknown when missing
+listings,raw_model,TEXT,Original model/reference,unknown when missing
+listings,raw_category,TEXT,Original category,unknown when missing
+listings,raw_capacity,TEXT,Original capacity text,unknown when missing
+listings,raw_energy_class,TEXT,Original energy class,unknown when missing
+listings,first_seen_at_utc,TEXT,First observed timestamp UTC,required
+listings,last_seen_at_utc,TEXT,Latest observed timestamp UTC,required
+price_observations,observation_id,TEXT,Stable observation ID,required
+price_observations,listing_id,TEXT,Source listing ID,required
+price_observations,observed_at_utc,TEXT,Observation timestamp UTC,required
+price_observations,price_mad_cents,INTEGER,Displayed TTC price in integer MAD cents excluding delivery and coupons; never crossed-out price,NULL means no valid price
+price_observations,struck_price_mad_cents,INTEGER,Marketing struck-through amount in MAD cents only,NULL means unknown
+price_observations,promotion_flag,INTEGER,Observed promotion flag,NULL means unknown
+price_observations,availability_status,TEXT,Exactly available unavailable unknown collection_failed,unknown when no valid observation; failure never becomes empty success
+price_observations,source_url,TEXT,URL of source page,required
+price_observations,raw_path,TEXT,Path to retained raw response when permission allows,NULL when not retained
+price_observations,collected_at_utc,TEXT,UTC collection time,required
+price_observations,parser_version,TEXT,Parser version used for observation,required
+price_labels,canonical_product_id,TEXT,Matched canonical product,required
+price_labels,baseline_date_utc,TEXT,Baseline UTC date,required
+price_labels,reference_price_cents,INTEGER,Valid baseline cheapest market price,NULL when baseline coverage incomplete
+price_labels,minimum_future_price_cents,INTEGER,Observed min in valid 15-day days,NULL when none
+price_labels,qualifying_date_utc,TEXT,Date when minimum met inclusive 10 percent drop threshold,NULL if not positive
+price_labels,coverage_days,INTEGER,Number of complete future days,zero when no complete days
+price_labels,expected_days,INTEGER,Fixed 15-day outcome window,15
+price_labels,label,INTEGER,1 positive 0 fully-covered negative NULL unknown,NULL means excluded from fitting
+price_labels,rule_version,TEXT,Label rule version,required
+model_predictions,prediction_id,TEXT,Prediction ID,required
+model_predictions,canonical_product_id,TEXT,Matched canonical product,required
+model_predictions,as_of_utc,TEXT,Prediction timestamp UTC,required
+model_predictions,drop_probability,REAL,Price drop probability,NULL when unknown
+model_predictions,prediction_status,TEXT,available or unknown,required
+model_predictions,horizon_days,INTEGER,Fixed prediction horizon,15
+model_predictions,model_version,TEXT,Model artifact version,unknown until trained
+collection_runs,run_id,TEXT,Unique collection-run ID,required
+collection_runs,retailer_id,TEXT,Source retailer ID,required
+collection_runs,started_at_utc,TEXT,UTC run start,required
+collection_runs,finished_at_utc,TEXT,UTC run end,NULL while unfinished
+collection_runs,status,TEXT,Run outcome with source error context,required
+collection_runs,report_json,TEXT,Structured per-run details,nullable
+daily_minimum,date_utc,TEXT,UTC day; available only after day closes,required
+daily_minimum,complete_coverage,BOOLEAN,All fixed selected listings checked successfully that UTC day,false for missing unknown failed or invalid observations
+daily_minimum,minimum_price_cents,INTEGER,Minimum valid available price across fixed selected listings,NULL for incomplete coverage or no available offer
+daily_minimum,maximum_price_cents,INTEGER,Maximum available price under complete coverage,NULL when minimum unknown
+daily_minimum,price_spread_cents,INTEGER,Maximum minus minimum under complete coverage,NULL when minimum unknown
+daily_minimum,available_store_count,INTEGER,Count of available selected listings; not physical-store stock,NULL for incomplete coverage
+daily_minimum,promotion_flag,INTEGER,Any selected listing promoted is 1; all known false is 0,NULL for incomplete coverage or unresolved promotion
+price_features,baseline_date_utc,TEXT,Closed UTC baseline day t,required
+price_features,current_minimum_price_cents,INTEGER,Valid daily minimum at t,NULL when baseline invalid
+price_features,current_maximum_price_cents,INTEGER,Valid daily maximum at t,NULL when baseline invalid
+price_features,price_spread_cents,INTEGER,Daily maximum minus minimum at t,NULL when baseline invalid
+price_features,available_store_count,INTEGER,Available selected listing count at t,NULL when baseline invalid
+price_features,valid_observations_prior_7d,INTEGER,Valid daily minima in [t-7 days; t),0 when none
+price_features,change_from_prior_valid_price,REAL,Current minus latest prior valid minimum divided by prior minimum,NULL without valid current and prior price
+price_features,change_from_7d_prior_valid_price,REAL,Relative change from latest valid price at or before t-7 days,NULL without valid current and comparator
+price_features,days_since_last_valid_change,INTEGER,Elapsed days since most recent observed valid price change including t,NULL without valid current or observed change
+price_features,promotion_flag,INTEGER,Known daily promotion flag at t,NULL when unknown or baseline invalid

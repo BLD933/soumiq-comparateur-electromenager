@@ -1,0 +1,81 @@
+{
+  "snapshot": "data/processed/overall_coverage_20261215/supplement.sqlite",
+  "sha256": "9ffa78ca1377fbfcce33555ecb3cb50bfed556e2752dce490e435606cb4d511d",
+  "created_at_utc": "2026-12-15T09:31:21Z",
+  "recommended": "core/review.csv",
+  "review_scope": "One available, positively priced cross-retailer pair per distinct identity. Decisions cover those two listings only. No judgment extends to other listings. New rows first. Work on a copy: do not concatenate older or expanded review sheets.",
+  "alternative": "Expanded is a separate scope. The 114 preserved memberships require reconciliation of the failed historical file before counting. Never add the two scopes. all_pairs.csv is the larger-group alternative, not extra confirmations.",
+  "targets": "One anchor per identity with only one usable retailer. Prioritize explicit raw model with no conflicting parent. Empty candidate fields are for permitted leads only, not evidence or fetch authorization.",
+  "new_confirmations": 0,
+  "network_requests": 0,
+  "scopes": {
+    "core": {
+      "all_available": 991,
+      "historical_gate": "passed",
+      "retained_strict_declarations": 120,
+      "blank_review_pairs": 155,
+      "origins": {
+        "prior_review_opportunity": 104,
+        "incremental_review_opportunity": 46,
+        "new_supplement": 5
+      },
+      "strict_ceiling": 275,
+      "gap_at_perfect_review": 225,
+      "one_usable_retailer": 687,
+      "priority_counts": {
+        "1_explicit_model_clean": 632,
+        "2_title_only_clean": 37,
+        "3_check_variant_first": 18
+      },
+      "incompatible": 29,
+      "conflicting_parents_in_review": 21,
+      "exhaustive_pairs": 275,
+      "spanning_pairs": 211,
+      "frozen_groups": 150,
+      "supplemental_groups": 5,
+      "duplicate_groups": 0,
+      "historical_reconciliation_required": 0
+    },
+    "expanded": {
+      "all_available": 1107,
+      "historical_gate": "failed_requires_independent_reconciliation",
+      "retained_strict_declarations": 0,
+      "blank_review_pairs": 185,
+      "origins": {
+        "prior_review_opportunity": 101,
+        "incremental_review_opportunity": 76,
+        "prior_membership_changed_needs_new_decision": 3,
+        "new_supplement": 5
+      },
+      "strict_ceiling": 299,
+      "gap_at_perfect_review": 201,
+      "one_usable_retailer": 776,
+      "priority_counts": {
+        "1_explicit_model_clean": 706,
+        "2_title_only_clean": 49,
+        "3_check_variant_first": 21
+      },
+      "incompatible": 32,
+      "conflicting_parents_in_review": 22,
+      "exhaustive_pairs": 307,
+      "spanning_pairs": 242,
+      "frozen_groups": 180,
+      "supplemental_groups": 5,
+      "duplicate_groups": 0,
+      "historical_reconciliation_required": 114
+    }
+  },
+  "files": {
+    "core/all_pairs.csv": "657ec7f6e5ef3ddd74caf6a323dcb2dcbc310f96f8b058901e563e1f3737c551",
+    "core/evidence.csv": "241b60bef4347c4c67c660ab18fc7b49fee055fd40fd293b1974b12206e4c485",
+    "core/incompatible.csv": "786a94b208dbfabbac51e572fa36549dc70f05eed218e9a5ada0ff96af7baa4f",
+    "core/review.csv": "e4d6afcfee315307665e57a92e697652818f398366dad946db924eebd12b22be",
+    "core/second_retailer_targets.csv": "61fdae489fe27c54a0c0e875fbb4c685cd1ea18e95b88c8ed938fc0c7816485e",
+    "expanded/all_pairs.csv": "0328eb3a4186c6af181de6ab3cd54df17e5901725709931503a61d8a151e88c9",
+    "expanded/evidence.csv": "e792837539d3f02b21066eaa54f082d18e3a9e8dbeaff84b347b7099eb8b3613",
+    "expanded/historical_reconciliation.csv": "a40c0f926597a92e1cf9f4282187e487ca6578a09f74e9e688e929fc49fb73b3",
+    "expanded/incompatible.csv": "2dcefae6b800a0a9649379afea3d8092cb2817d2cbaef3066eeddf81f3523934",
+    "expanded/review.csv": "074935ed0dead0c75f02d76c1d70076a08831014fb28e21ea1ff11c7bd5e313f",
+    "expanded/second_retailer_targets.csv": "3c7402d59a31026b3956fc4361b63f51723b719755ce4dff27550512809c88a4"
+  }
+}

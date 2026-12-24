@@ -1,0 +1,50 @@
+{
+  "timestamp_recheck_candidates": 159,
+  "inventory_rows": 53571,
+  "unresolved_inventory_rows": 40380,
+  "known_or_ineligible": 9145,
+  "distinct_identified_new_urls": 1367,
+  "ambiguous_urls": 15,
+  "second_offer_groups": 106,
+  "new_intersection_groups": 105,
+  "third_offer_groups": 59,
+  "seeds": 375,
+  "rechecks": 75,
+  "by_retailer": {
+    "electroclub": 69,
+    "electromax": 18,
+    "electroplace": 18,
+    "electroplus": 56,
+    "electromall": 87,
+    "electrokoban": 69,
+    "switch_electro": 48,
+    "tangerois": 7,
+    "electro_bousfiha": 3
+  },
+  "by_category": {
+    "washing_machine": 57,
+    "refrigerator": 60,
+    "dishwasher": 40,
+    "oven": 24,
+    "cooktop": 30,
+    "freezer": 34,
+    "blender": 20,
+    "vacuum_cleaner": 36,
+    "air_conditioner": 32,
+    "microwave": 28,
+    "air_fryer": 10,
+    "coffee_machine": 4
+  },
+  "db": "data/processed/catalog_expanded_run13.sqlite",
+  "input_sha256": "f7fe97c34f107d8e0c336a7ae47fba13a140bae29c8085a33f7f89fad639f569",
+  "discovery": [],
+  "generated_at_utc": "2026-12-15T08:13:19Z",
+  "inventory": [
+    "data/processed/catalog_harvest/inventory.csv",
+    "data/processed/catalog_harvest_run2/inventory.csv",
+    "data/processed/catalog_harvest_run5/inventory.csv"
+  ],
+  "category_cache": [
+    "data/raw/smart_collection_20261214"
+  ]
+}

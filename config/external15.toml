@@ -1,0 +1,55 @@
+# External retail price-history acquisition (PRICE_DROP_PLAN.md, step 1).
+# External data only: never merge into Moroccan retailer observations.
+# Licenses were verified against each Hugging Face dataset card/API on
+# acquisition day; scripts/acquire_external15.py re-verifies the card license
+# and the retained README frontmatter and fails closed on any mismatch.
+
+[panel]
+# Contract with the trainer: panel.csv columns are exactly
+# country,product_id,name,category,currency,day,price_cents,shop
+path = "data/processed/external15/panel.csv"
+audit_path = "data/processed/external15/audit.json"
+raw_dir = "data/raw/external15"
+
+[audit]
+# Consecutive-calendar-day transitions at or beyond these ratios are flagged
+# as implausible in audit.json. Flagging only: rows are never dropped for
+# implausibility, so the trainer sees the provider series as published.
+extreme_drop_ratio = 0.5
+extreme_rise_ratio = 2.0
+# Moroccan project categories checked for coverage in the audit (exact,
+# case-insensitive category match; absence is reported, never invented).
+project_categories = ["dishwasher", "washing machine", "refrigerator", "oven"]
+
+[[datasets]]
+dataset_id = "source_a"
+hf_slug = "historical_source"
+revision = "efb1b15ec67402cb0b09d15593f2da3603597a2c"
+license = "cc-by-4.0"
+attribution = "Historical retail price dataset"
+source_url = """"
+products_file = "products.csv"
+daily_file = "daily_prices.csv"
+products_sha256 = "dab87e313a13b58031e8374190fa16c65fa7321c21ae21394d8a01e41c469017"
+daily_sha256 = "033beb2ddd8d02f0f86840dc23dc8090e02ee7691a23285334ca53c6d90fb406"
+readme_sha256 = ""
+# Column mapping into the panel contract. A *_fixed_* value is used when the
+# source file has no such column (the source files carry neither country nor
+# currency columns).
+mapping = { products_product_id = "product_id", products_name = "name", products_category = "category", products_currency = "currency", products_country = "country", products_country_fixed = "", products_currency_fixed = "", daily_product_id = "product_id", daily_country = "country", daily_country_fixed = "", daily_price = "lowest_price", daily_day = "day", daily_shop = "shop" }
+
+[[datasets]]
+dataset_id = "source_b"
+hf_slug = "historical_source"
+revision = "dedc075c0dcd6854bd432cff02548a647740e92a"
+license = "cc-by-4.0"
+attribution = "Historical retail price dataset"
+source_url = """"
+products_file = "products.csv"
+daily_file = "daily_prices.csv"
+products_sha256 = "6990892f186e1f26e09ef069848a919179cbef1387ee154c55c7d6035d8ccd0e"
+daily_sha256 = "04e483b67f4aa46a2a1e7d2f387dde7aee3d5a4f26bd8df07722f7f59449d92f"
+readme_sha256 = ""
+# Source category is category_search (the product-type search term, matching the
+# Moroccan `category` semantics); categoryName is retained in raw products.csv.
+mapping = { products_product_id = "productId", products_name = "name", products_category = "category_search", products_currency = "", products_country = "", products_country_fixed = "Maroc", products_currency_fixed = "USD", daily_product_id = "productId", daily_country = "", daily_country_fixed = "Maroc", daily_price = "price_usd", daily_day = "day", daily_shop = "shop" }

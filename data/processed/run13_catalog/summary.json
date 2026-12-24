@@ -1,0 +1,322 @@
+{
+  "annotations": 0,
+  "by_category": {
+    "cooker": {
+      "accepted": 0,
+      "available": 0,
+      "positive_priced": 0,
+      "quarantine": 0,
+      "raw": 28,
+      "scoped": 0,
+      "unavailable": 0,
+      "unknown": 0,
+      "usable": 0
+    },
+    "dishwasher": {
+      "accepted": 314,
+      "available": 211,
+      "positive_priced": 213,
+      "quarantine": 108,
+      "raw": 423,
+      "scoped": 422,
+      "unavailable": 101,
+      "unknown": 2,
+      "usable": 211
+    },
+    "oven": {
+      "accepted": 448,
+      "available": 282,
+      "positive_priced": 291,
+      "quarantine": 128,
+      "raw": 590,
+      "scoped": 576,
+      "unavailable": 157,
+      "unknown": 9,
+      "usable": 282
+    },
+    "refrigerator": {
+      "accepted": 855,
+      "available": 516,
+      "positive_priced": 521,
+      "quarantine": 164,
+      "raw": 1028,
+      "scoped": 1019,
+      "unavailable": 334,
+      "unknown": 5,
+      "usable": 516
+    },
+    "unresolved": {
+      "accepted": 0,
+      "available": 0,
+      "positive_priced": 0,
+      "quarantine": 0,
+      "raw": 212,
+      "scoped": 0,
+      "unavailable": 0,
+      "unknown": 0,
+      "usable": 0
+    },
+    "washing_machine": {
+      "accepted": 675,
+      "available": 471,
+      "positive_priced": 471,
+      "quarantine": 196,
+      "raw": 884,
+      "scoped": 871,
+      "unavailable": 204,
+      "unknown": 0,
+      "usable": 471
+    }
+  },
+  "by_retailer": {
+    "daiko": {
+      "accepted": 0,
+      "available": 0,
+      "positive_priced": 0,
+      "quarantine": 0,
+      "raw": 0,
+      "scoped": 0,
+      "unavailable": 0,
+      "unknown": 0,
+      "usable": 0
+    },
+    "digitronics": {
+      "accepted": 6,
+      "available": 6,
+      "positive_priced": 6,
+      "quarantine": 258,
+      "raw": 270,
+      "scoped": 264,
+      "unavailable": 0,
+      "unknown": 0,
+      "usable": 6
+    },
+    "electro_bousfiha": {
+      "accepted": 98,
+      "available": 77,
+      "positive_priced": 77,
+      "quarantine": 0,
+      "raw": 104,
+      "scoped": 98,
+      "unavailable": 21,
+      "unknown": 0,
+      "usable": 77
+    },
+    "electroclub": {
+      "accepted": 0,
+      "available": 0,
+      "positive_priced": 0,
+      "quarantine": 193,
+      "raw": 207,
+      "scoped": 193,
+      "unavailable": 0,
+      "unknown": 0,
+      "usable": 0
+    },
+    "electrokoban": {
+      "accepted": 0,
+      "available": 0,
+      "positive_priced": 0,
+      "quarantine": 12,
+      "raw": 27,
+      "scoped": 12,
+      "unavailable": 0,
+      "unknown": 0,
+      "usable": 0
+    },
+    "electromall": {
+      "accepted": 1345,
+      "available": 909,
+      "positive_priced": 925,
+      "quarantine": 1,
+      "raw": 1374,
+      "scoped": 1346,
+      "unavailable": 420,
+      "unknown": 16,
+      "usable": 909
+    },
+    "electromax": {
+      "accepted": 0,
+      "available": 0,
+      "positive_priced": 0,
+      "quarantine": 65,
+      "raw": 68,
+      "scoped": 65,
+      "unavailable": 0,
+      "unknown": 0,
+      "usable": 0
+    },
+    "electroplace": {
+      "accepted": 8,
+      "available": 8,
+      "positive_priced": 8,
+      "quarantine": 62,
+      "raw": 75,
+      "scoped": 70,
+      "unavailable": 0,
+      "unknown": 0,
+      "usable": 8
+    },
+    "electroplus": {
+      "accepted": 206,
+      "available": 124,
+      "positive_priced": 124,
+      "quarantine": 0,
+      "raw": 211,
+      "scoped": 206,
+      "unavailable": 82,
+      "unknown": 0,
+      "usable": 124
+    },
+    "goldvision": {
+      "accepted": 0,
+      "available": 0,
+      "positive_priced": 0,
+      "quarantine": 4,
+      "raw": 20,
+      "scoped": 4,
+      "unavailable": 0,
+      "unknown": 0,
+      "usable": 0
+    },
+    "jumia": {
+      "accepted": 0,
+      "available": 0,
+      "positive_priced": 0,
+      "quarantine": 0,
+      "raw": 23,
+      "scoped": 0,
+      "unavailable": 0,
+      "unknown": 0,
+      "usable": 0
+    },
+    "leprix": {
+      "accepted": 0,
+      "available": 0,
+      "positive_priced": 0,
+      "quarantine": 0,
+      "raw": 129,
+      "scoped": 0,
+      "unavailable": 0,
+      "unknown": 0,
+      "usable": 0
+    },
+    "oceanmaroc": {
+      "accepted": 0,
+      "available": 0,
+      "positive_priced": 0,
+      "quarantine": 0,
+      "raw": 0,
+      "scoped": 0,
+      "unavailable": 0,
+      "unknown": 0,
+      "usable": 0
+    },
+    "switch_electro": {
+      "accepted": 237,
+      "available": 236,
+      "positive_priced": 236,
+      "quarantine": 1,
+      "raw": 260,
+      "scoped": 238,
+      "unavailable": 1,
+      "unknown": 0,
+      "usable": 236
+    },
+    "tangerois": {
+      "accepted": 392,
+      "available": 120,
+      "positive_priced": 120,
+      "quarantine": 0,
+      "raw": 397,
+      "scoped": 392,
+      "unavailable": 272,
+      "unknown": 0,
+      "usable": 120
+    }
+  },
+  "canonical_assignments_created": 0,
+  "categories": [
+    "refrigerator",
+    "dishwasher",
+    "oven",
+    "washing_machine"
+  ],
+  "counts": {
+    "accepted": 2292,
+    "available": 1480,
+    "positive_priced": 1496,
+    "quarantine": 596,
+    "raw": 3165,
+    "scoped": 2888,
+    "unavailable": 796,
+    "unknown": 16,
+    "usable": 1480
+  },
+  "database_open_mode": "SQLite URI mode=ro; one BEGIN snapshot; no writes",
+  "export_version": "primary_offer_export_v1",
+  "input_db": "data/processed/catalog_expanded_run13.sqlite",
+  "input_db_sha256_after": "f7fe97c34f107d8e0c336a7ae47fba13a140bae29c8085a33f7f89fad639f569",
+  "input_db_sha256_before": "f7fe97c34f107d8e0c336a7ae47fba13a140bae29c8085a33f7f89fad639f569",
+  "labels_created": 0,
+  "latest_order": [
+    "observed_at_utc DESC",
+    "collected_at_utc DESC",
+    "observation_id DESC"
+  ],
+  "limitations": [
+    "Unknown VAT treatment is allowed by the existing parser, NOT independent TTC proof; explicit HT is excluded.",
+    "Accepted listings/offers are not independently validated canonical products or cross-retailer matches.",
+    "No older observation fallback, price backfill, canonical assignments, labels, or network requests.",
+    "Missing or incompatible seed/refresh metadata quarantines a listing, even if a legacy parser accepted it.",
+    "Retained raw paths and scope-decision evidence paths resolve relative to the current working directory.",
+    "Unknown stock and unavailable prices remain explicit; only available positive-priced accepted offers are usable.",
+    "Exact-key candidate/product counts must be computed separately with scripts/audit_matching.py."
+  ],
+  "network_requests": 0,
+  "quarantine_reasons": {
+    "ValueError: explicit tax-exclusive offer; TTC comparability unresolved": 22,
+    "ValueError: latest observation failed; no older observation fallback (HTTP 404)": 1,
+    "ValueError: primary evidence raw_model disagrees with listing identity": 6,
+    "ValueError: primary evidence raw_title disagrees with listing identity": 1,
+    "ValueError: raw metadata timestamp differs from latest observation/collection timestamp": 566
+  },
+  "retailers": [
+    "electromall",
+    "electroplus",
+    "switch_electro",
+    "electrokoban",
+    "electro_bousfiha",
+    "tangerois",
+    "digitronics",
+    "electroclub",
+    "electroplace",
+    "electromax",
+    "goldvision",
+    "daiko",
+    "oceanmaroc"
+  ],
+  "review_candidates": 17766,
+  "reviewed_scope_exclusions": 4,
+  "scope_decisions_path": "data/processed/matching_review/scope_decisions.csv",
+  "scope_reasons": {
+    "ambiguous_category": 6,
+    "bundle": 18,
+    "category_not_permitted": 26,
+    "category_unresolved": 15,
+    "latest_primary_evidence_quarantined": 596,
+    "out_of_scope": 56,
+    "retailer_not_permitted": 152,
+    "reviewed_category_page": 1,
+    "reviewed_standalone_freezer": 1,
+    "reviewed_standalone_microwave": 1,
+    "reviewed_surveillance_camera": 1,
+    "target_category": 2292
+  },
+  "scoped_latest_availability": {
+    "available": 1786,
+    "collection_failed": 1,
+    "unavailable": 902,
+    "unknown": 199
+  }
+}

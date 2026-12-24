@@ -1,0 +1,113 @@
+{
+  "started_at_utc": "2026-12-16T11:53:20Z",
+  "finished_at_utc": "2026-12-16T11:53:31Z",
+  "source_db": "data/processed/overall_coverage_20261215/supplement.sqlite",
+  "output_db": "data/processed/gap_acquisition_20261216/stage.sqlite",
+  "canonical_assignments_created": 0,
+  "historical_outcomes_created": 0,
+  "allowed_categories": [
+    "dishwasher",
+    "oven",
+    "refrigerator",
+    "washing_machine"
+  ],
+  "rejected_seeds": [],
+  "retailers": [
+    {
+      "retailer_id": "electromall",
+      "status": "success",
+      "counts": {
+        "accepted": 1
+      },
+      "discovered_seeds": 1,
+      "stopped_on_access_response": false,
+      "stopped_on_connection_failures": false,
+      "outcomes": [
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/lave-vaisselle-bosch-13c-6-prg-dark-silver-sms4ikc62t/",
+          "raw_path": "data/raw/electromall/2026-12-16/115322_d2571758eae64d54bf49ddb5a57c7965.html",
+          "observed_at_utc": "2026-12-16T11:53:22.202214Z",
+          "status": "accepted",
+          "listing_id": "seed_e823cbec3b76c6d9aac0",
+          "resolved_url": "https://electromall.ma/produit/lave-vaisselle-bosch-13c-6-prg-dark-silver-sms4ikc62t/",
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "retailer_id": "electroplace",
+      "status": "success",
+      "counts": {
+        "accepted": 3
+      },
+      "discovered_seeds": 3,
+      "stopped_on_access_response": false,
+      "stopped_on_connection_failures": false,
+      "outcomes": [
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-beko-8kg-1200tr-gris-marque-beko-reference-bm3wft38200bs",
+          "raw_path": "data/raw/electroplace/2026-12-16/115322_61664f1cbd7242ee995409963a32c727.html",
+          "observed_at_utc": "2026-12-16T11:53:22.153298Z",
+          "status": "accepted",
+          "listing_id": "seed_39278ebf13c13b91a707",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-beko-8kg-1200tr-gris-marque-beko-reference-bm3wft38200bs",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/machine-a-laver-tcl-top-8-kg-gris-f708tlg",
+          "raw_path": "data/raw/electroplace/2026-12-16/115326_a9597551916947c3a6cba3f5d0722ca2.html",
+          "observed_at_utc": "2026-12-16T11:53:26.246243Z",
+          "status": "accepted",
+          "listing_id": "seed_65596da03369b30ace0a",
+          "resolved_url": "https://electroplace.ma/products/machine-a-laver-tcl-top-8-kg-gris-f708tlg",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/refrigerateur-combine-whirlpool-wbms601362xna-343-l-titanium-inox",
+          "raw_path": "data/raw/electroplace/2026-12-16/115331_09a543e3ad654f5ebddebb5f56f7e458.html",
+          "observed_at_utc": "2026-12-16T11:53:31.215953Z",
+          "status": "accepted",
+          "listing_id": "seed_36539c9c4551dd82c51c",
+          "resolved_url": "https://electroplace.ma/products/refrigerateur-combine-whirlpool-wbms601362xna-343-l-titanium-inox",
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "retailer_id": "electroplus",
+      "status": "success",
+      "counts": {
+        "accepted": 2
+      },
+      "discovered_seeds": 2,
+      "stopped_on_access_response": false,
+      "stopped_on_connection_failures": false,
+      "outcomes": [
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/lg-lave-linge-frontal-8-kg-moteur-direct-drive-vapeur-smartthinq-wi-fi-ai-wash-f2x5pyny6",
+          "raw_path": "data/raw/electroplus/2026-12-16/115321_870897c239f74fd2bf6bbe5805f50389.html",
+          "observed_at_utc": "2026-12-16T11:53:21.982808Z",
+          "status": "accepted",
+          "listing_id": "seed_cb3196087fac80ca11a4",
+          "resolved_url": "https://electroplus.ma/products/lg-lave-linge-frontal-8-kg-moteur-direct-drive-vapeur-smartthinq-wi-fi-ai-wash-f2x5pyny6",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/lg-lave-linge-frontal-8-kg-moteur-direct-drive-vapeur-smartthinq-wi-fi-ai-wash-f2x5pyny7",
+          "raw_path": "data/raw/electroplus/2026-12-16/115324_6388440bfd1c4b1c87cec802d5139834.html",
+          "observed_at_utc": "2026-12-16T11:53:24.521878Z",
+          "status": "accepted",
+          "listing_id": "seed_1145be5657963ddb7ba0",
+          "resolved_url": "https://electroplus.ma/products/lg-lave-linge-frontal-8-kg-moteur-direct-drive-vapeur-smartthinq-wi-fi-ai-wash-f2x5pyny7",
+          "availability_status": "unavailable"
+        }
+      ]
+    }
+  ]
+}

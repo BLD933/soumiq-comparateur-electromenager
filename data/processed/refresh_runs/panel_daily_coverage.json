@@ -1,0 +1,108 @@
+{
+  "generated_at_utc": "2026-12-22T08:39:34Z",
+  "expected_file": "data/processed/refresh_runs/panel_daily_expected.json",
+  "source_report_dir": "data/processed/refresh_runs/panel_daily_sources",
+  "retailers": {
+    "electro_bousfiha": {
+      "mode": "primary_refresh",
+      "expected_listings": 10,
+      "report_present": true,
+      "request_status": "partial",
+      "successful_parses": 7,
+      "successful_today_listings": 7,
+      "error": "https://electrobousfiha.com/accueil/20434-casque-logitech-h340-pour-pc-avec-microphone.html: HTTPError: 404 Client Error: Not Found for url: https://electrobousfiha.com/accueil/20434-casque-logitech-h340-pour-pc-avec-microphone.html; https://electrobousfiha.com/2-portes/3513-refrigerateur-beko-2-portes-223l-defrost-gris.html: ValueError: no unambiguous primary product offer; https://electrobousfiha.com/accueil/20392-tefal-poele-inox-20cm.html: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+      "ok": true
+    },
+    "electromall": {
+      "mode": "primary_refresh",
+      "expected_listings": 123,
+      "report_present": true,
+      "request_status": "partial",
+      "successful_parses": 122,
+      "successful_today_listings": 122,
+      "error": "https://electromall.ma/product-category/produit/: ValueError: no unambiguous primary product offer",
+      "ok": true
+    },
+    "electromax": {
+      "mode": "primary_refresh",
+      "expected_listings": 68,
+      "report_present": true,
+      "request_status": "partial",
+      "successful_parses": 63,
+      "successful_today_listings": 63,
+      "error": "https://electromax.ma/product/refrigerateur-double-porte-nf-18870-vcm-inox-look-rte4600aa/: ReadTimeout: HTTPSConnectionPool(host='electromax.ma', port=443): Read timed out. (read timeout=20); https://electromax.ma/product/refrigerateur-arthur-martin-combine-total-no-frost-18860-afficheur-inox-rbe3100aa/: ReadTimeout: HTTPSConnectionPool(host='electromax.ma', port=443): Read timed out. (read timeout=20); https://electromax.ma/product/refrigerateur-venezia-m360/: ReadTimeout: HTTPSConnectionPool(host='electromax.ma', port=443): Read timed out. (read timeout=20); https://electromax.ma/product/refrigerateur-samsung-rb34c600es9/: ReadTimeout: HTTPSConnectionPool(host='electromax.ma', port=443): Read timed out. (read timeout=20); https://electromax.ma/product/refrigerateur-schneider-table-top-91l-noir-sch-ks92rhlbl/: ReadTimeout: HTTPSConnectionPool(host='electromax.ma', port=443): Read timed out. (read timeout=20)",
+      "ok": true
+    },
+    "electroplace": {
+      "mode": "primary_refresh",
+      "expected_listings": 30,
+      "report_present": true,
+      "request_status": "success",
+      "successful_parses": 30,
+      "successful_today_listings": 30,
+      "error": null,
+      "ok": true
+    },
+    "electroplus": {
+      "mode": "primary_refresh",
+      "expected_listings": 20,
+      "report_present": true,
+      "request_status": "success",
+      "successful_parses": 20,
+      "successful_today_listings": 20,
+      "error": null,
+      "ok": true
+    },
+    "tangerois": {
+      "mode": "primary_refresh",
+      "expected_listings": 20,
+      "report_present": true,
+      "request_status": "success",
+      "successful_parses": 20,
+      "successful_today_listings": 20,
+      "error": null,
+      "ok": true
+    },
+    "goldvision": {
+      "mode": "dedicated_discovery",
+      "expected_listings": 20,
+      "panel_listings_not_refreshed": 20,
+      "report_present": true,
+      "request_status": "success",
+      "successful_parses": 20,
+      "successful_today_listings": 20,
+      "error": null,
+      "ok": true
+    },
+    "jumia": {
+      "mode": "dedicated_discovery",
+      "expected_listings": 0,
+      "panel_listings_not_refreshed": 0,
+      "report_present": true,
+      "request_status": "partial",
+      "successful_parses": 0,
+      "successful_today_listings": 0,
+      "error": "https://www.jumia.ma/: HTTP 403 - stopping host",
+      "ok": true
+    }
+  },
+  "deferred": {
+    "digitronics": {
+      "expected_listings": 270,
+      "mode": "deferred",
+      "reason": "deferred_by_workflow; gate: access_status=blocked_http_403"
+    },
+    "electroclub": {
+      "expected_listings": 207,
+      "mode": "deferred",
+      "reason": "gate: access_status=blocked_http_429"
+    },
+    "switch_electro": {
+      "expected_listings": 40,
+      "mode": "deferred",
+      "reason": "gate: access_status=blocked_http_429"
+    }
+  },
+  "failures": [],
+  "ok": true
+}

@@ -1,0 +1,56 @@
+{
+  "rule_version": "matching_review_v2",
+  "input_rows_sha256": "332ac8778d7d1aa1e20483f79a5ae25600d1c9a2ccaee8e7f118a65e0fccd256",
+  "raw_listings": 622,
+  "scope_counts": {
+    "in_scope": 428,
+    "excluded": 194
+  },
+  "scope_reasons": {
+    "bundle": 5,
+    "not_a_retailer_offer": 129,
+    "out_of_scope": 56,
+    "reviewed_category_page": 1,
+    "reviewed_standalone_freezer": 1,
+    "reviewed_standalone_microwave": 1,
+    "reviewed_surveillance_camera": 1,
+    "target_category": 428
+  },
+  "in_scope_by_retailer": {
+    "electro_bousfiha": 36,
+    "electrokoban": 12,
+    "electromall": 79,
+    "electroplus": 93,
+    "switch_electro": 169,
+    "tangerois": 39
+  },
+  "in_scope_by_category": {
+    "cooker": 11,
+    "dishwasher": 142,
+    "oven": 52,
+    "refrigerator": 136,
+    "washing_machine": 87
+  },
+  "in_scope_with_resolved_brand": 420,
+  "review_pairs": 1409,
+  "review_buckets": {
+    "borderline": 7,
+    "exact_reference": 57,
+    "low_similarity": 50,
+    "variant_risk": 1295
+  },
+  "top_k_per_other_retailer": 5,
+  "annotations": 0,
+  "canonical_assignments_created": 0,
+  "reviewed_scope_exclusions": 4,
+  "scope_decisions_path": "data/processed/matching_review/scope_decisions.csv",
+  "limitations": [
+    "Scope decisions are deterministic proposals, not human validation.",
+    "Non-retailer comparator aggregates are excluded from retailer matching.",
+    "Title-inferred references and finish/capacity signals need review; raw values are retained.",
+    "TF-IDF cosine scores are not probabilities; bucket thresholds are uncalibrated review heuristics.",
+    "Top-k blocking can miss matches, especially when brand or category is unresolved.",
+    "No fold assignments: establish reviewed product-family groups before model evaluation.",
+    "Latest failed or unknown checks remain missing/unknown; no older-price fallback."
+  ]
+}

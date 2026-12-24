@@ -1,0 +1,47 @@
+{
+  "recorded_at_utc": "2026-12-04T17:49:54.672176+00:00",
+  "semantics": "Read-only pre-expansion baseline using the prior derived primary-parser export, restricted to the six retailers and four categories; not independently confirmed products or independent TTC proof.",
+  "categories": [
+    "dishwasher",
+    "oven",
+    "refrigerator",
+    "washing_machine"
+  ],
+  "retailers": [
+    "electro_bousfiha",
+    "electrokoban",
+    "electromall",
+    "electroplus",
+    "switch_electro",
+    "tangerois"
+  ],
+  "primary_parser_accepted_listings": 571,
+  "available_positive_priced": 462,
+  "by_retailer": {
+    "electro_bousfiha": 91,
+    "electromall": 100,
+    "electroplus": 108,
+    "tangerois": 83,
+    "switch_electro": 189
+  },
+  "by_category": {
+    "refrigerator": 225,
+    "dishwasher": 150,
+    "oven": 82,
+    "washing_machine": 114
+  },
+  "provisional_exact_key_groups": 85,
+  "exact_key_cross_retailer_pairs": 123,
+  "exact_pairs_with_known_conflicts": 14,
+  "independently_confirmed_products": 0,
+  "known_15_day_outcomes": 0,
+  "preserved_input_sha256": {
+    "data/processed/catalog.sqlite": "4e5eafc6120feb4f692f7b76f3cb9c49267665d221b6e985e1c32adf1429efa7",
+    "data/processed/catalog_expanded.sqlite": "0178b50806155be15af8cdb4807ff23237a904011e202ec68469712d1c5cfba7",
+    "data/processed/catalog_topup.sqlite": "80d060e4b5b85d7b5f20ee2457b1eb77069a92a4fcfa26cde7c31b39c0d6d408",
+    "data/processed/topup_catalog/primary_offer_listings.csv": "dc50743ab558c4875ec371d92e6bb5778596fadb00a6cdfb8b44812041654446",
+    "data/processed/matching_review_topup/scoped_listings.csv": "a6922916f8ae4453ae084ec46be75f16ad72e073da21e549b2d491a76341e24e",
+    "data/processed/matching_review_topup/review_candidates.csv": "9fa4db8634d7088f456e32bdc6beff9ebde9e8bb59ff059b3d38488ebe1ccffa",
+    "data/processed/exact_key_audit_topup/summary.json": "e98d60f7c95ed1047feeb18f6bfb940e793c70467d8e3264e9d69d22f04db3b8"
+  }
+}

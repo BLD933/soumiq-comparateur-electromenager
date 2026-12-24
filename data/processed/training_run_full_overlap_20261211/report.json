@@ -1,0 +1,20 @@
+{
+  "status": "insufficient_data",
+  "blocked_reasons": [
+    "confirmation audit gate rejected the annotation CSV; unreviewed rows with blank labels prevent exact-gate validation",
+    "confirmation_gate_error: confirmation group CAN-gd49b10gc15 has contradictory identity/variant evidence: ['dimensions_unknown_both', 'edition_unknown_both', 'energy_class_unknown_both', 'finish_unknown_b', 'power_unknown_both', 'spin_speed_conflict']"
+  ],
+  "confirmed_annotations": "paires_confirmees.csv",
+  "model_artifacts_written": [],
+  "price": {
+    "status": "insufficient_data",
+    "supported_15_day_labels": 0,
+    "blocked_reasons": [
+      "zero supported 15-day labels"
+    ]
+  },
+  "confirmation_intake": {
+    "status": "rejected",
+    "error": "confirmation group CAN-gd49b10gc15 has contradictory identity/variant evidence: ['dimensions_unknown_both', 'edition_unknown_both', 'energy_class_unknown_both', 'finish_unknown_b', 'power_unknown_both', 'spin_speed_conflict']"
+  }
+}

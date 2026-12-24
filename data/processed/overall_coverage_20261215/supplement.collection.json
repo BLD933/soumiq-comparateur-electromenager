@@ -1,0 +1,290 @@
+{
+  "started_at_utc": "2026-12-15T08:57:54Z",
+  "finished_at_utc": "2026-12-15T08:58:40Z",
+  "source_db": "data/processed/acquisition_500_run13_20261215/stage2.sqlite",
+  "output_db": "data/processed/overall_coverage_20261215/supplement.sqlite",
+  "canonical_assignments_created": 0,
+  "historical_outcomes_created": 0,
+  "allowed_categories": [
+    "air_conditioner",
+    "air_fryer",
+    "blender",
+    "coffee_machine",
+    "cooktop",
+    "dishwasher",
+    "freezer",
+    "iron",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "vacuum_cleaner",
+    "washing_machine"
+  ],
+  "rejected_seeds": [],
+  "retailers": [
+    {
+      "retailer_id": "electromall",
+      "status": "partial",
+      "counts": {
+        "accepted": 4,
+        "collection_failed": 1
+      },
+      "discovered_seeds": 5,
+      "stopped_on_access_response": false,
+      "stopped_on_connection_failures": false,
+      "outcomes": [
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/cafetiere-delonghi-espresso-ec685-m-dedica-silver/",
+          "raw_path": "data/raw/overall_coverage_20261215/electromall/2026-12-15/085755_4c39996bbf86464780aee867148d89e5.html",
+          "observed_at_utc": "2026-12-15T08:57:55.787975Z",
+          "status": "accepted",
+          "listing_id": "seed_93aa85c823cda29d7e62",
+          "resolved_url": "https://electromall.ma/produit/cafetiere-delonghi-espresso-ec685-m-dedica-silver/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-haier-hbqw5719e-2-portes-no-frost-blanc/",
+          "raw_path": "data/raw/overall_coverage_20261215/electromall/2026-12-15/085758_82243e1a700d48c18ecea725754dd71d.html",
+          "observed_at_utc": "2026-12-15T08:57:58.381948Z",
+          "status": "accepted",
+          "listing_id": "seed_9d51c9f5e97394690126",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-haier-hbqw5719e-2-portes-no-frost-blanc/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/climatiseur-lg-18000-btu-dual-inverter-d19akh-i/",
+          "raw_path": "data/raw/overall_coverage_20261215/electromall/2026-12-15/085801_75fc9860ef6d49678ce8590a66c8b240.html",
+          "observed_at_utc": "2026-12-15T08:58:01.340384Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-lg-gr-b48fplam-509l-quatro-gris/",
+          "raw_path": "data/raw/overall_coverage_20261215/electromall/2026-12-15/085803_9c3d5cab1bf345f4bedeb4226c2beac5.html",
+          "observed_at_utc": "2026-12-15T08:58:03.682629Z",
+          "status": "accepted",
+          "listing_id": "seed_42e8eb0ce1f5c8717baa",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-lg-gr-b48fplam-509l-quatro-gris/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/lave-vaisselle-whirlpool-inox-wsfe-2b19-x/",
+          "raw_path": "data/raw/overall_coverage_20261215/electromall/2026-12-15/085807_aa9a663bf34a41f7b876e0b8ad4b662c.html",
+          "observed_at_utc": "2026-12-15T08:58:07.444267Z",
+          "status": "accepted",
+          "listing_id": "seed_ffa3a9dcd08b4065b31f",
+          "resolved_url": "https://electromall.ma/produit/lave-vaisselle-whirlpool-inox-wsfe-2b19-x/",
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "retailer_id": "electroplace",
+      "status": "success",
+      "counts": {
+        "accepted": 2
+      },
+      "discovered_seeds": 2,
+      "stopped_on_access_response": false,
+      "stopped_on_connection_failures": false,
+      "outcomes": [
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/refrigerateur-candy-side-by-side-chsbso-6174b15-527-l-noir",
+          "raw_path": "data/raw/overall_coverage_20261215/electroplace/2026-12-15/085755_9727d2da30a94e868dbf246ef02d7dc2.html",
+          "observed_at_utc": "2026-12-15T08:57:55.207124Z",
+          "status": "accepted",
+          "listing_id": "seed_865d0cf4f089e9169f27",
+          "resolved_url": "https://electroplace.ma/products/refrigerateur-candy-side-by-side-chsbso-6174b15-527-l-noir",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplace",
+          "target_url": "https://electroplace.ma/products/refrigerateur-lg-2-portes-592l-inox-ref-gr-b812pfbq",
+          "raw_path": "data/raw/overall_coverage_20261215/electroplace/2026-12-15/085759_e9d94e74b7154a84bfff47c96bdf7d2f.html",
+          "observed_at_utc": "2026-12-15T08:57:59.782422Z",
+          "status": "accepted",
+          "listing_id": "seed_c18e748c14825498e007",
+          "resolved_url": "https://electroplace.ma/products/refrigerateur-lg-2-portes-592l-inox-ref-gr-b812pfbq",
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "retailer_id": "electroplus",
+      "status": "success",
+      "counts": {
+        "accepted": 14,
+        "scope_excluded": 2
+      },
+      "discovered_seeds": 16,
+      "stopped_on_access_response": false,
+      "stopped_on_connection_failures": false,
+      "outcomes": [
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/bosch-lavevaisselle-poselibre-60-cm-inox-brosse-antitraces-13-couverts-programmes-aquasensor-varioflex-sms46ni01b",
+          "raw_path": "data/raw/overall_coverage_20261215/electroplus/2026-12-15/085755_b6da3fe8c63c46d8b17971f82098b516.html",
+          "observed_at_utc": "2026-12-15T08:57:55.371684Z",
+          "status": "accepted",
+          "listing_id": "seed_c5acc525ba31c12181c9",
+          "resolved_url": "https://electroplus.ma/products/bosch-lavevaisselle-poselibre-60-cm-inox-brosse-antitraces-13-couverts-programmes-aquasensor-varioflex-sms46ni01b",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/bosch-lavevaisselle-poselibre-60-cm-13-couverts-acier-brosse-noir-antitraces-sms4ikc60t",
+          "raw_path": "data/raw/overall_coverage_20261215/electroplus/2026-12-15/085757_9b85da66dadb4ca991805c7f658ee73a.html",
+          "observed_at_utc": "2026-12-15T08:57:57.887554Z",
+          "status": "accepted",
+          "listing_id": "seed_eb0d7cdd5f32d9d86f0a",
+          "resolved_url": "https://electroplus.ma/products/bosch-lavevaisselle-poselibre-60-cm-13-couverts-acier-brosse-noir-antitraces-sms4ikc60t",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/bosch-lavevaisselle-poselibre-60-cm-13-couverts-acier-brosse-antitraces-sms6emi11v",
+          "raw_path": "data/raw/overall_coverage_20261215/electroplus/2026-12-15/085800_65f2357b6a704734ad67438519ea52a2.html",
+          "observed_at_utc": "2026-12-15T08:58:00.952711Z",
+          "status": "accepted",
+          "listing_id": "seed_038936e07cb528c3a0f7",
+          "resolved_url": "https://electroplus.ma/products/bosch-lavevaisselle-poselibre-60-cm-13-couverts-acier-brosse-antitraces-sms6emi11v",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/bosch-lavelinge-frontload-9-kg-idos-home-connect-ecosilence-drive-1400-trmin-wau28phsma",
+          "raw_path": "data/raw/overall_coverage_20261215/electroplus/2026-12-15/085804_7358aa294c164ad08ef17aa1e809c655.html",
+          "observed_at_utc": "2026-12-15T08:58:04.086455Z",
+          "status": "accepted",
+          "listing_id": "seed_47509e72f4e2e2429318",
+          "resolved_url": "https://electroplus.ma/products/bosch-lavelinge-frontload-9-kg-idos-home-connect-ecosilence-drive-1400-trmin-wau28phsma",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/bosch-lavelinge-hublot-9-kg-1351-trmin-ecosilence-drive-wga1440xma",
+          "raw_path": "data/raw/overall_coverage_20261215/electroplus/2026-12-15/085807_9620ee30e4414e4898d8edcfb8629573.html",
+          "observed_at_utc": "2026-12-15T08:58:07.035758Z",
+          "status": "accepted",
+          "listing_id": "seed_247a8f096ca0ce38d0a1",
+          "resolved_url": "https://electroplus.ma/products/bosch-lavelinge-hublot-9-kg-1351-trmin-ecosilence-drive-wga1440xma",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/bosch-lavelinge-frontal-10-kg-inox-ecosilence-drive-antistain-variodrum-wga254xvma",
+          "raw_path": "data/raw/overall_coverage_20261215/electroplus/2026-12-15/085810_a7d95cd4b49a4d5fb5c1f31bd1102144.html",
+          "observed_at_utc": "2026-12-15T08:58:10.067343Z",
+          "status": "accepted",
+          "listing_id": "seed_0aa436e9e53126b80141",
+          "resolved_url": "https://electroplus.ma/products/bosch-lavelinge-frontal-10-kg-inox-ecosilence-drive-antistain-variodrum-wga254xvma",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/bosch-lavelinge-frontal-serie-8-10-kg-1600-trsmin-ecosilence-drive-home-connect-wgb2560xme",
+          "raw_path": "data/raw/overall_coverage_20261215/electroplus/2026-12-15/085813_57dd89cccc4642538eb722e8f0335db4.html",
+          "observed_at_utc": "2026-12-15T08:58:13.190115Z",
+          "status": "accepted",
+          "listing_id": "seed_4eb0a8647914a3095306",
+          "resolved_url": "https://electroplus.ma/products/bosch-lavelinge-frontal-serie-8-10-kg-1600-trsmin-ecosilence-drive-home-connect-wgb2560xme",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/bosch-lavelinge-frontal-8-kg-ecosilence-drive-1400-trsmin-wiw28300eg",
+          "raw_path": "data/raw/overall_coverage_20261215/electroplus/2026-12-15/085816_aa2048d6579549a09a5ad68928b9742a.html",
+          "observed_at_utc": "2026-12-15T08:58:16.368601Z",
+          "status": "accepted",
+          "listing_id": "seed_6557ae1eae084d4c709b",
+          "resolved_url": "https://electroplus.ma/products/bosch-lavelinge-frontal-8-kg-ecosilence-drive-1400-trsmin-wiw28300eg",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/candy-lavevaisselle-pose-libre-14-couverts-sechage-condensation-wifibluetooth-ouverture-automatique-cf-4c6f0x",
+          "raw_path": "data/raw/overall_coverage_20261215/electroplus/2026-12-15/085819_55817a7a286f456dafb337498e8d56dc.html",
+          "observed_at_utc": "2026-12-15T08:58:19.157877Z",
+          "status": "accepted",
+          "listing_id": "seed_416a867bbaa6808a471d",
+          "resolved_url": "https://electroplus.ma/products/candy-lavevaisselle-pose-libre-14-couverts-sechage-condensation-wifibluetooth-ouverture-automatique-cf-4c6f0x",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/haier-ipro-shine-series-3-lavevaisselle-15-couverts-60-cm-inverter-wifi-extra-dry-xf-5c7m0x17",
+          "raw_path": "data/raw/overall_coverage_20261215/electroplus/2026-12-15/085822_9fc1a4cf1d7f4bdc96cced241c0c94a4.html",
+          "observed_at_utc": "2026-12-15T08:58:22.235088Z",
+          "status": "accepted",
+          "listing_id": "seed_2a23625d1381dfd4bc28",
+          "resolved_url": "https://electroplus.ma/products/haier-ipro-shine-series-3-lavevaisselle-15-couverts-60-cm-inverter-wifi-extra-dry-xf-5c7m0x17",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/haier-h6-id-series-2-four-encastrable-multifonction-78-l-convection-ventilateur-nettoyage-hydrolitique-h6-id2p3t1htb",
+          "raw_path": "data/raw/overall_coverage_20261215/electroplus/2026-12-15/085825_ab3bc4a260f742dda24edbf70d7675ac.html",
+          "observed_at_utc": "2026-12-15T08:58:25.267856Z",
+          "status": "scope_excluded",
+          "scope_reason": "bundle",
+          "raw_title": "Haier H6 ID Series 2 – Four encastrable multifonction 78 L, convection + ventilateur, nettoyage hydrolitique – H6 ID2P3T1HTB"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/haier-ipro-series-3-lavelinge-8-kg-1400-trmin-moteur-direct-motion-vapeur-antibacterien-hw80b14939s8",
+          "raw_path": "data/raw/overall_coverage_20261215/electroplus/2026-12-15/085828_3b71f79955cb426cbe9a005cc087611e.html",
+          "observed_at_utc": "2026-12-15T08:58:28.344078Z",
+          "status": "accepted",
+          "listing_id": "seed_01120e3f04ffcf296967",
+          "resolved_url": "https://electroplus.ma/products/haier-ipro-series-3-lavelinge-8-kg-1400-trmin-moteur-direct-motion-vapeur-antibacterien-hw80b14939s8",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/haier-lavelinge-ipro-series-3-9-kg-1400-tmin-moteur-direct-motion-15-programmes-hw90b14939s8",
+          "raw_path": "data/raw/overall_coverage_20261215/electroplus/2026-12-15/085831_7904b73bfc4d45efb726fcdee9cbf118.html",
+          "observed_at_utc": "2026-12-15T08:58:31.371107Z",
+          "status": "accepted",
+          "listing_id": "seed_4b34eee6ed2fd911bd41",
+          "resolved_url": "https://electroplus.ma/products/haier-lavelinge-ipro-series-3-9-kg-1400-tmin-moteur-direct-motion-15-programmes-hw90b14939s8",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/samsung-lavelinge-ai-energy-8-kg-ecobubble-wifi-1400-trmin-ww80cgc0edabmf",
+          "raw_path": "data/raw/overall_coverage_20261215/electroplus/2026-12-15/085834_d31f182e30454e7b8b0a9918d8c7000d.html",
+          "observed_at_utc": "2026-12-15T08:58:34.616929Z",
+          "status": "accepted",
+          "listing_id": "seed_1a30f4bb10165aa24cf5",
+          "resolved_url": "https://electroplus.ma/products/samsung-lavelinge-ai-energy-8-kg-ecobubble-wifi-1400-trmin-ww80cgc0edabmf",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/samsung-lavelinge-frontload-digital-inverter-8-kg-1400-tpm-quick-wash-drum-clean-ww80t3040bs",
+          "raw_path": "data/raw/overall_coverage_20261215/electroplus/2026-12-15/085837_bf050621eba84286b3690fc4a6d4a539.html",
+          "observed_at_utc": "2026-12-15T08:58:37.685738Z",
+          "status": "accepted",
+          "listing_id": "seed_b6ad38a4e8e88c890013",
+          "resolved_url": "https://electroplus.ma/products/samsung-lavelinge-frontload-digital-inverter-8-kg-1400-tpm-quick-wash-drum-clean-ww80t3040bs",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/samsung-lavelinge-frontal-9-kg-1400-trmin-ecobubble-ai-vapeur-ww90cgc0edabmf",
+          "raw_path": "data/raw/overall_coverage_20261215/electroplus/2026-12-15/085840_966612ff813b42f9aceb9a123b12c891.html",
+          "observed_at_utc": "2026-12-15T08:58:40.629300Z",
+          "status": "scope_excluded",
+          "scope_reason": "bundle",
+          "raw_title": "Samsung Lave‑Linge Frontal – 9 kg, 1400 tr/min, Ecobubble AI + Vapeur – WW90CGC0EDABMF"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,689 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+\usepackage{polyglossia}
+\setmainlanguage{french}
+\usepackage[margin=2.4cm,top=2.6cm,bottom=2.6cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{ocd}{HTML}{264653}
+\definecolor{octeal}{HTML}{2A9D8F}
+\definecolor{ocgold}{HTML}{E9C46A}
+\definecolor{ocorange}{HTML}{F4A261}
+\definecolor{occoral}{HTML}{E76F51}
+% (tcolorbox indisponible dans cette installation : boîtes manuelles)
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=ocd},margin=6pt}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{amsmath}
+\usepackage[hidelinks,pdftitle={Comparateur intelligent des prix d'électroménager — Rapport EHTP 2026},pdfauthor={Mohammed Bouloud, Maryam EL HAJJY}]{hyperref}
+\newcommand{\appurl}{\href{https://comparateur-electromenager-jagerwbzvziutucregdalv.streamlit.app/}{\texttt{comparateur-electromenager-\allowbreak jagerwbzvziutucregdalv.\allowbreak streamlit.app}}}
+\setlength{\emergencystretch}{3em}
+\usepackage{microtype}
+\linespread{1.18}
+\emergencystretch=3em
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{ocd}{Comparateur d'électroménager — EHTP 2026}}
+\fancyhead[R]{\small\thepage}
+\fancyfoot[C]{\small\textcolor{gray}{Mohammed Bouloud · Maryam EL HAJJY — Capstone Data Science GIS}}
+\renewcommand{\headrulewidth}{0.4pt}
+\titleformat{\section}{\normalfont\Large\bfseries\color{ocd}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{ocd}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{0.7em}{}
+\newenvironment{attentionbox}[1]{\par\smallskip\noindent\begin{minipage}{\textwidth}\hrule height 1.2pt\smallskip\par\textbf{\color{ocd}#1}\par\smallskip}{\smallskip\par\hrule height 1.2pt\end{minipage}\par\smallskip}
+\newenvironment{alertbox}[1]{\par\smallskip\noindent\begin{minipage}{\textwidth}\hrule height 1.2pt\smallskip\par\textbf{\color{ocd}#1}\par\smallskip}{\smallskip\par\hrule height 1.2pt\end{minipage}\par\smallskip}
+\newcommand{\pct}{\,\%}
+\newcommand{\fscore}{F1}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+% ---------------- Page de titre ----------------
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{2.2cm}
+{\color{octeal}\rule{\textwidth}{2pt}}
+\vspace{0.7cm}
+
+{\sffamily\color{ocd}\fontsize{26}{30}\selectfont\bfseries Comparateur intelligent\\ des prix d'électroménager\par}
+\vspace{0.5cm}
+{\large Appariement de fiches produits multi-enseignes et prédiction exploratoire des baisses de prix\par}
+\vspace{1.1cm}
+{\large\sffamily Capstone Data Science — 2\textsuperscript{e} année GIS\par}
+\vspace{0.25cm}
+{\large École Hassania des Travaux Publics (EHTP)\par}
+
+\vfill
+\begin{tabular}{@{}p{26mm}p{120mm}@{}}
+\textbf{Équipe} & Mohammed Bouloud \quad·\quad Maryam EL HAJJY \\
+\textbf{Remise} & 18 décembre 2026 (prolongation communiquée le 7 décembre ; date initiale : avant le 12 décembre) \\
+\textbf{Soutenance} & Date initialement fixée au 14 décembre 2026, aucun changement communiqué \\
+\textbf{Application} & \appurl \\
+\end{tabular}
+
+\vspace{0.8cm}
+{\color{octeal}\rule{\textwidth}{2pt}}
+
+\vspace{0.4cm}
+{\small Rapport final rédigé selon la démarche CRISP-DM. Tous les chiffres cités sont traçables dans les fichiers sources du dépôt (annexe A) ; aucune métrique inventée n'est présentée comme un résultat. Les artefacts de parseurs, la déviation assumée par rapport à la cible « 15 jours » et le raccourci de référence du matching sont déclarés explicitement dans le corps du rapport.}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ---------------- Résumé ----------------
+\section*{Mise à jour finale — 22 décembre 2026}
+
+Les chiffres historiques des sections suivantes restent datés et ne sont pas réécrits. Le panel quotidien post-correctif a été exécuté avec succès dans le workflow GitHub Actions \#50561381236 : collecte, adaptateurs dédiés, couverture, export, commit et garde de couverture sont passés. L'export courant hash-vérifié compte \textbf{2\,303 fiches acceptées}, \textbf{1\,487 offres utilisables}, 606 quarantaines et 2\,909 fiches dans le périmètre ; ces nombres restent des fiches/offres, pas des produits canoniques validés. Le contrôle strict de \texttt{paires\_confirmees.csv} produit désormais un rapport bloqué lorsqu'un groupe contient une contradiction de variante (\texttt{CAN-hpr5718enmx}, conflit de finition) : aucun label n'est filtré silencieusement ni promu comme gold.
+
+\noindent\textbf{Validation multi-enseignes.} Sous le critère automatisé que l'équipe rapporte avoir fait accepter par l'enseignant le 21 décembre, le jeu contient \textbf{535 produits validés par règle} dans 13 catégories. La règle exige une marque, catégorie et référence normalisées identiques, des prix positifs chez au moins deux enseignes, des preuves de prix hash-vérifiées chez au moins deux enseignes et l'absence de conflit connu non résolu. Parmi eux, 316 ont au moins trois enseignes et 498 au moins deux offres disponibles et tarifées. Ce résultat n'est pas une confirmation humaine indépendante. Le CSV et le résumé de validation sont versionnés comme artefacts de résultats ; les captures et bases de travail détaillées restent locales. Le code local sélectionne run14 par défaut et charge le matcher rule-based. Les 535 groupes ne sont pas le snapshot catalogue utilisé par l'application, mais le paquet de déploiement inclut désormais le rapport et l'artefact matcher rule-based.
+
+
+\noindent\textbf{Comparaison des modèles d'appariement.} Sur les mêmes partitions groupées par familles, TF-IDF cosinus (similarité de titres seule), régression logistique et HistGradientBoosting obtiennent respectivement F1 0,830 / 0,985 / 0,984 en validation croisée, puis 0,739 / 0,970 / 0,970 sur les 720 paires de test (précision et rappel du Logistic Regression : 0,993 et 0,949). Ces labels sont construits par règles à partir des 535 produits validés automatiquement : les scores mesurent une concordance avec cette règle, pas une validation humaine indépendante. La comparaison est utile pour choisir un modèle dans ce cadre, mais ne démontre pas une performance équivalente sur des paires ambiguës en production. Le paquet contient le pipeline Logistic Regression réentraîné après l'évaluation ; les métriques citées correspondent au modèle évalué avant ce refit.
+
+\noindent\textbf{Application et livrables.} L'accueil public a répondu le 22 décembre, mais la navigation complète et le catalogue effectivement servi n'ont pas été confirmés lors de cette vérification. Le code local et le paquet de déploiement utilisent run14 à l'entrée ; le résolveur partagé conserve run13 comme repli. Le paquet inclut le matcher rule-based, mais aucun élément vérifié ne prouve que le catalogue public inclut les 535 groupes. Les fichiers SQLite smart16/smart17 ne sont pas présents dans ce checkout. La couverture locale de la carte ne prouve pas une disponibilité ni un prix en agence. La présentation doit durer 15 minutes ; sa durée et le dépôt Teams n'ont pas été vérifiés.
+
+
+\section*{Résumé exécutif}
+\addcontentsline{toc}{section}{Résumé exécutif}
+\noindent\textbf{État au 22 décembre.} Les chiffres historiques ci-dessous sont conservés pour leur protocole et leur date. Le critère de 535 groupes est une validation automatisée rapportée comme acceptée par l'enseignant. Le matcher sur labels humains reste bloqué par des contradictions d'annotation. Le matcher rule-based est inclus dans le paquet de déploiement ; le CSV des 535 groupes reste un résultat séparé du snapshot catalogue public.
+
+Le sujet n°~5 du capstone demande l'appariement de fiches produits et l'estimation d'une baisse d'au moins 10\pct{} sous 15 jours. L'analyse historique des sections 2 à 6 est datée du 12 décembre ; la mise à jour finale du 22 décembre précise les résultats courants selon les critères et la portée rapportés par l'équipe.
+
+Pour l'appariement, le modèle compare trois façons de décider si deux fiches désignent le même appareil. TF-IDF cosinus compare seulement les titres ; Logistic Regression et HistGradientBoosting combinent 29 signaux de texte, référence, marque et variantes. Sur le jeu de 535 produits validés par règle, leurs F1 de test sont respectivement 0,739, 0,970 et 0,970, après validation croisée groupée par famille à 0,830, 0,985 et 0,984. La régression logistique est retenue pour le paquet. Ces chiffres mesurent l'accord avec les règles d'annotation, pas une évaluation sur gold humaine. L'égalité de référence (\texttt{reference\_equal}) est un signal dominant et peut rendre le jeu plus facile que les cas réels ; la validation humaine stricte reste bloquée par une contradiction d'annotation. Les résultats détaillés et leurs limites figurent en §6.
+
+
+L'application Streamlit est \textbf{déployée et vérifiée publiquement} le 16 décembre 2026 à l'adresse \appurl{} (Streamlit Community Cloud, Python 3.12). Le parcours acheteur comporte six espaces : Accueil, Catalogue, Comparateur, Prévisions, Magasins et Favoris. La fiche produit présente les offres datées, l'historique factuel par enseigne et un simulateur arithmétique de baisse. Le Comparateur classe jusqu'à trois appareils d'une même catégorie par des règles transparentes (prix, prix par unité, capacité, classe énergétique comparable, budget et capacité personnalisés) et non par un modèle de qualité entraîné. Le modèle d'appariement entraîné sert uniquement à ordonner des offres candidates compatibles,. Le workflow quotidien reste toutefois en échec de couverture sur Electroclub au dernier contrôle enregistré (voir la mise à jour ci-dessous).
+
+\noindent\textbf{Addendum — état au 14 décembre 2026 (lecture actuelle, sans réécrire l’analyse historique des \S5--6).} Le corps du rapport ci-dessous reste daté du 12 décembre 2026 ; les phrases de statut courant relatives au déploiement et au panel doivent se lire sous réserve du présent addendum. (i) \texttt{training\_run14\_v2\_14/report.json} enregistre 1\,218 paires d’appariement (1\,018 positives / 200 négatives) et 442 groupes d’intake déclarés. (ii) L’interface run13 laisse \texttt{APPLIANCE\_CONFIRMED\_ANNOTATIONS} non définie : aucun groupe confirmé n’est actif dans l’UI. \texttt{paires\_confirmees.csv} déclare 125 groupes mais échoue aux contrôles run13 (conflits de finition dans quatre groupes) ; le fichier fusionné compatible run13 passe pour 121 groupes (120 multi-utilisables) mais n’est pas activé, et ses négatifs signés ne constituent pas un or indépendant. (iii) Le workflow de collecte spécifie désormais 808 listings ; le nom \texttt{refresh\_panel\_300.csv} est conservé pour la stabilité des chemins — les mentions « panel fixe de 300 » ci-dessous sont donc historiques. (iv) Au 14 décembre, l’URL publique renvoyait « Error running app » ; le déploiement a depuis été corrigé et vérifié le 16 décembre 2026 (voir la mise à jour ci-dessous). Les chiffres run11 cités dans le corps restent explicitement historiques.
+\noindent (v) La carte locale affiche depuis le 14 décembre \textbf{77 magasins} (et non un seul) : 1 marqueur de localisateur officiel, 3 coordonnées publiées en JSON-LD \texttt{Store} par les enseignes, 18 marqueurs issus de liens cartographiques officiels ou de coordonnées publiées sur les pages des enseignes, et 55 adresses géocodées validées sur candidats de source officielle uniquement (pays, ville et tokens de rue concordants), étiquetées « approximatif » dans l'interface ; 69 candidats sans coordonnées vérifiables sont comptés dans l'UI mais non épinglés (§7.2). (vii) La collecte ciblée « mêmes références, autres enseignes » a ajouté 60 listings et 11 clés multi-enseignes (496 $\rightarrow$ 507 clés provisoires à normalisation lâche) ; elle ne suffit pas à atteindre 500 produits confirmés (§8).
+
+\noindent\textbf{Mise à jour du 16 décembre 2026 — état courant (remplace les statuts antérieurs).} (i) Le déploiement public est vérifié dans un navigateur le 16 décembre 2026, sur ordinateur (1\,365\,$\times$\,768) et mobile (390\,$\times$\,844) : page d'accueil, catalogue, fiche produit, comparateur, prévisions, carte des magasins et favoris. Le site utilise Python 3.12 et les variables d'environnement par défaut ; aucun groupe déclaré n'est activé (\texttt{APPLIANCE\_CONFIRMED\_ANNOTATIONS} non définie). (ii) Le plafond honnête du jeu multi-enseignes est \textbf{275 identités} dans le périmètre cœur : le rapport de la revue complémentaire compte 120 déclarations conservées et 155 paires vierges à relire ; l'écart avec 500 est de 225. Le périmètre élargi (299) exige une réconciliation historique et ne doit pas être additionné. Les 687 identités à un seul détaillant utilisable identifient la cible de collecte prioritaire (632 à modèle explicite propre). (iii) L'audit du 16 décembre sur la base cumulative run14 confirme \textbf{0 positif, 0 négatif et 64 fenêtres inconnues} à 15 jours ; les 5--9 décembre manquent, la plus longue série valide est de 6 jours, 524 listings ont été valides au moins une fois et 327 le sont à la fin de la fenêtre. Aucune fenêtre ne peut être complète avant le 26 décembre 2026 même avec une collecte quotidienne parfaite dès le lendemain. (iv) Les modèles sont intégrés à l'application : le classifieur d'appariement ordonne 698 paires candidates (137 groupes avec plusieurs alternatives) après exclusion des variantes en conflit, sans jamais confirmer une identité ni modifier le calcul des écarts. (v) Dernier run planifié enregistré : collecte nocturne du 16 décembre 13:10 UTC, échec de la garde de couverture \emph{après} commit (Electroclub : 0/207 en découverte dédiée ; les autres sources primaires et Goldvision ont réussi, avec des couvertures partielles pour Electro Bousfiha et Electromall). Le recheck ciblé de 09:01 UTC échouait faute de l'option \texttt{--allow-same-day-recheck} ; cette option est désormais présente sur \texttt{main}, mais aucun run planifié postérieur au correctif n'a encore été observé au 16 décembre. Le workflow n'est donc pas déclaré entièrement vert.
+
+\begin{table}[htbp]
+\centering\small
+\caption{État historique au 16 décembre 2026 ; lire avec la mise à jour finale du 22 décembre.}
+
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Élément} & \textbf{État} \\
+\midrule
+Collecte (snapshot run14) & 3\,165 listings, 5\,133 observations de prix, 13 sources dans la table \texttt{listings} (dont un agrégateur, voir §3) \\
+Groupes exact-key provisoires (run11) & 529 groupes cross-retailer, 1\,465 paires — provisoires, non relus (historique) \\
+Plafond multi-enseignes cœur (16/12) & 120 déclarations conservées + 155 paires à relire = \textbf{275 maximum} ; écart 225 ; 687 identités à un seul détaillant utilisable (632 à modèle explicite propre) \\
+Produits confirmés signés (intake run11) & 440 groupes, 1\,240 lignes : 1\,033 positives + 207 négatives \\
+Réentraînement run14 v2 (12/12) & 442 groupes signés, 1\,218 paires (1\,018 + / 200 $-$) ; LR sélectionné, artefact v2 — note de mise à jour §5 \\
+Matching retenu & Logistic Regression, validation groupée par familles, statut \texttt{evaluated} \\
+Matching — limite centrale & \fscore{} = 1,000 = artefact du raccourci \texttt{reference\_equal} ; tranches dures : 98,8\pct{} (168/170) \\
+Modèles dans l'application (16/12) & Matcher LR : classement de 698 paires candidates compatibles (137 groupes multi-alternatives), sans confirmation ; comparateur : règles transparentes \\
+Prix exploratoire $\leq$ 3 jours & Métriques pré-quarantaine \textbf{invalides} ; 1 positif vérifié après audit HTML ; expérience historique désactivée dans le parcours acheteur \\
+Carte & 74 adresses affichées sur le déploiement public (74 sur 74, couverture partielle) : repères publiés et adresses géocodées approximatives étiquetées ; aucun prix ni stock en magasin garanti \\
+Collecte quotidienne & Workflow 808 listings (02:00 UTC) et recheck ciblé 102 listings (20:00 UTC) ; dernier run nocturne enregistré (16/12 13:10 UTC) en échec de garde sur Electroclub 0/207 après commit partiel ; correctif CLI ciblé poussé sur \texttt{main}, run suivant non encore observé \\
+Publication publique & Streamlit Community Cloud : \textbf{déployée et vérifiée} le 16/12/2026 (Python 3.12, desktop et mobile) : \appurl \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le message scientifique central de ce rapport est donc une séparation stricte entre fait et portée : les faits (volumes, audits de parseurs, tranches dures, SHAP en échantillon) sont établis dans le corps du texte à partir des fichiers sources ; leur impact — ce qu'ils autorisent ou interdisent de conclure — est discuté dans les limites (§8). Présenter ces niveaux sans les confondre est la condition de crédibilité du projet en soutenance.
+
+% ---------------- 1 ----------------
+\section{Cadrage du projet}
+
+\subsection{Contexte et problème}
+L'achat d'un appareil électroménager au Maroc s'effectue sur un marché fragmenté : chaque enseigne — spécialistes, grande distribution, marketplaces — publie ses propres fiches produits, avec ses propres libellés, références et politiques promotionnelles. Un même réfrigérateur peut ainsi être vendu sous trois noms différents, à des prix variables dont l'évolution temporelle est opaque pour l'acheteur. Aucun outil accessible au consommateur ne répond aujourd'hui aux deux questions élémentaires qui structurent ce projet : \emph{où} acheter cet appareil au meilleur prix, maintenant, et \emph{quand} l'acheter — le prix va-t-il baisser dans les prochains jours ? Les comparateurs existants se limitent à une recherche par mots-clés, sans reconnaissance que deux fiches décrivent le même produit, et sans aucune anticipation des promotions.
+
+\subsection{Problème traité et objectifs}
+Le problème traité se formule explicitement ainsi : étant donné un appareil électroménager vendu dans plusieurs enseignes marocaines, identifier automatiquement les fiches qui désignent le même produit, comparer leurs prix, et estimer la probabilité d'une baisse de prix d'au moins 10\pct{} dans les 15 jours. Cette formulation se décompose en deux tâches d'apprentissage supervisé distinctes, détaillées au §2 : l'appariement de fiches (T03 du sujet) et la prédiction de baisse à 15 jours (T03). La note de cadrage du 30 novembre 2026 fixe cinq objectifs, dont le tableau 2 rend compte avec leur état réel au 12 décembre ; cette lecture honnête plutôt que déclarative des objectifs conditionne toute la suite du rapport.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Objectifs de la note de cadrage et état historique au 16 décembre 2026 ; lire avec la mise à jour finale du 22 décembre.}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash\hsize=0.85\hsize}X>{\raggedright\arraybackslash\hsize=1.15\hsize}X@{}}
+\toprule
+\textbf{N°} & \textbf{Objectif (cadrage)} & \textbf{État} \\
+\midrule
+O1 & Jeu multi-enseignes : 500–1\,000 produits avec prix dans plusieurs enseignes & \textbf{Atteint selon le critère automatisé accepté (rapporté par l'équipe)} : 535 produits validés par règle ; ni validation humaine indépendante ni présence dans le catalogue public ne sont établies \\
+O2 & Appariement : \fscore{} $\geq$ 0,90 sur paires ambiguës & \fscore{} test 1,000 (LR/HistGB) mais artefact \texttt{reference\_equal} ; TF-IDF seul : 0,936. Voir §6 \\
+O4 & Application déployée : URL accessible, carte fonctionnelle & \textbf{Atteint le 16/12/2026} : application vérifiée sur le déploiement public (Python 3.12), carte interactive à 74 adresses (couverture partielle), comparateur et prévisions ; aucun prix ni stock en magasin garanti \\
+O5 & Démarche CRISP-DM : 6 phases, $\geq$ 3 modèles comparés, interprétation & 3 approches par tâche (§5) ; SHAP pour le matching (§6), permutation pour le prix exploratoire \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Pour l'appariement, le cadrage accorde une priorité de surveillance à la précision plutôt qu'au seul \fscore{} : un faux positif affiche à l'utilisateur une comparaison fausse entre deux produits différents, ce qui dégrade directement la confiance dans l'outil. Cette hiérarchie des métriques sera conservée dans l'évaluation (§6).
+
+\subsection{Utilisateurs et cas d'usage}
+L'utilisateur principal est le consommateur en phase d'achat, qui cherche où et quand acheter un appareil précis ; l'application lui sert une recherche par référence, marque ou catégorie, des offres appariées datées par source, et l'état explicite de la prédiction de baisse. Un second usage, de veille, consiste à consulter la probabilité de baisse avant de se déplacer. Un usage analytique secondaire — comprendre l'évolution des prix et les écarts entre enseignes — est servi par l'historique conservé et l'onglet d'évidence de l'application. Les acheteurs professionnels, les revendeurs et les achats en gros sont explicitement hors cible.
+
+\subsection{Répartition du travail}
+Le cadrage des responsabilités au sein de l'équipe suit une spécialisation par bloc fonctionnel, chaque bloc donnant lieu à des artefacts versionnés dans le dépôt. Mohammed Bouloud a porté la collecte multi-enseignes, l'historique de prix, la tâche de prédiction de prix et le déploiement de l'application. Maryam EL HAJJY a porté l'appariement de fiches, l'interface de comparaison, la carte des magasins et la rédaction du rapport. Cette répartition n'exclut pas les revues croisées : les deux membres ont relu des paires d'appariement (les déclarations de relecteurs de l'intake signé mentionnent les deux noms), et la provenance exacte de chaque label est divulguée au §4.4, car elle conditionne la portée des métriques du §6.
+
+\subsection{Échéances}
+La date initiale de remise était fixée avant le 12 décembre 2026, avec une soutenance initialement prévue le 14 décembre. Une prolongation de remise au 18 décembre a été communiquée par l'enseignant le 7 décembre ; elle ne vaut pas report de la soutenance, aucun changement n'ayant été communiqué sur ce point. Le présent rapport est mis à jour au 16 décembre 2026 ; les sections d'analyse historique restent datées du 12 décembre et les mises à jour de statut font foi. Le lien du dépôt est transmis par le chef d'équipe dans l'espace Teams à l'adresse indiquée dans le cadrage.
+
+% ---------------- 2 ----------------
+\section{Compréhension du métier}
+
+\subsection{Les deux cibles}
+La cible d'appariement prend pour unité d'observation une paire de fiches issues de deux enseignes différentes, étiquetée 1 si les deux fiches décrivent le même produit commercial et 0 sinon. Le critère d'identité exige la même marque, la même référence commerciale (ou le même modèle) et les mêmes caractéristiques discriminantes — capacité, dimensions, classe énergétique ; les variantes de capacité, de coloris, de génération, les lots et les modèles reconditionnés sont des produits différents. La tâche est une classification binaire supervisée sur paires, dont la métrique principale est le \fscore{} sur la classe positive, sous surveillance prioritaire de la précision.
+
+La cible de prix du sujet prend pour unité un couple (produit canonique, date $t$) et vaut 1 s'il existe une observation dans $]t\,;\,t{+}15\text{ jours}]$ à un prix inférieur ou égal à 90\pct{} du prix de référence à $t$ (prix effectivement affiché, promotion incluse, hors prix barré). Une fenêtre incomplète — historique arrêté avant $t+15$ — est traitée comme inconnue et exclue de l'entraînement, jamais étiquetée 0 : étiqueter négative une fenêtre non observée fabriquerait de faux négatifs.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Les deux cibles du sujet : définitions normatives et état historique au 16 décembre 2026.}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash\hsize=0.85\hsize}X>{\raggedright\arraybackslash\hsize=1.15\hsize}X@{}}
+\toprule
+\textbf{Élément} & \textbf{Appariement (T03)} & \textbf{Baisse à 15 jours (T03)} \\
+\midrule
+Unité & Paire de fiches cross-enseigne & (Produit canonique, date $t$) \\
+Cible & 1 = même produit commercial & 1 = prix $\leq$ 90\pct{} du prix de référence sous 15 j \\
+Fenêtre incomplète & Sans objet & Inconnue, exclue — jamais 0 \\
+Métrique principale & \fscore{} ; précision surveillée en priorité & ROC-AUC, precision@seuil, rappel \\
+État au 12/12 & Évaluée (sous réserve raccourci, §6) & — \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Variables : du brief aux variables réellement utilisées}
+Les variables indicatives du sujet (marque, référence, capacité, classe énergétique, prix, prix barré, enseigne, période promotionnelle, historique) n'ont pas toutes survécu intactes au contact des données réelles, et le tableau 4 établit la correspondance entre le brief et les variables effectivement construites. La marque et la référence sont utilisées sous forme normalisée (dictionnaire de marques, token modèle extrait du titre à défaut de champ modèle explicite) ; la capacité donne lieu à une valeur numérique et une unité, puis à des caractéristiques ternaires d'égalité, de conflit ou d'inconnu par attribut. Le prix comparé est le prix courant primaire en JSON-LD, en centimes MAD TTC ; le prix barré est exclu par règle, de même que les frais de livraison et les coupons. Le drapeau promotionnel, calculé mais effectivement manquant dans le snapshot, s'est révélé non informatif — fait mesuré par l'importance par permutation (§6.2). L'historique de prix alimente douze caractéristiques calculées uniquement sur les données closes à la date de référence, sans aucune fuite future.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Variables du brief et forme réellement utilisée dans le projet.}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Variable du brief} & \textbf{Statut / forme utilisée} \\
+\midrule
+Marque & Oui : \texttt{normalized\_brand} (dictionnaire + repli titre) ; caractéristique \texttt{brand\_equal} \\
+Référence / modèle & Oui : \texttt{prepared\_reference} ; \texttt{reference\_equal}, \texttt{reference\_char\_jaccard} \\
+Capacité & Oui : valeur + unité (kg, l, places) ; égalité / conflit / inconnu \\
+Classe énergétique & Oui si présente : caractéristique ternaire \\
+Prix affiché TTC & Oui : prix courant primaire JSON-LD, en centimes ; prix barré exclu par règle \\
+Enseigne & Oui : \texttt{retailer\_id}, clé de blocage cross-enseigne et caractéristique prix \\
+Promotion & Partiel : \texttt{promotion\_flag\_latest} non informatif (manquant dans le snapshot) \\
+Historique de prix & Oui : 12 caractéristiques prix closes à $t$ (§4.5) \\
+Dimensions, puissance, finition, édition, essorage & Oui (matching) : triplets égalité / conflit / inconnu \\
+Frais de livraison, coupons, stock en magasin & Non modélisés ; stock affiché seulement, jamais déduit d'un prix en ligne \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Enseignes et portes d'accès}
+L'intégration des enseignes a suivi les portes d'accès techniques et juridiques plutôt que la liste d'exemple du sujet. Electroplanet et Marjane/Marjanemall sont bloquées (Cloudflare 403 au bot identifié ; pour Marjane, des CGU exigeant une autorisation écrite préalable) et n'ont pas été collectées. ComptoirElectro est désactivée dans l'attente d'une réponse sur la réutilisation de ses données. Les enseignes effectivement collectées — Electro Bousfiha, Electromall, Electroplus, Switch Electro, Tangerois dès le premier périmètre, puis Digitronics, Electroplace, Electroclub, Electromax, Goldvision et la marketplace Jumia — le sont sous un régime uniforme : bot identifié, \texttt{robots.txt} respecté, plafond de 20 requêtes/minute/hôte, arrêt du host sur HTTP 403/429, et acceptation des seules offres primaires JSON-LD non ambiguës en MAD TTC. Les échecs de collecte ou de parsing sont enregistrés comme tels, jamais comme des prix à zéro, et les preuves brutes (URL, horodatage, empreinte SHA-256) sont conservées. Le snapshot run11 compte 12 enseignes dont Jumia ; le snapshot run14 (figure 3) en compte 13 lignes dans la table des listings, incluant l'agrégateur LePrix, qui n'est jamais compté comme une observation d'enseigne.
+
+\subsection{Règles de traitement des prix}
+Les règles normatives du cadrage gouvernent toute la chaîne : devise MAD TTC conservée en centimes entiers ; prix de comparaison égal au prix affiché à $t$, promotion incluse ; prix barré jamais utilisé comme prix historique ni comme base de remise ; remise calculée par rapport au prix de référence à $t$ ; frais de livraison exclus du prix comparé ; valeurs manquantes conservées telles quelles dans les données brutes, jamais imputées par zéro ni par une moyenne ; une fiche marketplace vaut un vendeur, et les offres d'un même produit canonique restent des observations distinctes. Ces règles, banales en apparence, sont celles dont la violation par les parseurs v1 (§3.3) a produit les principaux artefacts du projet.
+
+\noindent\textbf{Précision de portée (prix barré).} L'interdiction ci-dessus vise l'usage du prix barré comme prix historique ou comme base d'une baisse future ; elle n'interdit pas son usage comme dénominateur \emph{contemporané} d'un indicateur descriptif de remise affichée (profondeur de la promotion au moment même de l'observation, §6.2), qui ne prédit aucune baisse et ne constitue pas un progrès vers la cible à 15 jours.
+
+% ---------------- 3 ----------------
+\section{Compréhension des données}
+
+\subsection{Sources et volumes}
+Le catalogue initial (1\textsuperscript{er}–4 décembre 2026) repose sur 360 contrôles de rafraîchissement, dont 357 réponses parsées et 359 épreuves HTML brutes horodatées avec empreinte. Le snapshot d'entraînement de l'appariement (run11) contient 3\,165 listings et 4\,723 observations sur 12 enseignes ; l'audit exact-key mené sur ce snapshot produit 529 groupes provisoires cross-retailer (1\,465 paires exactes, 1\,429 listings en groupes), provisoires au sens où ils n'ont pas été relus. Le snapshot run14, utilisé pour les audits de décembre, contient 3\,165 listings et 5\,133 observations de prix, dont la répartition journalière et par enseigne est donnée aux figures~\ref{fig:timeline} et~\ref{fig:retailer}. Le jeu d'entraînement confirmé signé (intake strict run11) compte quant à lui 440 groupes et 1\,240 paires labellisées.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_timeline.pdf}
+\caption{Chronologie de collecte : observations de prix par jour (UTC) dans le snapshot run14 (5\,133 observations, 1\textsuperscript{er}–12 décembre 2026). Les journées des 4, 11 et 12 décembre correspondent aux passes d'expansion du catalogue ; l'absence des 5–9 décembre matérialise le trou d'historique qui rend la cible à 15 jours inétiquetable à la remise.}
+\label{fig:timeline}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_retailer_coverage.pdf}
+\caption{Couverture par enseigne : nombre de listings dans la table \texttt{listings} du snapshot run14 (n = 3\,165). Electromall domine le catalogue ; LePrix est un agrégateur comparateur présent dans la table mais exclu des observations d'enseigne et du pool d'appariement.}
+\label{fig:retailer}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Volumes des principaux snapshots et jeux (sources : annexe A).}
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+\toprule
+\textbf{Ensemble} & \textbf{Volume} \\
+\midrule
+Catalogue initial (1\textsuperscript{er}–4 déc.) & 360 contrôles, 357 parsés, 359 HTML bruts avec hash \\
+Snapshot run11 (entraînement matching) & 3\,165 listings, 4\,723 observations, 12 enseignes \\
+Snapshot run14 (audits) & 3\,165 listings, 5\,133 observations \\
+Groupes exact-key provisoires (run11) & 529 groupes, 1\,465 paires, 1\,429 listings \\
+Intake signé strict (run11) & 440 groupes ; 1\,240 paires (1\,033 +, 207 $-$) \\
+Listings éligibles matching & 2\,914, dont 364 sans marque ou référence complète \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Contrôles qualité}
+Chaque observation retenue est liée à une réponse brute (URL, horodatage, SHA-256) et les exports CSV sont lus depuis un snapshot SQLite unique, en centimes entiers, les nuls restant vides. Le périmètre conserve les listings hors cible tracés (accessoires, pages catégorie, petit électroménager) pour la traçabilité, sans les compter comme des modèles vérifiés ; l'export de revue les étiquette \texttt{in\_scope /\allowbreak excluded /\allowbreak review} avec une raison par ligne. La marque est résolue par un dictionnaire conservateur avec repli sur le titre, et la référence par le champ modèle ou, à défaut, par un token unique de type modèle dans le titre — inférence qui n'est pas une provenance SKU/MPN vérifiée et qui doit être dite comme telle. Une marque non résolue ou contradictoire, ou une référence absente, interdit la génération de paires candidates. La disponibilité manquante vaut inconnue, jamais disponibilité confirmée. Sur les 2\,914 listings éligibles de l'évaluation d'appariement, 364 manquent de marque ou de référence complète : c'est ce sous-ensemble, aveugle au modèle (§6), qui borne le rappel réel atteignable.
+
+\subsection{Artefacts de parseurs : la leçon centrale du projet}
+Deux parseurs v1 partageaient deux bogues découverts le 12 décembre : le prix était pris comme la médiane inférieure de \emph{tous} les éléments \texttt{.woocommerce-Price-amount} de la page — y compris les produits liés et le cross-sell — au lieu du bloc prix du produit principal, et le parsing décimal par virgule lisait « 235,00 » à environ 10\,000 fois le prix réel. L'audit strict du HTML brut (relecture JSON-LD des deux côtés de chaque baisse candidate) a établi le mécanisme sans ambiguïté : sur les 11 côtés « baseline » electromall concernés, la médiane Woo reproduit exactement le prix en base (11/11), alors que le prix courant JSON-LD du même HTML brut égale le prix du jour suivant — soit 0\pct{} de baisse réelle là où la base affichait jusqu'à $-$39,6\pct{} (\texttt{em\_7088b4f3b631} : 328\,000¢ $\rightarrow$ 198\,000¢ en base, 198\,000¢ $\rightarrow$ 198\,000¢ dans le HTML). Seul 1 positif sur 12 survit à la vérification stricte (8,33\pct) : un positif switch\_electro. Les correctifs v2 (prix courant JSON-LD en priorité, repli sur le bloc prix principal uniquement) ont été appliqués aux deux adaptateurs, puis 235 observations v1 ont été backfillées depuis le HTML brut dans le snapshot run13, dont 212 prix ont changé. Le bilan net est sans appel : 453 paires labellisées, 1 seul positif vérifié ($-$16,5\pct, switch\_electro).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Audit strict HTML des positifs de prix (jeu 410 paires / 12 positifs « clean » après quarantaine \texttt{electrokoban\_v1} seule).}
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+\toprule
+\textbf{Verdict / mécanisme} & \textbf{Effectif} \\
+\midrule
+Positifs « clean » avant audit electromall & 12 (11 electromall, 1 switch\_electro) \\
+\textbf{PARSER\_SUSPECT} (arbitrage HTML : prix DB non reproduit et/ou baisse non confirmée) & \textbf{11} (tous electromall) \\
+\textbf{OK} (les deux côtés reproduisent la base et confirment la baisse $\geq$ 10\pct) & \textbf{1} (switch\_electro) \\
+Médiane Woo = prix DB côté baseline (mécanisme prouvé) & 11/11 \\
+Après backfill v2 (run13) & 453 paires, 1 positif vérifié ($-$16,5\pct) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La règle de présentation qui en découle est intangible dans ce rapport : toutes les métriques de prix calculées avant quarantaine sont marquées \textbf{INVALides} pour le lot concerné et conservées uniquement comme trace du protocole et de l'erreur. Aucun modèle de prix n'est présenté comme livré.
+
+\subsection{Historique de prix et décorrélation avec la cible}
+L'étiquetage à 15 jours exige, pour un négatif, les quinze minima quotidiens valides ; une baisse observée dans la fenêtre suffit à qualifier un positif même en présence de trous, tandis qu'une fenêtre incomplète reste inconnue. Les minima quotidiens prennent la dernière observation du jour UTC par listing, et un jour manquant invalide le minimum du jour. Les caractéristiques prix n'utilisent que les lignes closes jusqu'à la date de référence. Les archives publiques sondées (probes Wayback, prix graphiques ChofPrix) n'ont fourni aucune couverture prouvée ni aucun outcome importable : les prix graphiques conservés sont des prix datés rapportés par le fournisseur, sans stock historique, fuseau ni URL d'offre. Le code d'étiquetage est donc correct ; ce sont les données qui manquent, et un historique ne se reconstruit pas rétroactivement — d'où le panel quotidien de collecte (§7).
+
+% ---------------- 4 ----------------
+\section{Préparation des données}
+
+\subsection{Chaîne de traitement}
+La figure~\ref{fig:flow} résume la chaîne complète, de la collecte à l'application (la figure~\ref{fig:course_lifecycle}, issue du support de cours Ch.~5, situe cette chaîne dans le cycle de vie ML de référence). Chaque observation brute est d'abord normalisée (marque, référence, capacité, catégorie), puis préparée dans un périmètre (\emph{scope}) qui distingue listings dans la cible, exclus et en revue. Les paires candidates sont générées par blocage marque $\times$ catégorie et priorisées par similarité TF-IDF caractères. Les deux tâches consomment ensuite des représentations différentes de la même base : caractéristiques de paire pour l'appariement, série quotidienne close pour le prix. Les artefacts produit sont un modèle d'appariement publié et une application Streamlit en lecture seule ; le modèle de prix, faute de positifs vérifiés, est absent de l'application par construction.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small,
+  box/.style={draw=ocd, fill=ocd!6, rounded corners=3pt, align=center, minimum height=11mm, text width=26mm, line width=0.6pt},
+  box2/.style={draw=octeal!70!black, fill=octeal!10, rounded corners=3pt, align=center, minimum height=11mm, text width=26mm, line width=0.6pt},
+  box3/.style={draw=occoral!80!black, fill=occoral!8, rounded corners=3pt, align=center, minimum height=11mm, text width=26mm, line width=0.6pt},
+  arr/.style={->, line width=0.9pt, color=ocd}]
+\node[box] (collect) {Collecte\\bot identifié, robots,\\HTML brut + SHA-256};
+\node[box2, right=7mm of collect] (norm) {Normalisation\\marque, référence,\\capacité, catégorie};
+\node[box2, right=7mm of norm] (prep) {Préparation / scope\\in\_scope · excluded · review\\SQLite, centimes MAD};
+\node[box3, below=9mm of prep] (match) {Matching\\29 features de paire\\LR / HistGB / TF-IDF};
+\node[box3, left=7mm of match] (price) {Prix (exploratoire)\\historique quotidien clos};
+\node[box, left=7mm of price] (app) {Application Streamlit\\recherche · carte · preuve\\URL publique §7};
+\draw[arr] (collect) -- (norm);
+\draw[arr] (norm) -- (prep);
+\draw[arr] (prep) -- (match);
+\draw[arr] (match) -- (price);
+\draw[arr] (price) -- (app);
+\node[above=2mm of prep, font=\footnotesize\itshape, color=ocd] {paires candidates : blocage marque $\times$ catégorie, priorité TF-IDF};
+\end{tikzpicture}
+\caption{Schéma de flux de données du projet, de la collecte à l'application déployée. La branche « prix » reste exploratoire.}
+\label{fig:flow}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{course/ch5_lifecycle_crop.png}
+\caption{Cycle de vie d'un projet ML selon le support de cours (Chapitre 5, « Data Modeling — Machine Learning », p.~38 : acquisition, nettoyage, séparation train/test, entraînement, test, déploiement). Notre chaîne (figure~\ref{fig:flow}) suit ce cycle ; la boucle test$\rightarrow$entraînement y est matérialisée par nos audits d'artefacts (§3.3) qui ont conduit à réentraîner après quarantaine.}
+\label{fig:course_lifecycle}
+\end{figure}
+
+
+\subsection{Normalisation et périmètre}
+La marque normalisée provient d'un dictionnaire conservateur de marques d'électroménager, avec repli sur la marque reconnaissable du titre lorsque la catégorie a été stockée à la place de la marque ; une marque non résolue ou contradictoire exclut le listing des candidates. La référence préparée est le modèle brut normalisé ou, à défaut, un token unique de type modèle détecté dans le titre, la provenance (\texttt{raw\_model} vs \texttt{title\_inferred}) étant conservée. La capacité est normalisée en valeur positive et unité (kg, l, ou places pour un lave-vaisselle), une capacité ambiguë restant vide. Les signaux de finition sont des indices textuels, non des attributs de variante vérifiés. Les garde-fous de prix (100–100\,000 MAD) ne servent qu'à signaler en revue, jamais à exclure automatiquement.
+
+Le périmètre (\emph{scope}) conserve chaque listing d'entrée avec ses attributs bruts, ses URLs et ses horodatages, assorti d'un statut \texttt{in\_scope /\allowbreak excluded /\allowbreak review} et d'une raison par ligne. Sont exclus du pool d'appariement — sans être supprimés de l'évidence — les accessoires, les bundles, les états non neufs, les catégories hors cible reconnues et les agrégats comparateurs non-enseigne ; les catégories inconnues ou ambiguës partent en revue. Les annotations et les identifiants de groupes ne sont jamais utilisés comme caractéristiques.
+
+\subsection{Génération des candidats et groupes canoniques}
+Les paires candidates sont des paires uniques cross-enseigne, bloquées par marque et catégorie résolues, classées par cosinus TF-IDF de caractères sur les titres et par signaux explicites de référence et de variante, les paires à référence exacte d'abord. Le score TF-IDF est une similarité de priorisation de revue, non une probabilité calibrée, et ses seuils de buckets restent non calibrés. Un groupe canonique n'est assigné qu'après revue de l'évidence : une paire positive signifie même produit et même variante exacte, pas seulement des noms similaires. Pour éviter la fuite d'évaluation, l'appartenance listing–famille est maintenue séparément avant l'assignation des plis, de sorte qu'une seule paire négative ne puisse pas, à elle seule, empêcher la fuite d'un produit entre entraînement et test. Les inconnues restent inconnues : une capacité, une couleur ou une édition inconnues ne valent jamais égalité, et un code modèle exact ne passe pas outre des spécifications contradictoires.
+
+\subsection{Provenance des labels : divulgation complète}
+C'est le point de transparence le plus important du rapport, car il conditionne la portée de toutes les métriques d'appariement. Les labels ont trois provenances distinctes qu'il ne faut jamais mélanger. Premièrement, un or humain indépendant : 170 paires positives confirmées par Maryam EL HAJJY le 5 décembre 2026 (\texttt{independent\_human\_review}), issues d'un premier jeu de 377 paires (170 positifs or, 207 négatifs durs proposés par l'assistant avec champs relecteur vides, split 236/79/62).\footnote{Or humain indépendant : Maryam EL HAJJY, 170 paires positives confirmées le 2026-12-05, indépendamment des propositions de l'assistant. C'est le seul sous-ensemble dont l'indépendance de labellisation est établie.}
+
+Deuxièmement, une revue assistée divulguée puis signée : la feuille de 207 négatifs durs a été signée par Mohammed Bouloud sur son instruction, après contrôle ponctuel (\emph{spot-check}), la revue sémantique de l'assistant étant divulguée en ligne dans chaque ligne du fichier signé. Ces négatifs ne sont donc pas de l'or humain indépendant au même titre que le premier ensemble, et le rapport comme la soutenance doivent le dire. Troisièmement, l'intake signé final run11 : les 1\,295 paires run11 relues, jointes à l'or humain et aux négatifs v1, moins 94 paires intra-groupe \texttt{DIFFERENT\_VARIANT} écartées comme contradictoires et une soixantaine de groupes incohérents écartés itérativement aux portes, pour un total de 1\,240 lignes — 1\,033 paires positives dans 440 groupes et 207 négatives — avec pour relecteurs déclarés Maryam EL HAJJY et Mohammed Bouloud.\footnote{Pipeline, modèles, audits et application : Mohammed Bouloud ; feuilles signées divulguées en ligne (\texttt{negative\_reviewer\allowbreak{}\_sheet\allowbreak{}\_SIGNED.csv} et intake run11) — la signature atteste une instruction de signature après spot-check, pas une relecture intégrale indépendante. Une déclaration CSV de relecteur n'est pas une authentification de la personne (\texttt{limitation} des rapports run11/run14).}
+
+À ces limites s'ajoutent deux garde-fous documentés dans les rapports sources : les propositions de l'assistant (20 positifs, 195 négatifs, 59 incertains sur 274 candidats initiaux) sont des suggestions par règles de métadonnées, pas des labels or, et leurs identifiants ne doivent pas construire les plis d'évaluation ; quatre groupes en conflit de portes ont nécessité une résolution documentée du relecteur avant inclusion dans les premiers merges.
+
+\subsection{Préparation des caractéristiques prix}
+Les caractéristiques prix sont calculées uniquement sur les lignes quotidiennes closes jusqu'à la date de référence : comptes des sept jours précédents sur $[t-7\text{j}, t)$, comparateur à sept jours égal au dernier prix valide à $t-7$ jours ou avant sans remplissage des trous, remise à zéro du délai depuis dernier changement à la date courante, et prix de base manquant traité comme inconnu. Les fixtures synthétiques des tests unitaires ne sont pas de l'historique enseigne collecté et ne sont jamais comptées comme telles.
+
+% ---------------- 5 ----------------
+\section{Modélisation}
+
+\subsection{Appariement : trois modèles, validation groupée par familles}
+Le protocole d'évaluation (\texttt{human\_family\allowbreak{}\_matching\allowbreak{}\_evaluation\allowbreak{}\_v1}, rapport \texttt{training\_run11\allowbreak{}\_fullsign\allowbreak{}\_v82}) construit des familles de listings par union des lignes partageant la marque normalisée et la référence complète, la marque et le préfixe alphanumérique de famille, ou le titre normalisé exact, auxquelles s'ajoutent les endpoints des paires positives. La partition réserve 20\pct{} des familles au test tenu (graine 42, minimum deux familles), puis applique un KFold sur les familles restantes ; les labels ne choisissent jamais les partitions, les arêtes cross-partition sont écartées (36 indices au split run11), et les deux classes doivent exister dans chaque partition. Sur 2\,914 listings éligibles et 1\,240 paires (1\,033 positives, 207 négatives), le développement compte 886 paires (745 +, 141 $-$) sur 384 familles labellisées et le test 318 paires (288 +, 30 $-$). Le prétraitement est ajusté dans chaque pli uniquement : TF-IDF \texttt{char\_wb} 3–5 sur les endpoints d'entraînement uniques, imputation et mise à l'échelle sur l'entraînement seul, seuils choisis sur l'entraînement.
+
+Les trois approches comparées sont un cosinus TF-IDF caractères seul sur les titres (seuil appris, 0,101 au test), une régression logistique sur 29 caractéristiques de paire, et un HistGradientBoosting sur les mêmes 29 caractéristiques. Ces caractéristiques combinent la similarité textuelle (\texttt{tfidf\_cosine}, \texttt{title\_token\_jaccard}), l'identité de référence (\texttt{reference\_equal}, \texttt{reference\_char\_jaccard}), l'égalité de marque et de catégorie, un écart relatif de capacité avec son unité, puis, pour chaque attribut de variante (capacité, finition, dimensions, puissance, édition, vitesse d'essorage, classe énergétique), un triplet égalité / conflit / inconnu. L'artefact produit est un pipeline sérialisé accompagné d'un manifeste, le modèle sélectionné étant la régression logistique, avec un statut global \texttt{evaluated}. Un second entraînement (run14 v2, 1\,218 paires : 1\,018 +, 200 $-$) documente la même structure sur un intake révisé ; les chiffres du §6 portent sur run11, snapshot de référence de l'évaluation extensive et de SHAP.
+
+\noindent\textbf{Mise à jour run14 (12 décembre).} Après la rédaction des §5--6 sur l'intake run11, l'intake signé run14 (442 groupes, 1\,218 paires : 1\,018 positives, 200 négatives, sans identité inconnue ni conflictuelle) a été entraîné avec le même protocole groupé par familles (\texttt{training\_run14\_v2\_14}, rapport \texttt{report.json}, statut \texttt{evaluated}) : régression logistique sélectionnée (F1 = 1,000 en validation groupée comme au test), HistGradientBoosting à 1,000 au test (0,999 en moyenne CV) et TF-IDF seul à 0,952 au test (0,945 en CV). Les métriques détaillées du §6, les tranches dures et l'explication SHAP portent sur le modèle run11 (\texttt{training\_run11\allowbreak{}\_fullsign\allowbreak{}\_v82}, 1\,240 paires) : le raccourci \texttt{reference\_equal} et sa portée y sont démontrés indépendamment de la version d'intake, et l'artefact run14 v2 n'en change ni le mécanisme ni la limite : tranches dures et SHAP rejoués sur v2 (12 décembre) confirment les deux lectures (détail §6).
+
+\subsection{Prix : protocole exploratoire et chronologie des invalidations}
+Le protocole exploratoire (\texttt{course\_tp2\allowbreak{}\_tp3\allowbreak{}\_grouped\allowbreak{}\_v1}, règle \texttt{listing\_next\allowbreak{}\_check\allowbreak{}\_10pct\allowbreak{}\_3d\allowbreak{}\_v1}) définit la cible dérogatoire suivante : même listing, référence à $t$, prochain contrôle enregistré sous 3 jours, étiquette 1 si le prix suivant est inférieur ou égal à 90\pct{} de la référence. Quatre approches sont comparées (Dummy prior, régression logistique, Random Forest, HistGradientBoosting) sur douze caractéristiques — \texttt{log\_price}, \texttt{n\_prior\_checks}, \texttt{n\_prior\_valid}, \texttt{days\_since\_first\_seen}, \texttt{prev\_gap\_days}, \texttt{prev\_change\_pct}, \texttt{price\_vs\allowbreak{}\_prior\allowbreak{}\_mean\allowbreak{}\_pct}, \texttt{price\_vs\_prior\_min\_pct}, \texttt{days\_since\_last\_change}, \texttt{promotion\_flag\_latest}, \texttt{retailer\_id}, \texttt{category} — par validation croisée groupée par listing sur la partition d'entraînement avec recherche aléatoire de paramètres au critère \fscore{}, un seul test groupé ouvert une fois, matrice de confusion et importance par permutation sur ce test. La configuration sélectionnée est ensuite réajustée sur 100\pct{} des lignes labellisées, de sorte que les métriques de test décrivent son « jumeau » entraîné sur la seule partition d'entraînement.
+
+La chronologie des jeux de prix doit être présentée dans l'ordre, sans mélange, car chaque étape invalide la précédente (tableau~\ref{tab:chrono}). Le jeu exploratoire initial (run2, 269 paires, 34 positifs) puis le jeu run11 (416 paires, 34 positifs) ont été invalidés par la découverte des artefacts de parseurs, 16 des 34 positifs initiaux étant fabriqués par \texttt{electrokoban\_v1}. Le jeu dit « clean » (373 paires, 12 positifs) n'avait quarantiné que ce premier parseur et a été à son tour supersédé par l'audit electromall. Après correctifs v2 et backfill, il reste 453 paires et un seul positif vérifié : aucun modèle n'est entraînable, et l'application affiche \emph{Unknown}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Chronologie des jeux de prix exploratoires. Toutes les métriques calculées sur les trois premiers jeux sont supersédées et invalides (artefacts de parseurs). \label{tab:chrono}}
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\toprule
+\textbf{Jeu} & \textbf{Lignes} & \textbf{Positifs} & \textbf{Issue} \\
+\midrule
+Exploratoire initial (run2) & 269 & 34 & HistGB tuné : CV \fscore{} 0,670, test \fscore{} 0,462 — invalide \\
+Run11 & 416 & 34 & LR sélectionné ; test : acc. 0,937, \fscore{} 0,286 — invalide \\
+« Clean » (quarantaine electrokoban seule) & 373 & 12 & RF sélectionné — supersédé par l'audit electromall, invalide \\
+Après v2 + backfill run13 & 453 & \textbf{1 vérifié} & Aucun modèle entraînable ; prédiction désactivée \\
+Snapshot run14 (cron du 12/12) & 477 & \textbf{1 vérifié} & Porte temporelle maintenue fermée ($<20$ positifs) \\
+Auxiliaire contemporain (profondeur prom.) & 113 listings & 83 & Démonstrateur borné (§6.2) ; aucune probabilité déployée, non prédictif \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Protocole de la position marché future} (\texttt{future\_above\_market\_10pct\_next\_check\_v1}, \texttt{scripts/train\_future\_above\_market.py}, snapshot run14). L'unité est un couple (fiche, date $t$) parmi les 742 paires labellisées au prochain contrôle de \texttt{build\_dataset} (écart 1--3 j, deux prix disponibles valides en centimes entiers) ; $t'$ désigne ce prochain contrôle. L'étiquette vaut 1 si et seulement si, à $t'$, le prix propre de la fiche vérifie $\text{prix}(t')\times10 \geq \text{minimum concurrent}(t')\times11$ (arithmétique entière exacte, borne 1,10 incluse), et elle est \emph{inconnue} — jamais 0 — lorsque le minimum concurrent à $t'$ est indisponible ou que le nombre de concurrents tarifés à $t'$ est inférieur à 1. Le minimum concurrent réutilise à l'identique le calcul de \texttt{scripts/competitor\_features.py} : groupes d'intake signés run11, concurrents = autres membres des groupes de la fiche, prix concurrent au plus tard à la date considérée (relevé quotidien valide le plus récent, parseurs quarantinés exclus), minimum sur les concurrents ainsi tarifés. Sur 742 paires, 211 reçoivent une étiquette (43 positives, 168 négatives, 29 fiches positives distinctes) et 531 restent inconnues faute de donnée concurrente à $t'$. La partition temporelle pré-déclarée retient le seuil inclusif du 2026-12-11 (entraînement : 137 paires, 22 positives ; test : 74 paires, 21 positives), avec validation croisée groupée par fiche (5 plis, \texttt{StratifiedGroupKFold}) \emph{à l'intérieur} de l'entraînement seul et prétraitement ajusté dans chaque pli ; la porte d'entraînement exige au moins 20 positifs et au moins 5 positifs par moitié temporelle, faute de quoi aucun artefact n'est écrit (sortie 2). Les caractéristiques de tête sont closes à $t$ et propres à la fiche (\texttt{log\_price}, historiques de prix propres, \texttt{capacity\_value}, enseigne/catégorie/marque/classe énergétique) : toute variable décrivant la position de marché à $t$ ou à $t'$ (\texttt{competitor\_min\_price\_cents}, \texttt{competitor\_mean\_price\_cents}, \texttt{price\_above\_market\_pct}, \texttt{price\_rank\_among\_competitors}, \texttt{market\_price\_dispersion\_pct}, \texttt{competitor\_count}, \texttt{competitor\_recent\_drop}) en est exclue, car elle encoderait directement l'autocorrélation de la position ; une ablation les réintroduisant à $t$ est rapportée uniquement comme sensibilité de fuite (§6.3).
+
+% ---------------- 6 ----------------
+\section{Évaluation}
+
+\subsection{Appariement : métriques, raccourci de référence et tranches dures}
+Le tableau~\ref{tab:matching} et la figure~\ref{fig:matching} donnent les métriques CV groupée et test tenu des trois modèles. Le TF-IDF textuel seul atteint un \fscore{} de test de 0,936 mais un ROC-AUC de 0,497 : son seuil appris classe les 30 négatifs du test au-dessus du seuil sans pouvoir les ordonner, ce que confirme sa précision au seuil. La régression logistique et HistGradientBoosting affichent des métriques parfaites en CV comme au test, avec des matrices de confusion diagonales ($[[30,0],[0,288]]$).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Appariement (run11) : CV groupée par familles et test tenu (318 paires : 288 +, 30 $-$). \label{tab:matching}}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textbf{Modèle} & \multicolumn{4}{c}{\textbf{CV (moyenne)}} & \multicolumn{4}{c}{\textbf{Test}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & P & R & \fscore{} & ROC-AUC & P & R & \fscore{} & ROC-AUC \\
+\midrule
+TF-IDF cosinus & 0,897 & 0,999 & 0,945 & 0,649 & 0,903 & 0,972 & 0,936 & 0,497 \\
+Logistic Regression & 1,000 & 1,000 & 1,000 & 1,000 & 1,000 & 1,000 & 1,000 & 1,000 \\
+HistGradientBoosting & 1,000 & 1,000 & 1,000 & 1,000 & 1,000 & 1,000 & 1,000 & 1,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_matching_results.pdf}
+\caption{\fscore{} en CV groupée par familles et au test tenu, par modèle (run11). Les barres à 1,000 sont un artefact de construction du jeu (\texttt{reference\_equal} sépare les classes) et ne mesurent pas une généralisation parfaite ; voir l'analyse des tranches dures ci-dessous.}
+\label{fig:matching}
+\end{figure}
+
+\begin{attentionbox}{Lecture obligatoire : le raccourci de référence}
+Des \fscore{} de 1,000 ne mesurent pas une généralisation parfaite. Dans le jeu construit, les positifs partagent la référence complète et les négatifs durs ne la partagent pas par construction : le séparateur \texttt{reference\_equal} suffit presque à lui seul. La comparaison honnête oppose donc le TF-IDF texte seul (imparfait mais non trivial) aux modèles à caractéristiques explicites, parfaits \emph{sur ce jeu} et à éprouver sur des tranches qui brisent le raccourci.
+\end{attentionbox}
+
+\noindent\textbf{Ablation chiffrée du raccourci (run14 v2, 15 décembre).} Depuis les prédictions de test stockées (\texttt{training\_run14\_v2\_14/report.json}~; test tenu de 285 paires : 262 positives, 23 négatives) et les références préparées de \texttt{matching\_review\_run11} (2\,914 éligibles), la règle \texttt{reference\_equal} seule (positif ssi les références normalisées sont égales) obtient au test un \fscore{} de 0,976 (précision 0,953, rappel 1,000, spécificité 10/23) et, sur l'intégralité des 1\,218 paires déclarées, 0,964 (1\,018 TP, 76 FP, 124 TN)~; les positifs sont à référence égale dans 1\,018/1\,018 cas, les négatifs dans 76/200. En tranches du test, la régression logistique et HistGradientBoosting rejettent les 23 négatifs (13/13 à référence égale — même référence, produit différent, tranché par les signaux de spécification et de titre — et 10/10 à référence différente), quand le cosinus TF-IDF seul n'en rejette aucun (spécificité 0~; son \fscore{} de 0,952 reflète la prévalence de 262/285). Les modèles supervisés ne recopient donc pas la seule règle d'identité sur ce jeu~; en revanche le rappel sur des positifs à référence réellement différente (fautes de frappe, référence absente) reste \textbf{non mesuré}, aucun positif du test n'étant à référence différente par construction des groupes exacts — population cohérente avec l'advisor déployé, qui ne se déclenche que sur des paires provisoires exact-key. Artefact : \texttt{data/processed/matching\_ablation\_run14.json}~; reproductibilité : \texttt{scripts/ablation\_matching\_run14.py} (aucun réentraînement~; étiquettes des prédictions stockées vérifiées alignées sur le CSV de confirmation, 285/285).
+
+L'évaluation extensive (\texttt{matching\_extensive\allowbreak{}\_eval\allowbreak{}\_20261212}, modèle run11 v82, labels assistés divulgués) attaque précisément ce raccourci. Sur 170 négatifs durs à même référence mais spécification contradictoire, le modèle est correct sur 168 paires (98,8\pct), avec une probabilité moyenne de classe négative de 0,027 ; le détail par attribut montre des conflits de capacité résolus à 78/78 et de finition à 105/105, contre 1/3 seulement sur les conflits d'édition — qui sont les deux échecs du modèle (probabilité moyenne 0,66 sur la tranche). Les positifs à référence identique mais spécifications uniquement inconnues sont tous rappelés (478/478), de même que les positifs à haute confiance (647/647). Le test apparié dur, qui couple ces 170 négatifs à 170 positifs appariés, atteint une exactitude de 0,994 et un \fscore{} de 0,994, stable aux seuils 0,3 à 0,9 (Brier 0,0059). L'intake complet réévalué sur lui-même donne 1\,240/1\,240 : entraîné sur ces paires, ce chiffre n'est pas une preuve et n'est cité qu'à titre de contrôle de cohérence.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_hard_slices.pdf}
+\caption{Tranches dures du matching (\texttt{hard\_matching\allowbreak{}\_test\allowbreak{}\_20261212}, modèle run11, seuil 0,5) : exactitude contre labels provisoires par construction — A : même clé exacte avec conflit de spécification (label 0, n=94, 92 corrects) ; B : même marque et catégorie, références à distance d'édition 1–2 (label 0 supposé, n=2\,256, 2\,252 corrects) ; D : même clé exacte, formats de référence seuls différents (label 1, n=9, 9 corrects). La tranche C (référence manquante d'un côté, n=2\,822) est non labellisée : aucune exactitude n'est calculable, la probabilité moyenne de « même produit » y vaut 0,00013. Ces labels provisoires mesurent le comportement anti-raccourci, pas une exactitude produit vérifiée.}
+\label{fig:hard}
+\end{figure}
+
+Quatre lectures complémentaires bornent ce résultat. D'abord, un test sur endpoints jamais utilisés comme endpoints de paires d'entraînement (\texttt{fresh\_test\allowbreak{}\_eval2\allowbreak{}\_20261212}) atteint 492/494 (99,6\pct) sur trois ensembles à labels provisoires par construction (200 mêmes clés exactes sans conflit, 200 quasi-références supposées différentes, 94 mêmes références en conflit dont 2 faux positifs — les mêmes conflits d'édition), ce qui mesure une généralisation aux listings, non une performance sur or indépendant. Ensuite, sur des paires non labellisées à références différentes à distance d'édition $\leq$ 2, la probabilité moyenne de « même produit » est de 0,134 avec 2\pct{} de scores au-dessus de 0,5 : le raccourci ne se déclenche pas sur les quasi-références. Troisièmement, sur des paires à référence manquante d'un côté, la probabilité moyenne est de 0,0 : le modèle manquera les vrais appariements sans référence propre, risque de rappel non mesuré faute de labels. Enfin, la calibration ne peut pas être établie hors échantillon à ce stade : le Brier en échantillon (4,04$\times$10$^{-5}$) est sans valeur probante, et les scores quasi binaires par construction du jeu ne permettent pas d'estimer une courbe externe.
+
+\noindent\textbf{Seuil à précision contrainte et rejeu v2 (12 décembre).} Le cadrage (§1.2) place la précision sous surveillance prioritaire : l'analyse de seuil sur les 843 prédictions de validation croisée groupée de l'intake run14 (\texttt{matching\_threshold\_analysis\_v2.json}, seuils balayés de 0,05 à 0,95) montre que la marge de séparation de la régression logistique se situe entre 0,05 et 0,10 — à 0,10, précision et rappel poolés valent tous deux 1,000, et le seuil appris en entraînement (0,5) reste donc très conservateur côté précision ; HistGradientBoosting est à précision 0,999 pour rappel 1,000 dès 0,05. Le TF-IDF seul, lui, ne peut pas tenir une précision $\geq$ 0,95 sans effondrer le rappel (seuil 0,75 : précision 0,951, rappel 0,205), alors qu'à précision 0,90 (seuil 0,20) il conserve un rappel de 0,970 : la priorité précision du cadrage est donc structurellement hors de portée du modèle textuel seul. Les tranches dures rejouées sur l'artefact v2 (\texttt{hard\_matching\_test\_v2\_20261212.json}) confirment le comportement anti-raccourci du §6.1 : A (même référence, conflit de spécification) 92/94 corrects (2 FP), B (quasi-références) 2249/2256 (7 FP), D (formats seuls différents) 9/9, et C (référence manquante, n=2822) toujours 0 au-dessus du seuil avec une probabilité moyenne de 0,00016.
+
+\subsection{Explication SHAP du matcher}
+L'explication SHAP a été calculée par \texttt{LinearExplainer} sur l'étape de régression logistique du pipeline run11 livré, les valeurs étant des contributions au log-odds de la classe positive, sur les 1\,240 paires d'apprentissage (1\,033 +, 207 $-$) avec le fond complet sans sous-échantillonnage ; l'additivité est vérifiée à 1,07$\times$10$^{-14}$ près face à la fonction de décision. Il s'agit d'une explication \emph{en échantillon} : elle décrit le modèle entraîné sur ces paires, non sa généralisation. La figure~\ref{fig:shap} classe les dix caractéristiques dominantes par \texttt{mean |SHAP|} agrégé aux 29 caractéristiques brutes, les indicateurs de valeurs manquantes de \texttt{relative\_capacity\allowbreak{}\_difference} et \texttt{capacity\_unit\_equal} étant repliés dans leur caractéristique source.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_shap.pdf}
+\caption{Top 10 des caractéristiques par \texttt{mean |SHAP|} (log-odds) du matcher run11, explication en échantillon sur les 1\,240 paires d'entraînement (\texttt{shap\_analysis\_20261212}, \texttt{LinearExplainer} v0.54.1). \texttt{reference\_equal} domine (1,34 ; 18,6\pct{} du total), suivi des conflits de finition (1,05) et de capacité (0,86) : le modèle utilise les conflits de spécification, ce que confirment les tranches dures.}
+\label{fig:shap}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{course/notebooks/Lab_05_Data_Modeling_TP2_Classification_c39_o0.png}
+\caption{Illustration méthodologique du cours : matrice de confusion normalisée par ligne (rappel par classe) sur le jeu CoverType (Lab\_05 TP2 Classification, cellule 39). La même lecture par ligne est appliquée à nos matrices de confusion binaires (§6) : diagonale = rappels par classe. Figure reproduite depuis le notebook de cours, sans lien avec nos résultats.}
+\label{fig:course_confusion}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{course/notebooks/Lab_05_Data_Modeling_TP3_Ensembles_Optimisation_c29_o1.png}
+\caption{Illustration méthodologique du cours : importance par permutation sur le jeu CoverType (Lab\_05 TP3 Ensembles, cellule 29 ; baisse du F1 macro après mélange de chaque variable sur le jeu de test). Notre analyse SHAP (figure~\ref{fig:shap}) suit la même logique d'interprétation ; la permutation y est rapportée en complément (\S6). Figure reproduite depuis le notebook de cours.}
+\label{fig:course_perm}
+\end{figure}
+
+
+À titre méthodologique, les figures~\ref{fig:course_confusion} et~\ref{fig:course_perm}, reproduites des notebooks du cours (TP2/TP3), illustrent respectivement la lecture par ligne des matrices de confusion et l'importance par permutation mobilisées dans cette section. La lecture de cette hiérarchie est double. D'un côté, \texttt{reference\_equal} est la première contribution, ce qui confirme quantitativement le raccourci de référence : sans égalité de référence, le modèle part avec un handicap de log-odds que seuls des conflits ou égalités de spécifications peuvent compenser. De l'autre, les conflits de finition et de capacité occupent les deuxième et quatrième rangs, devant la similarité textuelle TF-IDF (dixième, 0,23) : le modèle ne se contente pas de la référence, il lit les incompatibilités de variante — exactement le comportement observé sur les négatifs durs (168/170). L'écart entre importance SHAP et importance par permutation sur la perte (par exemple \texttt{reference\_equal} classée 2\textsuperscript{e} en permutation contre 1\textsuperscript{re} en SHAP, \texttt{finish\_conflict} 1\textsuperscript{re} en permutation) rappelle que ces deux mesures répondent à des questions différentes et ne doivent pas être fusionnées en un seul classement.
+
+\noindent\textbf{Rejeu SHAP sur v2.} Recalculée sur l'artefact run14 v2 (\texttt{shap\_analysis\_v2\_20261212.json}, additivité vérifiée à 7,1$\times$10$^{-14}$ près), l'explication retrouve la même hiérarchie : \texttt{reference\_equal} domine (mean|SHAP| 1,28), suivi de \texttt{finish\_conflict} (1,02), \texttt{reference\_char\_jaccard} (0,87) et \texttt{capacity\_conflict} (0,86), avec \texttt{tfidf\_cosine} toujours dixième (0,23) ; l'accord entre classement SHAP et importance par permutation atteint Spearman 0,85 avec un recouvrement du top 10 de 10/10. La lecture interprétative du matcher ne dépend donc pas de la version d'intake.
+
+\subsection{Prix exploratoire : métriques du jeu « clean », puis invalidation}
+À titre de trace du protocole — et uniquement à ce titre — le tableau 11 rappelle les métriques du jeu « clean » après quarantaine \texttt{electrokoban\_v1} seule (373 paires, 12 positifs, 324 listings, recouvrement train/test par listing nul). La Random Forest sélectionnée y obtenait un \fscore{} CV tuné de 0,367 et, sur le test unique groupé (74 lignes, 3 positifs), un \fscore{} de 0,400 avec une matrice $[[66,5],[1,2]]$ ; l'importance par permutation y désignait \texttt{retailer\_id} (0,270 $\pm$ 0,108), toutes les autres caractéristiques étant à zéro sur un test à trois positifs. Ces chiffres sont \textbf{invalides} : 11 de ses 12 positifs sont des artefacts \texttt{electromall\_v1} (§3.3), le Brier du Dummy prior (0,030) est indiscernable de celui des modèles (0,026–0,034), et les métriques run11 antérieures sont de même supersédées. Après backfill, il subsiste un positif vérifié : il n'y a rien à calibrer ni à recommander.
+
+\noindent\textbf{Cible auxiliaire bornée — profondeur promotionnelle contemporaine.} Le protocole correspondant est documenté dans \texttt{scripts/train\_promotion\_depth.py}. Pour lever l'impasse d'entraînement sans fabriquer de cible future, une troisième tâche \emph{strictement descriptive} a été entraînée : à l'instant du relevé, le prix affiché est-il $\geq$ 10\pct{} sous le prix barré (« \texttt{ListPrice} » JSON-LD) de la même fiche ($y=1$ ssi $\text{prix}\times10 \leq \text{prix barré}\times9$, règle entière exacte) ? La population est bornée aux listings avec prix barré présent et supérieur au prix courant (les autres sont \emph{inconnus}, jamais étiquetés 0 : la plupart des parseurs n'extraient jamais le \texttt{ListPrice}) ; l'unité headline est le dernier relevé par listing (113 listings : 83 positifs, 30 négatifs), avec sensibilité sur les 236 lignes quotidiennes groupées par listing. Les caractéristiques sont limitées au statique et à l'historique clos à $t$ (\texttt{retailer\_id}, catégorie, marque, classe énergétique, capacité, ouvertures antérieures) ; \texttt{struck\_discount\_pct} (algébriquement la cible), \texttt{promotion\_flag\_latest} et toutes les caractéristiques concurrents contemporaines sont exclues par construction. En validation croisée stratifiée à 5 plis (regroupée par listing pour la variante quotidienne, prétraitement dans le pli), la régression logistique headline obtient ROC-AUC 0,758, AP 0,867, F1 0,851, exactitude équilibrée 0,614, Brier 0,162 contre 0,195 pour le Dummy prior (matrice $[[9,21],[6,77]]$) ; HistGradientBoosting est en retrait (AP 0,804). L'ablation sans \texttt{retailer\_id} ne dégrade pas le résultat (AP 0,883), ce qui écarte un simple raccourci-enseigne \emph{au sein} de cette population. Trois bornes interdisent toute lecture prédictive : la population est dominée par une seule enseigne (Electromall : 69 des 83 listings positifs, 164 des 178 lignes positives ; provenance \texttt{primary\_offer\_v2} pour 69 positifs headline, \texttt{primary\_offer\_v1} pour 14) ; l'exercice « enseigne tenue de côté » échoue sur Electromall (le modèle entraîné sans elle la classe entièrement positive, matrice $[[0,27],[0,69]]$) ; et le prix barré reste un prix \emph{affirmé} par l'enseigne, jamais vérifié comme prix effectivement pratiqué antérieurement. En conséquence, l'application n'affiche \emph{aucune probabilité} issue de ce modèle : elle montre uniquement la remise observée de façon déterministe (« Prix barré affiché par l'enseigne : … — promotion affichée en cours ; ceci ne prédit pas une baisse future »). Cette cible auxiliaire ne livre ni la cible du sujet, ni une recommandation d'achat, ni une généralisation inter-enseignes.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Prix exploratoire $\leq$ 3 j, jeu « clean » pré-audit electromall (373 paires, 12 positifs) — métriques \textbf{invalides}, conservées comme trace du protocole. \label{tab:priceclean}}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Modèle} & \textbf{Acc.} & \textbf{Acc. éq.} & \textbf{\fscore{}} & \textbf{AP} & \textbf{Brier} & \textbf{\fscore{} tuné} \\
+\midrule
+Dummy (prior) & 0,970 & 0,600 & 0,000 & 0,030 & 0,030 & — \\
+Logistic Regression & 0,970 & 0,600 & 0,000 & 0,309 & 0,026 & 0,314 \\
+Random Forest (sélectionné) & 0,960 & 0,670 & 0,213 & 0,307 & 0,034 & 0,367 \\
+HistGradientBoosting & 0,964 & 0,672 & 0,213 & 0,349 & 0,031 & 0,213 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Position marché future : métriques temporelles et ablation de fuite}
+La tâche de position future (§5.2) est évaluée sur la partition temporelle pré-déclarée (seuil 2026-12-11 inclusif ; entraînement 137 paires/22 positives, test 74 paires/21 positives) et en validation croisée groupée par fiche dans l'entraînement seul. Le tableau~\ref{tab:fam} oppose le modèle de tête, sans aucune caractéristique concurrente, à l'ablation qui réintroduit les caractéristiques concurrentes à $t$ — étiquetée « autocorrelation leakage — sensitivity only » : elle ne mesure que la persistance de la position d'un contrôle à l'autre et ne fonde aucune conclusion de tête. Au test temporel, HistGradientBoosting de tête atteint ROC-AUC 0,833 et AP 0,722 (F1 0,529, Brier 0,140, matrice $[[49,4],[12,9]]$), mais la sélection pré-déclarée — AP hors-pli groupée sur l'entraînement seul — retient la régression logistique (AP 0,303 contre 0,199), dont le test temporel est médiocre (ROC-AUC 0,562, AP 0,521, F1 0,329, Brier 0,631, matrice $[[13,40],[9,12]]$ : quarante faux positifs à 0,5). En validation groupée d'entraînement, la tête est faible (LR : ROC-AUC 0,742, AP 0,303 ; HistGB : 0,593/0,199 ; Dummy : AP 0,135). L'ablation de fuite, elle, est spectaculaire au test (HistGB : ROC-AUC 0,987, AP 0,972, F1 0,905 ; LR : 0,686/0,686), ce qui quantifie précisément l'autocorrélation exclue de la tête plutôt qu'un progrès prédictif. Le modèle expédié est la régression logistique de tête réajustée sur les 211 paires labellisées, avec le statut \texttt{exploratory\_future\_retailer\_position\_not\_drop\_prediction} ; son bloc applicatif est borné par le texte de clôture du §7 et n'apparaît que pour les fiches ayant des données concurrentes à $t$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Position marché future au prochain contrôle (211 paires labellisées, 43 positives) : métriques temporelles (test 74 paires, 21 positives, seuil 2026-12-11) et validation groupée (entraînement 137 paires). L'ablation « fuite » réintroduit les caractéristiques concurrentes à $t$ — sensibilité d'autocorrélation uniquement, jamais la tête. \label{tab:fam}}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Modèle} & \textbf{ROC-AUC} & \textbf{AP} & \textbf{F1} & \textbf{Préc.} & \textbf{Rapp.} & \textbf{Acc.éq.} & \textbf{Brier} \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Tête (sans concurrent) — test temporel}} \\
+Dummy prior & 0,500 & 0,284 & 0,000 & 0,000 & 0,000 & 0,500 & 0,218 \\
+Logistic Regression (sélectionné) & 0,562 & 0,521 & 0,329 & 0,231 & 0,571 & 0,408 & 0,631 \\
+HistGradientBoosting & 0,833 & 0,722 & 0,529 & 0,692 & 0,429 & 0,676 & 0,140 \\
+\multicolumn{8}{@{}l}{\textit{Tête — validation groupée entraînement (137 paires, 22 +)}} \\
+Logistic Regression & 0,742 & 0,303 & 0,074 & 0,200 & 0,045 & 0,505 & 0,127 \\
+HistGradientBoosting & 0,593 & 0,199 & 0,067 & 0,125 & 0,045 & 0,492 & 0,162 \\
+\multicolumn{8}{@{}l}{\textit{Ablation fuite (autocorrelation — sensitivity only) — test temporel}} \\
+Logistic Regression & 0,686 & 0,686 & 0,494 & 0,333 & 0,952 & 0,599 & 0,554 \\
+HistGradientBoosting & 0,987 & 0,972 & 0,905 & 0,905 & 0,905 & 0,933 & 0,044 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Détail par enseigne (test temporel, LR de tête).} Les effectifs sont petits et doivent être lus comme tels : tangerois (6 paires, 3+, ROC-AUC 0,444), electromax (7/3+, 0,667), electroplace (12/6+, 0,917 mais aucun positif détecté à 0,5), electromall (17/2+, 0,733), switch\_electro (20/7+, 0,956 avec 13 faux positifs) ; electroplus (10 paires, 0+) et electro\_bousfiha (2 paires, 0+) n'ont pas de classe positive au test, donc ni ROC-AUC ni AP calculables. Aucune lecture par enseigne ne survit à ces effectifs.
+
+\subsection{Contrôle du sur-apprentissage}
+Pour l'appariement, la validation groupée par familles — aucune famille commune entre plis et test, prétraitement et seuils ajustés dans le pli seul — protège contre la fuite par produit, qui est la fuite réelle d'une tâche de paires. Elle ne protège pas contre le raccourci de construction, détecté par les tranches dures et quantifié par SHAP ; c'est pourquoi les méthodes parfaites sont présentées comme suspectes plutôt que saluées. Pour le prix exploratoire, le test groupé n'a été ouvert qu'une fois et le recouvrement train/test est nul, mais un test à trois positifs rend toute métrique instable ; le risque réalisé n'était d'ailleurs pas statistique mais métrologique — la fuite par artefact de mesure des parseurs, détectée par l'audit du HTML brut. Aucune fuite temporelle n'existe dans les caractéristiques prix (lignes closes à $t$), mais aucun holdout temporel n'est possible sur quelques jours de décembre 2026, limite déclarée dans le rapport source et conservée ici.
+
+% ---------------- 7 ----------------
+\section{Déploiement}
+
+\subsection{Application déployée : parcours acheteur et données réelles}
+L'application Streamlit, en lecture seule, est déployée à l'adresse \appurl{} et \textbf{vérifiée publiquement le 16 décembre 2026} (Streamlit Community Cloud, Python 3.12 ; les captures des figures~\ref{fig:home} à~\ref{fig:map} sont prises sur le site public, en fenêtre 1\,365\,$\times$\,900). Le parcours acheteur comporte six espaces : Accueil, Catalogue, Comparateur, Prévisions, Magasins et Favoris. La page d'accueil présente une recherche unique et un aperçu du catalogue construit à partir de données réelles (prix, enseigne, date de relevé). Le Catalogue regroupe les fiches par référence exacte et variantes vérifiées ; les offres marquées «~Offre similaire~» sont affichées séparément et \textbf{exclues du meilleur prix et des écarts}, calculés uniquement sur des offres compatibles confirmées. La fiche produit sépare «~Où acheter~?» (offres datées, lien source, option «~Inclure les offres similaires~») de l'historique factuel des prix relevés chez l'enseigne sélectionnée et d'un accès au simulateur de baisse. Le Comparateur et l'onglet Prévisions sont décrits aux §7.5 et §7.6 ; la carte des magasins reste la seule composante géospatiale (§7.2). Les offres sont toujours datées par source, les conflits connus exclus, et aucune recommandation d'achat automatique n'est émise.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{screenshot_home.png}
+\caption{Capture du déploiement public (16 décembre 2026) : page d'accueil avec recherche unique, suggestions et aperçu réel du catalogue (SAMSUNG WW70T3010BS, Electromall, 3\,489~DH) ; la carte d'aperçu ouvre la fiche sans fabriquer de prix. Les six espaces (Accueil, Catalogue, Comparateur, Prévisions, Magasins, Favoris) structurent le parcours.}
+\label{fig:home}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{screenshot_search.png}
+\caption{Capture du déploiement public (16 décembre 2026) : Catalogue, recherche «~SMS46NI20V~», un résultat BOSCH avec 4\,499~DH chez Electromall et 5\,599~DH chez SWITCH Electro. La seconde offre, non confirmée, est présentée sur la fiche comme «~Offre similaire~» et reste exclue du calcul du meilleur prix et de l'écart. Les compteurs et dates proviennent du snapshot run13 embarqué.}
+\label{fig:search}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{screenshot_price.png}
+\caption{Capture du déploiement public (16 décembre 2026) : fiche BOSCH SMS46NI20V. La section «~Où acheter~?~» affiche l'offre sélectionnée Electromall (4\,499~DH) puis l'option «~Inclure les offres similaires (3)~» ; SWITCH Electro (5\,599~DH) est marquée «~Offre similaire~» et exclue du calcul des écarts. l'historique factuel et le simulateur de baisse sont accessibles plus bas, ainsi que la carte des magasins dans le contexte de la fiche.}
+\label{fig:priceblock}
+\end{figure}
+
+\noindent\textbf{Modèles intégrés dans le parcours acheteur (16 décembre 2026).} Deux modèles entraînés sont effectivement exécutés par l'application, sans être confondus avec les règles de décision. (i) \emph{Appariement :} le classifieur de régression logistique évalué est chargé depuis \texttt{training\_run14\_v2\_14/\allowbreak{}models/\allowbreak{}matcher\_pipeline.joblib} et calcule une probabilité pour les paires de fiches compatibles (même marque et même référence complète) après exclusion des conflits de variante. Dans le snapshot run13, 698 paires directionnelles sont notées et 137 fiches disposent de plusieurs alternatives ; ce score sert uniquement à ordonner les offres candidates (prix et date restant visibles) et ne confirme jamais une identité, ne promeut aucune offre dans le calcul du meilleur prix ou de l'écart, et ne remplace pas les règles de variante. (ii) \emph{Recommandation d'achat :} le Comparateur n'utilise pas de modèle de qualité entraîné ; il applique des règles explicites et affiche la raison de son classement (\S7.5). Les diagnostics expérimentaux et la méthodologie détaillée restent réservés à l'option locale \texttt{APPLIANCE\_RESEARCH\_UI=1} et ne sont pas exposés dans le parcours acheteur par défaut.
+
+\subsection{Carte des magasins : 74 adresses affichées, preuves par niveaux}
+Depuis «~Magasins~» ou depuis une fiche produit, la carte interactive affiche des repères numérotés, regroupés en grappes au-delà de 20 adresses et synchronisés avec la liste des magasins à droite ; la sélection d'une fiche met en évidence son repère et son encart. Le déploiement public affiche \textbf{74 adresses sur 74} (couverture partielle) ; les jeux locaux avec captures brutes en comptent 77, dont 74 restent affichables sans \texttt{data/raw}. Les contrôles proposent la recherche par ville ou enseigne, le tri, la géolocalisation navigateur avec accord, un rayon de 2, 5, 10 ou 20~km, la saisie manuelle de coordonnées et le plein écran. Les repères publiés (localisateur officiel, showroom, coordonnées de l'enseigne) restent distingués des adresses géocodées approximatives ; les annuaires non vérifiés sont exclus. Aucun repère ne garantit un prix ni un stock en magasin réel.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{screenshot_map.png}
+\caption{Capture du déploiement public (16 décembre 2026) : onglet «~Magasins~», 74 adresses affichées, repères numérotés et regroupés, liste synchronisée, boutons de géolocalisation et de plein écran. Les positions approximatives sont étiquetées et aucun prix ni stock en magasin n'est garanti.}
+\label{fig:map}
+\end{figure}
+
+\subsection{Collecte quotidienne : panel cron}
+\noindent\textbf{État vérifié au 16 décembre 2026.} Le panel nocturne spécifie 808 listings : 311 primaires, 227 découvertes dédiées Goldvision/Electroclub et 270 Digitronics différés après HTTP 403 ; le recheck ciblé de 20:00 UTC en spécifie 102 (95 primaires avec recheck explicite le même jour, 2 Electroclub et 5 Digitronics différés). La couverture dédiée ne compte que les identifiants du panel. Le workflow nocturne commite les résultats partiels avant le garde-fou de couverture. Dernier run planifié enregistré (16 décembre 13:10 UTC, commit \texttt{01e8f5e}) : échec de la garde \emph{après} commit partiel — Electroclub 0/207 en découverte dédiée ; Electro Bousfiha 8/10, Electromall 122/123, Electromax 68/68, Electroplace 30/30, Electroplus 20/20, Goldvision 20/20, SWITCH Electro 40/40, Tangerois 20/20. Le recheck ciblé du 16 décembre 09:01 UTC échouait sur l'argument \texttt{--allow-same-day-recheck} absent du script distant ; le support correspondant est présent sur \texttt{main} depuis le correctif du 16 décembre, mais aucun run planifié postérieur n'a encore été observé. Le workflow n'est donc pas déclaré entièrement vert.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Panel de collecte quotidienne déployé.}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Élément} & \textbf{Configuration} \\
+\midrule
+Déclenchement & GitHub Actions : panel nocturne 02:00 UTC, recheck ciblé 20:00 UTC + déclenchement manuel \\
+Panel & 808 listings nocturnes et 102 listings ciblés (16/12) : 311 primaires, 227 découvertes dédiées Goldvision/Electroclub, 270 Digitronics différés ; nom \texttt{refresh\_panel\_300.csv} conservé \\
+Persistance & Base cumulative commitée/poussée après chaque passage, échecs partiels conservés \\
+Garde-fou & Échec du job après commit si une enseigne du panel parse 0 listing du jour \\
+Dernier contrôle & Nocturne 16/12 13:10 UTC : échec de garde Electroclub (0/207) après commit partiel ; correctif CLI ciblé sur \texttt{main}, prochain run non encore observé \\
+Objectif & Historique continu pour l'étiquetage futur \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Comparateur : trois appareils, des règles explicites}
+Le Comparateur accepte jusqu'à trois fiches disponibles et tarifées d'une même catégorie, ajoutées par un sélecteur filtrant sur la catégorie et le prix. L'acheteur choisit une priorité : «~Petit budget~» (prix observé le plus bas), «~Prix par unité~» (coût au kg, au litre ou au couvert lorsque l'unité est commune), «~Grande capacité~» (capacité maximale), «~Classe énergétique~» (uniquement lorsque les classes partagent une échelle comparable) ou «~Mes critères~» (budget maximal et capacité minimale, puis prix le plus bas parmi les offres éligibles). Les ex æquo sont conservés et annoncés comme tels. Le conseil affiche la raison du classement, la différence de prix avec l'alternative la plus proche et un lien vers l'offre ; le tableau compare les caractéristiques et marque d'une étoile la meilleure valeur unique de chaque ligne comparable. Les offres sans prix ou sans capacité requise sont exclues et signalées. Ce classement est déterministe et explicable : il ne produit pas de note de qualité et ne remplace pas les modèles évalués. Aucune pondération arbitraire entre critères n'est inventée.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{screenshot_comparator.png}
+\caption{Capture du déploiement public (16 décembre 2026) : Comparateur avec deux lave-linge SAMSUNG (WW70T3010BS et WW90DG5U34AB), priorité «~Petit budget~» sélectionnée. Le conseil affiche le prix le plus bas (3\,489~DH chez Electromall), l'écart de 1\,101~DH avec l'autre fiche et un lien vers l'offre ; les cartes et le tableau restent visibles pour vérifier capacité, classe et prix.}
+\label{fig:comparator}
+\end{figure}
+
+\subsection{Prévisions : historique et simulateur}
+L'onglet Prévisions comporte un volet «~Marché marocain~» : l'acheteur choisit un appareil et une enseigne (favoris et consultations récentes en tête) et consulte un graphique Plotly des derniers contrôles journaliers disponibles, le dernier prix relevé, sa variation depuis le premier relevé et, lorsqu'ils diffèrent, le minimum, la moyenne et le maximum observés. Un curseur de 1 à 50\,\% calcule un prix cible et l'économie arithmétique correspondante, ainsi qu'une ligne cible sur le graphique et la date du dernier relevé au prix cible ou moins. Ce simulateur repose uniquement sur les prix observés : ce n'est pas une prévision et aucune probabilité à 15 jours n'est affichée.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{screenshot_forecast.png}
+\caption{Capture du déploiement public (16 décembre 2026) : onglet «~Prévisions~» en mode «~Marché marocain~» pour ARTHUR MARTIN ASM48311SX (Digitronics). Le graphique présente les deux relevés disponibles, le panneau de droite le dernier prix (5\,899~DH) et le simulateur de baisse à 10\,\% (prix cible 5\,309,10~DH, économie 589,90~DH). Ce calcul est arithmétique et non une prévision ; aucun prix cible n'a été observé dans les relevés disponibles.}
+\label{fig:forecast}
+\end{figure}
+
+% ---------------- 8 ----------------
+\section{Limites et perspectives}
+
+\subsection{Limites}
+Huit limites structurent la portée réelle du projet. Premièrement, l'expérience à 3 jours se réduit après audit à un positif vérifié sur 477 paires labellisées. Deuxièmement, l'appariement parfait est un artefact de construction lié à \texttt{reference\_equal}. Troisièmement, le rappel sur références manquantes n'est pas mesuré. Quatrièmement, la provenance des labels est mixte et les déclarations CSV ne sont pas une authentification. Cinquièmement, la couverture des enseignes est incomplète et l'objectif de 500 produits multi-enseignes confirmés n'est pas atteint : le plafond cœur est de 275 identités après revue. Sixièmement, la carte distingue coordonnées officielles et géocodages approximatifs, mais un géocodage ne prouve ni la boutique exacte, ni un prix, ni un stock. Septièmement, l'interprétation reste partielle : SHAP est en échantillon et l'importance prix repose sur un test à trois positifs invalidés. Huitièmement, aucun modèle de prix pré-quarantaine ne doit être réutilisé.
+\noindent\textbf{Note du 14 décembre (limites 5 et 6 ci-dessus).} La sixième limite est levée dans sa forme initiale : la carte locale affiche 77 magasins à preuves graduées (§7.2), sans qu'aucun prix ni stock en magasin soit affirmé. La cinquième limite se précise : le seuil de 500 produits n'est atteint qu'en clés provisoires à normalisation lâche sur le catalogue cumulatif (507 après collecte ciblée), contre 406 groupes provisoires dans le catalogue applicatif run13 et 121 groupes compatibles déclarés — l'objectif de 500 produits confirmés n'est pas atteint.
+
+\noindent\textbf{Mise à jour historique du 16 décembre 2026.} Les comptes de 275 identités décrivent l'état de cette date. Ils sont remplacés pour le compte multi-enseignes par la validation automatisée de 535 produits (mise à jour finale du 22 décembre). Les détails de collecte et de carte datés du 16 décembre demeurent historiques.
+
+Enfin, la cible auxiliaire de profondeur promotionnelle contemporaine (§6.2) décrit une remise déjà affichée ; elle ne prédit aucune baisse future. De même, la position marché future (§6.3) ne prédit pas une baisse et ne vaut pas la cible 2 du sujet à 15 jours : elle ne concerne que les fiches d'intake disposant de données concurrentes à $t'$ (211 paires sur 742), son test temporel repose sur 74 paires et ses tranches par enseigne sur des effectifs de 2 à 20 paires — statut \texttt{exploratory\_not\_validated}, sans recommandation d'achat ni d'attente.
+
+\subsection{Perspectives}
+Les perspectives se déduisent directement de ces limites. Laisser tourner le panel quotidien accumulera les paires vérifiées et, à quinze jours d'historique continu, rendra la cible du sujet étiquetable selon sa définition normative. Étendre les parseurs v2 et le backfill HTML brut à toutes les sources, avec un audit systématique contre le JSON-LD strict avant tout usage en étiquetage, généralisera la leçon métrologique du §3.3. Compléter l'or humain indépendant sur les tranches faibles — conflits d'édition, références manquantes ou dégradées, quasi-références à distance d'édition $\leq$ 2 — permettra de mesurer le vrai rappel hors raccourci, puis d'entraîner une ablation sans \texttt{reference\_equal} et un modèle de repli sans référence (titre et attributs). Poursuivre les demandes d'autorisation (Marjane, ComptoirElectro) et merger les snapshots de staging avec re-normalisation complète achèvera la couverture multi-enseignes. Enfin, la prédiction de prix ne doit être réactivée que sur des positifs vérifiés en nombre suffisant, avec une calibration mesurée sur un holdout temporel — jamais sur la seule commodité du calendrier de remise.
+
+% ---------------- Biblio ----------------
+\begin{thebibliography}{99}\small
+\bibitem{brief} Équipe pédagogique Data Science, EHTP. \emph{Capstone Project Data Science GIS — Sujet n°~5 : Comparateur intelligent des prix d'électroménager}, v2026 (PDF du sujet, 30 novembre 2026).
+\bibitem{chap5} Support de cours Data Science, EHTP. Chapitre 5 — Modélisation prédictive et validation (matériel du cours, 2\textsuperscript{e} année GIS).
+\bibitem{lab05} Travaux pratiques Lab05 (TP2 et TP3) : prétraitement, features appariées et validation groupée par entité (protocole \texttt{course\_tp2\_tp3\_grouped} repris aux §5–6).
+\bibitem{lab06} Travaux pratiques Lab06 : évaluation, métriques de classification et lecture des matrices de confusion.
+\bibitem{crispdm} Wirth, R. \& Hipp, J. (2000). CRISP-DM: Towards a standard process model for data mining. \emph{Proc. 4th Int. Conf. on the Practical Applications of Knowledge Discovery and Data Mining}.
+\bibitem{sklearn} Pedregosa, F. et al. (2011). Scikit-learn: Machine learning in Python. \emph{Journal of Machine Learning Research} 12, 2825–2830.
+\bibitem{shap} Lundberg, S. \& Lee, S.-U. (2017). A unified approach to interpreting model predictions. \emph{Advances in Neural Information Processing Systems} 30.
+\bibitem{tfidf} Salton, G., Wong, A. \& Yang, C. S. (1975). A vector space model for automatic indexing. \emph{Communications of the ACM} 18(11), 613–620.
+\bibitem{rf} Breiman, L. (2001). Random forests. \emph{Machine Learning} 45, 5–32.
+\bibitem{hgb} Ke, G. et al. (2017). LightGBM: A highly efficient gradient boosting decision tree. \emph{NeurIPS} 30 — famille des modèles à gradient boosting comparerée au §5 ; l'implémentation utilisée est celle de scikit-learn (\texttt{HistGradientBoostingClassifier}).
+\bibitem{happy} HappyEndpoint (s.d.). \emph{Appliance price dataset} — carte de jeu de données citée uniquement comme piste de repérage de sources (scout), licence CC BY ; aucun enregistrement de ce jeu n'est entré dans les snapshots entraînés de ce rapport.
+\bibitem{robots} Pages d'accès des enseignes consultées pour les portes robots/CGU (annexe B) : \texttt{robots.txt} et conditions d'utilisation d'Electromall, d'Electro Bousfiha, de Tangerois, de Switch Electro, d'Electroplus, de Digitronics, d'Electroplace, d'Electroclub, de Goldvision, de Jumia Maroc et de Marjane (autorisation écrite préalable exigée), URLs en annexe B.
+\end{thebibliography}
+
+% ---------------- Annexe A ----------------
+\appendix
+\section{Traçabilité des chiffres}
+Chaque nombre cité dans le corps du rapport renvoie à un fichier source du dépôt, repris ci-dessous. Cette table est la garantie vérifiable de la règle « aucun nombre inventé » adoptée dès le cadrage.
+
+\begin{longtable}{@{}p{0.52\textwidth}p{0.42\textwidth}@{}}
+\toprule
+\textbf{Affirmation} & \textbf{Fichier source} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Affirmation} & \textbf{Fichier source} \\
+\midrule
+\endhead
+Cadrage, cibles, règles prix, objectifs O1–O5, risques, prolongation au 18/12 & \texttt{NOTE\_DE\_CADRAGE.md} ; \texttt{README.md} \\
+3\,165 listings / 4\,723 observations (run11) ; 529 groupes provisoires (1\,465 paires) ; 440 groupes signés, 1\,240 lignes (1\,033 + / 207 $-$) & \texttt{README.md}, entrées run11 du 12/12/2026 \\
+5\,133 observations, répartition jour/enseigne des figures 2–3 & \texttt{catalog\_expanded\allowbreak{}\_run14.sqlite} (lecture seule) \\
+Intake run11 : 1\,033 +, 207 $-$, relecteurs déclarés & \texttt{training\_run11\_fullsign\_v82/\allowbreak{}report.json} \\
+Intake run14 : 1\,018 +, 200 $-$ & \texttt{training\_run14\_v2\_14/\allowbreak{}report.json} \\
+Matching : 2\,914 éligibles, 364 sans marque/réf., 29 features, CV/test des 3 modèles & \texttt{training\_run11\_fullsign\_v82/\allowbreak{}report.json} \\
+Tranches dures : 168/170 (98,8\pct), capacité 78/78, finition 105/105, édition 1/3 ; test apparié \fscore{} 0,994 & \texttt{matching\_extensive\_eval\_20261212/\allowbreak{}report.json} \\
+Tranches A/B/C/D : A 92/94, B 2\,252/2\,256, C non labellisé (n=2\,822), D 9/9 & \texttt{hard\_matching\allowbreak{}\_test\allowbreak{}\_20261212.json} \\
+Endpoints jamais vus : 492/494 (99,6\pct), labels provisoires & \texttt{fresh\_test\allowbreak{}\_eval2\allowbreak{}\_20261212.json} \\
+SHAP : top 10, parts, additivité 1,07$\times$10$^{-14}$, in-sample & \texttt{shap\_analysis\allowbreak{}\_20261212.json} \\
+Prix « clean » : 373 paires, 12 +, CV/test, permutation \texttt{retailer\_id} 0,270 & \texttt{next\_check\_clean\_20261212/\allowbreak{}report.json} \\
+Expérience prix pré-quarantaine (410/12, avertissement de gel) & \texttt{price\_experiment\allowbreak{}\_20261212.json} \\
+Audit strict HTML : 11 PARSER\_SUSPECT / 1 OK (8,33\pct), médiane Woo 11/11, exemple $-$39,6\pct{} $\rightarrow$ 0\pct & \texttt{price\_positive\allowbreak{}\_audit\allowbreak{}\_20261212.json} \\
+Backfill v2 : 235 observations, 212 prix changés ; 453 paires (run13) puis 477 (run14), 1 positif vérifié ($-$16,5\pct) & \texttt{README.md}, entrées quarantaine/v2 du 12/12 \\
+Amazon US : 0 recouvrement de référence, scraping non légitime & \texttt{amazon\_model\allowbreak{}\_test\allowbreak{}\_20261212.json} \\
+Carte : 77 magasins en local, 74 sans \texttt{data/raw} ; marqueur vérifié Al Oulfa 33,5377206 / $-$7,6808936 & \texttt{verified\_store\allowbreak{}\_locations.csv} ; \texttt{store\_coordinates\_resolved.json} \\
+Carte étendue (14/12) : 77 magasins (1 marqueur officiel, 3 JSON-LD Store, 18 liens/coordonnées officielles, 55 géocodages validés sur sources officielles étiquetés approximatifs), 69 candidats non épinglés & \texttt{store\_coordinates\_resolved.json} ; \texttt{scripts/resolve\_store\_coordinates.py} ; \texttt{appliance\_compare/showrooms.py} \\
+Challenger adaptatif prix : AP 0,4013, ROC-AUC 0,7280 ; politique 2026 figée (seuil 0,1545, rappel 75,9\pct) & \texttt{scripts/backtest\_price\_alerts.py} ; \texttt{policy\_backtest.json} \\
+Collecte ciblée mêmes références : 526 seeds, 60 listings ajoutés, +11 clés multi-enseignes (507) & \texttt{scripts/harvest\_matched\_seeds.py} ; \texttt{catalog\_smart16.sqlite} ; \texttt{SMART\_COLLECTION.md} \\
+Run13 UI : 2\,292 listings en périmètre, 1\,480 offres tarifées, 406 groupes provisoires ; déclarations compatibles 121 groupes / 120 multi-utilisables (non activées) & \texttt{run13\_catalog/} ; \texttt{confirmed\_annotations\_merged.csv} ; \texttt{scripts/audit\_review\_alignment.py} \\
+Cron panel : 808 listings spécifiés (311 primaires, 227 dédiés, 270 Digitronics différés), 02:00 UTC, garde-fou 0-parsing & \texttt{.github/\allowbreak{}workflows/\allowbreak{}daily-collect.yml} ; \texttt{scripts/panel\_run.py} \\
+Faisabilité initiale : 360 contrôles, 357 parsés, 0 outcome 15 j & \texttt{feasibility\_report.md} \\
+Or humain indépendant : 170 positives, 05/12/2026 & \texttt{maryam\_gold\allowbreak{}\_sheet\allowbreak{}\_20261212.json} ; §4.4 \\
+Déploiement public vérifié le 16/12/2026 (Python 3.12, desktop et mobile), six espaces, captures du rapport & \texttt{README.md} ; \texttt{app.py} ; \texttt{figures/screenshot\_*.png} \\
+Modèles intégrés : matcher LR classant 698 paires candidates (137 groupes multi-alternatives) & \texttt{appliance\_compare/\allowbreak{}app\_data.py} ; \texttt{app.py} \\
+Plafond multi-enseignes cœur : 120 déclarations conservées + 155 paires à relire = 275 (écart 225) ; 687 identités à un seul détaillant utilisable & \texttt{review\_500\_\allowbreak{}supplement\_\allowbreak{}20261215/\allowbreak{}summary.json} \\
+Audit historique 16/12 : 0 positif, 0 négatif, 64 inconnues ; 5 dates manquantes ; série valide max 6 jours ; 524 listings valides au moins une fois, 327 en fin de fenêtre & \texttt{scripts/\allowbreak{}audit\_\allowbreak{}moroccan\_\allowbreak{}history.py} sur \texttt{catalog\_\allowbreak{}expanded\_\allowbreak{}run14.sqlite} \\
+Dernier run planifié 16/12 13:10 UTC : échec de garde Electroclub 0/207 après commit partiel ; recheck 09:01 échoue sur option CLI, correctif poussé sur \texttt{main} & \texttt{GitHub Actions} runs 49804443672 et 49759332093 ; \texttt{.github/\allowbreak{}workflows/} ; \texttt{scripts/\allowbreak{}collect\_\allowbreak{}daily.py} \\
+Carte publique : 74 adresses sur 74 (couverture partielle), repères numérotés et liste synchronisée & \texttt{appliance\_compare/branches.py} ; \texttt{figures/screenshot\_map.png} \\
+\bottomrule
+\end{longtable}
+
+\section{Correspondance CRISP-DM et accès des sources}
+\begin{table}[htbp]
+\centering\small
+\caption{Correspondance CRISP-DM et mentions d'accès des enseignes (portes robots/CGU).}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Phase CRISP-DM} & \textbf{Section} \\
+\midrule
+1. Compréhension du métier & §1 (cadrage) + §2 \\
+2. Compréhension des données & §3 \\
+3. Préparation des données & §4 \\
+4. Modélisation & §5 \\
+5. Évaluation & §6 \\
+6. Déploiement & §7 (limites : §8) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Accès des enseignes (extraits).} Electroplanet et Marjane : Cloudflare 403 au bot identifié, non collectées. Marjane/Marjanemall (\url{https://www.marjane.ma/}) : CGU exigeant une autorisation écrite préalable. Enseignes collectées sous bot identifié et \texttt{robots.txt} : Electro Bousfiha (\url{https://electrobousfiha.com/}), Electromall (\url{https://electromall.ma/}), Tangerois (\url{https://tangerois.ma/}), Switch Electro (\url{https://switchelectro.ma/}), Electroplus (\url{https://electroplus.ma/}), Digitronics (\url{https://digitronics.ma/}), Electroplace (\url{https://electroplace.ma/}), Electroclub (\url{https://electroclub.ma/}), Goldvision (\url{https://goldvision.ma/}), Jumia Maroc marketplace (\url{https://www.jumia.ma/}). ComptoirElectro : désactivée dans l'attente d'une réponse sur la réutilisation. LePrix (\url{https://www.leprix.ma/}) : agrégateur comparateur, jamais une observation d'enseigne.
+
+\vspace{1em}
+\noindent\textit{Fin du rapport. L'application publiée est accessible à \appurl.}
+
+\end{document}

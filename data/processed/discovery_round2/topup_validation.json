@@ -1,0 +1,81 @@
+{
+  "archive_coverage": "unknown/insufficient; timed-out queries are not evidence of absence",
+  "attempts_without_response_body": 2,
+  "checked_at_utc": "2026-12-04T16:55:50.459797+00:00",
+  "code_regression": {
+    "command": ".venv/bin/python -m unittest tests.test_audit_matching -v",
+    "result": "OK",
+    "tests_passed": 11
+  },
+  "earlier_stage_sha256": "0178b50806155be15af8cdb4807ff23237a904011e202ec68469712d1c5cfba7",
+  "eight_raw_table_csvs_equal_sqlite": true,
+  "exact_key_sample_pairs": 100,
+  "existing_stage_rows_preserved": true,
+  "human_annotations_left_blank": true,
+  "known_15_day_outcomes": 0,
+  "latest_stage_sha256": "80d060e4b5b85d7b5f20ee2457b1eb77069a92a4fcfa26cde7c31b39c0d6d408",
+  "limitations": [
+    "Parser acceptance is not independent human identity/match validation or proof of tax-inclusive treatment when source is silent.",
+    "Scoped listings, provisional groups and samples do not establish validated distinct-product coverage or leakage-safe folds.",
+    "No historical outcomes, model/application work, source permission changes, publication or DB canonical assignments were created."
+  ],
+  "matching_counts": {
+    "borderline_variant_queue_pairs": 2554,
+    "canonical_assignments_created": 0,
+    "db_assigned_cross_retailer_groups": 4,
+    "db_assigned_eligible_cross_retailer_groups": 4,
+    "eligible_in_scope_retailer_listings": 599,
+    "eligible_listings_missing_exact_key": 30,
+    "eligible_review_candidate_pairs": 2554,
+    "exact_key_pairs": 127,
+    "exact_pairs_with_known_conflicts": 15,
+    "exact_pairs_with_unknown_attributes": 127,
+    "excluded_ineligible_candidate_rows": 0,
+    "human_labels_created": 0,
+    "independently_confirmed_cross_retailer_products": 0,
+    "listings_in_provisional_groups": 196,
+    "provisional_exact_key_groups": 89,
+    "scoped_input_listings": 793
+  },
+  "matching_evidence_observation_hashes_checked": 1001,
+  "new_accepted_listings": 171,
+  "original_and_earlier_stage_unchanged": true,
+  "original_catalog_sha256": "4e5eafc6120feb4f692f7b76f3cb9c49267665d221b6e985e1c32adf1429efa7",
+  "primary_export_matches_latest_observations": true,
+  "primary_offer_selection": "Read scoped in_scope retailer rows; use latest observed/collected/observation-ID order, no fallback. Accept hash-identical strict legacy parser revalidation or hash/URL/timestamp-linked seed_primary_offer_v1 accepted outcomes; quarantine other legacy rows. Usable requires explicit available status and positive integer cents.",
+  "primary_parser_accepted_listings": 586,
+  "primary_quality_inputs": {
+    "data/processed/discovery/collection_report.json": "8cb3106fbf06e86cdafa347ee2bf2e900faa298baf349b072324da77cc517d9f",
+    "data/processed/discovery_round2/collection_report.json": "87b6d3b2e4eb893aa14f8c115f4f8f716deeb04baa8498dd2cffa51e494e5c23",
+    "data/processed/legacy_primary_offer_audit.json": "924e74a3953734301ec32466a97da76136c24628643f46a0feb3a304facb5c35",
+    "data/processed/matching_review_topup/scoped_listings.csv": "a6922916f8ae4453ae084ec46be75f16ad72e073da21e549b2d491a76341e24e"
+  },
+  "primary_quality_rows": 599,
+  "quality_status_counts": {
+    "primary_parser_accepted": 586,
+    "quarantined": 13
+  },
+  "quarantine_reasons": {
+    "ValueError: explicit tax-exclusive offer; TTC comparability unresolved": 12,
+    "ValueError: no unambiguous primary product offer": 1
+  },
+  "retained_topup_http_response_hashes_checked": 201,
+  "sqlite_integrity_and_foreign_keys": "passed",
+  "status": "passed",
+  "table_counts": {
+    "canonical_products": 4,
+    "collection_runs": 18,
+    "listings": 793,
+    "model_predictions": 0,
+    "price_labels": 0,
+    "price_observations": 1604,
+    "retailers": 7,
+    "stores": 0
+  },
+  "topup_outcomes": {
+    "accepted": 171,
+    "collection_failed": 4,
+    "scope_excluded": 6
+  },
+  "usable_available_priced_offers": 476
+}

@@ -1,0 +1,80 @@
+{
+  "source_db": "data/processed/catalog_topup.sqlite",
+  "output_db": "data/processed/catalog_overlap.sqlite",
+  "seed_csv": "data/processed/catalog_harvest/prioritized_seeds.csv",
+  "seed_csv_sha256": "927ac8b46177008657d86ab5fb2d5c8808d98bb812848bb54e99b63743f259c6",
+  "selected_categories": [
+    "refrigerator",
+    "dishwasher",
+    "oven",
+    "washing_machine"
+  ],
+  "per_retailer_request_limit": 650,
+  "requests_per_minute_per_retailer_maximum": 20,
+  "inventory_new_eligible_seeds": 2270,
+  "planned_seed_attempts": 1650,
+  "unattempted_due_to_run_limit": 620,
+  "by_retailer": {
+    "electro_bousfiha": {
+      "inventory_new_eligible": 4,
+      "planned_seed_attempts": 4,
+      "remaining_due_to_run_limit": 0,
+      "priority_tiers": {
+        "2": 4
+      }
+    },
+    "electrokoban": {
+      "inventory_new_eligible": 536,
+      "planned_seed_attempts": 536,
+      "remaining_due_to_run_limit": 0,
+      "priority_tiers": {
+        "1": 55,
+        "2": 237,
+        "3": 244
+      }
+    },
+    "electromall": {
+      "inventory_new_eligible": 1270,
+      "planned_seed_attempts": 650,
+      "remaining_due_to_run_limit": 620,
+      "priority_tiers": {
+        "1": 184,
+        "2": 658,
+        "3": 428
+      }
+    },
+    "electroplus": {
+      "inventory_new_eligible": 106,
+      "planned_seed_attempts": 106,
+      "remaining_due_to_run_limit": 0,
+      "priority_tiers": {
+        "1": 25,
+        "2": 58,
+        "3": 23
+      }
+    },
+    "switch_electro": {
+      "inventory_new_eligible": 57,
+      "planned_seed_attempts": 57,
+      "remaining_due_to_run_limit": 0,
+      "priority_tiers": {
+        "1": 13,
+        "2": 40,
+        "3": 4
+      }
+    },
+    "tangerois": {
+      "inventory_new_eligible": 297,
+      "planned_seed_attempts": 297,
+      "remaining_due_to_run_limit": 0,
+      "priority_tiers": {
+        "1": 1,
+        "2": 245,
+        "3": 51
+      }
+    }
+  },
+  "scope": "Data-only collection; no original/earlier snapshots, annotations, canonical assignments, labels, models or application changes.",
+  "inventory_complete": false,
+  "inventory_coverage_report": "data/processed/catalog_harvest/summary.json"
+}

@@ -1,0 +1,37 @@
+normalized_brand,normalized_category,full_normalized_reference,category_block,core_export,expanded_export,prior_run13_strict
+arthur martin,microwave,amm20k22b,additional,0,1,0
+beko,air conditioner,behpe090i,additional,0,1,0
+beko,air conditioner,behpe180i,additional,0,1,0
+bosch,coffee machine,ctl7181b0,additional,0,1,0
+bosch,cooktop,ppq9a6i40,additional,0,1,0
+bosch,microwave,bel653ms3,additional,0,1,0
+bosch,microwave,bfl524mb2,additional,0,1,0
+bosch,microwave,fel023ms1,additional,0,1,0
+bosch,oven,hbg7341b1,core,1,0,1
+bosch,refrigerator,kgn56lb31u,core,1,0,1
+bosch,vacuum cleaner,bgs21x320,additional,0,1,0
+bosch,vacuum cleaner,bwd420hyg,additional,0,1,0
+daiko,air conditioner,acw12qinv410bk,additional,0,1,0
+franke,oven,fsm86hexs,core,0,1,0
+haier,microwave,hwo38mg6hxb,additional,0,1,0
+lg,air conditioner,d13ajhi,additional,0,1,0
+lg,air conditioner,tv09sdh0,additional,0,1,0
+lg,refrigerator,grb460plgb,core,1,0,1
+moulinex,oven,ox484810,core,0,1,0
+rowenta,vacuum cleaner,ro4b63ea,additional,0,1,0
+rowenta,vacuum cleaner,ro7c71ea,additional,0,1,0
+samsung,microwave,mg23k3575as,additional,0,1,0
+samsung,refrigerator,rt35cg5400s9ma,core,1,0,1
+samsung,refrigerator,rt42cg6420s9,core,1,0,1
+samsung,vacuum cleaner,vc18m2120sb,additional,0,1,0
+samsung,vacuum cleaner,vs20c8524tb,additional,0,1,0
+schneider,freezer,cfs650,additional,0,1,0
+siera,cooktop,px410f,additional,0,1,0
+siera,freezer,chd250ss,additional,0,1,0
+taurus,vacuum cleaner,hvca221b,additional,0,1,0
+tefal,air fryer,ey855d10,additional,0,1,0
+tefal,air fryer,ey942he0,additional,0,1,0
+whirlpool,microwave,mwp101w,additional,0,1,0
+whirlpool,microwave,mwp253sb,additional,0,1,0
+whirlpool,microwave,mwp3391sx,additional,0,1,0
+whirlpool,refrigerator,wfnf81eox1,core,1,0,1

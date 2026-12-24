@@ -1,0 +1,176 @@
+name: Daily targeted panel recheck
+
+# Evening targeted recheck (added 2026-12-13):
+# - Fixed targeted panel (data/processed/refresh_panel_targeted.csv):
+#   Dec-12 listings with struck_discount_pct > 0 OR
+#   price_above_market_pct >= 10 in build_dataset(run14) latest rows
+#   (102 listings; electrokoban/goldvision have 0 rows in this panel,
+#    electroclub has 2).
+# - 1x/day 20:00 UTC: recheck targeted listings with
+#   --allow-same-day-recheck (otherwise refresh skips listings already
+#   parsed today). By schedule design this is the LAST primary fetch of the
+#   day for those listings (next fetch is the 02:00 UTC nightly panel run),
+#   so baselines gain same-day next-check labeled pairs (same-listing next
+#   check within 3 days).
+# - Cumulative DB: data/processed/catalog_expanded_run14.sqlite (checked in/out).
+# - Primary retailers only via collect_daily --refresh-known selection mode
+#   (prepare step excludes goldvision/electroclub/electrokoban/digitronics).
+#   electroclub's 2 and digitronics' 5 targeted listings are DEFERRED (the
+#   latter paused after HTTP 403) and recorded in panel_targeted_coverage.json
+#   -- never silently dropped, never fetched here without a gate.
+# - Commit partial successes always; the guard step then runs
+#   panel_run.coverage --fail-on-zero: it fails AFTER commit if any expected
+#   primary retailer has no report or zero successful parses today
+#   (listings already parsed today UTC count via successful_today_listings).
+# - --max-requests-per-source 150 covers the largest targeted retailer
+#   (electromall, 76 listings) plus redirect headroom; selection caps
+#   80/source and 300 total; per-minute rate limits remain those in
+#   config/sources.toml (refresh delay max(3.05s, 60/rpm), HTTP 403/429
+#   stops the host).
+# - concurrency (shared group with daily-collect) serializes both workflows;
+#   commit step never picks a side on a binary DB conflict (see daily-collect).
+
+on:
+  schedule:
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: panel-collection-main
+  cancel-in-progress: false
+
+jobs:
+  targeted-refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install pinned requirements
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Validate and preserve prior app export
+        run: |
+          python -c 'from pathlib import Path; from appliance_compare.app_data import load_catalog; load_catalog(Path("."), snapshot="run14")'
+          cp data/processed/run14_catalog/primary_offer_listings.csv "$RUNNER_TEMP/prior_offers.csv"
+          sha256sum "$RUNNER_TEMP/prior_offers.csv" | cut -d ' ' -f 1 > "$RUNNER_TEMP/prior_hash"
+
+      - name: Clear stale source reports
+        run: |
+          rm -rf data/processed/refresh_runs/panel_targeted_sources data/processed/refresh_runs/panel_targeted_expected.json data/processed/refresh_runs/panel_targeted_coverage.json
+          mkdir -p data/processed/refresh_runs/panel_targeted_sources
+
+      - name: Prepare panel selection + expected coverage
+        run: |
+          python scripts/panel_run.py prepare \
+            --panel data/processed/refresh_panel_targeted.csv \
+            --primary-out /tmp/panel_targeted_primary.csv \
+            --expected-out data/processed/refresh_runs/panel_targeted_expected.json \
+            --deferred goldvision,electroclub,electrokoban,digitronics
+
+      - name: Refresh panel (primary retailers)
+        run: |
+          python scripts/collect_daily.py --refresh-known \
+            --db data/processed/catalog_expanded_run14.sqlite \
+            --config config/sources.toml \
+            --raw-dir data/raw \
+            --report data/processed/refresh_runs/panel_targeted.json \
+            --listing-selection /tmp/panel_targeted_primary.csv \
+            --allow-same-day-recheck \
+            --max-requests-per-source 150 \
+            --max-selection-per-source 80 \
+            --max-selection-total 300 \
+            --source-report-dir data/processed/refresh_runs/panel_targeted_sources || true
+          # exit code is intentionally not decisive here: partial data is
+          # committed below and the coverage guard is the authority.
+
+      # No dedicated-adapter step here by design (see header): electroclub targeted listings are deferred to the nightly run and recorded in coverage.
+
+      - name: Record coverage (committed below with partial data)
+        run: |
+          python scripts/panel_run.py coverage \
+            --expected data/processed/refresh_runs/panel_targeted_expected.json \
+            --source-report-dir data/processed/refresh_runs/panel_targeted_sources \
+            --output data/processed/refresh_runs/panel_targeted_coverage.json || true
+          # never blocks the commit; the guard step after commit re-runs.py
+          # with --fail-on-zero and is the authority.
+
+      - name: Export hash-verified app offers before committing refreshed DB
+        run: |
+          python scripts/export_primary_offers.py \
+            --db data/processed/catalog_expanded_run14.sqlite \
+            --output-dir "$RUNNER_TEMP/run14_catalog" \
+            --verified-prior "$RUNNER_TEMP/prior_offers.csv" \
+            --verified-prior-sha256 "$(cat "$RUNNER_TEMP/prior_hash")"
+          mkdir -p data/processed/run14_catalog
+          cp "$RUNNER_TEMP/run14_catalog/"* data/processed/run14_catalog/
+
+      - name: Commit panel DB + reports (never clobber a moved main)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/processed/catalog_expanded_run14.sqlite data/processed/run14_catalog data/processed/refresh_runs data/processed/collection_runs/latest.json
+          if git diff --cached --quiet; then
+            echo "no panel changes to commit"
+          else
+            git commit -m "chore: evening targeted panel recheck (run14 cumulative)"
+          fi
+          # The SQLite DB is binary: never resolve a conflict by picking a
+          # side (--theirs/--ours silently discards the other run's rows).
+          # Push only when origin/main is still an ancestor (fast-forward).
+          # If main moved (human push or another run), preserve this run's
+          # commit on a new side branch, leave main untouched, and fail;
+          # a human merges the SQLite files (e.g. row-wise) deliberately.
+          git fetch origin main
+          if git merge-base --is-ancestor origin/main HEAD; then
+            git push origin HEAD:main
+          else
+            branch="data/panel-conflict-$(date -u +%Y%m%dT%H%M%SZ)-${GITHUB_RUN_ID:-manual}"
+            echo "::error::origin/main moved during this run; not rebasing the binary DB onto it."
+            echo "::error::this run's DB commit is preserved on branch $branch for manual SQLite merge; main DB untouched."
+            git push origin HEAD:"refs/heads/$branch" || echo "::error::side-branch preservation push also failed; see uploaded artifact"
+            exit 1
+          fi
+
+      - name: Upload panel DB + reports (always, even on failure)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: panel-targeted-${{ github.run_id }}
+          path: |
+            data/processed/catalog_expanded_run14.sqlite
+            data/processed/refresh_runs/**
+            data/processed/run14_catalog/**
+          retention-days: 30
+          if-no-files-found: warn
+
+      # Public-repository artifacts are not private evidence storage.
+      - name: Retain raw evidence only in a private repository
+        if: always() && github.event.repository.private == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: panel-targeted-evidence-${{ github.run_id }}
+          path: data/raw/**
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Guard - coverage must list every panel retailer
+        if: always()
+        run: |
+          python scripts/panel_run.py coverage \
+            --expected data/processed/refresh_runs/panel_targeted_expected.json \
+            --source-report-dir data/processed/refresh_runs/panel_targeted_sources \
+            --output data/processed/refresh_runs/panel_targeted_coverage.json \
+            --fail-on-zero

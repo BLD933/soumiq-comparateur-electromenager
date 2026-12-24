@@ -1,0 +1,45 @@
+{
+  "rule_version": "listing_next_check_10pct_3d_v1",
+  "database_path": "/home/bld/Courses_Vault/40-Data-and-Databases/Data-Science/project/data/processed/catalog_expanded_run2.sqlite",
+  "parameters": {
+    "max_gap_days": 3,
+    "drop_fraction": 0.9
+  },
+  "scope": "Listing-level exploratory next-check labels only; not the original 15-day market-minimum target.",
+  "total_output_rows": 2473,
+  "labeled_positive_count": 34,
+  "labeled_negative_count": 235,
+  "unknown_rows": 2204,
+  "comparable_baseline_unknown_count": 15,
+  "gap_distribution_days_labeled": {
+    "1": 102,
+    "2": 80,
+    "3": 87
+  },
+  "distinct_listings": {
+    "overall": 2024,
+    "positive": 31,
+    "negative": 186,
+    "unknown": 2024
+  },
+  "listings_with_positives": 31,
+  "max_labeled_pairs_per_listing": 3,
+  "date_range": {
+    "min_utc": "2026-12-01",
+    "max_utc": "2026-12-10"
+  },
+  "listings_metadata_columns": [
+    "retailer_id",
+    "product_url",
+    "raw_title",
+    "raw_category"
+  ],
+  "limitations": [
+    "Listing-level exploratory data only, not the original 15-day market-minimum target: same merchant listing, consecutive recorded checks only, no cross-retailer market minima.",
+    "No canonical identity is inferred or matched; listings metadata (retailer_id, product_url, raw_title, raw_category), when present, is joined as recorded stable listing fields only.",
+    "Only available -> available pairs with valid positive integer-cent prices and gap <= 3 calendar days are labeled; missing, invalid, unavailable, unknown, collection_failed, or gap > 3 days yield unknown (empty in CSV), never negative.",
+    "One row per latest daily record per listing/day (build_next_check_labels collapse), including baselines with no subsequent check.",
+    "Read-only export of one database snapshot spanning only a few dates; supports no price-drop model, probability, threshold, or buy/wait recommendation.",
+    "Prices are used exactly as recorded in MAD cents; no tax, shipping, promotion, or currency normalization is applied."
+  ]
+}

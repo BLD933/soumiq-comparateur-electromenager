@@ -1,0 +1,343 @@
+{
+  "probe_version": "bounded_archive_metadata_v1",
+  "probe_date": "2026-12-04",
+  "run_id": "163954_ffa89d355e9d4fa8ab867b3232bff037",
+  "started_at_utc": "2026-12-04T16:39:54.319798Z",
+  "finished_at_utc": "2026-12-04T16:40:03.285894Z",
+  "elapsed_seconds": 8.966,
+  "decision": "coverage_unknown_or_insufficient",
+  "bounds": {
+    "maximum_http_requests": 14,
+    "actual_http_requests": 3,
+    "network_time_budget_seconds": 110,
+    "connect_timeout_seconds": 3,
+    "read_timeout_seconds": 4,
+    "retries": 0,
+    "automatic_redirects": false,
+    "archive_hosts_queried_sequentially": true,
+    "catalog_response_byte_limit": 65536,
+    "query_response_byte_limit": 32768,
+    "capture_records_parsed_per_query_limit": 20,
+    "wayback_daily_collapse": true,
+    "commoncrawl_max_pages_per_query": 1,
+    "earliest_capture_timestamp": "20260101000000",
+    "latest_capture_timestamp": "20261204235959",
+    "older_history_investigation_repeated": false
+  },
+  "inputs": {
+    "database": "data/processed/catalog_expanded.sqlite",
+    "database_open_mode": "mode=ro",
+    "database_sha256": "0178b50806155be15af8cdb4807ff23237a904011e202ec68469712d1c5cfba7",
+    "scoped_listings": "data/processed/matching_review_expanded/scoped_listings.csv",
+    "scoped_listings_sha256": "54a8a27be56386444c4dd452cb263e6a5030dff4b81a10e5995a201d70707678",
+    "source_config": "config/sources.toml",
+    "source_config_sha256": "1b9d66a8c9e1214297b13c2f69c0d79f4926e01c8ae63802c5a540a180b1eabb"
+  },
+  "intended_scope": [
+    {
+      "retailer_id": "electro_bousfiha",
+      "domain": "electrobousfiha.com",
+      "permission_status": "user_reported_granted",
+      "representative_scoped_listing": {
+        "listing_id": "eb_a4d2a786742c",
+        "product_url": "https://electrobousfiha.com/4-portes/7169-refrigerateur-schneider-side-by-side-4-portes-575l-net-gris-noir.html",
+        "raw_title": "REFRIGERATEUR SCHNEIDER 4 PORTES ( FRENCH DOOR ) 575L NET GRIS NOIR"
+      }
+    },
+    {
+      "retailer_id": "tangerois",
+      "domain": "tangerois.ma",
+      "permission_status": "user_reported_granted",
+      "representative_scoped_listing": {
+        "listing_id": "seed_023381c77c8bf43f1b17",
+        "product_url": "https://tangerois.ma/2portes/98548-refrigerateur-2-portes-390l-gris-samsung.html",
+        "raw_title": "REFRIGERATEUR 2 PORTES 390L GRIS SAMSUNG"
+      }
+    },
+    {
+      "retailer_id": "switch_electro",
+      "domain": "switchelectro.ma",
+      "permission_status": "user_reported_granted",
+      "representative_scoped_listing": {
+        "listing_id": "seed_0474e27d4993ce26b295",
+        "product_url": "https://switchelectro.ma/products/cuisiniere-daiko-a-gaz-90-cm-5-bruleurs-wok-cag9195xck",
+        "raw_title": "Cuisinière à gaz Daiko 90 cm 5 brûleurs avec Wok CAG9195XCK"
+      }
+    },
+    {
+      "retailer_id": "electroplus",
+      "domain": "electroplus.ma",
+      "permission_status": "user_reported_granted",
+      "representative_scoped_listing": {
+        "listing_id": "ep_0556cfb473a3",
+        "product_url": "https://electroplus.ma/products/candy-mini-refrigerateur-bar-42-l-pose-libre-souscomptoir-statique-connectivite-app-chasd4351ebc",
+        "raw_title": "Candy Mini-réfrigérateur Bar – 42 L, Pose libre sous‑comptoir, Statique, Connectivité App – CHASD4351EBC"
+      }
+    },
+    {
+      "retailer_id": "electrokoban",
+      "domain": "electrokoban.ma",
+      "permission_status": "user_reported_granted",
+      "representative_scoped_listing": {
+        "listing_id": "ek_083815b01bb5",
+        "product_url": "https://electrokoban.ma/product/barbeque-venizia-bq2021/",
+        "raw_title": "Barbeque venizia BQ2021"
+      }
+    },
+    {
+      "retailer_id": "electromall",
+      "domain": "electromall.ma",
+      "permission_status": "user_reported_granted",
+      "representative_scoped_listing": {
+        "listing_id": "em_026baf25e045",
+        "product_url": "https://electromall.ma/produit/lave-vaisselle-bosch-sms6emi62v-14-couverts-inox/",
+        "raw_title": "Lave Vaisselle Bosch SMS6EMI62V 14 couverts Inox"
+      }
+    }
+  ],
+  "query_strategy": "Six selected retailer domains, bounded 2026 domain metadata; first official 2026 index across domains, prior official index for one representative domain only if services respond. Stop host after first failure.",
+  "index_availability": {
+    "status": "official_catalog_inspected",
+    "official_discovered_2026_indexes": [
+      {
+        "id": "CC-MAIN-2026-47",
+        "name": "November 2026 Index",
+        "timegate": "https://index.commoncrawl.org/CC-MAIN-2026-47/",
+        "cdx-api": "https://index.commoncrawl.org/CC-MAIN-2026-47-index",
+        "from": "2026-11-06T12:17:38",
+        "to": "2026-11-19T07:53:09"
+      },
+      {
+        "id": "CC-MAIN-2026-43",
+        "name": "October 2026 Index",
+        "timegate": "https://index.commoncrawl.org/CC-MAIN-2026-43/",
+        "cdx-api": "https://index.commoncrawl.org/CC-MAIN-2026-43-index",
+        "from": "2026-10-05T10:56:23",
+        "to": "2026-10-18T05:34:47"
+      },
+      {
+        "id": "CC-MAIN-2026-39",
+        "name": "September 2026 Index",
+        "timegate": "https://index.commoncrawl.org/CC-MAIN-2026-39/",
+        "cdx-api": "https://index.commoncrawl.org/CC-MAIN-2026-39-index",
+        "from": "2026-09-04T13:16:03",
+        "to": "2026-09-17T05:59:21"
+      },
+      {
+        "id": "CC-MAIN-2026-34",
+        "name": "August 2026 Index",
+        "timegate": "https://index.commoncrawl.org/CC-MAIN-2026-34/",
+        "cdx-api": "https://index.commoncrawl.org/CC-MAIN-2026-34-index",
+        "from": "2026-08-07T10:18:45",
+        "to": "2026-08-20T01:52:41"
+      },
+      {
+        "id": "CC-MAIN-2026-30",
+        "name": "July 2026 Index",
+        "timegate": "https://index.commoncrawl.org/CC-MAIN-2026-30/",
+        "cdx-api": "https://index.commoncrawl.org/CC-MAIN-2026-30-index",
+        "from": "2026-07-10T07:05:34",
+        "to": "2026-07-23T01:13:28"
+      },
+      {
+        "id": "CC-MAIN-2026-25",
+        "name": "June 2026 Index",
+        "timegate": "https://index.commoncrawl.org/CC-MAIN-2026-25/",
+        "cdx-api": "https://index.commoncrawl.org/CC-MAIN-2026-25-index",
+        "from": "2026-06-05T21:48:11",
+        "to": "2026-06-18T19:32:05"
+      },
+      {
+        "id": "CC-MAIN-2026-21",
+        "name": "May 2026 Index",
+        "timegate": "https://index.commoncrawl.org/CC-MAIN-2026-21/",
+        "cdx-api": "https://index.commoncrawl.org/CC-MAIN-2026-21-index",
+        "from": "2026-05-08T07:40:46",
+        "to": "2026-05-21T22:06:58"
+      },
+      {
+        "id": "CC-MAIN-2026-17",
+        "name": "April 2026 Index",
+        "timegate": "https://index.commoncrawl.org/CC-MAIN-2026-17/",
+        "cdx-api": "https://index.commoncrawl.org/CC-MAIN-2026-17-index",
+        "from": "2026-04-10T08:11:53",
+        "to": "2026-04-23T05:04:17"
+      },
+      {
+        "id": "CC-MAIN-2026-12",
+        "name": "March 2026 Index",
+        "timegate": "https://index.commoncrawl.org/CC-MAIN-2026-12/",
+        "cdx-api": "https://index.commoncrawl.org/CC-MAIN-2026-12-index",
+        "from": "2026-03-05T07:07:56",
+        "to": "2026-03-17T17:32:36"
+      },
+      {
+        "id": "CC-MAIN-2026-08",
+        "name": "February 2026 Index",
+        "timegate": "https://index.commoncrawl.org/CC-MAIN-2026-08/",
+        "cdx-api": "https://index.commoncrawl.org/CC-MAIN-2026-08-index",
+        "from": "2026-02-06T18:14:58",
+        "to": "2026-02-19T11:27:33"
+      },
+      {
+        "id": "CC-MAIN-2026-04",
+        "name": "January 2026 Index",
+        "timegate": "https://index.commoncrawl.org/CC-MAIN-2026-04/",
+        "cdx-api": "https://index.commoncrawl.org/CC-MAIN-2026-04-index",
+        "from": "2026-01-12T16:12:39",
+        "to": "2026-01-25T14:05:40"
+      }
+    ],
+    "selected_indexes": [
+      {
+        "id": "CC-MAIN-2026-47",
+        "name": "November 2026 Index",
+        "timegate": "https://index.commoncrawl.org/CC-MAIN-2026-47/",
+        "cdx-api": "https://index.commoncrawl.org/CC-MAIN-2026-47-index",
+        "from": "2026-11-06T12:17:38",
+        "to": "2026-11-19T07:53:09"
+      },
+      {
+        "id": "CC-MAIN-2026-43",
+        "name": "October 2026 Index",
+        "timegate": "https://index.commoncrawl.org/CC-MAIN-2026-43/",
+        "cdx-api": "https://index.commoncrawl.org/CC-MAIN-2026-43-index",
+        "from": "2026-10-05T10:56:23",
+        "to": "2026-10-18T05:34:47"
+      }
+    ]
+  },
+  "stopped_hosts": {
+    "web.archive.org": "Stopped after network_error (HTTP None); no retries or other domains on blocked service",
+    "index.commoncrawl.org": "Stopped after network_error (HTTP None); no retries or alternate index queries on blocked service"
+  },
+  "requests": [
+    {
+      "request_number": 1,
+      "service": "commoncrawl_catalog",
+      "purpose": "Inspect official index availability and date descriptions; do not assume supplied index dates",
+      "retailer_id": null,
+      "requested_url": "https://index.commoncrawl.org/collinfo.json",
+      "method": "GET",
+      "requested_at_utc": "2026-12-04T16:39:54.342751Z",
+      "redirects_followed": false,
+      "connect_timeout_seconds": 3,
+      "read_timeout_seconds": 4,
+      "byte_limit": 65536,
+      "record_limit": 500,
+      "response_status": 200,
+      "response_headers": {
+        "Server": "nginx/1.31.10",
+        "Date": "Fri, 04 Dec 2026 16:39:54 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "35777",
+        "Last-Modified": "Mon, 23 Nov 2026 21:09:50 GMT",
+        "Connection": "keep-alive",
+        "ETag": "\"6b04ab9e-8bc1\"",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Headers": "Range",
+        "Access-Control-Expose-Headers": "Content-Range, Content-Length",
+        "Cache-Control": "public, max-age=300",
+        "Accept-Ranges": "bytes"
+      },
+      "response_url": "https://index.commoncrawl.org/collinfo.json",
+      "body_path": "data/raw/archive_probe/2026-12-04/163954_ffa89d355e9d4fa8ab867b3232bff037_01_commoncrawl_catalog.body",
+      "metadata_path": "data/raw/archive_probe/2026-12-04/163954_ffa89d355e9d4fa8ab867b3232bff037_01_commoncrawl_catalog.metadata.json",
+      "body_truncated_or_cap_reached": false,
+      "error": null,
+      "state": "successful_catalog",
+      "parsed_metadata_records": 0,
+      "parse_error": null,
+      "received_at_utc": "2026-12-04T16:39:54.879932Z",
+      "elapsed_seconds": 0.537,
+      "body_bytes_saved": 35777,
+      "body_sha256": "8ab76edc881188f77e2a5d4564cf9472c0a469c935fa733737cbb25265749da2",
+      "catalog_records_parsed": 130
+    },
+    {
+      "request_number": 2,
+      "service": "wayback",
+      "purpose": "Bounded domain-wide 2026 capture metadata; daily timestamp collapse and limit 20",
+      "retailer_id": "electro_bousfiha",
+      "requested_url": "https://web.archive.org/cdx/search/cdx?url=electrobousfiha.com&matchType=domain&output=json&fl=original%2Ctimestamp%2Cstatuscode%2Cmimetype%2Cdigest&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&from=20260101&to=20261204&collapse=timestamp%3A8&limit=20",
+      "method": "GET",
+      "requested_at_utc": "2026-12-04T16:39:54.881242Z",
+      "redirects_followed": false,
+      "connect_timeout_seconds": 3,
+      "read_timeout_seconds": 4,
+      "byte_limit": 32768,
+      "record_limit": 20,
+      "response_status": null,
+      "response_headers": null,
+      "response_url": null,
+      "body_path": "data/raw/archive_probe/2026-12-04/163954_ffa89d355e9d4fa8ab867b3232bff037_02_wayback.body",
+      "metadata_path": "data/raw/archive_probe/2026-12-04/163954_ffa89d355e9d4fa8ab867b3232bff037_02_wayback.metadata.json",
+      "body_truncated_or_cap_reached": false,
+      "error": {
+        "type": "ReadTimeout",
+        "message": "HTTPSConnectionPool(host='web.archive.org', port=443): Read timed out. (read timeout=4)"
+      },
+      "state": "network_error",
+      "parsed_metadata_records": 0,
+      "parse_error": null,
+      "received_at_utc": "2026-12-04T16:39:59.279321Z",
+      "elapsed_seconds": 4.398,
+      "body_bytes_saved": 0,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "request_number": 3,
+      "service": "commoncrawl_index",
+      "purpose": "Bounded first page in officially listed CC-MAIN-2026-47; client parses at most 20 records",
+      "retailer_id": "electro_bousfiha",
+      "requested_url": "https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=electrobousfiha.com&matchType=domain&output=json&filter=status%3A200&filter=mime%3Atext%2Fhtml&from=20260101000000&to=20261204235959&pageSize=1&page=0",
+      "method": "GET",
+      "requested_at_utc": "2026-12-04T16:39:59.280234Z",
+      "redirects_followed": false,
+      "connect_timeout_seconds": 3,
+      "read_timeout_seconds": 4,
+      "byte_limit": 32768,
+      "record_limit": 20,
+      "response_status": null,
+      "response_headers": null,
+      "response_url": null,
+      "body_path": "data/raw/archive_probe/2026-12-04/163954_ffa89d355e9d4fa8ab867b3232bff037_03_commoncrawl_index.body",
+      "metadata_path": "data/raw/archive_probe/2026-12-04/163954_ffa89d355e9d4fa8ab867b3232bff037_03_commoncrawl_index.metadata.json",
+      "body_truncated_or_cap_reached": false,
+      "error": {
+        "type": "ReadTimeout",
+        "message": "HTTPSConnectionPool(host='index.commoncrawl.org', port=443): Read timed out. (read timeout=4)"
+      },
+      "state": "network_error",
+      "parsed_metadata_records": 0,
+      "parse_error": null,
+      "received_at_utc": "2026-12-04T16:40:03.285494Z",
+      "elapsed_seconds": 4.005,
+      "body_bytes_saved": 0,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "index_id": "CC-MAIN-2026-47",
+      "index_catalog_name": "November 2026 Index"
+    }
+  ],
+  "capture_counts": {
+    "metadata_records_discovered_in_received_parseable_sample": 0,
+    "metadata_records_parsed": 0,
+    "snapshots_fetched": 0,
+    "snapshots_parsed_with_primary_price_extractor": 0,
+    "validated_historical_price_observations": 0,
+    "usable_price_labels": 0,
+    "known_15_day_outcomes": 0
+  },
+  "snapshot_policy": "No snapshots fetched: no validated eligible timing/identity plus archive retention permission established. Metadata is not a historical offer or label. Actual capture timestamps, if returned, stay in capture_metadata separately from request/retrieval timestamps.",
+  "limitations": [
+    "A failure, timeout, blocked response, or truncated/unparseable response is not an empty successful query and cannot establish absence of archive history.",
+    "Only the requested domains/index pages/date window and received bounded sample were considered; subdomain/path coverage depends on archive matchType=domain semantics. No pagination or exhaustive archive search.",
+    "Returned index names/date descriptions are copied from official collinfo only; any provided index dates remain unverified when catalog request fails.",
+    "Domain metadata may concern non-product pages. Even a matching product URL needs identity, primary-price, availability, currency/tax and permission validation before use.",
+    "Retailer retention status is user-reported permission, not independently reviewed written archive-payload authorization. No snapshot imported and no database changed.",
+    "Capture timestamps are not retrieval timestamps and metadata is not an extracted offer. Counts do not infer price/stock evidence from an index row.",
+    "Two snapshots separated by at least 15 days do not satisfy the fixed-store market-minimum 15-day label policy.",
+    "A positive needs a validated qualifying observed >=10% market-minimum drop within (t,t+15 days]; a negative needs all 15 future daily minima valid with every fixed selected retailer checked. Unknown/missing/failed checks remain unknown.",
+    "No independent matching validation, canonical assignment, model training, history import or label generation was performed."
+  ]
+}

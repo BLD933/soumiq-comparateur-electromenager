@@ -1,0 +1,495 @@
+{
+  "audit": "moroccan_history_readiness_v1",
+  "db": "../data/processed/catalog_expanded_run14.sqlite",
+  "rule_version": "market_minimum_10pct_15d_v1",
+  "horizon_days": 15,
+  "decision": "insufficient_history",
+  "primary_retailers_from_config": [
+    "aswak_assalam",
+    "biougnach",
+    "daiko",
+    "digitronics",
+    "electro_bousfiha",
+    "electroclub",
+    "electrokoban",
+    "electromall",
+    "electromax",
+    "electroplace",
+    "electroplanet",
+    "electroplus",
+    "goldvision",
+    "marjane",
+    "oceanmaroc",
+    "switch_electro",
+    "tangerois"
+  ],
+  "observation_span_primary": {
+    "start": "2026-12-01",
+    "end": "2026-12-13"
+  },
+  "global_missing_dates": [
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09"
+  ],
+  "timestamp_shapes": {
+    "####-##-##T##:##:##.######+##:##": 35,
+    "####-##-##T##:##:##.######Z": 3106,
+    "####-##-##T##:##:##Z": 2345
+  },
+  "observations_total": 5486,
+  "observations_primary": 5205,
+  "stored_price_label_rows": 0,
+  "contract_on_db_canonical": {
+    "canonical_products": 4,
+    "selected_listings_per_product": {
+      "canon_sw_2a1ab7a16": [
+        "em_51ff0d0b76b5",
+        "sw_2a1ab7a16332"
+      ],
+      "canon_sw_45f4d689f": [
+        "ep_6e90193e0296",
+        "sw_45f4d689fc30"
+      ],
+      "canon_sw_6c12d88b1": [
+        "em_14939cc23414",
+        "sw_6c12d88b1b0f"
+      ],
+      "canon_sw_a768be00a": [
+        "ep_93c927e6e59c",
+        "sw_a768be00ad51"
+      ]
+    },
+    "positive": 0,
+    "negative": 0,
+    "unknown": 52,
+    "rows": 52,
+    "complete_product_days": 13,
+    "product_days": 52,
+    "earliest_completion_if_perfect_daily_from_next_day": {
+      "canon_sw_2a1ab7a16": "2026-12-27",
+      "canon_sw_45f4d689f": "2026-12-27",
+      "canon_sw_6c12d88b1": "2026-12-29",
+      "canon_sw_a768be00a": "2026-12-27"
+    }
+  },
+  "scheduled_panels": {
+    "../data/processed/refresh_panel_300.csv": {
+      "listings": 808,
+      "retailers": {
+        "digitronics": 270,
+        "electro_bousfiha": 10,
+        "electroclub": 207,
+        "electromall": 123,
+        "electromax": 68,
+        "electroplace": 30,
+        "electroplus": 20,
+        "goldvision": 20,
+        "switch_electro": 40,
+        "tangerois": 20
+      }
+    },
+    "../data/processed/refresh_panel_targeted.csv": {
+      "listings": 102,
+      "retailers": {
+        "digitronics": 5,
+        "electroclub": 2,
+        "electromall": 76,
+        "electromax": 3,
+        "electroplace": 6,
+        "switch_electro": 7,
+        "tangerois": 3
+      }
+    }
+  },
+  "panel_listings_unique": 808,
+  "panel_listings_in_db": 808,
+  "panel_listings_with_canonical_in_db": 7,
+  "panel_retailer_mismatches": 0,
+  "continuity_support": {
+    "listings_ever_valid": 524,
+    "listings_valid_on_window_end": 328,
+    "listings_with_full_16day_valid_run": 0,
+    "max_longest_valid_run_days": 4,
+    "earliest_listing_completion_if_perfect_daily_from_next_day": "2026-12-26"
+  },
+  "retailers": [
+    {
+      "retailer_id": "digitronics",
+      "panel_listings": 270,
+      "schedule_path": "deferred",
+      "gate_error": "access_status=blocked_http_403",
+      "listings_in_db": 270,
+      "listings_ever_valid": 82,
+      "listings_never_valid": 188,
+      "listings_valid_on_window_end": 0,
+      "max_longest_valid_run_days": 2,
+      "listings_with_full_16day_run": 0,
+      "last_observation_date": "2026-12-13",
+      "invalid_price_days_total": 0,
+      "unknown_days_total": 205,
+      "collection_failed_days_total": 3,
+      "missing_days_total": 268,
+      "earliest_completion_if_perfect_daily_from_next_day": "2026-12-29"
+    },
+    {
+      "retailer_id": "electro_bousfiha",
+      "panel_listings": 10,
+      "schedule_path": "primary",
+      "gate_error": null,
+      "listings_in_db": 10,
+      "listings_ever_valid": 10,
+      "listings_never_valid": 0,
+      "listings_valid_on_window_end": 9,
+      "max_longest_valid_run_days": 4,
+      "listings_with_full_16day_run": 0,
+      "last_observation_date": "2026-12-13",
+      "invalid_price_days_total": 0,
+      "unknown_days_total": 0,
+      "collection_failed_days_total": 3,
+      "missing_days_total": 50,
+      "earliest_completion_if_perfect_daily_from_next_day": "2026-12-27"
+    },
+    {
+      "retailer_id": "electroclub",
+      "panel_listings": 207,
+      "schedule_path": "dedicated_discovery",
+      "gate_error": null,
+      "listings_in_db": 207,
+      "listings_ever_valid": 111,
+      "listings_never_valid": 96,
+      "listings_valid_on_window_end": 0,
+      "max_longest_valid_run_days": 2,
+      "listings_with_full_16day_run": 0,
+      "last_observation_date": "2026-12-12",
+      "invalid_price_days_total": 154,
+      "unknown_days_total": 0,
+      "collection_failed_days_total": 0,
+      "missing_days_total": 207,
+      "earliest_completion_if_perfect_daily_from_next_day": "2026-12-29"
+    },
+    {
+      "retailer_id": "electromall",
+      "panel_listings": 123,
+      "schedule_path": "primary",
+      "gate_error": null,
+      "listings_in_db": 123,
+      "listings_ever_valid": 123,
+      "listings_never_valid": 0,
+      "listings_valid_on_window_end": 121,
+      "max_longest_valid_run_days": 3,
+      "listings_with_full_16day_run": 0,
+      "last_observation_date": "2026-12-13",
+      "invalid_price_days_total": 0,
+      "unknown_days_total": 3,
+      "collection_failed_days_total": 3,
+      "missing_days_total": 516,
+      "earliest_completion_if_perfect_daily_from_next_day": "2026-12-26"
+    },
+    {
+      "retailer_id": "electromax",
+      "panel_listings": 68,
+      "schedule_path": "primary",
+      "gate_error": null,
+      "listings_in_db": 68,
+      "listings_ever_valid": 68,
+      "listings_never_valid": 0,
+      "listings_valid_on_window_end": 68,
+      "max_longest_valid_run_days": 2,
+      "listings_with_full_16day_run": 0,
+      "last_observation_date": "2026-12-13",
+      "invalid_price_days_total": 10,
+      "unknown_days_total": 0,
+      "collection_failed_days_total": 30,
+      "missing_days_total": 0,
+      "earliest_completion_if_perfect_daily_from_next_day": "2026-12-27"
+    },
+    {
+      "retailer_id": "electroplace",
+      "panel_listings": 30,
+      "schedule_path": "primary",
+      "gate_error": null,
+      "listings_in_db": 30,
+      "listings_ever_valid": 30,
+      "listings_never_valid": 0,
+      "listings_valid_on_window_end": 30,
+      "max_longest_valid_run_days": 3,
+      "listings_with_full_16day_run": 0,
+      "last_observation_date": "2026-12-13",
+      "invalid_price_days_total": 1,
+      "unknown_days_total": 0,
+      "collection_failed_days_total": 0,
+      "missing_days_total": 0,
+      "earliest_completion_if_perfect_daily_from_next_day": "2026-12-26"
+    },
+    {
+      "retailer_id": "electroplus",
+      "panel_listings": 20,
+      "schedule_path": "primary",
+      "gate_error": null,
+      "listings_in_db": 20,
+      "listings_ever_valid": 20,
+      "listings_never_valid": 0,
+      "listings_valid_on_window_end": 20,
+      "max_longest_valid_run_days": 2,
+      "listings_with_full_16day_run": 0,
+      "last_observation_date": "2026-12-13",
+      "invalid_price_days_total": 0,
+      "unknown_days_total": 0,
+      "collection_failed_days_total": 0,
+      "missing_days_total": 160,
+      "earliest_completion_if_perfect_daily_from_next_day": "2026-12-27"
+    },
+    {
+      "retailer_id": "goldvision",
+      "panel_listings": 20,
+      "schedule_path": "dedicated_discovery",
+      "gate_error": null,
+      "listings_in_db": 20,
+      "listings_ever_valid": 20,
+      "listings_never_valid": 0,
+      "listings_valid_on_window_end": 20,
+      "max_longest_valid_run_days": 3,
+      "listings_with_full_16day_run": 0,
+      "last_observation_date": "2026-12-13",
+      "invalid_price_days_total": 0,
+      "unknown_days_total": 0,
+      "collection_failed_days_total": 0,
+      "missing_days_total": 0,
+      "earliest_completion_if_perfect_daily_from_next_day": "2026-12-26"
+    },
+    {
+      "retailer_id": "switch_electro",
+      "panel_listings": 40,
+      "schedule_path": "primary",
+      "gate_error": null,
+      "listings_in_db": 40,
+      "listings_ever_valid": 40,
+      "listings_never_valid": 0,
+      "listings_valid_on_window_end": 40,
+      "max_longest_valid_run_days": 2,
+      "listings_with_full_16day_run": 0,
+      "last_observation_date": "2026-12-13",
+      "invalid_price_days_total": 0,
+      "unknown_days_total": 0,
+      "collection_failed_days_total": 0,
+      "missing_days_total": 350,
+      "earliest_completion_if_perfect_daily_from_next_day": "2026-12-27"
+    },
+    {
+      "retailer_id": "tangerois",
+      "panel_listings": 20,
+      "schedule_path": "primary",
+      "gate_error": null,
+      "listings_in_db": 20,
+      "listings_ever_valid": 20,
+      "listings_never_valid": 0,
+      "listings_valid_on_window_end": 20,
+      "max_longest_valid_run_days": 4,
+      "listings_with_full_16day_run": 0,
+      "last_observation_date": "2026-12-13",
+      "invalid_price_days_total": 0,
+      "unknown_days_total": 0,
+      "collection_failed_days_total": 0,
+      "missing_days_total": 135,
+      "earliest_completion_if_perfect_daily_from_next_day": "2026-12-27"
+    }
+  ],
+  "gates": {
+    "electro_bousfiha": {
+      "source_type": "retailer",
+      "selected": true,
+      "allowed_requests_per_minute": 20,
+      "access_status": "verified_accessible",
+      "retention_status": "user_reported_granted",
+      "gate_error": null
+    },
+    "biougnach": {
+      "source_type": "retailer",
+      "selected": false,
+      "allowed_requests_per_minute": 20,
+      "access_status": "verified_accessible",
+      "retention_status": "user_reported_granted",
+      "gate_error": "source not selected for pilot"
+    },
+    "tangerois": {
+      "source_type": "retailer",
+      "selected": true,
+      "allowed_requests_per_minute": 20,
+      "access_status": "verified_accessible",
+      "retention_status": "user_reported_granted",
+      "gate_error": null
+    },
+    "switch_electro": {
+      "source_type": "retailer",
+      "selected": true,
+      "allowed_requests_per_minute": 20,
+      "access_status": "verified_accessible",
+      "retention_status": "user_reported_granted",
+      "gate_error": null
+    },
+    "electroplus": {
+      "source_type": "retailer",
+      "selected": true,
+      "allowed_requests_per_minute": 20,
+      "access_status": "verified_accessible",
+      "retention_status": "user_reported_granted",
+      "gate_error": null
+    },
+    "electrokoban": {
+      "source_type": "retailer",
+      "selected": true,
+      "allowed_requests_per_minute": 20,
+      "access_status": "verified_accessible",
+      "retention_status": "user_reported_granted",
+      "gate_error": null
+    },
+    "electromall": {
+      "source_type": "retailer",
+      "selected": true,
+      "allowed_requests_per_minute": 20,
+      "access_status": "verified_accessible",
+      "retention_status": "user_reported_granted",
+      "gate_error": null
+    },
+    "goldvision": {
+      "source_type": "retailer",
+      "selected": true,
+      "allowed_requests_per_minute": 12,
+      "access_status": "verified_accessible",
+      "retention_status": "user_reported_granted",
+      "gate_error": null
+    },
+    "aswak_assalam": {
+      "source_type": "retailer",
+      "selected": false,
+      "allowed_requests_per_minute": 20,
+      "access_status": "verified_accessible",
+      "retention_status": "user_reported_granted",
+      "gate_error": "source not selected for pilot"
+    },
+    "carrefour_maroc": {
+      "source_type": "retailer_catalogue",
+      "selected": false,
+      "allowed_requests_per_minute": 20,
+      "access_status": "verified_accessible",
+      "retention_status": "user_reported_granted",
+      "gate_error": "source not selected for pilot"
+    },
+    "electroplanet": {
+      "source_type": "retailer",
+      "selected": false,
+      "allowed_requests_per_minute": 0,
+      "access_status": "blocked_http_403",
+      "retention_status": "not_approved",
+      "gate_error": "access_status=blocked_http_403"
+    },
+    "jumia": {
+      "source_type": "marketplace",
+      "selected": true,
+      "allowed_requests_per_minute": 12,
+      "access_status": "verified_accessible",
+      "retention_status": "user_reported_granted",
+      "gate_error": null
+    },
+    "marjane": {
+      "source_type": "retailer",
+      "selected": false,
+      "allowed_requests_per_minute": 0,
+      "access_status": "blocked_http_403",
+      "retention_status": "not_approved",
+      "gate_error": "access_status=blocked_http_403"
+    },
+    "cosmos_electro": {
+      "source_type": "business_directory_only",
+      "selected": false,
+      "allowed_requests_per_minute": 0,
+      "access_status": "unreachable",
+      "retention_status": "not_approved",
+      "gate_error": "access_status=unreachable"
+    },
+    "leprix": {
+      "source_type": "price_comparator",
+      "selected": true,
+      "allowed_requests_per_minute": 20,
+      "access_status": "verified_accessible",
+      "retention_status": "user_reported_granted",
+      "gate_error": null
+    },
+    "comptoirelectro": {
+      "source_type": "price_comparator",
+      "selected": false,
+      "allowed_requests_per_minute": 20,
+      "access_status": "verified_accessible",
+      "retention_status": "user_reported_granted",
+      "gate_error": "source not selected for pilot"
+    },
+    "electroplace": {
+      "source_type": "retailer",
+      "selected": true,
+      "allowed_requests_per_minute": 12,
+      "access_status": "verified_accessible",
+      "retention_status": "user_reported_granted",
+      "gate_error": null
+    },
+    "digitronics": {
+      "source_type": "retailer",
+      "selected": false,
+      "allowed_requests_per_minute": 0,
+      "access_status": "blocked_http_403",
+      "retention_status": "user_reported_granted",
+      "gate_error": "access_status=blocked_http_403"
+    },
+    "electroclub": {
+      "source_type": "retailer",
+      "selected": true,
+      "allowed_requests_per_minute": 12,
+      "access_status": "verified_accessible",
+      "retention_status": "user_reported_granted",
+      "gate_error": null
+    },
+    "electromax": {
+      "source_type": "retailer",
+      "selected": true,
+      "allowed_requests_per_minute": 12,
+      "access_status": "verified_accessible",
+      "retention_status": "user_reported_granted",
+      "gate_error": null
+    },
+    "daiko": {
+      "source_type": "retailer",
+      "selected": false,
+      "allowed_requests_per_minute": 12,
+      "access_status": "verified_accessible",
+      "retention_status": "user_reported_granted",
+      "gate_error": "source not selected for pilot"
+    },
+    "oceanmaroc": {
+      "source_type": "retailer",
+      "selected": false,
+      "allowed_requests_per_minute": 12,
+      "access_status": "verified_accessible",
+      "retention_status": "user_reported_granted",
+      "gate_error": "source not selected for pilot"
+    }
+  },
+  "blockers": [
+    "global primary-observation gaps inside span: 2026-12-05, 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-09 (windows crossing them can never complete)",
+    "contract yields zero supported outcomes on DB canonical assignments",
+    "801/808 scheduled panel listings have no canonical_product_id in the nightly DB and cannot enter the contract",
+    "digitronics: deferred in schedule (270 panel listings, gate_error=access_status=blocked_http_403)",
+    "electroclub: 154 latest-per-day records violate price semantics (available without valid price or unavailable with price); those days are incomplete",
+    "electromax: 10 latest-per-day records violate price semantics (available without valid price or unavailable with price); those days are incomplete",
+    "electroplace: 1 latest-per-day records violate price semantics (available without valid price or unavailable with price); those days are incomplete",
+    "observed_at_utc uses 3 shapes ['####-##-##T##:##:##.######+##:##', '####-##-##T##:##:##.######Z', '####-##-##T##:##:##Z']; raw feeds fail labels timestamp parsing in pandas 2.2.3 (producers must emit one UTC shape)"
+  ],
+  "notes": [
+    "Listing-level continuity is not a contract label: the contract is the fixed selected-listing daily market minimum per canonical product (labels.build_daily_minimum/build_price_labels).",
+    "A positive contract outcome may complete before day 15; a negative requires all 15 future daily minima complete and none qualifying.",
+    "Earliest-completion dates assume every subsequent day is valid-complete; any missed/invalid day pushes completion out by restarting the count.",
+    "No international or comparator observations are substituted for Moroccan primary-retailer history.",
+    "Dedicated/deferred defaults mirror .github/workflows/daily-collect.yml; pass flags to reproduce the targeted workflow view."
+  ]
+}

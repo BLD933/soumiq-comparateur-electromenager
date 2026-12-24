@@ -1,0 +1,50 @@
+{
+  "crosswalk": {
+    "core run13_singleton": 30,
+    "core existing_usable_anchor": 18,
+    "additional existing_usable_anchor": 6,
+    "additional both_retailers_needed_new_key": 43,
+    "core both_retailers_needed_new_key": 6
+  },
+  "joint_hosts": {
+    "core": {
+      "electro_bousfiha": 9,
+      "electroplace": 30,
+      "electromall": 7,
+      "tangerois": 2,
+      "electro_bousfiha+electroplace": 5,
+      "electromall+electroplace": 1
+    },
+    "additional": {
+      "electromall": 2,
+      "electroplace": 4,
+      "electro_bousfiha+tangerois": 7,
+      "electromall+tangerois": 2,
+      "electroplace+tangerois": 1,
+      "electromall+electroplace": 24,
+      "electro_bousfiha+electromall": 1,
+      "electroplace+electroplus": 3,
+      "electro_bousfiha+electroplace": 5
+    }
+  },
+  "strict_gains_per_attempt_stage1": 0.1206896551724138,
+  "required_attempts_if_yield_holds": 2146,
+  "stage2_at_same_yield": 18.344827586206897,
+  "stage2_projected_gap_at_same_yield": 240.6551724137931,
+  "stage2_max_possible_gain": 103,
+  "projected_numbers_are_scenarios_not_observations": true,
+  "discovery_requests_per_host": {
+    "electro_bousfiha": 24,
+    "tangerois": 2,
+    "switch_electro": 0,
+    "electroplus": 24,
+    "electrokoban": 0,
+    "electromall": 12,
+    "goldvision": 13,
+    "electroplace": 24,
+    "electroclub": 0,
+    "electromax": 0
+  },
+  "previously_attempted_keys_in_new_plan": 16,
+  "duplicate_product_urls": 0
+}

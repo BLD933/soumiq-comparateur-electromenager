@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "source_catalog_unchanged": true,
+  "source_catalog_sha256": "4e5eafc6120feb4f692f7b76f3cb9c49267665d221b6e985e1c32adf1429efa7",
+  "preserved_original_table_rows": {
+    "retailers": 7,
+    "stores": 0,
+    "canonical_products": 4,
+    "listings": 360,
+    "price_observations": 1171,
+    "price_labels": 0,
+    "model_predictions": 0,
+    "collection_runs": 7
+  },
+  "staged_table_rows": {
+    "retailers": 7,
+    "stores": 0,
+    "canonical_products": 4,
+    "listings": 622,
+    "price_observations": 1433,
+    "price_labels": 0,
+    "model_predictions": 0,
+    "collection_runs": 13
+  },
+  "new_accepted_listings": 262,
+  "new_availability_counts": {
+    "unavailable": 40,
+    "available": 222
+  },
+  "attempted_seeds": 657,
+  "outcome_counts": {
+    "accepted": 262,
+    "scope_excluded": 293,
+    "collection_failed": 102
+  },
+  "raw_response_hashes_checked": 853,
+  "outcomes_without_response_body": 3,
+  "new_database_url_timestamp_links_checked": 262,
+  "scope_counts": {
+    "in_scope": 428,
+    "excluded": 194
+  },
+  "expanded_candidate_pairs": 1409,
+  "exact_reference_candidate_pairs": 66,
+  "multi_retailer_reference_hint_groups": 52,
+  "canonical_assignments_created": 0,
+  "known_15_day_outcomes": 0,
+  "independently_confirmed_new_matches": 0,
+  "csv_tables_verified": 8,
+  "original_proposal_counts": {
+    "uncertain": 59,
+    "positive": 20,
+    "negative": 195
+  },
+  "limitations": [
+    "Retailer listings and reference-hint groups are not validated distinct matched products.",
+    "Original legacy observations remain unmodified and require semantic revalidation; HT/TTC comparability is unresolved.",
+    "Rule-based review proposals are not independent human gold labels and may not define evaluation folds.",
+    "Current collection adds no existing 15-day price history."
+  ]
+}

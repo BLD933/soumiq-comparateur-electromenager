@@ -1,0 +1,1071 @@
+{
+  "started_at_utc": "2026-12-15T10:56:33Z",
+  "finished_at_utc": "2026-12-15T11:03:58Z",
+  "source_db": "data/processed/new_retailers_stage3_20261215/stage3_base.sqlite",
+  "output_db": "data/processed/new_retailers_stage3_20261215/stage3.sqlite",
+  "canonical_assignments_created": 0,
+  "historical_outcomes_created": 0,
+  "allowed_categories": [
+    "air_conditioner",
+    "air_fryer",
+    "blender",
+    "coffee_machine",
+    "cooktop",
+    "dishwasher",
+    "freezer",
+    "iron",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "vacuum_cleaner",
+    "washing_machine"
+  ],
+  "rejected_seeds": [],
+  "retailers": [
+    {
+      "retailer_id": "electrobayti",
+      "status": "partial",
+      "counts": {
+        "scope_excluded": 3,
+        "accepted": 14,
+        "collection_failed": 2
+      },
+      "discovered_seeds": 19,
+      "stopped_on_access_response": false,
+      "stopped_on_connection_failures": false,
+      "outcomes": [
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/beko-refrigerateur-deux-portes-240-223-l-rdsa32sx/",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105636_60da8f3f5c9343ae80bcf2159cf88c2f.html",
+          "observed_at_utc": "2026-12-15T10:56:36.403667Z",
+          "status": "scope_excluded",
+          "scope_reason": "ambiguous_category",
+          "raw_title": "Beko Réfrigérateur-congélateur à deux portes 240 L/223 L ..."
+        },
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/beko-refrigerateur-congelateur-240-223-l-rdsa35sx/",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105641_07797831690a4a3988f9d8a8aa52eae1.html",
+          "observed_at_utc": "2026-12-15T10:56:41.365537Z",
+          "status": "scope_excluded",
+          "scope_reason": "ambiguous_category",
+          "raw_title": "Beko Réfrigérateur-congélateur à deux portes 280 L/250 L ..."
+        },
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/bosch-refrigerateur-combine-kgn39nlem8/",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105643_19d6cfa4f73b48239910594edc943197.html",
+          "observed_at_utc": "2026-12-15T10:56:43.877824Z",
+          "status": "accepted",
+          "listing_id": "seed_5fab09041dd07e0439d3",
+          "resolved_url": "https://electrobayti.ma/bosch-refrigerateur-combine-kgn39nlem8/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/daiko-lave-vaisselle-15-couverts-7-programmes-3-tiroirs-ouverture-auto-dw15ad3mxk/",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105651_ea8a29d56dff4961940ff684bb143e71.html",
+          "observed_at_utc": "2026-12-15T10:56:51.045563Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/daiko-mini-refrigerateur-mini-bar-fhm400sd/",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105656_68433d51363544a0a4aa54aef0d92286.html",
+          "observed_at_utc": "2026-12-15T10:56:56.278867Z",
+          "status": "accepted",
+          "listing_id": "seed_869e02c0b4dcd7f11250",
+          "resolved_url": "https://electrobayti.ma/daiko-mini-refrigerateur-mini-bar-fhm400sd/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/daiko-wt1033mx108k-8kg-8programme/",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105701_7238540b24294ac4bc5f6d0657f371bf.html",
+          "observed_at_utc": "2026-12-15T10:57:01.101222Z",
+          "status": "accepted",
+          "listing_id": "seed_09a1a1277896d9f93b8d",
+          "resolved_url": "https://electrobayti.ma/daiko-wt1033mx108k-8kg-8programme/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/samsung-machine-a-laver-auto-8kg-ww80fg5l32abmf/",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105706_63fcfe6793824bc99cd320fea7db43c7.html",
+          "observed_at_utc": "2026-12-15T10:57:06.093416Z",
+          "status": "accepted",
+          "listing_id": "seed_e2606901dbee6236e6c5",
+          "resolved_url": "https://electrobayti.ma/samsung-machine-a-laver-auto-8kg-ww80fg5l32abmf/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/samsung-ww80t3040bs-lave-linge-8kg/",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105711_300d94540da641d58c5222633e949967.html",
+          "observed_at_utc": "2026-12-15T10:57:11.236013Z",
+          "status": "accepted",
+          "listing_id": "seed_6b62840af71c7a659872",
+          "resolved_url": "https://electrobayti.ma/samsung-ww80t3040bs-lave-linge-8kg/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/samsung-ww80ta046ax1mf-lave-linge-8kg",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105720_13b0ff90cd0e49bd9f3a91771f8e179d.html",
+          "observed_at_utc": "2026-12-15T10:57:20.840746Z",
+          "status": "accepted",
+          "listing_id": "seed_608e8a08cd2111413ab4",
+          "resolved_url": "https://electrobayti.ma/samsung-ww80ta046ax1mf-lave-linge-8kg/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/samsung-ww90dg6u34lxmf-lave-linge-9kg/",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105723_0e99664f9ea44cabbee9d45a96fb4ccf.html",
+          "observed_at_utc": "2026-12-15T10:57:23.902157Z",
+          "status": "accepted",
+          "listing_id": "seed_81392e8a834487c15e55",
+          "resolved_url": "https://electrobayti.ma/samsung-ww90dg6u34lxmf-lave-linge-9kg/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/schneider-lave-vaisselle-comptoir-table-top-7-programmes-6-couverts-a-silencieux-wqp6-3609/",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105728_995b8778d3ac40b3922ef8225212bc85.html",
+          "observed_at_utc": "2026-12-15T10:57:28.852075Z",
+          "status": "accepted",
+          "listing_id": "seed_89bbe092140d450882e1",
+          "resolved_url": "https://electrobayti.ma/schneider-lave-vaisselle-comptoir-table-top-7-programmes-6-couverts-a-silencieux-wqp6-3609/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/taurus-four-electrique-harmony-60l-double-vitrage/",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105735_4b8b4e3f72944cc6abd0a0a180f74668.html",
+          "observed_at_utc": "2026-12-15T10:57:35.461407Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/taurus-machine-a-laver-automatique-8-kg-inverter-bldc-steam-1200-tr-min-wm-80-a212/",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105740_a642cb5ffe4b44f19751ee7738f16237.html",
+          "observed_at_utc": "2026-12-15T10:57:40.851174Z",
+          "status": "accepted",
+          "listing_id": "seed_c94783b42040c0472efa",
+          "resolved_url": "https://electrobayti.ma/taurus-machine-a-laver-automatique-8-kg-inverter-bldc-steam-1200-tr-min-wm-80-a212/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/tcl-refrigerateur-cross-door-no-frost-p560cdn/",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105743_b5f3f46ee2f4464fb9e32c063cce69f1.html",
+          "observed_at_utc": "2026-12-15T10:57:43.865601Z",
+          "status": "accepted",
+          "listing_id": "seed_8fc722f21a75dbb208fa",
+          "resolved_url": "https://electrobayti.ma/tcl-refrigerateur-cross-door-no-frost-p560cdn/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/tcl-c1108flg-lave-linge-8kg/",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105748_fe24dbbe491246f19ad15f9440bde09f.html",
+          "observed_at_utc": "2026-12-15T10:57:48.867382Z",
+          "status": "accepted",
+          "listing_id": "seed_d7766595de9575a88780",
+          "resolved_url": "https://electrobayti.ma/tcl-c1108flg-lave-linge-8kg/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/tcl-c512wdg-lavante-sechante-12kg/",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105756_cad481933e2e44d6b55a4398461e53a7.html",
+          "observed_at_utc": "2026-12-15T10:57:56.157945Z",
+          "status": "accepted",
+          "listing_id": "seed_af93b9d84ae9e9355592",
+          "resolved_url": "https://electrobayti.ma/tcl-c512wdg-lavante-sechante-12kg/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/tcl-f710tlg-top-load-10kg/",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105800_1cf7ff35759249c6970930693970327b.html",
+          "observed_at_utc": "2026-12-15T10:58:00.668989Z",
+          "status": "accepted",
+          "listing_id": "seed_3c9ff8ec13a87dc52291",
+          "resolved_url": "https://electrobayti.ma/tcl-f710tlg-top-load-10kg/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/tcl-machine-a-laver-7-kg-1000tr-p606flg/",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105806_dc6c02e3e3494556b271db89605fbdc8.html",
+          "observed_at_utc": "2026-12-15T10:58:06.186995Z",
+          "status": "accepted",
+          "listing_id": "seed_1ecce6e233787ac8db92",
+          "resolved_url": "https://electrobayti.ma/tcl-machine-a-laver-7-kg-1000tr-p606flg/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electrobayti",
+          "target_url": "https://electrobayti.ma/whirlpool-refrigerateur-2-portes-congelateur-en-haut-280-l-argent-wtms551251xna/",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/electrobayti/2026-12-15/105808_d1c0ad14773b4c428dd3a84e57ea67c5.html",
+          "observed_at_utc": "2026-12-15T10:58:08.858866Z",
+          "status": "scope_excluded",
+          "scope_reason": "ambiguous_category",
+          "raw_title": "Whirlpool Réfrigérateur 2 portes - Congélateur en haut - 280 L - Argent - WTMS551251XNA - Spécialiste de l&#039;Electroménager au Maroc"
+        }
+      ]
+    },
+    {
+      "retailer_id": "enandn",
+      "status": "partial",
+      "counts": {
+        "accepted": 73,
+        "collection_failed": 12,
+        "scope_excluded": 1
+      },
+      "discovered_seeds": 86,
+      "stopped_on_access_response": false,
+      "stopped_on_connection_failures": false,
+      "outcomes": [
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/posable/1008-lave-vaisselle-ariston-14-couverts-lfc-3c33-wf-x.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105634_b41796430c064775ad13c04ed50b86f3.html",
+          "observed_at_utc": "2026-12-15T10:56:34.300043Z",
+          "status": "accepted",
+          "listing_id": "seed_c00541a638e1c0e78428",
+          "resolved_url": "https://enandn.com/fr/posable/1008-lave-vaisselle-ariston-14-couverts-lfc-3c33-wf-x.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/7-kg/1009-machine-a-laver-ariston-7kg-ns-723-gg-ex.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105638_2ef2c82f33af4bb29508152e8cba4450.html",
+          "observed_at_utc": "2026-12-15T10:56:38.906468Z",
+          "status": "accepted",
+          "listing_id": "seed_b073edab9be2f78c2d54",
+          "resolved_url": "https://enandn.com/fr/7-kg/1009-machine-a-laver-ariston-7kg-ns-723-gg-ex.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/posable/41-lave-vaisselle-arthur-martin-9-couverts-asa22100sx.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105644_4eb5854148a94e66be1c0b5fb0cee9cb.html",
+          "observed_at_utc": "2026-12-15T10:56:44.204170Z",
+          "status": "accepted",
+          "listing_id": "seed_73665ab32afb228ac491",
+          "resolved_url": "https://enandn.com/fr/posable/41-lave-vaisselle-arthur-martin-9-couverts-asa22100sx.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/posable/741-lave-vaisselle-arthur-martin-14-couverts-asf9500lox.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105648_d46d6a417fe1409a8bb4d28a7f9bd4c9.html",
+          "observed_at_utc": "2026-12-15T10:56:48.871529Z",
+          "status": "accepted",
+          "listing_id": "seed_94efa6ec92ac285c2665",
+          "resolved_url": "https://enandn.com/fr/posable/741-lave-vaisselle-arthur-martin-14-couverts-asf9500lox.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/encastrable/667-lave-vaisselle-encastrable-arthur-martin-13-couverts-asi5545lox.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105653_7e4c0220eec9462e864ceca26a798c53.html",
+          "observed_at_utc": "2026-12-15T10:56:53.912613Z",
+          "status": "accepted",
+          "listing_id": "seed_8e1e65951619def41e1f",
+          "resolved_url": "https://enandn.com/fr/encastrable/667-lave-vaisselle-encastrable-arthur-martin-13-couverts-asi5545lox.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/electrique/937-four-electrique-encastrable-arthur-martin-aocbh20x.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105658_769c78fdcb3a476d9c5587fff48e32e7.html",
+          "observed_at_utc": "2026-12-15T10:56:58.870516Z",
+          "status": "accepted",
+          "listing_id": "seed_61a8a8e86a5f0a2e734a",
+          "resolved_url": "https://enandn.com/fr/electrique/937-four-electrique-encastrable-arthur-martin-aocbh20x.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/electrique/337-four-encastrable-arthur-martin-aza5420aox.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105703_e829929947294a589d654ac5bf024f82.html",
+          "observed_at_utc": "2026-12-15T10:57:03.866116Z",
+          "status": "accepted",
+          "listing_id": "seed_298817bd61eefae43c2d",
+          "resolved_url": "https://enandn.com/fr/electrique/337-four-encastrable-arthur-martin-aza5420aox.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/electrique/335-four-encastrable-arthur-martin-azb2100aak.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105708_5b2cd475d42e42b58b3b1f0c8fe719d2.html",
+          "observed_at_utc": "2026-12-15T10:57:08.872956Z",
+          "status": "accepted",
+          "listing_id": "seed_8ab25365605e4ac21fe0",
+          "resolved_url": "https://enandn.com/fr/electrique/335-four-encastrable-arthur-martin-azb2100aak.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/electrique/336-four-encastrable-arthur-martin-azb2400aox.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105714_ae527686c1d547488931dd3aab82b5d2.html",
+          "observed_at_utc": "2026-12-15T10:57:14.096018Z",
+          "status": "accepted",
+          "listing_id": "seed_31693e7e4dabde477fb6",
+          "resolved_url": "https://enandn.com/fr/electrique/336-four-encastrable-arthur-martin-azb2400aox.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/electrique/1158-four-electrique-encastrable-arthur-martin-azb2h00bx.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105718_42a0da994c404ea2bbc6e1f319f68bca.html",
+          "observed_at_utc": "2026-12-15T10:57:18.906815Z",
+          "status": "accepted",
+          "listing_id": "seed_de3366c4c8c62b4520e7",
+          "resolved_url": "https://enandn.com/fr/electrique/1158-four-electrique-encastrable-arthur-martin-azb2h00bx.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-haut/676-refrigerateur-arthur-martin-ajf2310bos.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105723_19785002f9314b5aac4b2c301c528344.html",
+          "observed_at_utc": "2026-12-15T10:57:23.885128Z",
+          "status": "accepted",
+          "listing_id": "seed_3eea2193b33f911eeebb",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-haut/676-refrigerateur-arthur-martin-ajf2310bos.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-haut/936-refrigerateur-arthur-martin-no-frost-ajf3542jox.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105728_50555aa319744caca6720b10dd4cc6bc.html",
+          "observed_at_utc": "2026-12-15T10:57:28.907019Z",
+          "status": "accepted",
+          "listing_id": "seed_215fae36a14c5a9b401a",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-haut/936-refrigerateur-arthur-martin-no-frost-ajf3542jox.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-haut/935-refrigerateur-arthur-martin-ajf4400aos-ajf4400aow.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105733_b85dd4a272c04266a27af3c1e033c1e1.html",
+          "observed_at_utc": "2026-12-15T10:57:33.877145Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-haut/52-refrigerateur-arthur-martin-no-frost-ajf4850jox.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105738_e06a6b5b61a54747a5c3dc452f6a3ef7.html",
+          "observed_at_utc": "2026-12-15T10:57:38.941680Z",
+          "status": "accepted",
+          "listing_id": "seed_f7bdef17f93fdfbf0f78",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-haut/52-refrigerateur-arthur-martin-no-frost-ajf4850jox.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-haut/817-refrigerateur-arthur-martin-ajf76411ox.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105743_2732aac1677b446594ea7b8d3f20cb13.html",
+          "observed_at_utc": "2026-12-15T10:57:43.902516Z",
+          "status": "accepted",
+          "listing_id": "seed_3e3297571c74e1225992",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-haut/817-refrigerateur-arthur-martin-ajf76411ox.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-bas/285-refrigerateur-arthur-martin-no-frost-an5184jox.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105748_6cb6ffe3b8e1476ea933994b4b989ba1.html",
+          "observed_at_utc": "2026-12-15T10:57:48.929780Z",
+          "status": "accepted",
+          "listing_id": "seed_68c49cc505fd4778e3ee",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-bas/285-refrigerateur-arthur-martin-no-frost-an5184jox.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/multi-portes/571-refrigerateur-americain-arthur-martin-no-frost-anf5604jox.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105754_ec3ce466a7cc474f97dcf7e1301af6d1.html",
+          "observed_at_utc": "2026-12-15T10:57:54.398839Z",
+          "status": "accepted",
+          "listing_id": "seed_321c4e73207902523f5b",
+          "resolved_url": "https://enandn.com/fr/multi-portes/571-refrigerateur-americain-arthur-martin-no-frost-anf5604jox.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-bas/53-refrigerateur-arthur-martin-combine-ans5me29x0.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105804_a8c01b163a17461e82d187dd92019dc2.html",
+          "observed_at_utc": "2026-12-15T10:58:04.082424Z",
+          "status": "accepted",
+          "listing_id": "seed_c1cd167a9941b25179ef",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-bas/53-refrigerateur-arthur-martin-combine-no-frost-339-litres-ans5me29x0.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-bas/819-frigo-arthur-martin-no-frost-ant7me32x2.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105808_2f720022402b4cdaaad4c18e6987e629.html",
+          "observed_at_utc": "2026-12-15T10:58:08.915944Z",
+          "status": "accepted",
+          "listing_id": "seed_d17564fffc369b866bb3",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-bas/819-frigo-arthur-martin-no-frost-ant7me32x2.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/multi-portes/1091-refrigerateur-americain-arthur-martin-rqe5600a-s.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105813_115a7f17eb884e5882a50ac18c4cba74.html",
+          "observed_at_utc": "2026-12-15T10:58:13.875799Z",
+          "status": "accepted",
+          "listing_id": "seed_96a362eb5405398cdae6",
+          "resolved_url": "https://enandn.com/fr/multi-portes/1091-refrigerateur-americain-arthur-martin-rqe5600a-s.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-haut/1089-refrigerateur-arthur-martin-rte4600aa.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105819_b06dbee39db4489d97d98aeae6684d62.html",
+          "observed_at_utc": "2026-12-15T10:58:19.321798Z",
+          "status": "accepted",
+          "listing_id": "seed_830ee1b5d6a8f37f556d",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-haut/1089-refrigerateur-arthur-martin-rte4600aa.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/10-6-kg/496-machine-a-laver-sechante-arthur-martin-aw7w3164ls.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105823_c5bebb8a6b4f478683084456960e8707.html",
+          "observed_at_utc": "2026-12-15T10:58:23.903856Z",
+          "status": "accepted",
+          "listing_id": "seed_72ef6b5891e16a97b92a",
+          "resolved_url": "https://enandn.com/fr/10-6-kg/496-machine-a-laver-sechante-arthur-martin-aw7w3164ls.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/10-kg/341-machine-a-laver-arthur-martin-aw8f1168ms.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105833_0b8d04dcf22a401796dfd448bd41fcc5.html",
+          "observed_at_utc": "2026-12-15T10:58:33.925522Z",
+          "status": "accepted",
+          "listing_id": "seed_72bb5c44b6805eb2cdde",
+          "resolved_url": "https://enandn.com/fr/10-kg/341-machine-a-laver-arthur-martin-10kg-1600-tmin-aw8f1168ms.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/10-kg/1149-machine-a-laver-arthur-martin-10kg-awf1043r7sc.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105838_7e08386720ef43219636f50ecde87abc.html",
+          "observed_at_utc": "2026-12-15T10:58:38.967664Z",
+          "status": "accepted",
+          "listing_id": "seed_29bc97d1eac2872be52a",
+          "resolved_url": "https://enandn.com/fr/10-kg/1149-machine-a-laver-arthur-martin-10kg-awf1043r7sc.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/10-kg/1152-machine-a-laver-arthur-martin-13kg-awf1342r9sc.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105843_f675a107400a454a874582d64814a48d.html",
+          "observed_at_utc": "2026-12-15T10:58:43.906742Z",
+          "status": "accepted",
+          "listing_id": "seed_26015c554916869e7c93",
+          "resolved_url": "https://enandn.com/fr/10-kg/1152-machine-a-laver-arthur-martin-13kg-awf1342r9sc.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/6-kg/1083-machine-a-laver-arthur-martin-6kg-awf6028m6wa.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105849_165eb767365b458aafafbf537ab2a5cf.html",
+          "observed_at_utc": "2026-12-15T10:58:49.406877Z",
+          "status": "accepted",
+          "listing_id": "seed_4e6e1ffbcee588a666b4",
+          "resolved_url": "https://enandn.com/fr/6-kg/1083-machine-a-laver-arthur-martin-6kg-awf6028m6wa.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/9-kg/1155-machine-a-laver-arthur-martin-9kg-awf9043r7sc.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105853_0c94decf932d412ca3885aa45660f3c2.html",
+          "observed_at_utc": "2026-12-15T10:58:53.952164Z",
+          "status": "accepted",
+          "listing_id": "seed_06498a33c0d367ad08cd",
+          "resolved_url": "https://enandn.com/fr/9-kg/1155-machine-a-laver-arthur-martin-9kg-awf9043r7sc.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/7-5-kg/738-machine-a-laver-sechante-arthur-martin-aww7524adsa.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105858_4d1e3f86da7f4ef5a10d64b0543d9780.html",
+          "observed_at_utc": "2026-12-15T10:58:58.923713Z",
+          "status": "accepted",
+          "listing_id": "seed_4929802253d3c33f59fc",
+          "resolved_url": "https://enandn.com/fr/7-5-kg/738-machine-a-laver-sechante-arthur-martin-aww7524adsa.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/6-kg/126-machine-a-laver-top-arthur-martin-awy61013wi.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105904_f471e6262e214206b071fca062d4b45c.html",
+          "observed_at_utc": "2026-12-15T10:59:04.130496Z",
+          "status": "accepted",
+          "listing_id": "seed_fc049c61528287bea424",
+          "resolved_url": "https://enandn.com/fr/6-kg/126-machine-a-laver-top-arthur-martin-awy61013wi.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-haut/895-refrigerateur-beko-no-frost-rdne55s.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105908_75906101031c429389e02da88d1210fe.html",
+          "observed_at_utc": "2026-12-15T10:59:08.978346Z",
+          "status": "accepted",
+          "listing_id": "seed_4e6dbf5efb9f944f4ab5",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-haut/895-refrigerateur-beko-no-frost-rdne55s.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/6-kg/303-machine-a-laver-beko-6kg-wte6512bss.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105913_446bb2c8fb58424d8045455c2e26782b.html",
+          "observed_at_utc": "2026-12-15T10:59:13.972617Z",
+          "status": "accepted",
+          "listing_id": "seed_dc49eb6eb77793f4bfae",
+          "resolved_url": "https://enandn.com/fr/6-kg/303-machine-a-laver-beko-6kg-wte6512bss.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/encastrable/1044-lave-vaisselle-encastrable-bosch-13-couverts-smi6eks81t.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105919_cba22b3dd98f4bbf861a3cffd6a1f253.html",
+          "observed_at_utc": "2026-12-15T10:59:19.310058Z",
+          "status": "accepted",
+          "listing_id": "seed_641a239e1056b6273e99",
+          "resolved_url": "https://enandn.com/fr/encastrable/1044-lave-vaisselle-encastrable-bosch-13-couverts-smi6eks81t.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/encastrable/1196-lave-vaisselle-encastrable-bosch-13-couverts-smv26dx00t.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105923_7dab32692d9a45b8b4e4514553f80b61.html",
+          "observed_at_utc": "2026-12-15T10:59:23.955127Z",
+          "status": "accepted",
+          "listing_id": "seed_06df809d0fb3c533b5ce",
+          "resolved_url": "https://enandn.com/fr/encastrable/1196-lave-vaisselle-encastrable-bosch-13-couverts-smv26dx00t.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-haut/1082-refrigerateur-bosch-no-frost-kdn30n12m8.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105929_d0f6fa13f68f44b4a314281e1c285e64.html",
+          "observed_at_utc": "2026-12-15T10:59:29.035600Z",
+          "status": "accepted",
+          "listing_id": "seed_b4ad3c273cd1f59201b2",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-haut/1082-refrigerateur-bosch-no-frost-kdn30n12m8.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-bas/1187-refrigerateur-bosch-combine-no-frost-kgn39nlem8.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105933_1dfbddeb84464527af77a200840147b4.html",
+          "observed_at_utc": "2026-12-15T10:59:33.955745Z",
+          "status": "accepted",
+          "listing_id": "seed_4aee1bab90231c7d1bfb",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-bas/1187-refrigerateur-bosch-combine-no-frost-kgn39nlem8.html",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/8-kg/984-machine-a-laver-bosch-8kg-wan282x1ma.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105938_ea326de9baca47909d0e275b71423ac5.html",
+          "observed_at_utc": "2026-12-15T10:59:38.966112Z",
+          "status": "accepted",
+          "listing_id": "seed_6180450f2efcc4262da3",
+          "resolved_url": "https://enandn.com/fr/8-kg/984-machine-a-laver-bosch-8kg-wan282x1ma.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-haut/721-refrigerateur-indesit-i55tm-4110-s-ma.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105943_01434c7fec2b454bab500d72196719ee.html",
+          "observed_at_utc": "2026-12-15T10:59:43.911718Z",
+          "status": "accepted",
+          "listing_id": "seed_cf5834d509554aa12623",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-haut/721-refrigerateur-indesit-i55tm-4110-s-ma.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-haut/723-refrigerateur-indesit-i55tm-4110-w-ma.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105949_0c53d949f3c14006a6af5cd4a95c824f.html",
+          "observed_at_utc": "2026-12-15T10:59:49.167883Z",
+          "status": "accepted",
+          "listing_id": "seed_be680b2c104217ad7245",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-haut/723-refrigerateur-indesit-i55tm-4110-w-ma.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-haut/986-refrigerateur-indesit-no-frost-li8-s1e-s.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/105959_052b02ab673f4b6b8e8a2a2d174a53ce.html",
+          "observed_at_utc": "2026-12-15T10:59:59.243028Z",
+          "status": "accepted",
+          "listing_id": "seed_ae98f1e4d8aaee9bab4b",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-haut/986-refrigerateur-indesit-low-frost-li8-s1e-s.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-haut/987-refrigerateur-indesit-no-frost-li8-sn2e-k.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110004_685aa9d443e24d6690043a0c9dfe048f.html",
+          "observed_at_utc": "2026-12-15T11:00:04.364832Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/multi-portes/1212-refrigerateur-americain-lg-no-frost-gr-b257kljw.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110009_961c94ffa85f4f6b83a72a8ed49405f9.html",
+          "observed_at_utc": "2026-12-15T11:00:09.175951Z",
+          "status": "accepted",
+          "listing_id": "seed_ceaa1ee8a3dc361f95fe",
+          "resolved_url": "https://enandn.com/fr/multi-portes/1212-refrigerateur-americain-lg-no-frost-gr-b257kljw.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-haut/1137-refrigerateur-lg-no-frost-gr-b812pfbq.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110014_e27a60da2a4d479db48f8e418000af07.html",
+          "observed_at_utc": "2026-12-15T11:00:14.206237Z",
+          "status": "accepted",
+          "listing_id": "seed_3964b3ca3749ba7591d2",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-haut/1137-refrigerateur-lg-no-frost-gr-b812pfbq.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/multi-portes/1007-refrigerateur-americain-lg-no-frost-gr-x257cses.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110018_3914f4128917401c9fe4a112e5aa2ce1.html",
+          "observed_at_utc": "2026-12-15T11:00:18.916036Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/10-6-kg/1144-machine-a-laver-sechante-lg-f0z9dfp24.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110023_9d64b81a034d4db4b19226e133eb4d40.html",
+          "observed_at_utc": "2026-12-15T11:00:23.911508Z",
+          "status": "accepted",
+          "listing_id": "seed_9df6f5db50a93725a991",
+          "resolved_url": "https://enandn.com/fr/10-6-kg/1144-machine-a-laver-sechante-lg-f0z9dfp24.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/7-kg/939-machine-a-laver-lg-7kg-f2v3hypkp.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110028_f3e281fd9c4b44f68da97a58f7502500.html",
+          "observed_at_utc": "2026-12-15T11:00:28.881243Z",
+          "status": "accepted",
+          "listing_id": "seed_6d966a516d63b155c3f5",
+          "resolved_url": "https://enandn.com/fr/7-kg/939-machine-a-laver-lg-7kg-f2v3hypkp.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/7-5-kg/284-machine-a-laver-sechante-lg-f2v5pgp2t.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110033_260df6d2ecf8465f8fe9d13753316dc0.html",
+          "observed_at_utc": "2026-12-15T11:00:33.877684Z",
+          "status": "accepted",
+          "listing_id": "seed_30812094371724675a6e",
+          "resolved_url": "https://enandn.com/fr/7-5-kg/284-machine-a-laver-sechante-lg-f2v5pgp2t.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/10-6-kg/977-machine-a-laver-sechante-lg-1057kg-1400-tmin-f4v5rgp2t.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110043_f83926cc4ce2401f99e9cee12a8a96bd.html",
+          "observed_at_utc": "2026-12-15T11:00:43.928116Z",
+          "status": "accepted",
+          "listing_id": "seed_b1a64eb83090080c8cfa",
+          "resolved_url": "https://enandn.com/fr/10-6-kg/977-machine-a-laver-sechante-lg-f4v5rgp2t.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/10-6-kg/169-machine-a-laver-sechante-lg-f4v9rcp2e.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110048_ccf850e274d34dd5ab862276f346b3fc.html",
+          "observed_at_utc": "2026-12-15T11:00:48.893977Z",
+          "status": "accepted",
+          "listing_id": "seed_c28ba175f7ff18a0269f",
+          "resolved_url": "https://enandn.com/fr/10-6-kg/169-machine-a-laver-sechante-lg-f4v9rcp2e.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-bas/669-refrigerateur-samsung-rb34t600fsama.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110053_c770765c27244739bf1d08d50892b401.html",
+          "observed_at_utc": "2026-12-15T11:00:53.909873Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-haut/1168-refrigerateur-samsung-no-frost-303-litres-rt30a3100sa.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110059_18d27ed64ebe4f34ba964f9d904b2170.html",
+          "observed_at_utc": "2026-12-15T11:00:59.068614Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/10-6-kg/861-lave-linges-sechant-samsung-addwash-ecobubble-wd10t654dbnmf.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110103_6978289d61b244798cd0f88fe26d8d6f.html",
+          "observed_at_utc": "2026-12-15T11:01:03.945655Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/7-5-kg/674-machine-a-laver-sechante-samsung-addwash-ecobubble-wd70t554dbnmf.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110108_90cb8896906e459d8cb0d8912db5f094.html",
+          "observed_at_utc": "2026-12-15T11:01:08.884288Z",
+          "status": "accepted",
+          "listing_id": "seed_d166abfbdeaa3714bfc3",
+          "resolved_url": "https://enandn.com/fr/7-5-kg/674-machine-a-laver-sechante-samsung-addwash-ecobubble-wd70t554dbnmf.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/7-5-kg/675-lave-linge-sechant-samsung-addwash-ecobubble-wd80t654dbnmf.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110113_b67f2123bb6644e8ae9d5857321608aa.html",
+          "observed_at_utc": "2026-12-15T11:01:13.883018Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/9-6-kg/673-machine-a-laver-sechante-samsung-addwash-ecobubble-wd90t654dbnmf.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110118_006341c4761e4fdc9917bf2ee9112b4b.html",
+          "observed_at_utc": "2026-12-15T11:01:18.901696Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/8-kg/882-machine-a-laver-samsung-ecobubble-ww80ta046ax1mf.html",
+          "status": "collection_failed",
+          "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+          "raw_path": null
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/encastrable/847-lave-vaisselle-encastrable-whirlpool-14-couverts-wbc-3c34-pf-x.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110129_1f76b2220a544a84825c19196b16bcd1.html",
+          "observed_at_utc": "2026-12-15T11:01:29.140872Z",
+          "status": "accepted",
+          "listing_id": "seed_e76758ba3153e75bbdfc",
+          "resolved_url": "https://enandn.com/fr/encastrable/847-lave-vaisselle-encastrable-whirlpool-14-couverts-wbc-3c34-pf-x.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/posable/933-lave-vaisselle-whirlpool-13-couverts-wfc3b19nx.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110133_7c020a4e4ad34ac283a24e5de2c033f1.html",
+          "observed_at_utc": "2026-12-15T11:01:33.898851Z",
+          "status": "accepted",
+          "listing_id": "seed_3bdeb00211b7c6a1c9b3",
+          "resolved_url": "https://enandn.com/fr/posable/933-lave-vaisselle-whirlpool-13-couverts-wfc3b19nx.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/posable/742-lave-vaisselle-whirlpool-14-couverts-wfc-3c26-p-x.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110138_b0983785711143968bdbdb459e6a658d.html",
+          "observed_at_utc": "2026-12-15T11:01:38.916445Z",
+          "status": "accepted",
+          "listing_id": "seed_5a7542e331113386ff09",
+          "resolved_url": "https://enandn.com/fr/posable/742-lave-vaisselle-whirlpool-14-couverts-wfc-3c26-p-x.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/posable/931-lave-vaisselle-whirlpool-13-couverts-wfe-2b19.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110143_396acf0d4f2d4bc59763abc11e8f6e1e.html",
+          "observed_at_utc": "2026-12-15T11:01:43.933849Z",
+          "status": "accepted",
+          "listing_id": "seed_b16650f83c53b5327f0d",
+          "resolved_url": "https://enandn.com/fr/posable/931-lave-vaisselle-whirlpool-13-couverts-wfe-2b19.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/posable/932-lave-vaisselle-whirlpool-13-couverts-wfe2b19nx.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110148_f08f6e6a3819436a914c325db2cdf556.html",
+          "observed_at_utc": "2026-12-15T11:01:48.918889Z",
+          "status": "accepted",
+          "listing_id": "seed_c74cfaaa602732cfa9a9",
+          "resolved_url": "https://enandn.com/fr/posable/932-lave-vaisselle-whirlpool-13-couverts-wfe2b19nx.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/electrique/753-four-encastrable-whirlpool-akz9-6230-ix.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110153_610bce2e14ae4cef9e82c118286e3701.html",
+          "observed_at_utc": "2026-12-15T11:01:53.912764Z",
+          "status": "accepted",
+          "listing_id": "seed_9f47ac0c20cf8b5c735d",
+          "resolved_url": "https://enandn.com/fr/electrique/753-four-encastrable-whirlpool-akz9-6230-ix.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/electrique/756-four-encastrable-whirlpool-omk58hr0x.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110158_f8a3855f0de24bb6b90f569f1861e4a3.html",
+          "observed_at_utc": "2026-12-15T11:01:58.902736Z",
+          "status": "accepted",
+          "listing_id": "seed_f9c635758036b6b69025",
+          "resolved_url": "https://enandn.com/fr/electrique/756-four-encastrable-whirlpool-omk58hr0x.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/electrique/749-four-encastrable-whirlpool-w9-om2-4s1-h.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110203_a67cbd4bc6404a4db042a8cc05c4a667.html",
+          "observed_at_utc": "2026-12-15T11:02:03.904964Z",
+          "status": "accepted",
+          "listing_id": "seed_df3e5a848c1933d7949a",
+          "resolved_url": "https://enandn.com/fr/electrique/749-four-encastrable-whirlpool-w9-om2-4s1-h.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/sans-congelateur/720-refrigerateur-encastrable-whirlpool-arg-18080-a.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110208_508c61adbbfb49529010c742e7507c30.html",
+          "observed_at_utc": "2026-12-15T11:02:08.962476Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/sans-congelateur/719-refrigerateur-whirlpool-sw8-am2c-xr.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110214_e0394ceb40fb473baba52f21b0a7feeb.html",
+          "observed_at_utc": "2026-12-15T11:02:14.002037Z",
+          "status": "accepted",
+          "listing_id": "seed_39dc47f01aeb96a26d0d",
+          "resolved_url": "https://enandn.com/fr/sans-congelateur/719-refrigerateur-whirlpool-sw8-am2c-xr.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-haut/726-refrigerateur-whirlpool-w55tm-6110-w-ma.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110218_e4e92da97952418b87493ffdbac3bdbb.html",
+          "observed_at_utc": "2026-12-15T11:02:18.975688Z",
+          "status": "accepted",
+          "listing_id": "seed_56422ef791aa663f70a9",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-haut/726-refrigerateur-whirlpool-w55tm-6110-w-ma.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-haut/727-refrigerateur-whirlpool-w55tm-6110-x-ma.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110223_84364857cf4e4dbba4feb1b5a6e7d275.html",
+          "observed_at_utc": "2026-12-15T11:02:23.890728Z",
+          "status": "accepted",
+          "listing_id": "seed_a0dc4d1f61fd596eb6c1",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-haut/727-refrigerateur-whirlpool-w55tm-6110-x-ma.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-bas/829-refrigerateur-whirlpool-w5-811e-ox-h.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110229_7b5dc490bb2c49a4ab13f3e79fb948b4.html",
+          "observed_at_utc": "2026-12-15T11:02:29.073288Z",
+          "status": "accepted",
+          "listing_id": "seed_263a1d7e298cb08abb18",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-bas/829-refrigerateur-whirlpool-w5-811e-ox-h.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-bas/488-refrigerateur-whirlpool-w7x-81o-ox-0.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110233_d281f0ee6b1a4d8babde884f72487fd1.html",
+          "observed_at_utc": "2026-12-15T11:02:33.900036Z",
+          "status": "accepted",
+          "listing_id": "seed_9d02263fffc91fb029a2",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-bas/488-refrigerateur-whirlpool-w7x-81o-ox-0.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-bas/729-refrigerateur-whirlpool-combine-no-frost-w84be-72-x.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110238_f8c669c14acf47289ee61e5433826ea1.html",
+          "observed_at_utc": "2026-12-15T11:02:38.898553Z",
+          "status": "accepted",
+          "listing_id": "seed_d83ac110baab77c1adde",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-bas/729-refrigerateur-whirlpool-combine-no-frost-w84be-72-x.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-haut/985-refrigerateur-whirlpool-w84ti-31-x.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110243_cc2a016fa7fe44dea4b40f97d4a32a77.html",
+          "observed_at_utc": "2026-12-15T11:02:43.922180Z",
+          "status": "accepted",
+          "listing_id": "seed_ab750a75b2be3e36ab06",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-haut/985-refrigerateur-whirlpool-w84ti-31-x.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-bas/858-refrigerateur-whirlpool-wb70e-972-x-ex.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110248_3d27e5b29ae543abbdeba0bfa2f7cd1b.html",
+          "observed_at_utc": "2026-12-15T11:02:48.922736Z",
+          "status": "accepted",
+          "listing_id": "seed_491700a3d9cdba04eaf8",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-bas/858-refrigerateur-whirlpool-wb70e-972-x-ex.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-bas/1135-refrigerateur-whirlpool-no-frost-wbmf-605372-xna.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110253_6bea7ef13859422fa33ebd7b593a3d89.html",
+          "observed_at_utc": "2026-12-15T11:02:53.918986Z",
+          "status": "accepted",
+          "listing_id": "seed_d10b1ff4c3f2bbc038a0",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-bas/1135-refrigerateur-whirlpool-no-frost-wbmf-605372-xna.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-bas/1133-refrigerateur-whirlpool-no-frost-wbmf-606374-xna.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110258_2ba8769e044a4d1e8a6d4f034eef88f3.html",
+          "observed_at_utc": "2026-12-15T11:02:58.903446Z",
+          "status": "accepted",
+          "listing_id": "seed_8da719921870ba246a23",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-bas/1133-refrigerateur-whirlpool-no-frost-wbmf-606374-xna.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/multi-portes/1071-refrigerateur-americain-whirlpool-no-frost-wq9-b2l-ef.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110303_27334e468984400fbb0cf36e63ed3f64.html",
+          "observed_at_utc": "2026-12-15T11:03:03.898016Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/congelateur-en-haut/833-refrigerateur-whirlpool-no-frost-wt70e-952-x-ex.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110308_346a32bd93ba43f68635741157fe9aa6.html",
+          "observed_at_utc": "2026-12-15T11:03:08.922847Z",
+          "status": "accepted",
+          "listing_id": "seed_030de8c8ae1209046b8e",
+          "resolved_url": "https://enandn.com/fr/congelateur-en-haut/833-refrigerateur-whirlpool-no-frost-wt70e-952-x-ex.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/mini-bar/1241-minibar-whirlpool-wtt551112bna.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110313_9944de48c0944cf0956ac36a56076f32.html",
+          "observed_at_utc": "2026-12-15T11:03:13.947913Z",
+          "status": "scope_excluded",
+          "scope_reason": "category_unresolved",
+          "raw_title": "Minibar Whirlpool 101 litres WTT 551112 BNA"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/5-kg/734-machine-a-lave-top-whirlpool-awe-7650.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110318_9a807cdb08e64f7d87c34f962e8ba6b3.html",
+          "observed_at_utc": "2026-12-15T11:03:18.900557Z",
+          "status": "accepted",
+          "listing_id": "seed_35e8d57ddfabfcfddc07",
+          "resolved_url": "https://enandn.com/fr/5-kg/734-machine-a-lave-top-whirlpool-awe-7650.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/8-kg/902-machine-a-laver-whirlpool-8kg-1200-tmin-ffwb-8248-wbs-v-na.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110323_db4b39f4ac0c4f78a117eaa8212af858.html",
+          "observed_at_utc": "2026-12-15T11:03:23.917861Z",
+          "status": "accepted",
+          "listing_id": "seed_a0b18395e5032ae4217d",
+          "resolved_url": "https://enandn.com/fr/8-kg/902-machine-a-laver-whirlpool-8kg-1200-tmin-ffwb-8248-wbs-v-na.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/9-kg/930-machine-a-laver-whirlpool-9kg-ffwd-9248-sbs-v-na.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110328_1d965cee784844e1bbf455250d8ab224.html",
+          "observed_at_utc": "2026-12-15T11:03:28.902447Z",
+          "status": "accepted",
+          "listing_id": "seed_137244790ec5d52d7172",
+          "resolved_url": "https://enandn.com/fr/9-kg/930-machine-a-laver-whirlpool-9kg-ffwd-9248-sbs-v-na.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/9-kg/929-machine-a-laver-whirlpool-9kg-1200-tmin-ffwd-9248-wbs-v-na.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110333_6d1b0ab296454eda96dfd1254e5f52a9.html",
+          "observed_at_utc": "2026-12-15T11:03:33.912503Z",
+          "status": "accepted",
+          "listing_id": "seed_2cad6efce18262a8a5ec",
+          "resolved_url": "https://enandn.com/fr/9-kg/929-machine-a-laver-whirlpool-9kg-1200-tmin-ffwd-9248-wbs-v-na.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/7-kg/927-machine-a-laver-whirlpool-ffws-7235-wb-na.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110338_e3b6451d784e41298e4518c25255394c.html",
+          "observed_at_utc": "2026-12-15T11:03:38.937545Z",
+          "status": "accepted",
+          "listing_id": "seed_c555c5a86531b67cde91",
+          "resolved_url": "https://enandn.com/fr/7-kg/927-machine-a-laver-whirlpool-ffws-7235-wb-na.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/9-6-kg/878-machine-a-laver-sechante-whirlpool-fwdg-96148-sbs-na.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110343_228c1a632ae74de8af00df4433c4373a.html",
+          "observed_at_utc": "2026-12-15T11:03:43.901596Z",
+          "status": "collection_failed",
+          "error": "ValueError: primary product does not support inventory match"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/6-kg/733-machine-a-laver-top-whirlpool-tdlr-6228-frn.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110348_39f31c77afed4eda915b13af2c1c0e57.html",
+          "observed_at_utc": "2026-12-15T11:03:48.903901Z",
+          "status": "accepted",
+          "listing_id": "seed_e880ef1d54c7e6b44bde",
+          "resolved_url": "https://enandn.com/fr/6-kg/733-machine-a-laver-top-whirlpool-tdlr-6228-frn.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/10-kg/989-machine-a-laver-whirlpool-w6-w045sr-fr.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110353_ad9c53a348a74bd39f80b0746d16b724.html",
+          "observed_at_utc": "2026-12-15T11:03:53.918789Z",
+          "status": "accepted",
+          "listing_id": "seed_a0273a5789c7fafef308",
+          "resolved_url": "https://enandn.com/fr/10-kg/989-machine-a-laver-whirlpool-w6-w045sr-fr.html",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "enandn",
+          "target_url": "https://enandn.com/fr/8-kg/990-machine-a-laver-whirlpool-w6-w845sb-fr.html",
+          "raw_path": "data/raw/new_retailers_stage3_20261215/enandn/2026-12-15/110358_322a2373f5d64593a732ccd9dc613000.html",
+          "observed_at_utc": "2026-12-15T11:03:58.903101Z",
+          "status": "accepted",
+          "listing_id": "seed_6d9fa8a3b21724a4e1e5",
+          "resolved_url": "https://enandn.com/fr/8-kg/990-machine-a-laver-whirlpool-w6-w845sb-fr.html",
+          "availability_status": "unavailable"
+        }
+      ]
+    }
+  ]
+}

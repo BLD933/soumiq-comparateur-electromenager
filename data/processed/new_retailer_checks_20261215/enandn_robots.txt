@@ -1,0 +1,136 @@
+# robots.txt enandn.com
+
+User-agent: *
+
+# Autoriser les ressources nécessaires au rendu
+Allow: /js/
+Allow: /modules/
+Allow: /themes/
+
+# --- BLOCAGE DES DEMOS LEO ---
+Disallow: /home-2.html
+Disallow: /home-3.html
+Disallow: /home-4.html
+Disallow: /home-5.html
+Disallow: /home-6.html
+Disallow: /home-7.html
+Disallow: /home-8.html
+Disallow: /home-9.html
+Disallow: /home-10.html
+
+# --- BLOCAGE MODULE APPAGEBUILDER ---
+Disallow: /fr/module/appagebuilder/
+
+# --- BLOCAGE FILTRES ET TRI ---
+Disallow: /*?orderby=
+Disallow: /*?orderway=
+Disallow: /*&orderby=
+Disallow: /*&orderway=
+Disallow: /*?selected_filters=
+Disallow: /*&selected_filters=
+Disallow: /*?resultsPerPage=
+Disallow: /*&resultsPerPage=
+Disallow: /*?q=Prix-
+Disallow: /*?q=Marque-
+
+# --- BLOCAGE DEVISE ---
+Disallow: /*?SubmitCurrency=
+Disallow: /*&SubmitCurrency=
+Disallow: /*?id_currency=
+Disallow: /*&id_currency=
+
+# --- BLOCAGE DES PARAMETRES TECHNIQUES LEO ---
+Disallow: /*?*leopanelchange
+Disallow: /*?*header=
+Disallow: /*?*footer=
+Disallow: /*?*layout=
+Disallow: /*?*rewrite=
+Disallow: /*&leopanelchange
+Disallow: /*&header=
+Disallow: /*&footer=
+Disallow: /*&layout=
+Disallow: /*&rewrite=
+
+# --- BLOCAGE DES PAGES TECHNIQUES PRESTASHOP ---
+Disallow: /*?order=
+Disallow: /*?tag=
+Disallow: /*?search_query=
+Disallow: /*?back=
+Disallow: /*?n=
+Disallow: /*&order=
+Disallow: /*&tag=
+Disallow: /*&search_query=
+Disallow: /*&back=
+Disallow: /*&n=
+Disallow: /*controller=addresses
+Disallow: /*controller=address
+Disallow: /*controller=authentication
+Disallow: /*controller=cart
+Disallow: /*controller=discount
+Disallow: /*controller=footer
+Disallow: /*controller=get-file
+Disallow: /*controller=header
+Disallow: /*controller=history
+Disallow: /*controller=identity
+Disallow: /*controller=images.inc
+Disallow: /*controller=init
+Disallow: /*controller=my-account
+Disallow: /*controller=order
+Disallow: /*controller=order-slip
+Disallow: /*controller=order-detail
+Disallow: /*controller=order-follow
+Disallow: /*controller=order-return
+Disallow: /*controller=order-confirmation
+Disallow: /*controller=pagination
+Disallow: /*controller=password
+Disallow: /*controller=pdf-invoice
+Disallow: /*controller=pdf-order-return
+Disallow: /*controller=pdf-order-slip
+Disallow: /*controller=product-sort
+Disallow: /*controller=registration
+Disallow: /*controller=search
+Disallow: /*controller=statistics
+Disallow: /*controller=attachment
+Disallow: /*controller=guest-tracking
+Disallow: /*controller=module-leofeature-productscompare
+Disallow: /*controller=module-leofeature-mywishlist
+Disallow: /*controller=module-leoproductsearch-productsearch
+
+# Dossiers système (pas de contenu utile)
+Disallow: /app/
+Disallow: /cache/
+Disallow: /classes/
+Disallow: /config/
+Disallow: /controllers/
+Disallow: /download/
+Disallow: /localization/
+Disallow: /log/
+Disallow: /mails/
+Disallow: /override/
+Disallow: /pdf/
+Disallow: /src/
+Disallow: /tools/
+Disallow: /translations/
+Disallow: /upload/
+Disallow: /var/
+Disallow: /vendor/
+Disallow: /webservice/
+
+# URLs techniques compte client
+Disallow: /recuperation-mot-de-passe
+Disallow: /adresse
+Disallow: /adresses
+Disallow: /connexion
+Disallow: /panier
+Disallow: /reduction
+Disallow: /historique-commandes
+Disallow: /identite
+Disallow: /mon-compte
+Disallow: /suivi-commande
+Disallow: /avoirs
+Disallow: /commande
+Disallow: /recherche
+Disallow: /suivi-commande-invite
+Disallow: /confirmation-commande
+
+Sitemap: https://enandn.com/1_index_sitemap.xml

@@ -1,0 +1,1 @@
+"""Appliance comparison project package."""

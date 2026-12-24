@@ -1,0 +1,52 @@
+{
+  "stage": "partial_checkpoint_1",
+  "status": "interim; do not cite as final",
+  "as_of": "2026-12-15",
+  "headline_snapshot": "run13",
+  "run13": {
+    "database_sha256": "f7fe97c34f107d8e0c336a7ae47fba13a140bae29c8085a33f7f89fad639f569",
+    "eligible_retailer_listings": 2292,
+    "retained_multi_retailer_exact_identities": 406,
+    "clean_groups": 329,
+    "clean_priced_two_retailer_groups": 197,
+    "clean_usable_two_retailer_groups": 195,
+    "contradictory_groups": 77,
+    "strict_salvage_tie_selected": 23,
+    "strict_salvage_existence": 29,
+    "strict_ceiling_range": [218, 224],
+    "confirmed_merged_groups_gate_pass": 121,
+    "confirmed_merged_strict_gate_pass": 120,
+    "confirmed_identities_overlapping_clean_strict": 107,
+    "confirmed_identities_overlapping_strict_salvage": 13,
+    "unconfirmed_clean_strict_review_candidates": 88,
+    "unconfirmed_salvage_review_candidates": [10, 16]
+  },
+  "run14_recovered_secondary": {
+    "database_sha256": "edfc53a701e33bf6eeda1dbe64c78a9d7112946dfc24d536cfaff8725ac2bd16",
+    "eligible_retailer_listings": 2095,
+    "retained_multi_retailer_exact_identities": 369,
+    "clean_groups": 301,
+    "clean_priced_two_retailer_groups": 163,
+    "clean_usable_two_retailer_groups": 163,
+    "contradictory_groups": 68,
+    "strict_salvage_existence": 20,
+    "strict_ceiling": 183
+  },
+  "proposal_overlap_stage": {
+    "exact_reference_review_pairs": 652,
+    "run13_eligible_same_identity_pairs": 641,
+    "run13_distinct_normalized_identities": 356,
+    "run13_incremental_product_identities": 0,
+    "run14_recovered_eligible_same_identity_pairs": 528,
+    "run14_recovered_distinct_normalized_identities": 321,
+    "run14_recovered_incremental_product_identities": 0,
+    "caveat": "Assistant proposals remain unconfirmed pair suggestions. Counts are based on currently eligible exact-key membership."
+  },
+  "annotation_overlap_caveats": [
+    "The 121 run13 merged groups pass the existing structural gate. This does not authenticate reviewer independence.",
+    "The historical 125-group declaration file fails the complete-file run13 gate on four finish-conflict groups.",
+    "Run11-fullsign and run14-v2 files fail complete-file gates on run13 because at least one member is ineligible.",
+    "All historical positives are being checked by exact normalized identity and membership before any incremental claim."
+  ],
+  "next": "Finish group-level annotation gates on both coherent snapshots, calculate spanning-pair workload and retailer acquisition pool, generate blank review queues and final report."
+}

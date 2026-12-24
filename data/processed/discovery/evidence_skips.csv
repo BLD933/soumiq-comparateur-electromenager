@@ -1,0 +1,4 @@
+listing_id,observation_id,raw_path,reason
+eb_b013e6cfc4e5,544ff6f3196f49312bc95258,,collection_failed
+em_6e3152b43e91,40a2c5bb262a45afa8bc2303,data/raw/electromall/2026-12-04/151006_55d9b3e2bd9d4da8a4ee27b3f870c0d7.html,collection_failed
+sw_992f819830c2,a166e2187e243a6134ed5881,data/raw/switch_electro/2026-12-04/151052_88eaa0c3fd9d417b82292ae83297007d.html,collection_failed

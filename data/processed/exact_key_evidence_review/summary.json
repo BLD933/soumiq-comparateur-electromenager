@@ -1,0 +1,219 @@
+{
+  "canonical_assignments_created": 0,
+  "census": {
+    "definition": "All 127 exact-key pairs; not the 2554 review-candidate population.",
+    "groups": 89,
+    "outcomes": {
+      "proposed_negative": 0,
+      "proposed_positive": 0,
+      "proposed_variant_mismatch": 24,
+      "uncertain": 103
+    },
+    "pairs": 127
+  },
+  "confirmed_annotation_audit": {
+    "groups": [],
+    "negative_pairs": 0,
+    "positive_pairs": 0,
+    "supplied": false
+  },
+  "evidence": {
+    "all_input_hashes_unchanged": {
+      "audit_summary": true,
+      "census": true,
+      "db": true,
+      "primary_listings": true,
+      "sample": true,
+      "scoped_listings": true
+    },
+    "fallback_retained_identity_inspected": 4,
+    "hash_comparisons": {
+      "fallback_retained_evidence": 4,
+      "original_pair_evidence": 490,
+      "primary_offer_listings": 192
+    },
+    "listings": 196,
+    "primary_accepted_listings": 192,
+    "unique_raw_files_verified": 360,
+    "without_primary_parser_accepted_listing": [
+      "ek_77ad047e7ac0",
+      "ek_b6a9d8e91d05",
+      "ek_dfc22d952bb6",
+      "sw_992f819830c2"
+    ]
+  },
+  "groups": {
+    "proposed_positive_only": 0,
+    "remaining_conflict_group_ids": [
+      "exact_15bff5a0c6bf0b563de4",
+      "exact_1854cca2430bf50d6903",
+      "exact_21e948aa0ab8996d1a41",
+      "exact_250633e5ed05eea44bb8",
+      "exact_2cbc003ab33163c9a214",
+      "exact_3b5cdb86f8537932d046",
+      "exact_466f0c60ce67033a56a3",
+      "exact_4eae7a5c409ef8855926",
+      "exact_7e896ef8807d0f40fc0f",
+      "exact_8814361ecdbd1ea3fe9b",
+      "exact_9955b6569a217ade14d2",
+      "exact_a4ca1332fb2ae4f44d3c",
+      "exact_a4d546c6da1f25f84a1d",
+      "exact_af67d3db10fbc360841c",
+      "exact_b59e5d5ff9521e917853",
+      "exact_c4adad94b98dfb431fb2",
+      "exact_d1790d4ab73b451fef7a",
+      "exact_d694cf06cd05332bd8fa",
+      "exact_d7a761611908814de6c4",
+      "exact_ee1ccf8c1743cab564c8",
+      "exact_f351a5da47c168fd4d4d"
+    ],
+    "remaining_insufficient_evidence_group_ids": [
+      "exact_031bda5531dc86429591",
+      "exact_0444f088d619fd0fc56c",
+      "exact_05120aca0ed39acccf35",
+      "exact_058e03dff8250274d948",
+      "exact_06408af59b5e473f5fca",
+      "exact_0f6a568c0daa8932ff68",
+      "exact_103c94d63d53a9aba3fa",
+      "exact_150bbd9738828a6c0453",
+      "exact_18441b6628e74a05e955",
+      "exact_19175861d12f0cac5cd0",
+      "exact_1bbd34ab3f9afb08fcbf",
+      "exact_279af1db8695615157bc",
+      "exact_2c373cdda6263d5f639e",
+      "exact_2e4fe57f57590038ba11",
+      "exact_312623ced753617fa26b",
+      "exact_32d01899b98cea028989",
+      "exact_3594c3d279af19e65e3b",
+      "exact_39516bdadc205ea38329",
+      "exact_3be6dfccff03455ae5bd",
+      "exact_3d43a7af6da674ee1617",
+      "exact_3f112367d872f1336fd4",
+      "exact_3f90ea123db289b5c549",
+      "exact_41b53735a299a70797e4",
+      "exact_45384577d54c8550b936",
+      "exact_486d58cff109e1f01876",
+      "exact_4ade38b60d240700842a",
+      "exact_4e202caa3df9b2936199",
+      "exact_51e79f0f1f123e4978b7",
+      "exact_54ac7af2746563e18e5c",
+      "exact_577691982fb40151218e",
+      "exact_578f40986771516204bc",
+      "exact_5d8bef07763ace3d581d",
+      "exact_68097979453450ec12b6",
+      "exact_68b131cc13aa1200d2b7",
+      "exact_6bce7c014da60155c7d8",
+      "exact_6d9b9c275232a83e7072",
+      "exact_78667181a899ec78e1c1",
+      "exact_7cb37de762bbafab5dbe",
+      "exact_7fe99c1433db91aac248",
+      "exact_84618190622323af0222",
+      "exact_85c1c132092f43df4283",
+      "exact_86605628a9c60bfcc8d2",
+      "exact_8aa297be38079400afee",
+      "exact_8bdbeb592b1bee130f34",
+      "exact_973887827a5882cd4338",
+      "exact_987688e617bfcda892ee",
+      "exact_a91dfd41bb4a1c0e480c",
+      "exact_ab360dffa90c2fc7c34b",
+      "exact_acfb5504f43a220e9ecd",
+      "exact_b1443e756d0edb8b172f",
+      "exact_b4dabe31f0b43f41d5d4",
+      "exact_bc8dedacfcf9c2afed37",
+      "exact_c1a45b1b52d18bbc19d0",
+      "exact_c65dc0f28acb0d02cfa9",
+      "exact_c8176afa9d85a39b643d",
+      "exact_d12e6c0dcf8f5844322f",
+      "exact_d1468167d53baf475427",
+      "exact_d16de1740e6ef3ef9b12",
+      "exact_d31dd19a0708451ffde5",
+      "exact_d633bf25e76d1a19de61",
+      "exact_dae0491318c59f97c2df",
+      "exact_db1ee3b708b418982e7d",
+      "exact_db8950460c57fe317b96",
+      "exact_ea84590690d64977f57e",
+      "exact_f7d6e067408e373d3010",
+      "exact_f8f1263ce34cda2c533a",
+      "exact_fb744771a875a535ef3a",
+      "exact_fe4ed1925019a360b64e"
+    ]
+  },
+  "human_labels_created": 0,
+  "independently_confirmed_cross_retailer_products": 0,
+  "inputs": {
+    "audit_summary": {
+      "path": "data/processed/exact_key_audit_topup/summary.json",
+      "sha256": "e98d60f7c95ed1047feeb18f6bfb940e793c70467d8e3264e9d69d22f04db3b8"
+    },
+    "census": {
+      "path": "data/processed/exact_key_audit_topup/exact_key_pairs.csv",
+      "sha256": "a0d238e13d6a96a9219c71af7f37c1e296a67fe4328bc0ecef4555b7ce4d7fd1"
+    },
+    "db": {
+      "path": "data/processed/catalog_topup.sqlite",
+      "sha256": "80d060e4b5b85d7b5f20ee2457b1eb77069a92a4fcfa26cde7c31b39c0d6d408"
+    },
+    "primary_listings": {
+      "path": "data/processed/topup_catalog/primary_offer_listings.csv",
+      "sha256": "dc50743ab558c4875ec371d92e6bb5778596fadb00a6cdfb8b44812041654446"
+    },
+    "sample": {
+      "path": "data/processed/exact_key_audit_topup/exact_key_audit_sample.csv",
+      "sha256": "6bec7471f1fa2840e0f80a4cbcec4f48737bdd6fee3d7ee4a0e71bc58c72b89f"
+    },
+    "scoped_listings": {
+      "path": "data/processed/matching_review_topup/scoped_listings.csv",
+      "sha256": "a6922916f8ae4453ae084ec46be75f16ad72e073da21e549b2d491a76341e24e"
+    }
+  },
+  "limitations": [
+    "Assistant evidence proposals are not independent human gold and provide no measured precision, recall or model performance.",
+    "This sample/census covers exact-key pairs only; false negatives outside the exact-key candidate set cannot be estimated.",
+    "Retailer JSON-LD may contain copied, stale or erroneous metadata. Hashes prove retained bytes, not manufacturer truth.",
+    "Multiple refrigerator volumes are not resolved into gross/net/component totals. Finish sets are conservative, not assumed synonyms; dimension axis order is retained.",
+    "Missing non-core dimensions, power, edition or energy class remains explicitly unknown even when a positive proposal is possible; no equality is inferred from missing.",
+    "The handoff file is not valid independent confirmation until a real reviewer supplies labels, coherent groups, provenance and UTC review time under audit_matching.confirmed_counts."
+  ],
+  "policy": {
+    "conflicts": "Observed core/variant disagreements produce proposals for mismatch, not human negatives; contradictions within one listing remain uncertain. Original audit conflict/ambiguity flags block positive grouping.",
+    "core_specs_by_category": {
+      "dishwasher": [
+        "capacity",
+        "finish",
+        "condition"
+      ],
+      "oven": [
+        "capacity",
+        "finish",
+        "condition"
+      ],
+      "refrigerator": [
+        "capacity",
+        "finish",
+        "condition"
+      ],
+      "washing_machine": [
+        "capacity",
+        "spin_speed",
+        "finish",
+        "condition"
+      ]
+    },
+    "grouping": "Only complete exact-key buckets whose every cross-retailer pair is proposed_positive get a proposal-only group; no DB/canonical writes.",
+    "human_template": "All original label, variant_mismatch, canonical_group_id, reviewer, review_status, confirmation_basis, reviewed_at_utc and review_notes remain blank; extra gold_label/gold_group_id are blank as well.",
+    "reference": "Compare complete normalized structured model/mpn/sku strings; no suffix truncation or prefix equivalence. Conflict with the original key remains uncertain unless opposing full references explicitly differ.",
+    "unknown": "Missing or multiple core values are uncertain, never equal. No title price or guessed retailer stock used as identity evidence."
+  },
+  "review_basis": "assistant_evidence_review",
+  "rule_version": "assistant_primary_identity_review_v1",
+  "sample": {
+    "definition": "Unmodified fixed exact-key audit sample, seed 20261204; 100 of 127 exact-key pairs.",
+    "outcomes": {
+      "proposed_negative": 0,
+      "proposed_positive": 0,
+      "proposed_variant_mismatch": 19,
+      "uncertain": 81
+    },
+    "pairs": 100
+  }
+}

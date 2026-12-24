@@ -1,0 +1,59 @@
+# Local secrets; sanitized examples may be committed.
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Python runtime and local environments.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Caches and temporary output.
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.cache/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Keep large raw collections and generated artifacts out of Git.
+# Curated datasets, small test fixtures, and source modules remain trackable.
+
+# Local collection workbenches and generated release checks.
+/.firecrawl/
+/data/processed/catalog.sqlite-journal
+/data/processed/collection_repair_*/
+/data/processed/deployment_run14_verified/
+/data/processed/electroplanet_marjane.sqlite
+/data/processed/electroplanet_marjane_rule_validation/
+/data/processed/matching_evaluation_overlap_*/
+/data/processed/run14_jumia_verified*/
+/data/processed/run14_merged_verified/
+/data/processed/run14_preserved_*/
+/data/processed/run14_repaired_*/
+/data/processed/second_retailer_acquisition_20261220/
+/data/processed/second_retailer_acquisition_20261221/*
+!/data/processed/second_retailer_acquisition_20261221/rule_validation/
+/data/processed/second_retailer_acquisition_20261221/rule_validation/*
+!/data/processed/second_retailer_acquisition_20261221/rule_validation/rule_validated_products_v4_integrated/
+/data/processed/second_retailer_acquisition_20261221/rule_validation/rule_validated_products_v4_integrated/*
+!/data/processed/second_retailer_acquisition_20261221/rule_validation/rule_validated_products_v4_integrated/rule_rejected_groups.csv
+!/data/processed/second_retailer_acquisition_20261221/rule_validation/rule_validated_products_v4_integrated/rule_validated_products.csv
+!/data/processed/second_retailer_acquisition_20261221/rule_validation/rule_validated_products_v4_integrated/rule_validated_summary.json
+/rapport.aux
+/rapport.out
+/rapport.pdf
+/rapport.toc
+/soutenance.aux
+/soutenance.out
+/soutenance.pdf
+/soutenance.log
+/data/raw/
+/artifacts/

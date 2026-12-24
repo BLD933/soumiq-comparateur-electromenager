@@ -1,0 +1,1383 @@
+{
+  "generated_for": "2026-12-12 price-positive strict HTML audit",
+  "db_path": "data/processed/catalog_expanded_run12.sqlite (opened read-only)",
+  "dataset_builder": "scripts/train_next_check.py build_dataset (quarantines electrokoban_v1 only)",
+  "label_rule": "build_next_check_labels max_gap_days=3, drop_fraction=0.90 (next <= 90% of baseline)",
+  "labeled_total": 410,
+  "method": {
+    "daily_record_selection": "latest per (listing_id, UTC date) exactly as train_next_check._daily_records / labels; raw_path joined from DB by observation_id (load_observations does not select raw_path)",
+    "html_price_extraction": "Parse retained raw HTML (BeautifulSoup): JSON-LD Product offers current price = offers.price, else single non-ListPrice priceSpecification price (mirrors appliance_compare/refresh.py parse_primary_offer); ListPrice recorded separately. Fallback only if no JSON-LD current: first amount in main Woo .price block. For electromall also replicate electromall_v1 median over ALL .woocommerce-Price-amount elements on page.",
+    "strict_OK_definition": "Both sides raw file exists AND html_primary == DB cents on BOTH sides AND HTML prices still show >=10% drop (next*10 <= baseline*9).",
+    "PARSER_SUSPECT": "Raw present/extractable but HTML price != DB cents on a side, or HTML prices do not confirm the drop.",
+    "UNVERIFIABLE": "Raw missing or no extractable HTML price (with no proven mismatch).",
+    "electromall_note": "electromall_v1 (appliance_compare/sources/electromall.py _extract_product_data) takes lower-median of ALL .woocommerce-Price-amount elements on whole page, including related/cross-sell prices, not only main .price block."
+  },
+  "parser_version_inventory_run12_all_observations": {
+    "digitronics_v1": 544,
+    "electro_bousfiha_v1": 68,
+    "electroclub_v1": 565,
+    "electrokoban_v1": 135,
+    "electromall_v1": 100,
+    "electromax_v1": 115,
+    "electroplace_v1": 183,
+    "electroplus_v1": 150,
+    "goldvision_v1": 39,
+    "jumia_v1": 23,
+    "leprix_v1": 129,
+    "primary_offer_v1": 420,
+    "seed_primary_offer_v1": 2142,
+    "switch_electro_v1": 161,
+    "tangerois_v1": 68
+  },
+  "positives_by_parser_pair": {
+    "electromall_v1->primary_offer_v1": 11,
+    "switch_electro_v1->primary_offer_v1": 1
+  },
+  "baseline_parser_counts": {
+    "electromall_v1": 11,
+    "switch_electro_v1": 1
+  },
+  "next_parser_counts": {
+    "primary_offer_v1": 12
+  },
+  "side_level_html_vs_db_by_parser_version": {
+    "electromall_v1": {
+      "sides": 11,
+      "html_matches_db": 0,
+      "html_mismatches_db": 11,
+      "raw_missing_or_no_html": 0
+    },
+    "primary_offer_v1": {
+      "sides": 12,
+      "html_matches_db": 12,
+      "html_mismatches_db": 0,
+      "raw_missing_or_no_html": 0
+    },
+    "switch_electro_v1": {
+      "sides": 1,
+      "html_matches_db": 1,
+      "html_mismatches_db": 0,
+      "raw_missing_or_no_html": 0
+    }
+  },
+  "by_retailer_verdict": {
+    "electromall": {
+      "PARSER_SUSPECT": 11
+    },
+    "switch_electro": {
+      "OK": 1
+    }
+  },
+  "positives": [
+    {
+      "listing_id": "em_14939cc23414",
+      "retailer_id": "electromall",
+      "raw_title": "Lave Vaisselle Bosch SMS46NI20V 60 cm Acier brossé anti-traces",
+      "product_url": "https://electromall.ma/produit/lave-vaisselle-bosch-sms46ni20v-60-cm-acier-brosse-anti-traces/",
+      "category": "dishwasher",
+      "baseline_date_utc": "2026-12-02",
+      "next_check_date_utc": "2026-12-04",
+      "gap_days": 2,
+      "db_baseline_price_cents": 499900,
+      "db_next_price_cents": 449900,
+      "db_drop_pct": -10.002,
+      "label": 1,
+      "baseline_parser_version": "electromall_v1",
+      "next_parser_version": "primary_offer_v1",
+      "parser_pair": "electromall_v1->primary_offer_v1",
+      "baseline": {
+        "raw_exists": true,
+        "raw_size_bytes": 383379,
+        "sha256": "73fdd6417f1112a6f369367bc37dbc8bbb9e263aae030b2cac97143e80841909",
+        "jsonld_current_price_cents": 449900,
+        "jsonld_current_candidates_cents": [
+          449900
+        ],
+        "jsonld_list_price_cents": 540000,
+        "jsonld_all_prices_cents": [
+          449900,
+          540000
+        ],
+        "jsonld_product_names": [
+          "Lave Vaisselle Bosch SMS46NI20V 60 cm Acier brossé anti-traces"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "4,499 MAD",
+          "5,400 MAD",
+          "901 MAD",
+          "2,999 MAD",
+          "3,388 MAD",
+          "3,661 MAD",
+          "4,799 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 499900,
+        "woo_all_amounts_count": 25,
+        "main_price_block_text": "4,499 MAD 5,400 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 449900,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-02/005845924.html",
+        "db_price_cents": 499900,
+        "matches_db": false,
+        "parser_version": "electromall_v1",
+        "observation_id": "8a2ed7a7a500b35e4113ff3a",
+        "observed_at_utc": "2026-12-02T00:56:19Z",
+        "availability_status": "available"
+      },
+      "next_check": {
+        "raw_exists": true,
+        "raw_size_bytes": 383378,
+        "sha256": "2663032ad43873786dec2a4664226073adf67eff9e49cae4d673b313f5aa04fa",
+        "jsonld_current_price_cents": 449900,
+        "jsonld_current_candidates_cents": [
+          449900
+        ],
+        "jsonld_list_price_cents": 540000,
+        "jsonld_all_prices_cents": [
+          449900,
+          540000
+        ],
+        "jsonld_product_names": [
+          "Lave Vaisselle Bosch SMS46NI20V 60 cm Acier brossé anti-traces"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "4,499 MAD",
+          "5,400 MAD",
+          "901 MAD",
+          "2,999 MAD",
+          "3,388 MAD",
+          "3,661 MAD",
+          "4,799 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 499900,
+        "woo_all_amounts_count": 25,
+        "main_price_block_text": "4,499 MAD 5,400 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 449900,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-04/150846_de4eec7c6da14ff497070687b37880a6.html",
+        "db_price_cents": 449900,
+        "matches_db": true,
+        "parser_version": "primary_offer_v1",
+        "observation_id": "efed3a1bb9905552ad9b96d2",
+        "observed_at_utc": "2026-12-04T15:08:46.930595Z",
+        "availability_status": "available"
+      },
+      "html_baseline_price_cents": 449900,
+      "html_next_price_cents": 449900,
+      "html_drop_pct": 0.0,
+      "html_confirms_10pct_drop": false,
+      "verdict": "PARSER_SUSPECT",
+      "reasons": [
+        "baseline HTML price 449900 != DB 499900",
+        "HTML prices do not confirm >=10% drop"
+      ]
+    },
+    {
+      "listing_id": "em_38a608ffdbdf",
+      "retailer_id": "electromall",
+      "raw_title": "Lave-vaisselle Candy CF 6C4F1X Inox 15 Couverts",
+      "product_url": "https://electromall.ma/produit/lave-vaisselle-candy-cf-6c4f1x-inox-15-couverts/",
+      "category": "dishwasher",
+      "baseline_date_utc": "2026-12-02",
+      "next_check_date_utc": "2026-12-04",
+      "gap_days": 2,
+      "db_baseline_price_cents": 599900,
+      "db_next_price_cents": 480000,
+      "db_drop_pct": -19.9867,
+      "label": 1,
+      "baseline_parser_version": "electromall_v1",
+      "next_parser_version": "primary_offer_v1",
+      "parser_pair": "electromall_v1->primary_offer_v1",
+      "baseline": {
+        "raw_exists": true,
+        "raw_size_bytes": 369661,
+        "sha256": "fc37cc3697e841959feeaa55f7026840beb32a949ddd158d6cce5ecc4a09480c",
+        "jsonld_current_price_cents": 480000,
+        "jsonld_current_candidates_cents": [
+          480000
+        ],
+        "jsonld_list_price_cents": 599900,
+        "jsonld_all_prices_cents": [
+          480000,
+          599900
+        ],
+        "jsonld_product_names": [
+          "Lave-vaisselle Candy CF 6C4F1X Inox 15 Couverts"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "4,800 MAD",
+          "5,999 MAD",
+          "1,199 MAD",
+          "6,610 MAD",
+          "8,999 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 599900,
+        "woo_all_amounts_count": 5,
+        "main_price_block_text": "4,800 MAD 5,999 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 480000,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-02/005855929.html",
+        "db_price_cents": 599900,
+        "matches_db": false,
+        "parser_version": "electromall_v1",
+        "observation_id": "ba401ff8479c4bc07dd3eb4e",
+        "observed_at_utc": "2026-12-02T00:56:19Z",
+        "availability_status": "available"
+      },
+      "next_check": {
+        "raw_exists": true,
+        "raw_size_bytes": 369662,
+        "sha256": "80dee1407ef8176f0b3824f13ca5a655abb148f25f25e9f7c5f87131d8a8729f",
+        "jsonld_current_price_cents": 480000,
+        "jsonld_current_candidates_cents": [
+          480000
+        ],
+        "jsonld_list_price_cents": 599900,
+        "jsonld_all_prices_cents": [
+          480000,
+          599900
+        ],
+        "jsonld_product_names": [
+          "Lave-vaisselle Candy CF 6C4F1X Inox 15 Couverts"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "4,800 MAD",
+          "5,999 MAD",
+          "1,199 MAD",
+          "6,610 MAD",
+          "8,999 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 599900,
+        "woo_all_amounts_count": 5,
+        "main_price_block_text": "4,800 MAD 5,999 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 480000,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-04/151052_829c5b7ce87147009c44785c45848480.html",
+        "db_price_cents": 480000,
+        "matches_db": true,
+        "parser_version": "primary_offer_v1",
+        "observation_id": "1a27492436e22e732d07d03e",
+        "observed_at_utc": "2026-12-04T15:10:52.809775Z",
+        "availability_status": "available"
+      },
+      "html_baseline_price_cents": 480000,
+      "html_next_price_cents": 480000,
+      "html_drop_pct": 0.0,
+      "html_confirms_10pct_drop": false,
+      "verdict": "PARSER_SUSPECT",
+      "reasons": [
+        "baseline HTML price 480000 != DB 599900",
+        "HTML prices do not confirm >=10% drop"
+      ]
+    },
+    {
+      "listing_id": "em_40f68ddfae97",
+      "retailer_id": "electromall",
+      "raw_title": "Lave-vaisselle Candy CF3E7L0S 13 couverts 4 programmes Silver",
+      "product_url": "https://electromall.ma/produit/candy-lv-13-silver-cf3e7l0s/",
+      "category": "dishwasher",
+      "baseline_date_utc": "2026-12-02",
+      "next_check_date_utc": "2026-12-04",
+      "gap_days": 2,
+      "db_baseline_price_cents": 367900,
+      "db_next_price_cents": 284000,
+      "db_drop_pct": -22.8051,
+      "label": 1,
+      "baseline_parser_version": "electromall_v1",
+      "next_parser_version": "primary_offer_v1",
+      "parser_pair": "electromall_v1->primary_offer_v1",
+      "baseline": {
+        "raw_exists": true,
+        "raw_size_bytes": 374278,
+        "sha256": "7fbdcc74a6df04335cdecfab41d0d74e7ff4e1fda33d3222254f9b04976e861b",
+        "jsonld_current_price_cents": 284000,
+        "jsonld_current_candidates_cents": [
+          284000
+        ],
+        "jsonld_list_price_cents": 367900,
+        "jsonld_all_prices_cents": [
+          284000,
+          367900
+        ],
+        "jsonld_product_names": [
+          "Lave-vaisselle Candy CF3E7L0S 13 couverts 4 programmes Silver"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "2,840 MAD",
+          "3,679 MAD",
+          "839 MAD",
+          "2,916 MAD",
+          "3,500 MAD",
+          "3,456 MAD",
+          "5,300 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 367900,
+        "woo_all_amounts_count": 13,
+        "main_price_block_text": "2,840 MAD 3,679 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 284000,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-02/005805991.html",
+        "db_price_cents": 367900,
+        "matches_db": false,
+        "parser_version": "electromall_v1",
+        "observation_id": "04bc1ca894fc155d3179f678",
+        "observed_at_utc": "2026-12-02T00:56:19Z",
+        "availability_status": "available"
+      },
+      "next_check": {
+        "raw_exists": true,
+        "raw_size_bytes": 375477,
+        "sha256": "4d2be1eece0f7bde2e00df73d1b271990313d61dc15f9b2e69b0cd636d53ec83",
+        "jsonld_current_price_cents": 284000,
+        "jsonld_current_candidates_cents": [
+          284000
+        ],
+        "jsonld_list_price_cents": 367900,
+        "jsonld_all_prices_cents": [
+          284000,
+          367900
+        ],
+        "jsonld_product_names": [
+          "Lave-vaisselle Candy CF3E7L0S 13 couverts 4 programmes Silver"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "2,840 MAD",
+          "3,679 MAD",
+          "839 MAD",
+          "2,916 MAD",
+          "3,500 MAD",
+          "2,940 MAD",
+          "3,822 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 367900,
+        "woo_all_amounts_count": 15,
+        "main_price_block_text": "2,840 MAD 3,679 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 284000,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-04/151012_583dad6424e6445e9aac8c5c16a052a0.html",
+        "db_price_cents": 284000,
+        "matches_db": true,
+        "parser_version": "primary_offer_v1",
+        "observation_id": "d5765ed6a786c7f8a118c626",
+        "observed_at_utc": "2026-12-04T15:10:12.480589Z",
+        "availability_status": "available"
+      },
+      "html_baseline_price_cents": 284000,
+      "html_next_price_cents": 284000,
+      "html_drop_pct": 0.0,
+      "html_confirms_10pct_drop": false,
+      "verdict": "PARSER_SUSPECT",
+      "reasons": [
+        "baseline HTML price 284000 != DB 367900",
+        "HTML prices do not confirm >=10% drop"
+      ]
+    },
+    {
+      "listing_id": "em_4105a4ce5f78",
+      "retailer_id": "electromall",
+      "raw_title": "Lave-vaisselle Daiko 15 Couverts Écran Silver 3 tiroirs – DW1587XK",
+      "product_url": "https://electromall.ma/produit/lave-vaisselle-daiko-15-couverts-ecran-silver-3-tiroirs-dw1587xk/",
+      "category": "dishwasher",
+      "baseline_date_utc": "2026-12-02",
+      "next_check_date_utc": "2026-12-04",
+      "gap_days": 2,
+      "db_baseline_price_cents": 519900,
+      "db_next_price_cents": 467900,
+      "db_drop_pct": -10.0019,
+      "label": 1,
+      "baseline_parser_version": "electromall_v1",
+      "next_parser_version": "primary_offer_v1",
+      "parser_pair": "electromall_v1->primary_offer_v1",
+      "baseline": {
+        "raw_exists": true,
+        "raw_size_bytes": 369520,
+        "sha256": "bad81de12eeac6ac55d544dcfa74c3c890a20a9a82fcd2f44816e0b9e401c4f3",
+        "jsonld_current_price_cents": 467900,
+        "jsonld_current_candidates_cents": [
+          467900
+        ],
+        "jsonld_list_price_cents": 519900,
+        "jsonld_all_prices_cents": [
+          467900,
+          519900
+        ],
+        "jsonld_product_names": [
+          "Lave-vaisselle Daiko 15 Couverts Écran Silver 3 tiroirs - DW1587XK"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "4,679 MAD",
+          "5,199 MAD",
+          "520 MAD",
+          "4,350 MAD",
+          "5,500 MAD",
+          "6,920 MAD",
+          "8,200 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 519900,
+        "woo_all_amounts_count": 7,
+        "main_price_block_text": "4,679 MAD 5,199 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 467900,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-02/005902558.html",
+        "db_price_cents": 519900,
+        "matches_db": false,
+        "parser_version": "electromall_v1",
+        "observation_id": "5505f59bd7e36558c2ea3576",
+        "observed_at_utc": "2026-12-02T00:56:19Z",
+        "availability_status": "available"
+      },
+      "next_check": {
+        "raw_exists": true,
+        "raw_size_bytes": 369523,
+        "sha256": "6c8c4eb194cc4826a3b64a23dc2d44653bb5986ca5686771cb73a3c52e1a6588",
+        "jsonld_current_price_cents": 467900,
+        "jsonld_current_candidates_cents": [
+          467900
+        ],
+        "jsonld_list_price_cents": 519900,
+        "jsonld_all_prices_cents": [
+          467900,
+          519900
+        ],
+        "jsonld_product_names": [
+          "Lave-vaisselle Daiko 15 Couverts Écran Silver 3 tiroirs - DW1587XK"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "4,679 MAD",
+          "5,199 MAD",
+          "520 MAD",
+          "4,350 MAD",
+          "5,500 MAD",
+          "6,920 MAD",
+          "8,200 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 519900,
+        "woo_all_amounts_count": 7,
+        "main_price_block_text": "4,679 MAD 5,199 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 467900,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-04/151058_abbbfbf629ef41d394be4754f48df6e0.html",
+        "db_price_cents": 467900,
+        "matches_db": true,
+        "parser_version": "primary_offer_v1",
+        "observation_id": "5c67336960eb0e811afb5e40",
+        "observed_at_utc": "2026-12-04T15:10:58.947379Z",
+        "availability_status": "available"
+      },
+      "html_baseline_price_cents": 467900,
+      "html_next_price_cents": 467900,
+      "html_drop_pct": 0.0,
+      "html_confirms_10pct_drop": false,
+      "verdict": "PARSER_SUSPECT",
+      "reasons": [
+        "baseline HTML price 467900 != DB 519900",
+        "HTML prices do not confirm >=10% drop"
+      ]
+    },
+    {
+      "listing_id": "em_4f362db06da4",
+      "retailer_id": "electromall",
+      "raw_title": "Lave vaisselle 15 Couverts Écran Silver 3 tiroirs 1587XK DAIKO",
+      "product_url": "https://electromall.ma/produit/lave-vaisselle-15-couverts-ecran-silver-3-tiroirs-1587xk-daiko/",
+      "category": "dishwasher",
+      "baseline_date_utc": "2026-12-02",
+      "next_check_date_utc": "2026-12-04",
+      "gap_days": 2,
+      "db_baseline_price_cents": 519900,
+      "db_next_price_cents": 435000,
+      "db_drop_pct": -16.3301,
+      "label": 1,
+      "baseline_parser_version": "electromall_v1",
+      "next_parser_version": "primary_offer_v1",
+      "parser_pair": "electromall_v1->primary_offer_v1",
+      "baseline": {
+        "raw_exists": true,
+        "raw_size_bytes": 369415,
+        "sha256": "33b3d127ae860436f157405ead3b7987a6802a85e04d013dd4ddbeac55b3eece",
+        "jsonld_current_price_cents": 435000,
+        "jsonld_current_candidates_cents": [
+          435000
+        ],
+        "jsonld_list_price_cents": 550000,
+        "jsonld_all_prices_cents": [
+          435000,
+          550000
+        ],
+        "jsonld_product_names": [
+          "Lave vaisselle 15 Couverts Écran Silver 3 tiroirs 1587XK DAIKO"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "4,350 MAD",
+          "5,500 MAD",
+          "1,150 MAD",
+          "4,679 MAD",
+          "5,199 MAD",
+          "6,920 MAD",
+          "8,200 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 519900,
+        "woo_all_amounts_count": 7,
+        "main_price_block_text": "4,350 MAD 5,500 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 435000,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-02/005822821.html",
+        "db_price_cents": 519900,
+        "matches_db": false,
+        "parser_version": "electromall_v1",
+        "observation_id": "1af611fb959b9a1eac928a66",
+        "observed_at_utc": "2026-12-02T00:56:19Z",
+        "availability_status": "available"
+      },
+      "next_check": {
+        "raw_exists": true,
+        "raw_size_bytes": 369416,
+        "sha256": "f45af31bae21dfb2e37f3eea7bf5952ce2b49eb1b8604609a2dec1dc73afc263",
+        "jsonld_current_price_cents": 435000,
+        "jsonld_current_candidates_cents": [
+          435000
+        ],
+        "jsonld_list_price_cents": 550000,
+        "jsonld_all_prices_cents": [
+          435000,
+          550000
+        ],
+        "jsonld_product_names": [
+          "Lave vaisselle 15 Couverts Écran Silver 3 tiroirs 1587XK DAIKO"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "4,350 MAD",
+          "5,500 MAD",
+          "1,150 MAD",
+          "4,679 MAD",
+          "5,199 MAD",
+          "6,920 MAD",
+          "8,200 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 519900,
+        "woo_all_amounts_count": 7,
+        "main_price_block_text": "4,350 MAD 5,500 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 435000,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-04/151029_2c58ddf39622464484ba543e7b2037f4.html",
+        "db_price_cents": 435000,
+        "matches_db": true,
+        "parser_version": "primary_offer_v1",
+        "observation_id": "8e573439926a5f66873e0707",
+        "observed_at_utc": "2026-12-04T15:10:29.037774Z",
+        "availability_status": "available"
+      },
+      "html_baseline_price_cents": 435000,
+      "html_next_price_cents": 435000,
+      "html_drop_pct": 0.0,
+      "html_confirms_10pct_drop": false,
+      "verdict": "PARSER_SUSPECT",
+      "reasons": [
+        "baseline HTML price 435000 != DB 519900",
+        "HTML prices do not confirm >=10% drop"
+      ]
+    },
+    {
+      "listing_id": "em_51ff0d0b76b5",
+      "retailer_id": "electromall",
+      "raw_title": "Lave-vaisselle Arthur Martin AFF1360VSA",
+      "product_url": "https://electromall.ma/produit/lave-vaisselle-arthur-martin/",
+      "category": "dishwasher",
+      "baseline_date_utc": "2026-12-02",
+      "next_check_date_utc": "2026-12-04",
+      "gap_days": 2,
+      "db_baseline_price_cents": 489900,
+      "db_next_price_cents": 352000,
+      "db_drop_pct": -28.1486,
+      "label": 1,
+      "baseline_parser_version": "electromall_v1",
+      "next_parser_version": "primary_offer_v1",
+      "parser_pair": "electromall_v1->primary_offer_v1",
+      "baseline": {
+        "raw_exists": true,
+        "raw_size_bytes": 382783,
+        "sha256": "b1cd480731704acf52286a0569b6536e9ace2419f1e767528410c0e25ffc8832",
+        "jsonld_current_price_cents": 352000,
+        "jsonld_current_candidates_cents": [
+          352000
+        ],
+        "jsonld_list_price_cents": 457600,
+        "jsonld_all_prices_cents": [
+          352000,
+          457600
+        ],
+        "jsonld_product_names": [
+          "Lave-vaisselle Arthur Martin AFF1360VSA"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "3,520 MAD",
+          "4,576 MAD",
+          "1,056 MAD",
+          "3,470 MAD",
+          "4,511 MAD",
+          "3,820 MAD",
+          "4,966 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 489900,
+        "woo_all_amounts_count": 27,
+        "main_price_block_text": "3,520 MAD 4,576 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 352000,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-02/005829516.html",
+        "db_price_cents": 489900,
+        "matches_db": false,
+        "parser_version": "electromall_v1",
+        "observation_id": "256d962a339d69383f876798",
+        "observed_at_utc": "2026-12-02T00:56:19Z",
+        "availability_status": "available"
+      },
+      "next_check": {
+        "raw_exists": true,
+        "raw_size_bytes": 382784,
+        "sha256": "cda8c38566921a4b3ea38f3d5258053274f6284fbe1e1292eab98af44cc9e282",
+        "jsonld_current_price_cents": 352000,
+        "jsonld_current_candidates_cents": [
+          352000
+        ],
+        "jsonld_list_price_cents": 457600,
+        "jsonld_all_prices_cents": [
+          352000,
+          457600
+        ],
+        "jsonld_product_names": [
+          "Lave-vaisselle Arthur Martin AFF1360VSA"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "3,520 MAD",
+          "4,576 MAD",
+          "1,056 MAD",
+          "3,470 MAD",
+          "4,511 MAD",
+          "3,820 MAD",
+          "4,966 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 489900,
+        "woo_all_amounts_count": 27,
+        "main_price_block_text": "3,520 MAD 4,576 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 352000,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-04/150845_68c7fb3985d74f859ee92638481fb9c2.html",
+        "db_price_cents": 352000,
+        "matches_db": true,
+        "parser_version": "primary_offer_v1",
+        "observation_id": "ec0fdc4464c07ebe2752170d",
+        "observed_at_utc": "2026-12-04T15:08:45.346734Z",
+        "availability_status": "available"
+      },
+      "html_baseline_price_cents": 352000,
+      "html_next_price_cents": 352000,
+      "html_drop_pct": 0.0,
+      "html_confirms_10pct_drop": false,
+      "verdict": "PARSER_SUSPECT",
+      "reasons": [
+        "baseline HTML price 352000 != DB 489900",
+        "HTML prices do not confirm >=10% drop"
+      ]
+    },
+    {
+      "listing_id": "em_7088b4f3b631",
+      "retailer_id": "electromall",
+      "raw_title": "Congélateur coffre Arthur Martin-ACF9700AOW",
+      "product_url": "https://electromall.ma/produit/congelateur-arthur-martin-96-litres-blanc-acf9600aow/",
+      "category": "missing",
+      "baseline_date_utc": "2026-12-02",
+      "next_check_date_utc": "2026-12-04",
+      "gap_days": 2,
+      "db_baseline_price_cents": 328000,
+      "db_next_price_cents": 198000,
+      "db_drop_pct": -39.6341,
+      "label": 1,
+      "baseline_parser_version": "electromall_v1",
+      "next_parser_version": "primary_offer_v1",
+      "parser_pair": "electromall_v1->primary_offer_v1",
+      "baseline": {
+        "raw_exists": true,
+        "raw_size_bytes": 370614,
+        "sha256": "460acea86c9ac9c2498a400b7e1251dafc3e71150248453aa0a74a859c597422",
+        "jsonld_current_price_cents": 198000,
+        "jsonld_current_candidates_cents": [
+          198000
+        ],
+        "jsonld_list_price_cents": 257400,
+        "jsonld_all_prices_cents": [
+          198000,
+          257400
+        ],
+        "jsonld_product_names": [
+          "Congélateur coffre Arthur Martin-ACF9700AOW"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "1,980 MAD",
+          "2,574 MAD",
+          "594 MAD",
+          "2,420 MAD",
+          "3,146 MAD",
+          "2,810 MAD",
+          "3,653 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 328000,
+        "woo_all_amounts_count": 13,
+        "main_price_block_text": "1,980 MAD 2,574 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 198000,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-02/005639883.html",
+        "db_price_cents": 328000,
+        "matches_db": false,
+        "parser_version": "electromall_v1",
+        "observation_id": "7813423a6f87e90578543a35",
+        "observed_at_utc": "2026-12-02T00:56:19Z",
+        "availability_status": "available"
+      },
+      "next_check": {
+        "raw_exists": true,
+        "raw_size_bytes": 370615,
+        "sha256": "ee81787690e7554670984714b6b1093607849a6bc6c6d7b6ecf24461149c8726",
+        "jsonld_current_price_cents": 198000,
+        "jsonld_current_candidates_cents": [
+          198000
+        ],
+        "jsonld_list_price_cents": 257400,
+        "jsonld_all_prices_cents": [
+          198000,
+          257400
+        ],
+        "jsonld_product_names": [
+          "Congélateur coffre Arthur Martin-ACF9700AOW"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "1,980 MAD",
+          "2,574 MAD",
+          "594 MAD",
+          "2,420 MAD",
+          "3,146 MAD",
+          "2,810 MAD",
+          "3,653 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 328000,
+        "woo_all_amounts_count": 13,
+        "main_price_block_text": "1,980 MAD 2,574 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 198000,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-04/150903_ceb7e880ecb542b896c1330e7c001ea6.html",
+        "db_price_cents": 198000,
+        "matches_db": true,
+        "parser_version": "primary_offer_v1",
+        "observation_id": "b678ab9be091ae4d94a725e2",
+        "observed_at_utc": "2026-12-04T15:09:03.203707Z",
+        "availability_status": "available"
+      },
+      "html_baseline_price_cents": 198000,
+      "html_next_price_cents": 198000,
+      "html_drop_pct": 0.0,
+      "html_confirms_10pct_drop": false,
+      "verdict": "PARSER_SUSPECT",
+      "reasons": [
+        "baseline HTML price 198000 != DB 328000",
+        "HTML prices do not confirm >=10% drop"
+      ]
+    },
+    {
+      "listing_id": "em_83bdbcb0021b",
+      "retailer_id": "electromall",
+      "raw_title": "Lave vaisselle Daiko DWI15AD37XK couverts Inverter",
+      "product_url": "https://electromall.ma/produit/lave-vaisselle-daiko-dwi15ad37xk-couverts-inverter/",
+      "category": "dishwasher",
+      "baseline_date_utc": "2026-12-02",
+      "next_check_date_utc": "2026-12-04",
+      "gap_days": 2,
+      "db_baseline_price_cents": 599900,
+      "db_next_price_cents": 527900,
+      "db_drop_pct": -12.002,
+      "label": 1,
+      "baseline_parser_version": "electromall_v1",
+      "next_parser_version": "primary_offer_v1",
+      "parser_pair": "electromall_v1->primary_offer_v1",
+      "baseline": {
+        "raw_exists": true,
+        "raw_size_bytes": 366980,
+        "sha256": "fd50f713002c0fc4b2d8721d92bcc66b8d4ce3510188c15f6d5b3d39fff3adf5",
+        "jsonld_current_price_cents": 527900,
+        "jsonld_current_candidates_cents": [
+          527900
+        ],
+        "jsonld_list_price_cents": 579900,
+        "jsonld_all_prices_cents": [
+          527900,
+          579900
+        ],
+        "jsonld_product_names": [
+          "Lave vaisselle Daiko DWI15AD37XK couverts Inverter"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "5,279 MAD",
+          "5,799 MAD",
+          "520 MAD",
+          "5,479 MAD",
+          "5,999 MAD",
+          "6,920 MAD",
+          "8,200 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 599900,
+        "woo_all_amounts_count": 9,
+        "main_price_block_text": "5,279 MAD 5,799 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 527900,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-02/005912664.html",
+        "db_price_cents": 599900,
+        "matches_db": false,
+        "parser_version": "electromall_v1",
+        "observation_id": "785fbe3e50901d3e4292201d",
+        "observed_at_utc": "2026-12-02T00:56:19Z",
+        "availability_status": "available"
+      },
+      "next_check": {
+        "raw_exists": true,
+        "raw_size_bytes": 366449,
+        "sha256": "dc65f6238f445704578dc6d6032a6abc4701b43237ff4b7df5fcfda91e677c85",
+        "jsonld_current_price_cents": 527900,
+        "jsonld_current_candidates_cents": [
+          527900
+        ],
+        "jsonld_list_price_cents": 579900,
+        "jsonld_all_prices_cents": [
+          527900,
+          579900
+        ],
+        "jsonld_product_names": [
+          "Lave vaisselle Daiko DWI15AD37XK couverts Inverter"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "5,279 MAD",
+          "5,799 MAD",
+          "520 MAD",
+          "5,479 MAD",
+          "5,999 MAD",
+          "6,920 MAD",
+          "8,200 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 599900,
+        "woo_all_amounts_count": 9,
+        "main_price_block_text": "5,279 MAD 5,799 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 527900,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-04/151107_c9c9e96f570a426aa1caebf61e428229.html",
+        "db_price_cents": 527900,
+        "matches_db": true,
+        "parser_version": "primary_offer_v1",
+        "observation_id": "89be08739d15da5c31437bc0",
+        "observed_at_utc": "2026-12-04T15:11:07.318481Z",
+        "availability_status": "available"
+      },
+      "html_baseline_price_cents": 527900,
+      "html_next_price_cents": 527900,
+      "html_drop_pct": 0.0,
+      "html_confirms_10pct_drop": false,
+      "verdict": "PARSER_SUSPECT",
+      "reasons": [
+        "baseline HTML price 527900 != DB 599900",
+        "HTML prices do not confirm >=10% drop"
+      ]
+    },
+    {
+      "listing_id": "em_a0b5e19d56b3",
+      "retailer_id": "electromall",
+      "raw_title": "Lave-vaisselle Candy CF4C6F0X 14 couverts 8 programmes Inox",
+      "product_url": "https://electromall.ma/produit/candy-lv-14-inox-cf4c6f0x/",
+      "category": "dishwasher",
+      "baseline_date_utc": "2026-12-02",
+      "next_check_date_utc": "2026-12-04",
+      "gap_days": 2,
+      "db_baseline_price_cents": 499900,
+      "db_next_price_cents": 406100,
+      "db_drop_pct": -18.7638,
+      "label": 1,
+      "baseline_parser_version": "electromall_v1",
+      "next_parser_version": "primary_offer_v1",
+      "parser_pair": "electromall_v1->primary_offer_v1",
+      "baseline": {
+        "raw_exists": true,
+        "raw_size_bytes": 381215,
+        "sha256": "b0169d8360b9764f7500fc8733f2d1ebed507e4689456111af4e5331cb6222ee",
+        "jsonld_current_price_cents": 406100,
+        "jsonld_current_candidates_cents": [
+          406100
+        ],
+        "jsonld_list_price_cents": 514900,
+        "jsonld_all_prices_cents": [
+          406100,
+          514900
+        ],
+        "jsonld_product_names": [
+          "Lave-vaisselle Candy CF4C6F0X 14 couverts 8 programmes Inox"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "4,061 MAD",
+          "5,149 MAD",
+          "1,088 MAD",
+          "2,999 MAD",
+          "3,388 MAD",
+          "3,661 MAD",
+          "4,799 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 499900,
+        "woo_all_amounts_count": 25,
+        "main_price_block_text": "4,061 MAD 5,149 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 406100,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-02/005809433.html",
+        "db_price_cents": 499900,
+        "matches_db": false,
+        "parser_version": "electromall_v1",
+        "observation_id": "f186021b17c11518765e0b14",
+        "observed_at_utc": "2026-12-02T00:56:19Z",
+        "availability_status": "available"
+      },
+      "next_check": {
+        "raw_exists": true,
+        "raw_size_bytes": 381220,
+        "sha256": "252547e857a9f23b84dd31b979dbbfceeea05df8f6d43e59ab632b3afdcac406",
+        "jsonld_current_price_cents": 406100,
+        "jsonld_current_candidates_cents": [
+          406100
+        ],
+        "jsonld_list_price_cents": 514900,
+        "jsonld_all_prices_cents": [
+          406100,
+          514900
+        ],
+        "jsonld_product_names": [
+          "Lave-vaisselle Candy CF4C6F0X 14 couverts 8 programmes Inox"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "4,061 MAD",
+          "5,149 MAD",
+          "1,088 MAD",
+          "2,999 MAD",
+          "3,388 MAD",
+          "3,661 MAD",
+          "4,799 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 499900,
+        "woo_all_amounts_count": 25,
+        "main_price_block_text": "4,061 MAD 5,149 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 406100,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-04/151016_c30734a302ed4de5bef84fe1d853619f.html",
+        "db_price_cents": 406100,
+        "matches_db": true,
+        "parser_version": "primary_offer_v1",
+        "observation_id": "24b4e377c931e6a5dd717ec5",
+        "observed_at_utc": "2026-12-04T15:10:16.208039Z",
+        "availability_status": "available"
+      },
+      "html_baseline_price_cents": 406100,
+      "html_next_price_cents": 406100,
+      "html_drop_pct": 0.0,
+      "html_confirms_10pct_drop": false,
+      "verdict": "PARSER_SUSPECT",
+      "reasons": [
+        "baseline HTML price 406100 != DB 499900",
+        "HTML prices do not confirm >=10% drop"
+      ]
+    },
+    {
+      "listing_id": "em_c817535dfd86",
+      "retailer_id": "electromall",
+      "raw_title": "Lave-vaisselle Bosch SMS46NB20V",
+      "product_url": "https://electromall.ma/produit/lave-vaisselle-bosch-sms46nb20v/",
+      "category": "dishwasher",
+      "baseline_date_utc": "2026-12-02",
+      "next_check_date_utc": "2026-12-04",
+      "gap_days": 2,
+      "db_baseline_price_cents": 773000,
+      "db_next_price_cents": 495000,
+      "db_drop_pct": -35.9638,
+      "label": 1,
+      "baseline_parser_version": "electromall_v1",
+      "next_parser_version": "primary_offer_v1",
+      "parser_pair": "electromall_v1->primary_offer_v1",
+      "baseline": {
+        "raw_exists": true,
+        "raw_size_bytes": 375100,
+        "sha256": "f1f94a3afbcc71c681a88fca2017d241de05b52aa06d0b2051eb107391c39748",
+        "jsonld_current_price_cents": 495000,
+        "jsonld_current_candidates_cents": [
+          495000
+        ],
+        "jsonld_list_price_cents": 580000,
+        "jsonld_all_prices_cents": [
+          495000,
+          580000
+        ],
+        "jsonld_product_names": [
+          "Lave-vaisselle Bosch SMS46NB20V"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "4,950 MAD",
+          "5,800 MAD",
+          "850 MAD",
+          "3,990 MAD",
+          "6,512 MAD",
+          "7,200 MAD",
+          "6,977 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 773000,
+        "woo_all_amounts_count": 15,
+        "main_price_block_text": "4,950 MAD 5,800 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 495000,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-02/005842679.html",
+        "db_price_cents": 773000,
+        "matches_db": false,
+        "parser_version": "electromall_v1",
+        "observation_id": "8f54b01da996324a46f9a63d",
+        "observed_at_utc": "2026-12-02T00:56:19Z",
+        "availability_status": "available"
+      },
+      "next_check": {
+        "raw_exists": true,
+        "raw_size_bytes": 375099,
+        "sha256": "4696f83edabf01338f989b47f8082fbb828c80b3ff5c69049b44ea421609ee55",
+        "jsonld_current_price_cents": 495000,
+        "jsonld_current_candidates_cents": [
+          495000
+        ],
+        "jsonld_list_price_cents": 580000,
+        "jsonld_all_prices_cents": [
+          495000,
+          580000
+        ],
+        "jsonld_product_names": [
+          "Lave-vaisselle Bosch SMS46NB20V"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "4,950 MAD",
+          "5,800 MAD",
+          "850 MAD",
+          "3,990 MAD",
+          "6,512 MAD",
+          "7,200 MAD",
+          "6,977 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 773000,
+        "woo_all_amounts_count": 15,
+        "main_price_block_text": "4,950 MAD 5,800 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 495000,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-04/151043_0498c87651db47b2961d2ef16087fc05.html",
+        "db_price_cents": 495000,
+        "matches_db": true,
+        "parser_version": "primary_offer_v1",
+        "observation_id": "f1dfe1151d1e57b8c3fcf26d",
+        "observed_at_utc": "2026-12-04T15:10:43.655128Z",
+        "availability_status": "available"
+      },
+      "html_baseline_price_cents": 495000,
+      "html_next_price_cents": 495000,
+      "html_drop_pct": 0.0,
+      "html_confirms_10pct_drop": false,
+      "verdict": "PARSER_SUSPECT",
+      "reasons": [
+        "baseline HTML price 495000 != DB 773000",
+        "HTML prices do not confirm >=10% drop"
+      ]
+    },
+    {
+      "listing_id": "em_cf5b60d84433",
+      "retailer_id": "electromall",
+      "raw_title": "Lave vaisselle Daiko DW14AD37XK couverts 7 programmes",
+      "product_url": "https://electromall.ma/produit/lave-vaisselle-daiko-dw14ad37xk-couverts-7-programmes/",
+      "category": "dishwasher",
+      "baseline_date_utc": "2026-12-02",
+      "next_check_date_utc": "2026-12-04",
+      "gap_days": 2,
+      "db_baseline_price_cents": 671000,
+      "db_next_price_cents": 447900,
+      "db_drop_pct": -33.2489,
+      "label": 1,
+      "baseline_parser_version": "electromall_v1",
+      "next_parser_version": "primary_offer_v1",
+      "parser_pair": "electromall_v1->primary_offer_v1",
+      "baseline": {
+        "raw_exists": true,
+        "raw_size_bytes": 375959,
+        "sha256": "d6093882ca8343904d7ec8cabdb59a14f2ca1d3208a22596172ce80142941318",
+        "jsonld_current_price_cents": 447900,
+        "jsonld_current_candidates_cents": [
+          447900
+        ],
+        "jsonld_list_price_cents": 499900,
+        "jsonld_all_prices_cents": [
+          447900,
+          499900
+        ],
+        "jsonld_product_names": [
+          "Lave vaisselle Daiko DW14AD37XK couverts 7 programmes"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "4,479 MAD",
+          "4,999 MAD",
+          "520 MAD",
+          "4,390 MAD",
+          "5,000 MAD",
+          "5,699 MAD",
+          "5,179 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 671000,
+        "woo_all_amounts_count": 22,
+        "main_price_block_text": "4,479 MAD 4,999 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 447900,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-02/005909072.html",
+        "db_price_cents": 671000,
+        "matches_db": false,
+        "parser_version": "electromall_v1",
+        "observation_id": "2902a5917b201a0073785dd9",
+        "observed_at_utc": "2026-12-02T00:56:19Z",
+        "availability_status": "available"
+      },
+      "next_check": {
+        "raw_exists": true,
+        "raw_size_bytes": 375962,
+        "sha256": "9760007e99404d01c4f83d72250ae2bd5e5964f03a63f34a382b1676adc5d25b",
+        "jsonld_current_price_cents": 447900,
+        "jsonld_current_candidates_cents": [
+          447900
+        ],
+        "jsonld_list_price_cents": 499900,
+        "jsonld_all_prices_cents": [
+          447900,
+          499900
+        ],
+        "jsonld_product_names": [
+          "Lave vaisselle Daiko DW14AD37XK couverts 7 programmes"
+        ],
+        "woo_price_amount_texts_first8": [
+          "0 MAD",
+          "4,479 MAD",
+          "4,999 MAD",
+          "520 MAD",
+          "4,390 MAD",
+          "5,000 MAD",
+          "5,699 MAD",
+          "5,179 MAD"
+        ],
+        "woo_all_median_cents_electromall_logic": 671000,
+        "woo_all_amounts_count": 22,
+        "main_price_block_text": "4,479 MAD 4,999 MAD ( Taxe Incluse )",
+        "html_primary_price_cents": 447900,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/electromall/2026-12-04/151104_126cd4c6e608475b86400b3137b070be.html",
+        "db_price_cents": 447900,
+        "matches_db": true,
+        "parser_version": "primary_offer_v1",
+        "observation_id": "cd567c83efbb9441acd6c9b3",
+        "observed_at_utc": "2026-12-04T15:11:04.989459Z",
+        "availability_status": "available"
+      },
+      "html_baseline_price_cents": 447900,
+      "html_next_price_cents": 447900,
+      "html_drop_pct": 0.0,
+      "html_confirms_10pct_drop": false,
+      "verdict": "PARSER_SUSPECT",
+      "reasons": [
+        "baseline HTML price 447900 != DB 671000",
+        "HTML prices do not confirm >=10% drop"
+      ]
+    },
+    {
+      "listing_id": "sw_5a53b3a5a5a4",
+      "retailer_id": "switch_electro",
+      "raw_title": "Machine à laver Samsung 7 kg 1200 tr/min inox WW70T3010BS",
+      "product_url": "https://switchelectro.ma/products/machine-a-laver-7kg-1200tr-inox-samsung-ww70t3010bs",
+      "category": "washing_machine",
+      "baseline_date_utc": "2026-12-01",
+      "next_check_date_utc": "2026-12-04",
+      "gap_days": 3,
+      "db_baseline_price_cents": 417900,
+      "db_next_price_cents": 349000,
+      "db_drop_pct": -16.4872,
+      "label": 1,
+      "baseline_parser_version": "switch_electro_v1",
+      "next_parser_version": "primary_offer_v1",
+      "parser_pair": "switch_electro_v1->primary_offer_v1",
+      "baseline": {
+        "raw_exists": true,
+        "raw_size_bytes": 774163,
+        "sha256": "ca03ac993ce5358833ed32e06116622a8569f9f89614cbd7656b6419cd628817",
+        "jsonld_current_price_cents": 417900,
+        "jsonld_current_candidates_cents": [
+          417900
+        ],
+        "jsonld_list_price_cents": null,
+        "jsonld_all_prices_cents": [
+          417900
+        ],
+        "jsonld_product_names": [
+          "Machine à laver Samsung 7 kg 1200 tr/min inox WW70T3010BS"
+        ],
+        "woo_price_amount_texts_first8": [],
+        "woo_all_median_cents_electromall_logic": null,
+        "woo_all_amounts_count": 0,
+        "main_price_block_text": "Prix habituel 4,179.00 dh Prix habituel 4,319.00 dh Prix promotionnel 4,179.00 dh Promotion Épuisé",
+        "html_primary_price_cents": 417900,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/switch_electro/2026-12-01/225738723.html",
+        "db_price_cents": 417900,
+        "matches_db": true,
+        "parser_version": "switch_electro_v1",
+        "observation_id": "67ac71a22a19493fecb540e4",
+        "observed_at_utc": "2026-12-01T22:56:17Z",
+        "availability_status": "available"
+      },
+      "next_check": {
+        "raw_exists": true,
+        "raw_size_bytes": 774564,
+        "sha256": "df44521754ef9bfdf71fb63bbb8f2d5477151aff354f0d49238f0e9758f2c660",
+        "jsonld_current_price_cents": 349000,
+        "jsonld_current_candidates_cents": [
+          349000
+        ],
+        "jsonld_list_price_cents": null,
+        "jsonld_all_prices_cents": [
+          349000
+        ],
+        "jsonld_product_names": [
+          "Machine à laver Samsung 7 kg 1200 tr/min inox WW70T3010BS"
+        ],
+        "woo_price_amount_texts_first8": [],
+        "woo_all_median_cents_electromall_logic": null,
+        "woo_all_amounts_count": 0,
+        "main_price_block_text": "Prix habituel 3,490.00 dh Prix habituel 4,319.00 dh Prix promotionnel 3,490.00 dh Promotion Épuisé",
+        "html_primary_price_cents": 349000,
+        "html_primary_source": "jsonld_current_offer",
+        "raw_path": "data/raw/switch_electro/2026-12-04/151144_e755aae5b0d14de4a5dc014382acb15f.html",
+        "db_price_cents": 349000,
+        "matches_db": true,
+        "parser_version": "primary_offer_v1",
+        "observation_id": "56c74133afb7b9da93bde70d",
+        "observed_at_utc": "2026-12-04T15:11:44.464922Z",
+        "availability_status": "available"
+      },
+      "html_baseline_price_cents": 417900,
+      "html_next_price_cents": 349000,
+      "html_drop_pct": -16.4872,
+      "html_confirms_10pct_drop": true,
+      "verdict": "OK",
+      "reasons": []
+    }
+  ],
+  "largest_5_clean_drops": [
+    {
+      "rank": 1,
+      "listing_id": "em_7088b4f3b631",
+      "retailer_id": "electromall",
+      "baseline_date_utc": "2026-12-02",
+      "next_check_date_utc": "2026-12-04",
+      "db_baseline_price_cents": 328000,
+      "db_next_price_cents": 198000,
+      "db_drop_pct": -39.6341,
+      "html_baseline_price_cents": 198000,
+      "html_next_price_cents": 198000,
+      "html_drop_pct": 0.0,
+      "baseline_parser_version": "electromall_v1",
+      "next_parser_version": "primary_offer_v1",
+      "verdict": "PARSER_SUSPECT"
+    },
+    {
+      "rank": 2,
+      "listing_id": "em_c817535dfd86",
+      "retailer_id": "electromall",
+      "baseline_date_utc": "2026-12-02",
+      "next_check_date_utc": "2026-12-04",
+      "db_baseline_price_cents": 773000,
+      "db_next_price_cents": 495000,
+      "db_drop_pct": -35.9638,
+      "html_baseline_price_cents": 495000,
+      "html_next_price_cents": 495000,
+      "html_drop_pct": 0.0,
+      "baseline_parser_version": "electromall_v1",
+      "next_parser_version": "primary_offer_v1",
+      "verdict": "PARSER_SUSPECT"
+    },
+    {
+      "rank": 3,
+      "listing_id": "em_cf5b60d84433",
+      "retailer_id": "electromall",
+      "baseline_date_utc": "2026-12-02",
+      "next_check_date_utc": "2026-12-04",
+      "db_baseline_price_cents": 671000,
+      "db_next_price_cents": 447900,
+      "db_drop_pct": -33.2489,
+      "html_baseline_price_cents": 447900,
+      "html_next_price_cents": 447900,
+      "html_drop_pct": 0.0,
+      "baseline_parser_version": "electromall_v1",
+      "next_parser_version": "primary_offer_v1",
+      "verdict": "PARSER_SUSPECT"
+    },
+    {
+      "rank": 4,
+      "listing_id": "em_51ff0d0b76b5",
+      "retailer_id": "electromall",
+      "baseline_date_utc": "2026-12-02",
+      "next_check_date_utc": "2026-12-04",
+      "db_baseline_price_cents": 489900,
+      "db_next_price_cents": 352000,
+      "db_drop_pct": -28.1486,
+      "html_baseline_price_cents": 352000,
+      "html_next_price_cents": 352000,
+      "html_drop_pct": 0.0,
+      "baseline_parser_version": "electromall_v1",
+      "next_parser_version": "primary_offer_v1",
+      "verdict": "PARSER_SUSPECT"
+    },
+    {
+      "rank": 5,
+      "listing_id": "em_40f68ddfae97",
+      "retailer_id": "electromall",
+      "baseline_date_utc": "2026-12-02",
+      "next_check_date_utc": "2026-12-04",
+      "db_baseline_price_cents": 367900,
+      "db_next_price_cents": 284000,
+      "db_drop_pct": -22.8051,
+      "html_baseline_price_cents": 284000,
+      "html_next_price_cents": 284000,
+      "html_drop_pct": 0.0,
+      "baseline_parser_version": "electromall_v1",
+      "next_parser_version": "primary_offer_v1",
+      "verdict": "PARSER_SUSPECT"
+    }
+  ],
+  "no_db_writes": true,
+  "electromall_median_mechanism_check": {
+    "electromall_baseline_sides": 11,
+    "woo_all_median_equals_db_baseline": 11,
+    "woo_all_median_equals_html_current": 0,
+    "interpretation": "Replicating electromall_v1 (lower-median of ALL .woocommerce-Price-amount on page) reproduces DB baseline exactly on all 11 electromall positives, while strict JSON-LD current price on the same Dec-2 raw HTML equals the Dec-4 price (0% HTML drop). Mechanism proven, not inferred."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "audit_date": "2026-12-12",
+  "database": "data/processed/catalog_expanded_run12.sqlite",
+  "script": "scripts/train_next_check.py",
+  "category": {
+    "root_cause": "build_dataset derived category solely from listings.raw_category via _category(). In run12, raw_category is NULL for 2347/3165 listings overall (818/3165 non-null), and for every labeled listing: 0/410 labeled rows (0 distinct labeled listings checked by retailer_id) have a non-null raw_category. Hence category collapsed to the constant 'missing' for all 410 labeled rows, despite valid retailer_id. The run11 matching-review scoped file carries a normalized prepared_category for these listings, but it was never joined.",
+    "before_labeled_category_distribution": {
+      "missing": 410
+    },
+    "raw_category_in_run12": {
+      "listings_total": 3165,
+      "listings_raw_category_nonnull": 818,
+      "listings_raw_category_null": 2347,
+      "labeled_rows_raw_category_nonnull": 0,
+      "labeled_rows_total": 410
+    },
+    "scoped_prepared_category_source": {
+      "path": "data/processed/matching_review_run11/scoped_listings.csv",
+      "rows": 3165,
+      "prepared_category_nonnull": 2953,
+      "prepared_category_null": 212,
+      "prepared_category_distribution_all_listings": {
+        "refrigerator": 1028,
+        "washing_machine": 884,
+        "oven": 590,
+        "dishwasher": 423,
+        "cooker": 28,
+        "null": 212
+      },
+      "labeled_rows_covered_by_prepared_category": 346,
+      "labeled_rows_prepared_category_missing": 64
+    },
+    "fix": "build_dataset(db_path, scoped_path=None): optional scoped_path defaults to auto-detection (matching_review_run11/scoped_listings.csv alongside the DB, then data/processed/matching_review_run11/scoped_listings.csv relative to the project root). When present, load_scoped_categories() reads listing_id+prepared_category and it is merged many-to-one by listing_id (validate='many_to_one'). Category = raw_category when recorded/non-empty, else joined prepared_category, else 'missing'. Signature remains backward compatible: build_dataset(db_path) works unchanged for existing callers; an explicit scoped_path that does not exist (or no scoped file found) falls back to raw_category/'missing' only. Manifest category definition updated accordingly.",
+    "after_labeled_category_distribution": {
+      "dishwasher": 97,
+      "refrigerator": 87,
+      "oven": 80,
+      "washing_machine": 74,
+      "cooker": 8,
+      "missing": 64
+    },
+    "after_by_label_category": {
+      "negative_0": {
+        "dishwasher": 87,
+        "refrigerator": 87,
+        "oven": 80,
+        "washing_machine": 73,
+        "cooker": 8,
+        "missing": 63
+      },
+      "positive_1": {
+        "dishwasher": 10,
+        "washing_machine": 1,
+        "missing": 1
+      }
+    },
+    "fallback_check": "build_dataset with scoped_path pointing at a nonexistent path reproduces the old behavior exactly: labeled 410, all category missing. Explicit scoped_path to the run11 file reproduces the after distribution above."
+  },
+  "promotion_flag": {
+    "run12_observations_total": 4842,
+    "run12_promotion_flag_nonnull": 0,
+    "run12_promotion_flag_nonnull_after_electrokoban_v1_quarantine": 0,
+    "promotion_flag_latest_nonnull_in_built_dataset": 0,
+    "decision": "No signal in run12: promotion_flag is NULL for every observation, so promotion_flag_latest is all-NaN (median-imputed constant) and carries no information. The feature is kept in NUMERIC_FEATURES / build_point_in_time_features for schema and forward compatibility (it will become informative if a future snapshot populates promotion_flag) and the existing manifest limitation already states it is effectively uninformative here. Removing it was not done in this category-join change; retraining should not interpret it as a signal."
+  },
+  "labeled_counts": {
+    "before": {"labeled_rows": 410, "positives": 12, "negatives": 398},
+    "after": {"labeled_rows": 410, "positives": 12, "negatives": 398},
+    "unchanged": true
+  },
+  "verification": {
+    "py_compile_scripts_train_next_check": "pass",
+    "tests_test_next_check": "pass (18 tests, unittest; pytest not installed in .venv)"
+  }
+}

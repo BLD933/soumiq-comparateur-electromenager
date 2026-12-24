@@ -1,0 +1,19 @@
+provider_product_url,merchant_name_raw,parsed_points,distinct_provider_dates,first_provider_date,last_provider_date,calendar_span_days,missing_dates_in_span,longest_consecutive_date_run,date_complete_15d_windows,supported_15d_labels,date_complete_7d_windows,supported_7d_labels,date_complete_3d_windows,supported_3d_labels
+https://www.chofprix.ma/produit/beko-b3rcna420hxbr-refrigerateur-combine-367l-dark-inox,Electromall,5,5,2026-09-28,2026-12-04,68,63,1,0,0,0,0,0,0
+https://www.chofprix.ma/produit/beko-b3rcna420hxbr-refrigerateur-combine-367l-dark-inox,SWITCH Electro,2,2,2026-09-28,2026-10-10,13,11,1,0,0,0,0,0,0
+https://www.chofprix.ma/produit/beko-b3rcna420hxbr-refrigerateur-combine-367l-dark-inox,Soussmarep,1,1,2026-09-28,2026-09-28,1,0,1,0,0,0,0,0,0
+https://www.chofprix.ma/produit/beko-bbie12100xd-four-encastrable-66l-inox,Electro Bousfiha,1,1,2026-09-28,2026-09-28,1,0,1,0,0,0,0,0,0
+https://www.chofprix.ma/produit/beko-bbie12100xd-four-encastrable-66l-inox,SWITCH Electro,1,1,2026-09-28,2026-09-28,1,0,1,0,0,0,0,0,0
+https://www.chofprix.ma/produit/beko-bbie12100xd-four-encastrable-66l-inox,Tangerois,1,1,2026-09-28,2026-09-28,1,0,1,0,0,0,0,0,0
+https://www.chofprix.ma/produit/beko-bdfn38640xc-lave-vaisselle-15-couverts-inox,ElectroBay,1,1,2026-09-28,2026-09-28,1,0,1,0,0,0,0,0,0
+https://www.chofprix.ma/produit/beko-bdfn38640xc-lave-vaisselle-15-couverts-inox,SWITCH Electro,1,1,2026-09-28,2026-09-28,1,0,1,0,0,0,0,0,0
+https://www.chofprix.ma/produit/beko-bdfn38640xc-lave-vaisselle-15-couverts-inox,Tangerois,1,1,2026-09-28,2026-09-28,1,0,1,0,0,0,0,0,0
+https://www.chofprix.ma/produit/beko-bm1wft39200bs-lave-linge-9kg-1200t-gris,Biougnach,2,2,2026-09-03,2026-10-10,38,36,1,0,0,0,0,0,0
+https://www.chofprix.ma/produit/beko-bm1wft39200bs-lave-linge-9kg-1200t-gris,Electro Bousfiha,3,3,2026-09-03,2026-10-10,38,35,1,0,0,0,0,0,0
+https://www.chofprix.ma/produit/beko-dvn04321s-lave-vaisselle-13-couverts-silver,Electromall,4,4,2026-10-17,2026-12-01,46,42,1,0,0,0,0,0,0
+https://www.chofprix.ma/produit/beko-dvn04321s-lave-vaisselle-13-couverts-silver,SWITCH Electro,2,2,2026-10-17,2026-11-20,35,33,1,0,0,0,0,0,0
+https://www.chofprix.ma/produit/bosch-sms6emi62v-lave-vaisselle-serie-6-14-couverts,Biougnach,2,2,2026-09-04,2026-10-10,37,35,1,0,0,0,0,0,0
+https://www.chofprix.ma/produit/bosch-sms6emi62v-lave-vaisselle-serie-6-14-couverts,Electro Bousfiha,2,2,2026-09-04,2026-10-10,37,35,1,0,0,0,0,0,0
+https://www.chofprix.ma/produit/bosch-sms6emi62v-lave-vaisselle-serie-6-14-couverts,Electroplanet,2,2,2026-09-04,2026-10-10,37,35,1,0,0,0,0,0,0
+https://www.chofprix.ma/produit/bosch-sms6emi62v-lave-vaisselle-serie-6-14-couverts,Electroplus,5,5,2026-09-04,2026-12-06,94,89,1,0,0,0,0,0,0
+https://www.chofprix.ma/produit/bosch-sms6emi62v-lave-vaisselle-serie-6-14-couverts,Tangerois,2,2,2026-09-04,2026-10-10,37,35,1,0,0,0,0,0,0

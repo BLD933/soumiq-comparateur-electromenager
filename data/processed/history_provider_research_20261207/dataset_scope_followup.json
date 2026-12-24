@@ -1,0 +1,40 @@
+{
+  "accessed_on": "2026-12-07",
+  "purpose": "Supplementary public-repository scope and contact audit; no dataset acquisition or outbound messages",
+  "organization_listing": {
+    "source_url": "https://api.github.com/orgs/HybridEcomPricePlatform/repos?per_page=100",
+    "public_repositories_returned": ["scrapers", "airflow-dags", "nifi-flows", "dbt-transformations", "deployment", "fullstack", "analytics", ".github"],
+    "inspection_limit": "Only analytics, fullstack and .github file trees inspected in this follow-up; not a complete content audit of all eight repositories. No private storage queried."
+  },
+  "dataset_claim": {
+    "source_url": "https://github.com/HybridEcomPricePlatform/analytics/blob/main/README.md",
+    "provider_claimed_observations": 10523,
+    "provider_claimed_unique_products": 934,
+    "provider_claimed_period": ["2026-05-01", "2026-06-10"],
+    "status": "Public documentation and committed notebook output, not independently audited raw observations",
+    "public_export": "Analytics tree contains notebooks and screenshots; reports/tables contains only .gitkeep. README says generated reports are excluded from version control and BigQuery authentication is required. No downloadable row-level appliance history verified."
+  },
+  "category_scope": {
+    "source_url": "https://github.com/HybridEcomPricePlatform/analytics/blob/main/notebooks/03_descriptive_statistics.ipynb",
+    "evidence_cell": "price_by_category = df_clean.groupby(\"category\")[\"price\"].agg(...) and its committed text/plain output",
+    "observed_category_labels": ["pc-gamer", "ultrabook", "macbook", "pc-hybride", "notebook", "ecran", "tablettes-android", "tablettes-tactiles", "telephones-smartphones", "ordinateurs-pc", "ecrans-d-ordinateurs", "electronique", "ordinateurs-accessoires-informatique", "telephone-tablette", "accessoires-telephone", "electronique-accessoires-fournitures", "peripheriques-logiciels-accessoires", "adaptateurs"],
+    "finding": "None of the 18 reported categories explicitly identifies refrigerators, washing machines, dishwashers, ovens or cookers. Broad electronique categories are unresolved, not proof of appliances. Do not substitute this electronics dataset for the capstone appliance scope.",
+    "request_priority": "Ask whether a separate appliance subset or unpublished appliance collection exists before requesting a full export. No supported appliance count established."
+  },
+  "timestamp_sample": {
+    "source_url": "https://github.com/HybridEcomPricePlatform/analytics/blob/main/notebooks/01_data_loading_and_understanding.ipynb",
+    "observed_output": "df_clean.head() repeats ELECTRO-35BBDD1F / ADAPTATEUR USB 3.0 - ETHERNET GIGABIT RJ45 TPLINK at 299.0 MAD, in_stock, with distinct UTC timestamps on May 1-3. These are notebook display snippets for an out-of-scope adapter, not an authorized reusable history sample or evidence of complete daily windows."
+  },
+  "contact": {
+    "role_source_url": "https://github.com/HybridEcomPricePlatform/.github/blob/main/profile/README.md",
+    "role_claim": "Sara Ouhaddou is listed as Data Engineer owner for scrapers, airflow-dags and dbt-transformations; Alaa Korchi owns analytics.",
+    "contributor_source_url": "https://api.github.com/repos/HybridEcomPricePlatform/scrapers/contributors",
+    "observed_major_contributor": "https://github.com/ouhaddousara",
+    "contact_channel": "https://github.com/HybridEcomPricePlatform/scrapers/issues",
+    "request_sent": false,
+    "request_addendum_fr": "Avant tout export, pourriez-vous confirmer si vous disposez aussi d’un sous-ensemble gros électroménager (réfrigérateurs, lave-linge, lave-vaisselle, fours/cuisinières) ? Les 18 catégories du notebook public semblent surtout concerner l’informatique et la téléphonie; nous ne pouvons pas les substituer silencieusement au périmètre électroménager. S’il existe un sous-ensemble pertinent, nous souhaitons d’abord un petit échantillon autorisé avec références exactes, URLs marchands, horodatage et fuseau, disponibilité, devise, prix TTC/HT et indication des frais/coupons."
+  },
+  "data_imported": false,
+  "permissions_established": false,
+  "messages_sent": false
+}

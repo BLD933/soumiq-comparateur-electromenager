@@ -1,0 +1,632 @@
+{
+  "status": "exploratory_auxiliary_not_shipped_probability",
+  "target": "promotion_depth_now_10pct_vs_struck_v1",
+  "target_definition": "y=1 iff daily_price_cents * 10 <= struck_price_mad_cents * 9 at the baseline check (displayed price at least 10% below the retailer-displayed barred/ListPrice price, observed at prediction time)",
+  "database_path": "data/processed/catalog_expanded_run14.sqlite",
+  "features_headline": [
+    "capacity_value",
+    "n_prior_checks",
+    "n_prior_valid",
+    "days_since_first_seen",
+    "prev_gap_days",
+    "retailer_id",
+    "category",
+    "brand",
+    "energy_class"
+  ],
+  "features_ablation_no_retailer": [
+    "capacity_value",
+    "n_prior_checks",
+    "n_prior_valid",
+    "days_since_first_seen",
+    "prev_gap_days",
+    "category",
+    "brand",
+    "energy_class"
+  ],
+  "hard_excluded_features": [
+    "struck_discount_pct",
+    "promotion_flag_latest",
+    "competitor_min_price_cents",
+    "competitor_mean_price_cents",
+    "price_above_market_pct",
+    "price_rank_among_competitors",
+    "competitor_count",
+    "competitor_recent_drop",
+    "market_price_dispersion_pct",
+    "log_price",
+    "prev_change_pct",
+    "price_vs_prior_mean_pct",
+    "price_vs_prior_min_pct",
+    "days_since_last_change"
+  ],
+  "gate": {
+    "rule": ">= 20 positive AND >= 20 negative listings (headline, latest row per listing)",
+    "positive_listings": 83,
+    "negative_listings": 30,
+    "passed": true
+  },
+  "counts_headline_listings": {
+    "rows": 113,
+    "listings": 113,
+    "positive_rows": 83,
+    "negative_rows": 30,
+    "positive_listings": 83,
+    "negative_listings": 30,
+    "by_retailer": {
+      "digitronics": 3,
+      "electrokoban": 14,
+      "electromall": 96
+    },
+    "by_parser_version": {
+      "primary_offer_v1": 17,
+      "primary_offer_v2": 96
+    },
+    "positive_by_retailer": {
+      "digitronics": 2,
+      "electrokoban": 12,
+      "electromall": 69
+    },
+    "positive_by_parser_version": {
+      "primary_offer_v1": 14,
+      "primary_offer_v2": 69
+    }
+  },
+  "counts_daily_rows_sensitivity": {
+    "rows": 236,
+    "listings": 113,
+    "positive_rows": 178,
+    "negative_rows": 58,
+    "positive_listings": 83,
+    "negative_listings": 30,
+    "by_retailer": {
+      "digitronics": 3,
+      "electrokoban": 14,
+      "electromall": 219
+    },
+    "by_parser_version": {
+      "primary_offer_v1": 65,
+      "primary_offer_v2": 171
+    },
+    "positive_by_retailer": {
+      "digitronics": 2,
+      "electrokoban": 12,
+      "electromall": 164
+    },
+    "positive_by_parser_version": {
+      "primary_offer_v1": 52,
+      "primary_offer_v2": 126
+    }
+  },
+  "dates_headline": {
+    "min": "2026-12-04",
+    "max": "2026-12-13"
+  },
+  "metrics_headline_listing_level": {
+    "dummy_prior": {
+      "roc_auc": 0.49277108433734934,
+      "average_precision": 0.7317217381190086,
+      "f1_at_0.5": 0.8469387755102041,
+      "balanced_accuracy_at_0.5": 0.5,
+      "brier": 0.19502209094351464,
+      "confusion_at_0.5": [
+        [
+          0,
+          30
+        ],
+        [
+          0,
+          83
+        ]
+      ],
+      "brier_minus_dummy": 0.0
+    },
+    "logistic_regression": {
+      "roc_auc": 0.758433734939759,
+      "average_precision": 0.8672417130339398,
+      "f1_at_0.5": 0.850828729281768,
+      "balanced_accuracy_at_0.5": 0.613855421686747,
+      "brier": 0.16200081461253674,
+      "confusion_at_0.5": [
+        [
+          9,
+          21
+        ],
+        [
+          6,
+          77
+        ]
+      ],
+      "brier_minus_dummy": -0.0330212763309779
+    },
+    "hist_gradient_boosting": {
+      "roc_auc": 0.6158634538152611,
+      "average_precision": 0.8040749527327934,
+      "f1_at_0.5": 0.8290155440414507,
+      "balanced_accuracy_at_0.5": 0.4819277108433735,
+      "brier": 0.19506017457392208,
+      "confusion_at_0.5": [
+        [
+          0,
+          30
+        ],
+        [
+          3,
+          80
+        ]
+      ],
+      "brier_minus_dummy": 0.00003808363040744278
+    }
+  },
+  "metrics_ablation_no_retailer_id": {
+    "dummy_prior": {
+      "roc_auc": 0.49277108433734934,
+      "average_precision": 0.7317217381190086,
+      "f1_at_0.5": 0.8469387755102041,
+      "balanced_accuracy_at_0.5": 0.5,
+      "brier": 0.19502209094351464,
+      "confusion_at_0.5": [
+        [
+          0,
+          30
+        ],
+        [
+          0,
+          83
+        ]
+      ],
+      "brier_minus_dummy": 0.0
+    },
+    "logistic_regression": {
+      "roc_auc": 0.766867469879518,
+      "average_precision": 0.8833049347384294,
+      "f1_at_0.5": 0.8571428571428571,
+      "balanced_accuracy_at_0.5": 0.6198795180722891,
+      "brier": 0.1616127301089806,
+      "confusion_at_0.5": [
+        [
+          9,
+          21
+        ],
+        [
+          5,
+          78
+        ]
+      ],
+      "brier_minus_dummy": -0.033409360834534024
+    },
+    "hist_gradient_boosting": {
+      "roc_auc": 0.6158634538152611,
+      "average_precision": 0.8040749527327934,
+      "f1_at_0.5": 0.8290155440414507,
+      "balanced_accuracy_at_0.5": 0.4819277108433735,
+      "brier": 0.19506017457392208,
+      "confusion_at_0.5": [
+        [
+          0,
+          30
+        ],
+        [
+          3,
+          80
+        ]
+      ],
+      "brier_minus_dummy": 0.00003808363040744278
+    }
+  },
+  "metrics_daily_rows_grouped_by_listing": {
+    "dummy_prior": {
+      "roc_auc": 0.3513173188686556,
+      "average_precision": 0.6915832411263635,
+      "f1_at_0.5": 0.8599033816425121,
+      "balanced_accuracy_at_0.5": 0.5,
+      "brier": 0.19073951004797324,
+      "confusion_at_0.5": [
+        [
+          0,
+          58
+        ],
+        [
+          0,
+          178
+        ]
+      ],
+      "brier_minus_dummy": 0.0
+    },
+    "logistic_regression": {
+      "roc_auc": 0.7146939170864006,
+      "average_precision": 0.877867517824489,
+      "f1_at_0.5": 0.8711340206185567,
+      "balanced_accuracy_at_0.5": 0.6212708252615265,
+      "brier": 0.16690974689468707,
+      "confusion_at_0.5": [
+        [
+          17,
+          41
+        ],
+        [
+          9,
+          169
+        ]
+      ],
+      "brier_minus_dummy": -0.023829763153286165
+    },
+    "hist_gradient_boosting": {
+      "roc_auc": 0.6336206896551725,
+      "average_precision": 0.8589756622356884,
+      "f1_at_0.5": 0.8235294117647058,
+      "balanced_accuracy_at_0.5": 0.5039713289422705,
+      "brier": 0.20022799349353237,
+      "confusion_at_0.5": [
+        [
+          6,
+          52
+        ],
+        [
+          17,
+          161
+        ]
+      ],
+      "brier_minus_dummy": 0.009488483445559137
+    }
+  },
+  "per_retailer_headline_oof": {
+    "digitronics": {
+      "rows": 3,
+      "positive": 2,
+      "negative": 1,
+      "metrics": {
+        "dummy_prior": {
+          "roc_auc": 0.25,
+          "average_precision": 0.5833333333333333,
+          "f1_at_0.5": 0.8,
+          "balanced_accuracy_at_0.5": 0.5,
+          "brier": 0.22758407241923728,
+          "confusion_at_0.5": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        "logistic_regression": {
+          "roc_auc": 0.5,
+          "average_precision": 0.8333333333333333,
+          "f1_at_0.5": 0.6666666666666666,
+          "balanced_accuracy_at_0.5": 0.75,
+          "brier": 0.2749659316020789,
+          "confusion_at_0.5": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "hist_gradient_boosting": {
+          "roc_auc": 0.5,
+          "average_precision": 0.8333333333333333,
+          "f1_at_0.5": 0.5,
+          "balanced_accuracy_at_0.5": 0.25,
+          "brier": 0.28874667455765485,
+          "confusion_at_0.5": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "electrokoban": {
+      "rows": 14,
+      "positive": 12,
+      "negative": 2,
+      "metrics": {
+        "dummy_prior": {
+          "roc_auc": 0.375,
+          "average_precision": 0.8303571428571428,
+          "f1_at_0.5": 0.9230769230769231,
+          "balanced_accuracy_at_0.5": 0.5,
+          "brier": 0.13775232268167903,
+          "confusion_at_0.5": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              12
+            ]
+          ]
+        },
+        "logistic_regression": {
+          "roc_auc": 0.3333333333333333,
+          "average_precision": 0.8050306175306176,
+          "f1_at_0.5": 0.9230769230769231,
+          "balanced_accuracy_at_0.5": 0.5,
+          "brier": 0.12618354699048054,
+          "confusion_at_0.5": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              12
+            ]
+          ]
+        },
+        "hist_gradient_boosting": {
+          "roc_auc": 0.5833333333333333,
+          "average_precision": 0.8715608465608465,
+          "f1_at_0.5": 0.9230769230769231,
+          "balanced_accuracy_at_0.5": 0.5,
+          "brier": 0.11063985082129411,
+          "confusion_at_0.5": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              12
+            ]
+          ]
+        }
+      }
+    },
+    "electromall": {
+      "rows": 96,
+      "positive": 69,
+      "negative": 27,
+      "metrics": {
+        "dummy_prior": {
+          "roc_auc": 0.5177133655394526,
+          "average_precision": 0.7260917238749046,
+          "f1_at_0.5": 0.8363636363636363,
+          "balanced_accuracy_at_0.5": 0.5,
+          "brier": 0.20235637022724937,
+          "confusion_at_0.5": [
+            [
+              0,
+              27
+            ],
+            [
+              0,
+              69
+            ]
+          ]
+        },
+        "logistic_regression": {
+          "roc_auc": 0.7818035426731078,
+          "average_precision": 0.881686169262385,
+          "f1_at_0.5": 0.8421052631578947,
+          "balanced_accuracy_at_0.5": 0.6119162640901772,
+          "brier": 0.16369400623483008,
+          "confusion_at_0.5": [
+            [
+              8,
+              19
+            ],
+            [
+              5,
+              64
+            ]
+          ]
+        },
+        "hist_gradient_boosting": {
+          "roc_auc": 0.583467525496511,
+          "average_precision": 0.7622795237851788,
+          "f1_at_0.5": 0.8220858895705522,
+          "balanced_accuracy_at_0.5": 0.4855072463768116,
+          "brier": 0.20444376866335537,
+          "confusion_at_0.5": [
+            [
+              0,
+              27
+            ],
+            [
+              2,
+              67
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "leave_one_retailer_out_headline": {
+    "digitronics": {
+      "dummy_prior": {
+        "roc_auc": 0.5,
+        "average_precision": 0.6666666666666666,
+        "f1_at_0.5": 0.8,
+        "balanced_accuracy_at_0.5": 0.5,
+        "brier": 0.2270798898071625,
+        "confusion_at_0.5": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "logistic_regression": {
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "f1_at_0.5": 0.6666666666666666,
+        "balanced_accuracy_at_0.5": 0.75,
+        "brier": 0.2281043747133701,
+        "confusion_at_0.5": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "hist_gradient_boosting": {
+        "roc_auc": 0.25,
+        "average_precision": 0.5833333333333333,
+        "f1_at_0.5": 0.8,
+        "balanced_accuracy_at_0.5": 0.5,
+        "brier": 0.2479123626685941,
+        "confusion_at_0.5": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "electrokoban": {
+      "dummy_prior": {
+        "roc_auc": 0.5,
+        "average_precision": 0.8571428571428571,
+        "f1_at_0.5": 0.9230769230769231,
+        "balanced_accuracy_at_0.5": 0.5,
+        "brier": 0.14204089961665725,
+        "confusion_at_0.5": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            12
+          ]
+        ]
+      },
+      "logistic_regression": {
+        "roc_auc": 0.3125,
+        "average_precision": 0.7914072039072039,
+        "f1_at_0.5": 0.9230769230769231,
+        "balanced_accuracy_at_0.5": 0.5,
+        "brier": 0.1255935161968646,
+        "confusion_at_0.5": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            12
+          ]
+        ]
+      },
+      "hist_gradient_boosting": {
+        "roc_auc": 0.5208333333333334,
+        "average_precision": 0.8638965201465202,
+        "f1_at_0.5": 0.9230769230769231,
+        "balanced_accuracy_at_0.5": 0.5,
+        "brier": 0.12283812657802258,
+        "confusion_at_0.5": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            12
+          ]
+        ]
+      }
+    },
+    "electromall": {
+      "dummy_prior": {
+        "roc_auc": 0.5,
+        "average_precision": 0.71875,
+        "f1_at_0.5": 0.8363636363636363,
+        "balanced_accuracy_at_0.5": 0.5,
+        "brier": 0.21312716262975773,
+        "confusion_at_0.5": [
+          [
+            0,
+            27
+          ],
+          [
+            0,
+            69
+          ]
+        ]
+      },
+      "logistic_regression": {
+        "roc_auc": 0.6172839506172839,
+        "average_precision": 0.8071429013309702,
+        "f1_at_0.5": 0.8363636363636363,
+        "balanced_accuracy_at_0.5": 0.5,
+        "brier": 0.24210249910666795,
+        "confusion_at_0.5": [
+          [
+            0,
+            27
+          ],
+          [
+            0,
+            69
+          ]
+        ]
+      },
+      "hist_gradient_boosting": {
+        "roc_auc": 0.5,
+        "average_precision": 0.71875,
+        "f1_at_0.5": 0.8363636363636363,
+        "balanced_accuracy_at_0.5": 0.5,
+        "brier": 0.21312716262975773,
+        "confusion_at_0.5": [
+          [
+            0,
+            27
+          ],
+          [
+            0,
+            69
+          ]
+        ]
+      }
+    }
+  },
+  "protocol": {
+    "headline": "one latest row per listing; StratifiedKFold(5, shuffle=True, random_state=42)",
+    "daily_sensitivity": "all struck-present daily rows; StratifiedGroupKFold(5, shuffle=True, random_state=42) by listing_id",
+    "preprocessing": "imputation/scaling/one-hot fit on training folds only",
+    "models": [
+      "dummy_prior",
+      "logistic_regression",
+      "hist_gradient_boosting"
+    ],
+    "selection": "highest pooled OOF average precision among non-dummy candidates"
+  },
+  "fence": "",
+  "non_claims": [
+    "Contemporaneous description of a promotion already displayed on the listing page; not a future price-drop prediction.",
+    "",
+    "No buy/wait recommendation and no ML probability is shipped in the app from this model; the app displays only the deterministic observed discount.",
+    "The barred price is the retailer-asserted ListPrice, not a verified former transaction price; depth below it is not by itself a 'good deal' claim.",
+    "Listings without a barred price are excluded (unknown), never labeled 0: most parsers never extract ListPrice, so absence of a struck price does not mean absence of promotion.",
+    "Today's positives are dominated by a single retailer (electromall); cross-retailer generalization is unproven and retailer_id is a known shortcut risk (see no-retailer ablation and leave-one-retailer-out)."
+  ],
+  "selected_model": "logistic_regression",
+  "model_path": "models/promotion_depth_now_v1.joblib"
+}

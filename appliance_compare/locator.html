@@ -1,0 +1,112 @@
+<!doctype html><html lang="fr"><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#0f172a;font:13.5px/1.5 "Manrope","Segoe UI",system-ui,sans-serif;background:#fff}
+button,select{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #d7e1ee;padding:7px 12px;border-radius:9px;font-weight:600;min-height:36px;transition:background-color .15s ease,border-color .15s ease}
+button:hover,a:hover{color:#1749c8;background:#eff4ff}
+#locate{background:#2563eb;color:white;border-color:#2563eb}
+#locate:hover{background:#1d4ed8;color:#fff}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+a{color:#2563eb;text-decoration:none;font-weight:600}
+header,footer,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{padding:0 0 10px}
+output{color:#475569;font-size:13px;margin-left:auto}
+main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);height:calc(100vh - 92px);gap:14px}
+#map,aside{min-height:0;border-radius:14px;border:1px solid #dbe3ee}
+#map{background:#e9eff5}
+aside{overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;background:#fcfdff}
+article{padding:15px 16px;border-bottom:1px solid #e6ecf4;transition:background-color .15s ease}
+article:hover{background:#f6f9fe}
+article.active{background:#eff4ff;box-shadow:inset 3px 0 #2563eb}
+article button{display:flex;align-items:center;gap:10px;font-weight:700;text-align:left;font-size:15px;background:none!important;border:none;padding:0;width:100%;min-height:0;color:#0f172a}
+article button:hover{background:none!important;color:#1749c8}
+article p{margin:7px 0;font-size:13.5px}
+small{color:#475569;display:block;font-size:12px;margin:4px 0}
+nav{margin-top:9px;gap:14px;font-size:12.5px}
+nav a:first-child{background:#2563eb;color:white;padding:6px 12px;border-radius:8px}
+nav a:first-child:hover{background:#1d4ed8;color:#fff}
+.pin,.cluster{display:grid;place-items:center;border:2px solid white;box-shadow:0 2px 7px #0f172a38;border-radius:50%;background:var(--tone,#2563eb);color:white;font:700 12px "Manrope",system-ui,sans-serif;width:29px;height:29px;flex:none}
+.approx{border-style:dashed}
+.cluster{background:#0f172a;outline:4px solid #2563eb29;width:37px;height:37px;font-size:13px}
+.selected{outline:3px solid #1d4ed8}
+.leaflet-popup-content{font:13.5px/1.45 "Manrope","Segoe UI",system-ui,sans-serif;color:#0f172a}
+.leaflet-popup-content p{margin:6px 0}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-control-layers{font:12.5px "Manrope",system-ui,sans-serif}
+.north{font:700 10px "Manrope",system-ui,sans-serif;text-align:center;color:#0f172a;background:white;width:28px;height:28px;border-radius:50%;box-shadow:0 1px 5px #0f172a26;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.north:after{content:'▲';display:block;font-size:7px;margin-top:1px}
+footer{padding:10px 0 0;color:#475569;font-size:12px;gap:13px}
+footer span{display:flex;gap:5px;align-items:center}
+footer i{width:12px;height:12px;border:2px solid #2563eb;border-radius:50%}
+footer i.approx{border-style:dashed}
+footer b{border-radius:50%;background:#0f172a;color:white;padding:1px 5px}
+.leaflet-bar{border:0!important;box-shadow:0 1px 5px #0f172a26!important}
+.leaflet-bar a{color:#0f172a!important}
+#map:fullscreen{border-radius:0}
+#map:fullscreen .exit{display:block}
+.exit{display:none;position:absolute;bottom:30px;right:10px;z-index:1000}
+@media(max-width:730px){main{grid-template-columns:1fr;grid-template-rows:55% 1fr;height:calc(100vh - 152px);gap:8px}header{gap:5px}button,select{font-size:12.5px;padding:7px 9px}footer{gap:7px;font-size:11px}article{padding:12px}output{margin-left:0}.leaflet-control-attribution{font-size:9px}}
+</style>
+<header><button id="locate">◎ Me localiser</button><select id="radius" aria-label="Rayon autour de moi" hidden><option value="0">Toute distance</option><option value="2">2 km</option><option value="5">5 km</option><option value="10">10 km</option><option value="20">20 km</option></select><button id="reset">Recentrer</button><button id="full">Plein écran</button><output aria-live="polite"></output></header>
+<main><div id="map" aria-label="Carte des magasins"><button class="exit">Réduire</button></div><aside aria-label="Liste des magasins"></aside></main>
+<footer><span><i></i>Repère publié</span><span><i class="approx"></i>Position approximative</span><span><b>3</b> Groupe de magasins</span></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script>
+const {stores,position,limit}=__LOCATOR_DATA__;
+const el=s=>document.querySelector(s), list=el('aside'), statusLine=el('output'), radius=el('#radius'), locate=el('#locate');
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const map=L.map('map',{scrollWheelZoom:false,zoomAnimation:!reduceMotion,fadeAnimation:!reduceMotion,markerZoomAnimation:!reduceMotion});
+const credit='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const tiles='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const street=L.tileLayer(tiles,{attribution:credit,maxZoom:19});
+const light=L.tileLayer(tiles,{attribution:credit,maxZoom:19}).addTo(map);
+light.on('add',()=>{light.getContainer().style.filter='saturate(.42) contrast(.88) brightness(1.09)'});
+L.control.layers({'Plan clair':light,'Plan détaillé':street}).addTo(map);
+L.control.scale({imperial:false}).addTo(map);
+for(const [selector,label] of [['.leaflet-control-zoom-in','Zoom avant'],['.leaflet-control-zoom-out','Zoom arrière'],['.leaflet-control-layers-toggle','Fonds de carte']]){
+  const control=map.getContainer().querySelector(selector);
+  if(control){control.setAttribute('aria-label',label);control.title=label}
+}
+const north=L.control({position:'topright'});north.onAdd=()=>{const node=L.DomUtil.create('div','north');node.textContent='N';return node};north.addTo(map);
+const cluster=L.markerClusterGroup({maxClusterRadius:38,showCoverageOnHover:false,animate:!reduceMotion,iconCreateFunction:g=>L.divIcon({className:'cluster',iconSize:[40,40],html:String(g.getChildCount())})}).addTo(map);
+const locationLayer=L.layerGroup().addTo(map);
+let origin=position, bounds, selected;
+function fit(){if(bounds?.isValid())map.fitBounds(bounds,{padding:[32,32],maxZoom:15})}
+function render(){
+  cluster.clearLayers();locationLayer.clearLayers();list.replaceChildren();bounds=L.latLngBounds([]);selected=null;
+  const km=position?limit:Number(radius.value);
+  let rows=stores;
+  if(origin){
+    bounds.extend(origin);L.circleMarker(origin,{radius:7,color:'white',fillColor:'#112657',fillOpacity:1}).bindTooltip('Ma position').addTo(locationLayer);
+    if(km){const ring=L.circle(origin,{radius:km*1000,color:'#2563eb',weight:2,dashArray:'6 5',fillOpacity:.055}).addTo(locationLayer);bounds.extend(ring.getBounds())}
+    if(!position)rows=stores.map(s=>({...s,distance:map.distance(origin,s.point)/1000})).filter(s=>!km||s.distance<=km).sort((a,b)=>a.distance-b.distance);
+  }
+  statusLine.textContent=rows.length?`${rows.length} adresse${rows.length>1?'s':''}${origin?' · à vol d’oiseau':''}`:'Aucune adresse dans ce rayon.';
+  rows.forEach((s,i)=>{
+    bounds.extend(s.point);
+    const pin=`<span class="pin ${s.approx?'approx':''}" style="--tone:${s.color}">${i+1}</span>`;
+    const distance=s.distance==null?'':`<strong>${s.distance.toLocaleString('fr-FR',{maximumFractionDigits:1})} km à vol d’oiseau</strong>`;
+    const body=`<p>${s.address}</p>${distance}${s.quote}<small>${s.checked}</small><nav><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${s.point.join(',')}">Itinéraire ↗</a><a target="_blank" rel="noopener noreferrer" href="${s.url}">${s.source} ↗</a></nav>`;
+    const card=document.createElement('article');card.innerHTML=`<button title="Voir sur la carte">${pin}${s.name}</button>${body}`;list.append(card);
+    const marker=L.marker(s.point,{icon:L.divIcon({className:'number',html:pin,iconSize:[31,31]}),alt:card.querySelector('button').textContent}).bindTooltip(s.name).bindPopup(`<strong>${s.name}</strong>${body}`,{maxWidth:235,autoPanPadding:[15,20]});
+    marker.on('popupopen',()=>{selected?.classList.remove('active');selected=card;card.classList.add('active');list.scrollTop=card.offsetTop-list.firstElementChild.offsetTop;marker.getElement()?.firstElementChild.classList.add('selected')});
+    marker.on('popupclose',()=>{card.classList.remove('active');marker.getElement()?.firstElementChild.classList.remove('selected')});
+    cluster.addLayer(marker);card.querySelector('button').onclick=()=>cluster.zoomToShowLayer(marker,()=>{map.panTo(s.point,{animate:false});marker.openPopup()});
+  });fit();
+}
+el('#reset').onclick=()=>{map.closePopup();fit()};radius.onchange=render;
+locate.hidden=!!position;locate.onclick=()=>{
+  if(origin){origin=null;radius.hidden=true;radius.value='0';locate.textContent='◎ Me localiser';render();return}
+  locate.disabled=true;statusLine.textContent='Localisation…';
+  const fail=()=>{locate.disabled=false;statusLine.textContent='Position indisponible. Utilisez la saisie manuelle.'};
+  if(!navigator.geolocation)return fail();
+  navigator.geolocation.getCurrentPosition(({coords})=>{origin=[coords.latitude,coords.longitude];locate.disabled=false;locate.textContent='Effacer ma position';radius.hidden=false;render()},fail,{timeout:10000});
+};
+el('#full').hidden=!document.fullscreenEnabled;el('#full').onclick=()=>el('#map').requestFullscreen();el('.exit').onclick=()=>document.exitFullscreen();
+new ResizeObserver(()=>map.invalidateSize()).observe(el('#map'));render();
+</script></html>

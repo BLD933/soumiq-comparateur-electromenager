@@ -1,0 +1,2188 @@
+{
+  "started_at_utc": "2026-12-11T23:19:15Z",
+  "finished_at_utc": "2026-12-11T23:29:23Z",
+  "source_db": "data/processed/catalog_expanded_run2.sqlite",
+  "output_db": "data/processed/catalog_expanded_run3.sqlite",
+  "canonical_assignments_created": 0,
+  "historical_outcomes_created": 0,
+  "allowed_categories": null,
+  "rejected_seeds": [],
+  "retailers": [
+    {
+      "retailer_id": "electrokoban",
+      "status": "partial",
+      "counts": {
+        "collection_failed": 10
+      },
+      "discovered_seeds": 10,
+      "stopped_on_access_response": false,
+      "outcomes": [
+        {
+          "retailer_id": "electrokoban",
+          "target_url": "https://electrokoban.ma/product/refrigerateur-223l-double-porte-posable-whirlpool-wtms551221wna/",
+          "raw_path": "data/raw/electrokoban/2026-12-11/231916_f9e60ccfa8774cf99e00b8c54ce13607.html",
+          "observed_at_utc": "2026-12-11T23:19:16.690529Z",
+          "status": "collection_failed",
+          "error": "ValueError: explicit tax-exclusive offer; TTC comparability unresolved"
+        },
+        {
+          "retailer_id": "electrokoban",
+          "target_url": "https://electrokoban.ma/product/machine-a-laver-midea-top-loading-full-auto-105-kg-grey/",
+          "raw_path": "data/raw/electrokoban/2026-12-11/231919_d849a3d9cbb0458bb1d8e4be64149031.html",
+          "observed_at_utc": "2026-12-11T23:19:19.186932Z",
+          "status": "collection_failed",
+          "error": "ValueError: explicit tax-exclusive offer; TTC comparability unresolved"
+        },
+        {
+          "retailer_id": "electrokoban",
+          "target_url": "https://electrokoban.ma/product/refrigerateur-whirlpool-250l-gris-inox/",
+          "raw_path": "data/raw/electrokoban/2026-12-11/231922_0231ec366164454db81643201cc5512b.html",
+          "observed_at_utc": "2026-12-11T23:19:22.272252Z",
+          "status": "collection_failed",
+          "error": "ValueError: explicit tax-exclusive offer; TTC comparability unresolved"
+        },
+        {
+          "retailer_id": "electrokoban",
+          "target_url": "https://electrokoban.ma/product/machine-a-laver-azatech-12kg-inverter-inox/",
+          "raw_path": "data/raw/electrokoban/2026-12-11/231925_f8473c0933a143ccbdd9608b43dbb565.html",
+          "observed_at_utc": "2026-12-11T23:19:25.399493Z",
+          "status": "collection_failed",
+          "error": "ValueError: explicit tax-exclusive offer; TTC comparability unresolved"
+        },
+        {
+          "retailer_id": "electrokoban",
+          "target_url": "https://electrokoban.ma/product/machine-a-laver-azatech-6kg-inverter/",
+          "raw_path": "data/raw/electrokoban/2026-12-11/231928_64102200827a4bf39b55292a7a41e213.html",
+          "observed_at_utc": "2026-12-11T23:19:28.374832Z",
+          "status": "collection_failed",
+          "error": "ValueError: explicit tax-exclusive offer; TTC comparability unresolved"
+        },
+        {
+          "retailer_id": "electrokoban",
+          "target_url": "https://electrokoban.ma/product/machine-a-laver-azatech-7kg-inverter-inox/",
+          "raw_path": "data/raw/electrokoban/2026-12-11/231931_00e9a4e3791a4e96ae3f66637747e689.html",
+          "observed_at_utc": "2026-12-11T23:19:31.468313Z",
+          "status": "collection_failed",
+          "error": "ValueError: explicit tax-exclusive offer; TTC comparability unresolved"
+        },
+        {
+          "retailer_id": "electrokoban",
+          "target_url": "https://electrokoban.ma/product/machine-a-laver-azatech-8kg-inverter-inox/",
+          "raw_path": "data/raw/electrokoban/2026-12-11/231934_41482018461646e6a70c9bac61ce2d0d.html",
+          "observed_at_utc": "2026-12-11T23:19:34.506302Z",
+          "status": "collection_failed",
+          "error": "ValueError: explicit tax-exclusive offer; TTC comparability unresolved"
+        },
+        {
+          "retailer_id": "electrokoban",
+          "target_url": "https://electrokoban.ma/product/machine-a-laver-laito-12kg/",
+          "raw_path": "data/raw/electrokoban/2026-12-11/231937_3166121eda21428596b03c4fb8dd3c1b.html",
+          "observed_at_utc": "2026-12-11T23:19:37.637454Z",
+          "status": "collection_failed",
+          "error": "ValueError: explicit tax-exclusive offer; TTC comparability unresolved"
+        },
+        {
+          "retailer_id": "electrokoban",
+          "target_url": "https://electrokoban.ma/product/machine-a-laver-tatch-8kg-jg80-a212_ve/",
+          "raw_path": "data/raw/electrokoban/2026-12-11/231940_7c0714ec8f1e42daadeea7008b69115b.html",
+          "observed_at_utc": "2026-12-11T23:19:40.522926Z",
+          "status": "collection_failed",
+          "error": "ValueError: explicit tax-exclusive offer; TTC comparability unresolved"
+        },
+        {
+          "retailer_id": "electrokoban",
+          "target_url": "https://electrokoban.ma/product/refrigerateur-216l-krohler-gris-krg-255-g-g/",
+          "raw_path": "data/raw/electrokoban/2026-12-11/231943_ef9eef2df4ea46abbb6e1e967627bc6f.html",
+          "observed_at_utc": "2026-12-11T23:19:43.675886Z",
+          "status": "collection_failed",
+          "error": "ValueError: explicit tax-exclusive offer; TTC comparability unresolved"
+        }
+      ]
+    },
+    {
+      "retailer_id": "electromall",
+      "status": "partial",
+      "counts": {
+        "scope_excluded": 9,
+        "accepted": 180,
+        "collection_failed": 11
+      },
+      "discovered_seeds": 460,
+      "stopped_on_access_response": false,
+      "outcomes": [
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/mini-bar-schneider-refrigerateur-xc-40t-36l-porte-en-verre/",
+          "raw_path": "data/raw/electromall/2026-12-11/231916_8bb1b4b1455745eb941fccb51d7cac36.html",
+          "observed_at_utc": "2026-12-11T23:19:16.699573Z",
+          "status": "scope_excluded",
+          "scope_reason": "category_unresolved",
+          "raw_title": "Mini Bar Schneider XC-40T 36L Porte En Verre"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-lg-gr-b257kljw-side-by-side-658l/",
+          "raw_path": "data/raw/electromall/2026-12-11/231919_17033da32e11461fa9ace1a12083377c.html",
+          "observed_at_utc": "2026-12-11T23:19:19.559695Z",
+          "status": "accepted",
+          "listing_id": "seed_dc53a0106ff0bcccc249",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-lg-gr-b257kljw-side-by-side-658l/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-lg-gr-b499fmgw-341l/",
+          "raw_path": "data/raw/electromall/2026-12-11/231922_0b7072f0a2f44881b9f2f926b932a768.html",
+          "observed_at_utc": "2026-12-11T23:19:22.655107Z",
+          "status": "accepted",
+          "listing_id": "seed_30a651a6294be501a7a0",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-lg-gr-b499fmgw-341l/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-lg-gr-x257cses-side-by-side/",
+          "raw_path": "data/raw/electromall/2026-12-11/231925_e575bc2a8b1e4cb0a7a3698d38c9be25.html",
+          "observed_at_utc": "2026-12-11T23:19:25.544011Z",
+          "status": "accepted",
+          "listing_id": "seed_75ce4d61ed83a58e4686",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-lg-gr-x257cses-side-by-side/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-lg-side-by-side-424l-french-door-4-portes-silver-gr-b47fmlae/",
+          "raw_path": "data/raw/electromall/2026-12-11/231928_465de85e5bd0408d908812f984c896a0.html",
+          "observed_at_utc": "2026-12-11T23:19:28.688523Z",
+          "status": "accepted",
+          "listing_id": "seed_8e4e65c09eac4371c358",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-lg-side-by-side-424l-french-door-4-portes-silver-gr-b47fmlae/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-lg-side-by-side-464l-french-door-4-portes-noir-gr-b29ftqfl/",
+          "raw_path": "data/raw/electromall/2026-12-11/231931_6f9dc300d40c4413b99e65e0e4aadd52.html",
+          "observed_at_utc": "2026-12-11T23:19:31.701749Z",
+          "status": "accepted",
+          "listing_id": "seed_b66b3c586bd79097144b",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-lg-side-by-side-464l-french-door-4-portes-noir-gr-b29ftqfl/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-lg-side-by-side-647l2-gr-b257slwl/",
+          "raw_path": "data/raw/electromall/2026-12-11/231934_26963ca808244596b490e4d4b4316755.html",
+          "observed_at_utc": "2026-12-11T23:19:34.807033Z",
+          "status": "accepted",
+          "listing_id": "seed_20680c5a223bfbb1249a",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-lg-side-by-side-647l2-gr-b257slwl/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/trio-four-plaque-hotte-arthur-martin-aofge00bx-ags6404sx-aht6125x/",
+          "raw_path": "data/raw/electromall/2026-12-11/231938_636acb2b80d64cdb828a0e4ecd239d0a.html",
+          "observed_at_utc": "2026-12-11T23:19:38.000168Z",
+          "status": "scope_excluded",
+          "scope_reason": "bundle",
+          "raw_title": "Trio four plaque hotte Arthur Martin AOFGE00BX + AGS6404SX + AHT6125X"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/trio-four-plaque-hotte-arthur-martin-aofge00bx-ags64362x-aht6125x/",
+          "raw_path": "data/raw/electromall/2026-12-11/231940_24cffcea8f7943e1b3fe0ae60cdd87f8.html",
+          "observed_at_utc": "2026-12-11T23:19:40.803093Z",
+          "status": "scope_excluded",
+          "scope_reason": "bundle",
+          "raw_title": "Trio four plaque hotte Arthur Martin AOFGE00BX + AGS64362X + AHT6125X"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/trio-four-plaque-hotte-whirlpool-omk38hu0x-tgml-650-ix/",
+          "raw_path": "data/raw/electromall/2026-12-11/231943_9670aee1296e4b7f9ef31b83a70b77dc.html",
+          "observed_at_utc": "2026-12-11T23:19:43.962651Z",
+          "status": "scope_excluded",
+          "scope_reason": "bundle",
+          "raw_title": "Duo four plaque Whirlpool OMK38HU0X + TGML 650 IX"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/trio-four-plaque-hotte-whirlpool-omk58hrox-tgml-661-ix-wslk-65-ls-x/",
+          "raw_path": "data/raw/electromall/2026-12-11/231946_ac558fc512fa454995a710f68c5f9a41.html",
+          "observed_at_utc": "2026-12-11T23:19:46.917374Z",
+          "status": "scope_excluded",
+          "scope_reason": "bundle",
+          "raw_title": "Trio four plaque hotte Whirlpool OMK58HROX + TGML 661 IX + WSLK 65 LS X"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/trio-four-plaque-hotte-whirlpool-omr35hr0x-akm-268-ix-wslk-65-ls-x/",
+          "raw_path": "data/raw/electromall/2026-12-11/231949_7f1529bf11c842b799123fa207dd6ecd.html",
+          "observed_at_utc": "2026-12-11T23:19:49.963044Z",
+          "status": "scope_excluded",
+          "scope_reason": "bundle",
+          "raw_title": "Trio four plaque hotte Whirlpool OMR35HR0X + AKM 268/IX + WSLK 65 LS X"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-candy-fcp605x-e-electrique-multifonction-60cm-8-prgecran-inox/",
+          "raw_path": "data/raw/electromall/2026-12-11/231952_6f1c5521974d4658a31910db48201fe7.html",
+          "observed_at_utc": "2026-12-11T23:19:52.994682Z",
+          "status": "scope_excluded",
+          "scope_reason": "bundle",
+          "raw_title": "Four CANDY électrique multifonction 60 cm 8 PRG + écran inox FCP605X/E"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/machine-a-laver-arthur-martin-adh803j5sc-8kg/",
+          "raw_path": "data/raw/electromall/2026-12-11/231956_35dba278452143cc9e9cded9d6357c5f.html",
+          "observed_at_utc": "2026-12-11T23:19:56.103602Z",
+          "status": "scope_excluded",
+          "scope_reason": "out_of_scope",
+          "raw_title": "Sèche-linge ARTHUR MARTIN ADH803J5SC 8KG"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-lg-gr-b489fmgw-combine-341l-net-silver/",
+          "raw_path": "data/raw/electromall/2026-12-11/231959_4a18730b083842a2ad52e4672160cdc8.html",
+          "observed_at_utc": "2026-12-11T23:19:59.133279Z",
+          "status": "accepted",
+          "listing_id": "seed_e69c6f6994c22389f01a",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-lg-gr-b489fmgw-combine-341l-net-silver/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-lg-gr-b522mqbm-2-portes-424-l/",
+          "raw_path": "data/raw/electromall/2026-12-11/232001_314ccf1227fd4ff796658ce2f2295197.html",
+          "observed_at_utc": "2026-12-11T23:20:01.585445Z",
+          "status": "accepted",
+          "listing_id": "seed_68a854dbf0a77a58a9b2",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-lg-gr-b522mqbm-2-portes-424-l/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-lg-gr-c502hlcu-2-portes-410l-inox/",
+          "raw_path": "data/raw/electromall/2026-12-11/232005_c2eea23063de41b691a3d837147d3d25.html",
+          "observed_at_utc": "2026-12-11T23:20:05.252568Z",
+          "status": "accepted",
+          "listing_id": "seed_3b832ce3b07b57d8d27c",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-lg-gr-c502hlcu-2-portes-410l-inox/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-lg-gr-l257kljw-multi-portes-655l-smart-inverter-linearcooling-thinq/",
+          "raw_path": "data/raw/electromall/2026-12-11/232008_bcec8ebc3de9415db8a5536ffe26af57.html",
+          "observed_at_utc": "2026-12-11T23:20:08.239383Z",
+          "status": "accepted",
+          "listing_id": "seed_ebbc71c2e17cb07d37ca",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-lg-gr-l257kljw-multi-portes-655l-smart-inverter-linearcooling-thinq/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-midea-hc-689we-side-by-side-n-b-510-587l-inox/",
+          "raw_path": "data/raw/electromall/2026-12-11/232011_0c98c13c2f624a7cb80262b58adbfba8.html",
+          "observed_at_utc": "2026-12-11T23:20:11.293308Z",
+          "status": "accepted",
+          "listing_id": "seed_de5dadd996e173e0bb7f",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-midea-hc-689we-side-by-side-n-b-510-587l-inox/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-midea-mdrd142fgc50-93l-cristal-silver/",
+          "raw_path": "data/raw/electromall/2026-12-11/232014_21e121e7f8014a5698649bb0ba00a8e1.html",
+          "observed_at_utc": "2026-12-11T23:20:14.404378Z",
+          "status": "accepted",
+          "listing_id": "seed_1769ff21efae668476c1",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-midea-mdrd142fgc50-93l-cristal-silver/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-quatres-portes-593l-net-samsung-rf59a70t1sr/",
+          "raw_path": "data/raw/electromall/2026-12-11/232017_918087befb694cd5adb0e21431a08162.html",
+          "observed_at_utc": "2026-12-11T23:20:17.430319Z",
+          "status": "accepted",
+          "listing_id": "seed_33f9e31f06ffe001be86",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-quatres-portes-593l-net-samsung-rf59a70t1sr/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-2-portes-468l-avec-afficheur-inox-rt46k6331sp/",
+          "raw_path": "data/raw/electromall/2026-12-11/232020_562beeb0d9ce43e7abbe386b8afb4c69.html",
+          "observed_at_utc": "2026-12-11T23:20:20.472513Z",
+          "status": "accepted",
+          "listing_id": "seed_aa229733d74f01a0ef0e",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-2-portes-468l-avec-afficheur-inox-rt46k6331sp/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-2-portes-468l-silver-rt46k6030sp/",
+          "raw_path": "data/raw/electromall/2026-12-11/232023_862e0e87c6f54694b6c1dc7294bcc048.html",
+          "observed_at_utc": "2026-12-11T23:20:23.496984Z",
+          "status": "accepted",
+          "listing_id": "seed_5366b5fca3b0d5e0498e",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-2-portes-468l-silver-rt46k6030sp/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-2-portes-710l-gris-rt62k7000/",
+          "raw_path": "data/raw/electromall/2026-12-11/232025_c3b89807bb3841a3a26ada3858f68807.html",
+          "observed_at_utc": "2026-12-11T23:20:25.873002Z",
+          "status": "accepted",
+          "listing_id": "seed_27525e458ac18b523f7e",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-2-portes-710l-gris-rt62k7000/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-combine-rb44ts134sa-449l/",
+          "raw_path": "data/raw/electromall/2026-12-11/232029_ba2fcfddf037476394559a3b6fc7fd19.html",
+          "observed_at_utc": "2026-12-11T23:20:29.635483Z",
+          "status": "accepted",
+          "listing_id": "seed_a67b3aa7a013254c67e0",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-combine-rb44ts134sa-449l/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-rb31fsrndsa-combine-310l-avec-afficheur-gris/",
+          "raw_path": "data/raw/electromall/2026-12-11/232032_2177f6ad93fc431f8c9cfbaab9029f85.html",
+          "observed_at_utc": "2026-12-11T23:20:32.706281Z",
+          "status": "accepted",
+          "listing_id": "seed_c3f9e6c892e0733e57f9",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-rb31fsrndsa-combine-310l-avec-afficheur-gris/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-rb34a6b0eap-combine/",
+          "raw_path": "data/raw/electromall/2026-12-11/232035_62df757c3a0a48fd9e16c777ca327988.html",
+          "observed_at_utc": "2026-12-11T23:20:35.717788Z",
+          "status": "accepted",
+          "listing_id": "seed_2354ee0ef7fd14835f14",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-rb34a6b0eap-combine/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-rb34t600fs-combine-340l-net-gris/",
+          "raw_path": "data/raw/electromall/2026-12-11/232038_4963ab838e7b48ed88e4dc94f6424e30.html",
+          "observed_at_utc": "2026-12-11T23:20:38.761926Z",
+          "status": "accepted",
+          "listing_id": "seed_707fda976363f592b734",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-rb34t600fs-combine-340l-net-gris/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-rb36t670fs9-combine-360l/",
+          "raw_path": "data/raw/electromall/2026-12-11/232041_786167067007401283edc31d893d6423.html",
+          "observed_at_utc": "2026-12-11T23:20:41.821545Z",
+          "status": "accepted",
+          "listing_id": "seed_7cc6a94354741fcb2608",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-rb36t670fs9-combine-360l/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-rt2cb662022-2-portes-no-frost-noir/",
+          "raw_path": "data/raw/electromall/2026-12-11/232044_0d2798bbcde3407482cd86c5f8ca5bc1.html",
+          "observed_at_utc": "2026-12-11T23:20:44.843552Z",
+          "status": "accepted",
+          "listing_id": "seed_552f9c3b83a3a072f276",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-rt2cb662022-2-portes-no-frost-noir/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-rt40a3010sa-2-portes-no-frost-gris/",
+          "raw_path": "data/raw/electromall/2026-12-11/232047_734a224c065040d4938c1035c4478634.html",
+          "observed_at_utc": "2026-12-11T23:20:47.913255Z",
+          "status": "accepted",
+          "listing_id": "seed_daf439375f2ce70bebdc",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-rt40a3010sa-2-portes-no-frost-gris/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-rt40a3110sa-2-portes-no-frost-avec-poignee-pris-2/",
+          "raw_path": "data/raw/electromall/2026-12-11/232050_6fd8c8a1700c41d68a1f4c9341a3b834.html",
+          "observed_at_utc": "2026-12-11T23:20:50.973513Z",
+          "status": "accepted",
+          "listing_id": "seed_034c1d89c3d77794abe4",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-rt40a3110sa-2-portes-no-frost-avec-poignee-pris-2/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-rt40a3110sa-2-portes-no-frost-avec-poignee-pris/",
+          "raw_path": "data/raw/electromall/2026-12-11/232054_9702e564e83c4e01818f6c7946a8ec89.html",
+          "observed_at_utc": "2026-12-11T23:20:54.417920Z",
+          "status": "accepted",
+          "listing_id": "seed_623dff9d4e026259e797",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-rt40a3110sa-2-portes-no-frost-avec-poignee-pris/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-rt47cb663222-2-portes-no-frost-noir/",
+          "raw_path": "data/raw/electromall/2026-12-11/232056_7e72d38eeb4c45918a31004931a527be.html",
+          "observed_at_utc": "2026-12-11T23:20:56.495935Z",
+          "status": "accepted",
+          "listing_id": "seed_9aac83c41ff4da52d514",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-rt47cb663222-2-portes-no-frost-noir/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-rt47cg6422s9ma-2-portes-no-frost-a-gris/",
+          "raw_path": "data/raw/electromall/2026-12-11/232100_9c71c3ecdc8e4722a4d6ccc98c6be4ce.html",
+          "observed_at_utc": "2026-12-11T23:21:00.116264Z",
+          "status": "accepted",
+          "listing_id": "seed_7969b3b9a3c1592c3083",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-rt47cg6422s9ma-2-portes-no-frost-a-gris/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-rt62k7000sl-2-portes-no-frost-rt90-gris/",
+          "raw_path": "data/raw/electromall/2026-12-11/232102_5116b32c163a4e81ac329dbad1710ef6.html",
+          "observed_at_utc": "2026-12-11T23:21:02.486673Z",
+          "status": "accepted",
+          "listing_id": "seed_333544e59282979f0907",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-rt62k7000sl-2-portes-no-frost-rt90-gris/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-rt75k6371sl-no-frost-inox-700l/",
+          "raw_path": "data/raw/electromall/2026-12-11/232106_b7915c0696834a878a4b8cf01d8a60a7.html",
+          "observed_at_utc": "2026-12-11T23:21:06.248452Z",
+          "status": "accepted",
+          "listing_id": "seed_329354c8413997041943",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-rt75k6371sl-no-frost-inox-700l/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-side-by-side-564l-net-rs57dg4000m9/",
+          "raw_path": "data/raw/electromall/2026-12-11/232109_1d4c012c1523433888b23ab006068f9b.html",
+          "observed_at_utc": "2026-12-11T23:21:09.282539Z",
+          "status": "accepted",
+          "listing_id": "seed_189e017f48905a3536f6",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-side-by-side-564l-net-rs57dg4000m9/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-twin-390l-avec-distributeur-inox-rr39m7310/",
+          "raw_path": "data/raw/electromall/2026-12-11/232112_035d64f25d034f0e9ebc215555c4b887.html",
+          "observed_at_utc": "2026-12-11T23:21:12.364873Z",
+          "status": "accepted",
+          "listing_id": "seed_44e458ae418bfc155783",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-twin-390l-avec-distributeur-inox-rr39m7310/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-samsung-une-porte-375l-net-rr39m7310s9/",
+          "raw_path": "data/raw/electromall/2026-12-11/232115_d0eae09254364ac2ac16cf14385182a9.html",
+          "observed_at_utc": "2026-12-11T23:21:15.378125Z",
+          "status": "accepted",
+          "listing_id": "seed_949352981484f0104b86",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-samsung-une-porte-375l-net-rr39m7310s9/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-schneider-2-portes-nf-480l-inox-sch-g4385hss/",
+          "raw_path": "data/raw/electromall/2026-12-11/232118_fd30174f08bb4ab68eafe941c9bc9574.html",
+          "observed_at_utc": "2026-12-11T23:21:18.395728Z",
+          "status": "accepted",
+          "listing_id": "seed_8719d984c99340374914",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-schneider-2-portes-nf-480l-inox-sch-g4385hss/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-schneider-2-portes-nf-480l-miroir-noir-inverter-sch-g4385hbv/",
+          "raw_path": "data/raw/electromall/2026-12-11/232121_0958c1a9c10244fcb55e9f3c2d1ce74f.html",
+          "observed_at_utc": "2026-12-11T23:21:21.461529Z",
+          "status": "accepted",
+          "listing_id": "seed_a89de50d0dd9af94253b",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-schneider-2-portes-nf-480l-miroir-noir-inverter-sch-g4385hbv/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-schneider-mf-415w-380-l-70-cm/",
+          "raw_path": "data/raw/electromall/2026-12-11/232124_4243cf1785b9459bbc3201890fd6abe2.html",
+          "observed_at_utc": "2026-12-11T23:21:24.498221Z",
+          "status": "accepted",
+          "listing_id": "seed_1158820bfd774e97339a",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-schneider-mf-415w-380-l-70-cm/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-schneider-mini-bar-46l-bleu-ciel-sch-ks49rhlb/",
+          "raw_path": "data/raw/electromall/2026-12-11/232127_85793aca330e401d89c17da3d7784582.html",
+          "observed_at_utc": "2026-12-11T23:21:27.583560Z",
+          "status": "accepted",
+          "listing_id": "seed_9e7f9f0abc2af853a2e5",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-schneider-mini-bar-46l-bleu-ciel-sch-ks49rhlb/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-schneider-mrf-507w-quatro-507l-inox-4portes-classe-a/",
+          "raw_path": "data/raw/electromall/2026-12-11/232129_212997184d19428aa6006ce63061ec7e.html",
+          "observed_at_utc": "2026-12-11T23:21:29.951284Z",
+          "status": "accepted",
+          "listing_id": "seed_e76b40fae7402eae8800",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-schneider-mrf-507w-quatro-507l-inox-4portes-classe-a/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-schneider-quatro-531l-inox-sch-kdfd558/",
+          "raw_path": "data/raw/electromall/2026-12-11/232133_43362eb40ecb4b2b985d9e483bc408e8.html",
+          "observed_at_utc": "2026-12-11T23:21:33.646536Z",
+          "status": "accepted",
+          "listing_id": "seed_84cb94260e273744c378",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-schneider-quatro-531l-inox-sch-kdfd558/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-schneider-sch-df2-28n-2-portes-280l-defrost-gris-led-integre/",
+          "raw_path": "data/raw/electromall/2026-12-11/232136_1186a013320f47f8ad0c43c8f355568e.html",
+          "observed_at_utc": "2026-12-11T23:21:36.711923Z",
+          "status": "accepted",
+          "listing_id": "seed_61e6385f4fac547a77fd",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-schneider-sch-df2-28n-2-portes-280l-defrost-gris-led-integre/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-schneider-sch-df218-2-portes-138-l-defrost-gris-classe-a/",
+          "raw_path": "data/raw/electromall/2026-12-11/232139_b394ae3733fc42ba8c0bb0ee23f8f994.html",
+          "observed_at_utc": "2026-12-11T23:21:39.787116Z",
+          "status": "accepted",
+          "listing_id": "seed_0e6f207256a493f8add0",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-schneider-sch-df218-2-portes-138-l-defrost-gris-classe-a/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-schneider-sch-ff2-69-1-side-by-side-521l/",
+          "raw_path": "data/raw/electromall/2026-12-11/232142_c45552e80f134d8e851348b65a5e5490.html",
+          "observed_at_utc": "2026-12-11T23:21:42.796269Z",
+          "status": "accepted",
+          "listing_id": "seed_c367d92668c3191d3544",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-schneider-sch-ff2-69-1-side-by-side-521l/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-schneider-sch-ff2-80-1-side-by-side-581-l-miroir-noir-no-frost-classe-a/",
+          "raw_path": "data/raw/electromall/2026-12-11/232145_1f5331611e0c4ff784a0783e2441edf3.html",
+          "observed_at_utc": "2026-12-11T23:21:45.854805Z",
+          "status": "accepted",
+          "listing_id": "seed_64db8b98206a7ad0eda4",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-schneider-sch-ff2-80-1-side-by-side-581-l-miroir-noir-no-frost-classe-a/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-schneider-sch-ff4-48-french-door-337-l-gris-noir-no-frost-classe-a/",
+          "raw_path": "data/raw/electromall/2026-12-11/232148_3197d5c5565b4f22a03018c6acf575ff.html",
+          "observed_at_utc": "2026-12-11T23:21:48.901007Z",
+          "status": "accepted",
+          "listing_id": "seed_b862822db2ebabbaf1a7",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-schneider-sch-ff4-48-french-door-337-l-gris-noir-no-frost-classe-a/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-schneider-side-by-side-4-portes-412l-inox-mrf-431w/",
+          "raw_path": "data/raw/electromall/2026-12-11/232151_8999d988d9654a5fbe2415ce58c38827.html",
+          "observed_at_utc": "2026-12-11T23:21:51.961360Z",
+          "status": "accepted",
+          "listing_id": "seed_5b0b7c5854b78fa7e8e6",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-schneider-side-by-side-4-portes-412l-inox-mrf-431w/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-schneider-side-by-side-4-portes-503l-inox-noir-mrf-551w/",
+          "raw_path": "data/raw/electromall/2026-12-11/232155_16afcf50616943119c4482b68c8584b9.html",
+          "observed_at_utc": "2026-12-11T23:21:55.005573Z",
+          "status": "accepted",
+          "listing_id": "seed_e5424acafd632498a825",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-schneider-side-by-side-4-portes-503l-inox-noir-mrf-551w/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-schneider-side-by-side-4-portes-575l-net-gris-noir-sch-ff4-78/",
+          "raw_path": "data/raw/electromall/2026-12-11/232158_91ff071eed0140839f61975698ea871b.html",
+          "observed_at_utc": "2026-12-11T23:21:58.095168Z",
+          "status": "accepted",
+          "listing_id": "seed_ba9e80c539bb0c8ba5e1",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-schneider-side-by-side-4-portes-575l-net-gris-noir-sch-ff4-78/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-schneider-side-by-side-sch-ff2-69/",
+          "raw_path": "data/raw/electromall/2026-12-11/232201_4cceb4f4da394fbe94145273e9b5080c.html",
+          "observed_at_utc": "2026-12-11T23:22:01.368812Z",
+          "status": "accepted",
+          "listing_id": "seed_5b620087292a3b81a018",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-schneider-side-by-side-sch-ff2-69/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-side-by-side-4-portes-silver-midea/",
+          "raw_path": "data/raw/electromall/2026-12-11/232204_5f6ffb66b7f6488c8f1bd5cb2e33bf3d.html",
+          "observed_at_utc": "2026-12-11T23:22:04.179692Z",
+          "status": "accepted",
+          "listing_id": "seed_175b3640ab3e125c6016",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-side-by-side-4-portes-silver-midea/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-side-by-side-687l-avec-2-portes-afficheur-inox-lg/",
+          "raw_path": "data/raw/electromall/2026-12-11/232207_4ec22c319fa04c3c89ac59ef126a9eda.html",
+          "observed_at_utc": "2026-12-11T23:22:07.228566Z",
+          "status": "accepted",
+          "listing_id": "seed_350b153be65810712a59",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-side-by-side-687l-avec-2-portes-afficheur-inox-lg/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-side-by-side-beko-gn164022xbr-558-l-noir/",
+          "raw_path": "data/raw/electromall/2026-12-11/232210_413cdf5e88344078a64cd8e32fdf6a9d.html",
+          "observed_at_utc": "2026-12-11T23:22:10.256147Z",
+          "status": "accepted",
+          "listing_id": "seed_95f25395fd992c218050",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-side-by-side-beko-gn164022xbr-558-l-noir/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-table-top-94l-blanc-midea/",
+          "raw_path": "data/raw/electromall/2026-12-11/232213_48871861395d434da36784c5501d24af.html",
+          "observed_at_utc": "2026-12-11T23:22:13.312710Z",
+          "status": "accepted",
+          "listing_id": "seed_55fefb2bee8d47702e70",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-table-top-94l-blanc-midea/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-table-top-94l-noir-midea/",
+          "raw_path": "data/raw/electromall/2026-12-11/232216_22690c60205a47f9abce93bb90a8121f.html",
+          "observed_at_utc": "2026-12-11T23:22:16.352327Z",
+          "status": "accepted",
+          "listing_id": "seed_5415e9162fe163e77bc5",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-table-top-94l-noir-midea/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-tcl-inox-p532bfbn/",
+          "raw_path": "data/raw/electromall/2026-12-11/232219_1ec99c51c0244d00abc3f41ddfdeeaec.html",
+          "observed_at_utc": "2026-12-11T23:22:19.390697Z",
+          "status": "accepted",
+          "listing_id": "seed_3d4fd9e6f979bfb6e186",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-tcl-inox-p532bfbn/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-tcl-noir-miroir-p532bfbg/",
+          "raw_path": "data/raw/electromall/2026-12-11/232222_a65423d7aa3f4640a83b5cb2d4f2882d.html",
+          "observed_at_utc": "2026-12-11T23:22:22.449079Z",
+          "status": "accepted",
+          "listing_id": "seed_8c04718a90b76b1f83df",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-tcl-noir-miroir-p532bfbg/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-tcl-p692sbbg/",
+          "raw_path": "data/raw/electromall/2026-12-11/232225_a068533a12e144489f3b36580b035ce2.html",
+          "observed_at_utc": "2026-12-11T23:22:25.497392Z",
+          "status": "accepted",
+          "listing_id": "seed_15dd15d644d5c6be2695",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-tcl-p692sbbg/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-tcl-p774sbbnwd/",
+          "raw_path": "data/raw/electromall/2026-12-11/232228_d273d6052715471ca67c7aa82da8b2a1.html",
+          "observed_at_utc": "2026-12-11T23:22:28.566721Z",
+          "status": "accepted",
+          "listing_id": "seed_93596fd06a1067a56c64",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-tcl-p774sbbnwd/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-twin-cooling-440l-net-samsung-rt43k6030s8/",
+          "raw_path": "data/raw/electromall/2026-12-11/232230_b8a8f4c73a3b450f9f20c36895f3af50.html",
+          "observed_at_utc": "2026-12-11T23:22:30.925939Z",
+          "status": "accepted",
+          "listing_id": "seed_7807c5825e8c61a88dbf",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-twin-cooling-440l-net-samsung-rt43k6030s8/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-twin-cooling-440l-net-samsung-rt43k6361sl/",
+          "raw_path": "data/raw/electromall/2026-12-11/232234_19491303e42a448f8b63c967fbe20d60.html",
+          "observed_at_utc": "2026-12-11T23:22:34.660791Z",
+          "status": "accepted",
+          "listing_id": "seed_c00c123f5ff79a976833",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-twin-cooling-440l-net-samsung-rt43k6361sl/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-twin-cooling-453l-net-samsung-rt46k6030s8/",
+          "raw_path": "data/raw/electromall/2026-12-11/232237_35dc2d1d25b74845922aa15f27dd5ea1.html",
+          "observed_at_utc": "2026-12-11T23:22:37.720218Z",
+          "status": "accepted",
+          "listing_id": "seed_bdad0bf07e805bfef1ed",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-twin-cooling-453l-net-samsung-rt46k6030s8/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-twin-cooling-453l-net-samsung-rt46k6361sl/",
+          "raw_path": "data/raw/electromall/2026-12-11/232240_fbca5a961bbd49018d1bf78d0ccb2e6b.html",
+          "observed_at_utc": "2026-12-11T23:22:40.733692Z",
+          "status": "accepted",
+          "listing_id": "seed_8ef120ae540fd795f501",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-twin-cooling-453l-net-samsung-rt46k6361sl/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-whirlpool-435-litres-wtdc-810-hx/",
+          "raw_path": "data/raw/electromall/2026-12-11/232243_5145bddff8a346d79a1d5a00a79389f6.html",
+          "observed_at_utc": "2026-12-11T23:22:43.825429Z",
+          "status": "accepted",
+          "listing_id": "seed_5714296f9dc43a6cccf6",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-whirlpool-435-litres-wtdc-810-hx/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-whirlpool-combine-308l-statique-inox-w5711eox/",
+          "raw_path": "data/raw/electromall/2026-12-11/232246_c9bde79f887e474cb5dc609082739a02.html",
+          "observed_at_utc": "2026-12-11T23:22:46.848369Z",
+          "status": "accepted",
+          "listing_id": "seed_b971a5aa5ea22643d2e4",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-whirlpool-combine-308l-statique-inox-w5711eox/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-whirlpool-combine-310-litres-w5-711e-ox/",
+          "raw_path": "data/raw/electromall/2026-12-11/232249_90684dbf65f6459e91cdb3a00060fbfd.html",
+          "observed_at_utc": "2026-12-11T23:22:49.900359Z",
+          "status": "accepted",
+          "listing_id": "seed_bc7c5a6a6494a3c06f02",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-whirlpool-combine-310-litres-w5-711e-ox/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-whirlpool-combine-335l-tnf-a-inox-w7x81oox0/",
+          "raw_path": "data/raw/electromall/2026-12-11/232252_27aaf969f63845bdb0416e090c4050f4.html",
+          "observed_at_utc": "2026-12-11T23:22:52.962123Z",
+          "status": "accepted",
+          "listing_id": "seed_6deab5deef8bf132d7a9",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-whirlpool-combine-335l-tnf-a-inox-w7x81oox0/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-whirlpool-combine-341-litres-w5-811e-ox-h/",
+          "raw_path": "data/raw/electromall/2026-12-11/232255_dadd82cc1d824e3c9d374e217e5cae1e.html",
+          "observed_at_utc": "2026-12-11T23:22:55.980394Z",
+          "status": "accepted",
+          "listing_id": "seed_9ca98116963f1f83a768",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-whirlpool-combine-341-litres-w5-811e-ox-h/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-whirlpool-combine-no-frost-492-litres-wb70e-972-x-ex/",
+          "raw_path": "data/raw/electromall/2026-12-11/232259_c521933a2f264029b9840aaae297d517.html",
+          "observed_at_utc": "2026-12-11T23:22:59.038228Z",
+          "status": "accepted",
+          "listing_id": "seed_b4e29f886573a4285576",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-whirlpool-combine-no-frost-492-litres-wb70e-972-x-ex/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-whirlpool-combine-no-frost-588-litres-w84be-72-x/",
+          "raw_path": "data/raw/electromall/2026-12-11/232302_0bab182cf30b4c6298c60d7e432312d8.html",
+          "observed_at_utc": "2026-12-11T23:23:02.127823Z",
+          "status": "accepted",
+          "listing_id": "seed_52906c729c9ce835fe6d",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-whirlpool-combine-no-frost-588-litres-w84be-72-x/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-whirlpool-combine-w84be72x2/",
+          "raw_path": "data/raw/electromall/2026-12-11/232304_60ae4f357795485d84fed91aaafda510.html",
+          "observed_at_utc": "2026-12-11T23:23:04.481888Z",
+          "status": "accepted",
+          "listing_id": "seed_1756e5871c54811898f8",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-whirlpool-combine-w84be72x2/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-whirlpool-wbmf-605342-combine-posable/",
+          "raw_path": "data/raw/electromall/2026-12-11/232308_71335b39c90443889296f000c274145f.html",
+          "observed_at_utc": "2026-12-11T23:23:08.230600Z",
+          "status": "accepted",
+          "listing_id": "seed_a39c3a9118117a08a3e2",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-whirlpool-wbmf-605342-combine-posable/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-whirlpool-wbmf-606374-posable/",
+          "raw_path": "data/raw/electromall/2026-12-11/232310_62aacd89c27d4bb3a3f4c246451b660c.html",
+          "observed_at_utc": "2026-12-11T23:23:10.574898Z",
+          "status": "accepted",
+          "listing_id": "seed_3da1f086e2a4a854f708",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-whirlpool-wbmf-606374-posable/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-whirlpool-wbmf-606404-combine/",
+          "raw_path": "data/raw/electromall/2026-12-11/232314_d95976b16ff94faa8e1e76dfc723ca83.html",
+          "observed_at_utc": "2026-12-11T23:23:14.344877Z",
+          "status": "accepted",
+          "listing_id": "seed_92a4c8c70340777a49a4",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-whirlpool-wbmf-606404-combine/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-whirlpool-wtmf-701421-xna-combine-inox-no-frost-classe-a/",
+          "raw_path": "data/raw/electromall/2026-12-11/232317_3af64213b7ef4af78bdbfc7c18b241db.html",
+          "observed_at_utc": "2026-12-11T23:23:17.391168Z",
+          "status": "accepted",
+          "listing_id": "seed_51c02a325cc712e7dbbd",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-whirlpool-wtmf-701421-xna-combine-inox-no-frost-classe-a/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-whirlpool-wtmf-706512-xna-double-porte/",
+          "raw_path": "data/raw/electromall/2026-12-11/232320_8e55ca49e95c4ea1979e061480fd9fd5.html",
+          "observed_at_utc": "2026-12-11T23:23:20.415680Z",
+          "status": "accepted",
+          "listing_id": "seed_7fcaac279a511a357109",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-whirlpool-wtmf-706512-xna-double-porte/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/refrigerateur-whirlpool-wtms601301xna-2-portes-250l/",
+          "raw_path": "data/raw/electromall/2026-12-11/232323_d6815b51eb87439cb54eb1601b954cdc.html",
+          "observed_at_utc": "2026-12-11T23:23:23.474798Z",
+          "status": "accepted",
+          "listing_id": "seed_14518c2dd8c9c6d66a1d",
+          "resolved_url": "https://electromall.ma/produit/refrigerateur-whirlpool-wtms601301xna-2-portes-250l/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/samsung-machine-a-laver-6kg-ww60j3280-front-loader-with-diamond-drum-1200-t-min/",
+          "raw_path": "data/raw/electromall/2026-12-11/232326_0b53527ba659453f88c290627d3f31ce.html",
+          "observed_at_utc": "2026-12-11T23:23:26.544646Z",
+          "status": "accepted",
+          "listing_id": "seed_1ba2fc38f17663359682",
+          "resolved_url": "https://electromall.ma/produit/samsung-machine-a-laver-6kg-ww60j3280-front-loader-with-diamond-drum-1200-t-min/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/samsung-machine-a-laver-7kg-ecobubble-1400-rpm-ww70ta046a-technologie-digital-inverter/",
+          "raw_path": "data/raw/electromall/2026-12-11/232329_f54e3bdf868b43ac98efbcb153433f56.html",
+          "observed_at_utc": "2026-12-11T23:23:29.573967Z",
+          "status": "accepted",
+          "listing_id": "seed_fe885114154f4a7170c8",
+          "resolved_url": "https://electromall.ma/produit/samsung-machine-a-laver-7kg-ecobubble-1400-rpm-ww70ta046a-technologie-digital-inverter/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/samsung-refrigerateur-450l-rt45k5152s8-garantie-1-an/",
+          "raw_path": "data/raw/electromall/2026-12-11/232332_1e0269e652d2450592bc93e69e3fe81e.html",
+          "observed_at_utc": "2026-12-11T23:23:32.647317Z",
+          "status": "accepted",
+          "listing_id": "seed_4c2f879c398378a98b8d",
+          "resolved_url": "https://electromall.ma/produit/samsung-refrigerateur-450l-rt45k5152s8-garantie-1-an/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/samsung-refrigerateur-samsung-390l/",
+          "raw_path": "data/raw/electromall/2026-12-11/232335_14743f2d03c84286979d1f015e5a7bbc.html",
+          "observed_at_utc": "2026-12-11T23:23:35.653722Z",
+          "status": "accepted",
+          "listing_id": "seed_d855ce03cf51ff9ad62d",
+          "resolved_url": "https://electromall.ma/produit/samsung-refrigerateur-samsung-390l/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/trio-black-taurus-four-plaque-hotte/",
+          "raw_path": "data/raw/electromall/2026-12-11/232338_77edd231407a4168bd7b9f325fd64583.html",
+          "observed_at_utc": "2026-12-11T23:23:38.676801Z",
+          "status": "scope_excluded",
+          "scope_reason": "bundle",
+          "raw_title": "Trio black Taurus four + plaque gaz + hotte 60 cm"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/trio-four-plaque-hotte-whirlpool-omr55hr0xtgm-750-ixwslk-65-ls-x/",
+          "raw_path": "data/raw/electromall/2026-12-11/232341_d758c0ad8ea246bba28b04e6e77b4ffd.html",
+          "observed_at_utc": "2026-12-11T23:23:41.774177Z",
+          "status": "accepted",
+          "listing_id": "seed_855c0109e952cb0f8d1d",
+          "resolved_url": "https://electromall.ma/produit/trio-four-plaque-hotte-whirlpool-omr55hr0xtgm-750-ixwslk-65-ls-x/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/washing-machine-midea-mf100w80b-w/",
+          "raw_path": "data/raw/electromall/2026-12-11/232344_03a61bbc15b148238b4a1ee12b460869.html",
+          "observed_at_utc": "2026-12-11T23:23:44.837788Z",
+          "status": "accepted",
+          "listing_id": "seed_3628fbbe92976ac37b2a",
+          "resolved_url": "https://electromall.ma/produit/washing-machine-midea-mf100w80b-w/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/product-category/cuisine-maison/articles-de-cuisine/moules-a-four/",
+          "raw_path": "data/raw/electromall/2026-12-11/232347_45e08c41463b49beb49988537919af16.html",
+          "observed_at_utc": "2026-12-11T23:23:47.903565Z",
+          "status": "collection_failed",
+          "error": "ValueError: no unambiguous primary product offer"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/product-category/electromenager/grand-electromenager/machine-a-laver-sechante/",
+          "raw_path": "data/raw/electromall/2026-12-11/232350_f00189b885624a4c8bdb8ef0219f8993.html",
+          "observed_at_utc": "2026-12-11T23:23:50.234177Z",
+          "status": "collection_failed",
+          "error": "ValueError: no unambiguous primary product offer"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/product-category/electromenager/grand-electromenager/machine-a-laver/",
+          "raw_path": "data/raw/electromall/2026-12-11/232354_67e8c59b2afa4a77a2af6f61bcf76978.html",
+          "observed_at_utc": "2026-12-11T23:23:54.136676Z",
+          "status": "collection_failed",
+          "error": "ValueError: no unambiguous primary product offer"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/product-category/electromenager/grand-electromenager/micro-ondes-fours/four/",
+          "raw_path": "data/raw/electromall/2026-12-11/232357_1056e4607a5e4407b536803fb06decdd.html",
+          "observed_at_utc": "2026-12-11T23:23:57.213476Z",
+          "status": "collection_failed",
+          "error": "ValueError: no unambiguous primary product offer"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/product-category/electromenager/lave-vaisselle/",
+          "raw_path": "data/raw/electromall/2026-12-11/232359_0965067daa824ac0aaecb8c50a725fbe.html",
+          "observed_at_utc": "2026-12-11T23:23:59.398287Z",
+          "status": "collection_failed",
+          "error": "ValueError: no unambiguous primary product offer"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/product-category/electromenager/refrigerateurs-et-congelateurs/refrigerateur-vitrine/",
+          "raw_path": "data/raw/electromall/2026-12-11/232403_f3c7a21829d94f1cb582b2f603823594.html",
+          "observed_at_utc": "2026-12-11T23:24:03.170491Z",
+          "status": "collection_failed",
+          "error": "ValueError: no unambiguous primary product offer"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/product-category/electromenager/refrigerateurs-et-congelateurs/refrigerateur/",
+          "raw_path": "data/raw/electromall/2026-12-11/232405_63e9af6b6ae34bd99af56f9136d32cef.html",
+          "observed_at_utc": "2026-12-11T23:24:05.597607Z",
+          "status": "collection_failed",
+          "error": "ValueError: no unambiguous primary product offer"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/badawi-four-65-x-60-cm/",
+          "raw_path": "data/raw/electromall/2026-12-11/232409_7c4195bf7673455288450598c4fd9cb9.html",
+          "observed_at_utc": "2026-12-11T23:24:09.256661Z",
+          "status": "accepted",
+          "listing_id": "seed_7e5c316b33607fedb735",
+          "resolved_url": "https://electromall.ma/produit/badawi-four-65-x-60-cm/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/badawi-four-95-x-60-cm/",
+          "raw_path": "data/raw/electromall/2026-12-11/232412_08ded47defd64f5f86a0f5ed278d69d8.html",
+          "observed_at_utc": "2026-12-11T23:24:12.265799Z",
+          "status": "accepted",
+          "listing_id": "seed_4032f2cde2208ecab695",
+          "resolved_url": "https://electromall.ma/produit/badawi-four-95-x-60-cm/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-a-gaz-badawi-68cm-inox-allumage-electrique-leclairage-interieur-verre-thermique-double/",
+          "raw_path": "data/raw/electromall/2026-12-11/232415_d10b21b2bf1b4e88921f6d96c574bb19.html",
+          "observed_at_utc": "2026-12-11T23:24:15.330558Z",
+          "status": "accepted",
+          "listing_id": "seed_8e1088c9342e8127a8e2",
+          "resolved_url": "https://electromall.ma/produit/four-a-gaz-badawi-68cm-inox-allumage-electrique-leclairage-interieur-verre-thermique-double/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-a-gaz-encastrable-60-cm-volume-57-litres-daiko-fge765dk/",
+          "raw_path": "data/raw/electromall/2026-12-11/232418_418ae9def3f443468ad00f952d700d87.html",
+          "observed_at_utc": "2026-12-11T23:24:18.367953Z",
+          "status": "accepted",
+          "listing_id": "seed_4a528ef7fbf3f977c8e3",
+          "resolved_url": "https://electromall.ma/produit/four-a-gaz-encastrable-60-cm-volume-57-litres-daiko-fge765dk/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-a-gaz-tivoli-1-m-inox-avec-cache-bouteille-de-gaz/",
+          "raw_path": "data/raw/electromall/2026-12-11/232421_3c5b514c5333444796e858c031b4c3bc.html",
+          "observed_at_utc": "2026-12-11T23:24:21.392976Z",
+          "status": "accepted",
+          "listing_id": "seed_3033626d719e6c70d779",
+          "resolved_url": "https://electromall.ma/produit/four-a-gaz-tivoli-1-m-inox-avec-cache-bouteille-de-gaz/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-a-gaz-tivoli-100-cm-gris-avec-cache-bouteille-de-gaz/",
+          "raw_path": "data/raw/electromall/2026-12-11/232424_2d99c274925c4967b48c931842416f8b.html",
+          "observed_at_utc": "2026-12-11T23:24:24.470697Z",
+          "status": "accepted",
+          "listing_id": "seed_850db6aa46cff1b26c53",
+          "resolved_url": "https://electromall.ma/produit/four-a-gaz-tivoli-100-cm-gris-avec-cache-bouteille-de-gaz/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-a-gaz-tivoli-100-cm-gris/",
+          "raw_path": "data/raw/electromall/2026-12-11/232427_425239163bea4e53ad2fb36a29e44ce5.html",
+          "observed_at_utc": "2026-12-11T23:24:27.482370Z",
+          "status": "accepted",
+          "listing_id": "seed_84f3432b9327246e1b5d",
+          "resolved_url": "https://electromall.ma/produit/four-a-gaz-tivoli-100-cm-gris/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-a-gaz-tivoli-100-cm-marron-avec-cache-bouteille-de-gaz/",
+          "raw_path": "data/raw/electromall/2026-12-11/232429_f1fb9a0dbaf74b9c9b62edd3d0d6ef21.html",
+          "observed_at_utc": "2026-12-11T23:24:29.999023Z",
+          "status": "accepted",
+          "listing_id": "seed_afb21a56774b23b5c213",
+          "resolved_url": "https://electromall.ma/produit/four-a-gaz-tivoli-100-cm-marron-avec-cache-bouteille-de-gaz/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-a-gaz-tivoli-100-cm-marron/",
+          "raw_path": "data/raw/electromall/2026-12-11/232433_1d94eb7de65342f1a80198bbd2557156.html",
+          "observed_at_utc": "2026-12-11T23:24:33.622986Z",
+          "status": "accepted",
+          "listing_id": "seed_782a151b970abc068a51",
+          "resolved_url": "https://electromall.ma/produit/four-a-gaz-tivoli-100-cm-marron/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-a-gaz-tivoli-60-cm-marron-avec-cache-bouteille-de-gaz/",
+          "raw_path": "data/raw/electromall/2026-12-11/232436_5a82c1f505d94742809090106bf434fe.html",
+          "observed_at_utc": "2026-12-11T23:24:36.680368Z",
+          "status": "collection_failed",
+          "error": "ValueError: retailer aggregate is not one listing offer"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-a-gaz-tivoli-75-cm-gris-avec-cache-bouteille-de-gaz/",
+          "raw_path": "data/raw/electromall/2026-12-11/232439_eb2b54e17c2644aca66b9143b7bcc52d.html",
+          "observed_at_utc": "2026-12-11T23:24:39.029249Z",
+          "status": "accepted",
+          "listing_id": "seed_22a61b4180110a75c211",
+          "resolved_url": "https://electromall.ma/produit/four-a-gaz-tivoli-75-cm-gris-avec-cache-bouteille-de-gaz/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-a-gaz-tivoli-75-cm-inox-avec-cache-bouteille-de-gaz/",
+          "raw_path": "data/raw/electromall/2026-12-11/232442_e366131609c647b7959568cbdf78cb9b.html",
+          "observed_at_utc": "2026-12-11T23:24:42.775010Z",
+          "status": "accepted",
+          "listing_id": "seed_30c6f6fa68ec7157d94f",
+          "resolved_url": "https://electromall.ma/produit/four-a-gaz-tivoli-75-cm-inox-avec-cache-bouteille-de-gaz/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-a-gaz-tivoli-75-cm-inox/",
+          "raw_path": "data/raw/electromall/2026-12-11/232445_258ee17b742541ffa13189b7344f4053.html",
+          "observed_at_utc": "2026-12-11T23:24:45.813157Z",
+          "status": "accepted",
+          "listing_id": "seed_7182a177aafdc79fb1f9",
+          "resolved_url": "https://electromall.ma/produit/four-a-gaz-tivoli-75-cm-inox/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-a-gaz-tivoli-75-cm-marron-avec-cache-bouteille-de-gaz/",
+          "raw_path": "data/raw/electromall/2026-12-11/232448_35b6dbe4529d47f6b8aa4af982933dfe.html",
+          "observed_at_utc": "2026-12-11T23:24:48.190182Z",
+          "status": "collection_failed",
+          "error": "ValueError: retailer aggregate is not one listing offer"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-a-gaz-tivoli-75-cm/",
+          "raw_path": "data/raw/electromall/2026-12-11/232451_6caaa10e0e1c44da9fe0534eb629d19a.html",
+          "observed_at_utc": "2026-12-11T23:24:51.189506Z",
+          "status": "collection_failed",
+          "error": "ValueError: retailer aggregate is not one listing offer"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-a-gaz-tivoli-90-cm-gris-avec-cache-bouteille-de-gaz/",
+          "raw_path": "data/raw/electromall/2026-12-11/232454_d1abe99fc1ae46358e21fb8f39b114a8.html",
+          "observed_at_utc": "2026-12-11T23:24:54.283361Z",
+          "status": "collection_failed",
+          "error": "ValueError: retailer aggregate is not one listing offer"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-a-gaz-tivoli-90-cm-inox-avec-cache-bouteille-de-gaz/",
+          "raw_path": "data/raw/electromall/2026-12-11/232457_d162e8d2c1364b75b3a58b9eea7d0255.html",
+          "observed_at_utc": "2026-12-11T23:24:57.353024Z",
+          "status": "accepted",
+          "listing_id": "seed_9908cc9b7fb81f8cb7b1",
+          "resolved_url": "https://electromall.ma/produit/four-a-gaz-tivoli-90-cm-inox-avec-cache-bouteille-de-gaz/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-a-gaz-tivoli-90-cm-marron-avec-cache-bouteille-de-gaz/",
+          "raw_path": "data/raw/electromall/2026-12-11/232501_20e34c9eee8746568b2442ee1cda89af.html",
+          "observed_at_utc": "2026-12-11T23:25:01.084669Z",
+          "status": "accepted",
+          "listing_id": "seed_7a0e2aa17e143facbe9e",
+          "resolved_url": "https://electromall.ma/produit/four-a-gaz-tivoli-90-cm-marron-avec-cache-bouteille-de-gaz/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-a-gaz-tivoli-90-cm-marron/",
+          "raw_path": "data/raw/electromall/2026-12-11/232504_93bb8da8ec2f4c40b9c2d6685c0093fc.html",
+          "observed_at_utc": "2026-12-11T23:25:04.144164Z",
+          "status": "accepted",
+          "listing_id": "seed_f09d154ae51fd9c4148f",
+          "resolved_url": "https://electromall.ma/produit/four-a-gaz-tivoli-90-cm-marron/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-avec-plaque-chauffante-i-60hp-60-lt/",
+          "raw_path": "data/raw/electromall/2026-12-11/232507_2c618f994f614f4ebd41bff70c461f80.html",
+          "observed_at_utc": "2026-12-11T23:25:07.172507Z",
+          "status": "accepted",
+          "listing_id": "seed_0d392103018539563c7a",
+          "resolved_url": "https://electromall.ma/produit/four-avec-plaque-chauffante-i-60hp-60-lt/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-avec-plaque-chauffante-itimat-i-104hp-40-lt/",
+          "raw_path": "data/raw/electromall/2026-12-11/232510_9755673804964dbebe49b84f3f2a0ed1.html",
+          "observed_at_utc": "2026-12-11T23:25:10.219460Z",
+          "status": "accepted",
+          "listing_id": "seed_4a593afbdf8ef99903ef",
+          "resolved_url": "https://electromall.ma/produit/four-avec-plaque-chauffante-itimat-i-104hp-40-lt/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-avec-plaque-chauffante-itimat-i-28hp-50-lt/",
+          "raw_path": "data/raw/electromall/2026-12-11/232513_4c4d2a487d664da6b5ae7b02ad0ea398.html",
+          "observed_at_utc": "2026-12-11T23:25:13.278206Z",
+          "status": "accepted",
+          "listing_id": "seed_cf71423710f3b0d09d97",
+          "resolved_url": "https://electromall.ma/produit/four-avec-plaque-chauffante-itimat-i-28hp-50-lt/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-combine-vapeur-franke-mythos-fmy-99-hs-bk-73-l-ecran-tft-tactile/",
+          "raw_path": "data/raw/electromall/2026-12-11/232516_7cba11bc8e8d4ceb96ba25488e9f539c.html",
+          "observed_at_utc": "2026-12-11T23:25:16.334636Z",
+          "status": "accepted",
+          "listing_id": "seed_2a6c4bfe378f7f3e94c7",
+          "resolved_url": "https://electromall.ma/produit/four-combine-vapeur-franke-mythos-fmy-99-hs-bk-73-l-ecran-tft-tactile/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-compact-franke-fmo-45-gn-86-xs/",
+          "raw_path": "data/raw/electromall/2026-12-11/232519_473990cf7b5f4254ac5100ed881eb845.html",
+          "observed_at_utc": "2026-12-11T23:25:19.360808Z",
+          "status": "accepted",
+          "listing_id": "seed_d116734ff7d8aaa49327",
+          "resolved_url": "https://electromall.ma/produit/four-compact-franke-fmo-45-gn-86-xs/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-double-vitrage-i-08-thermostat-minuterie/",
+          "raw_path": "data/raw/electromall/2026-12-11/232522_e6457cc32f1c42b496242b2b84fef47e.html",
+          "observed_at_utc": "2026-12-11T23:25:22.405748Z",
+          "status": "accepted",
+          "listing_id": "seed_8bcaeceb3e1ed449e97d",
+          "resolved_url": "https://electromall.ma/produit/four-double-vitrage-i-08-thermostat-minuterie/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-double-vitrage-i-08fl-eclairage-ventilateur/",
+          "raw_path": "data/raw/electromall/2026-12-11/232525_7ae8d2db80804eabb7cc245da6904049.html",
+          "observed_at_utc": "2026-12-11T23:25:25.525532Z",
+          "status": "accepted",
+          "listing_id": "seed_8fa5a1bec0ea75287a54",
+          "resolved_url": "https://electromall.ma/produit/four-double-vitrage-i-08fl-eclairage-ventilateur/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-double-vitrage-i-28-thermostat-minuterie/",
+          "raw_path": "data/raw/electromall/2026-12-11/232528_6a624792c0114b15b1b54e19a1ec3e06.html",
+          "observed_at_utc": "2026-12-11T23:25:28.547518Z",
+          "status": "accepted",
+          "listing_id": "seed_8d21bca8bd1087c9b45b",
+          "resolved_url": "https://electromall.ma/produit/four-double-vitrage-i-28-thermostat-minuterie/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-double-vitrage-i-28cg-tourne-broche/",
+          "raw_path": "data/raw/electromall/2026-12-11/232531_cc6f805a268847adb83b6d9e36f01785.html",
+          "observed_at_utc": "2026-12-11T23:25:31.544839Z",
+          "status": "accepted",
+          "listing_id": "seed_6c26ba7b7212736d0a79",
+          "resolved_url": "https://electromall.ma/produit/four-double-vitrage-i-28cg-tourne-broche/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-double-vitrage-i-28fl-eclairage-ventilateur/",
+          "raw_path": "data/raw/electromall/2026-12-11/232534_7cd5b1773b4f4109a5c27c27d6c9d9de.html",
+          "observed_at_utc": "2026-12-11T23:25:34.617003Z",
+          "status": "accepted",
+          "listing_id": "seed_6bdb8fe5fcf37832ec7e",
+          "resolved_url": "https://electromall.ma/produit/four-double-vitrage-i-28fl-eclairage-ventilateur/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-double-vitrage-i-60-thermostat-minuterie/",
+          "raw_path": "data/raw/electromall/2026-12-11/232537_11963d7177934054b2c4dcd2ef405b7a.html",
+          "observed_at_utc": "2026-12-11T23:25:37.646266Z",
+          "status": "accepted",
+          "listing_id": "seed_d4a1e8b0a4c31e6a7e2b",
+          "resolved_url": "https://electromall.ma/produit/four-double-vitrage-i-60-thermostat-minuterie/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-double-vitrage-i-60cg-tourne-broche/",
+          "raw_path": "data/raw/electromall/2026-12-11/232540_71aea758462949ecb73a16183e467b2d.html",
+          "observed_at_utc": "2026-12-11T23:25:40.706265Z",
+          "status": "accepted",
+          "listing_id": "seed_dc23f6590c50b825d029",
+          "resolved_url": "https://electromall.ma/produit/four-double-vitrage-i-60cg-tourne-broche/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-double-vitrage-i-60fl-eclairage-et-ventilateur/",
+          "raw_path": "data/raw/electromall/2026-12-11/232543_8f594ee03522414d954a427879d63962.html",
+          "observed_at_utc": "2026-12-11T23:25:43.789311Z",
+          "status": "accepted",
+          "listing_id": "seed_37d48fbb964dcbf0785f",
+          "resolved_url": "https://electromall.ma/produit/four-double-vitrage-i-60fl-eclairage-et-ventilateur/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-double-vitragei-08cg-tourne-broche/",
+          "raw_path": "data/raw/electromall/2026-12-11/232546_c256d922f31442b0b6008f011b1e44f7.html",
+          "observed_at_utc": "2026-12-11T23:25:46.783865Z",
+          "status": "accepted",
+          "listing_id": "seed_6cfdcd6e2a08931c6060",
+          "resolved_url": "https://electromall.ma/produit/four-double-vitragei-08cg-tourne-broche/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-electric-krohler-fee-6433-wh-encastrable/",
+          "raw_path": "data/raw/electromall/2026-12-11/232549_d84d3edd4ee94babaa318165c9c6065f.html",
+          "observed_at_utc": "2026-12-11T23:25:49.842767Z",
+          "status": "accepted",
+          "listing_id": "seed_096a3bd8b9a028485228",
+          "resolved_url": "https://electromall.ma/produit/four-electric-krohler-fee-6433-wh-encastrable/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-electric-krohler-fee-6883-wh-encastrable-blanc/",
+          "raw_path": "data/raw/electromall/2026-12-11/232552_a640844dbb5c45c9bdb005811f8b9506.html",
+          "observed_at_utc": "2026-12-11T23:25:52.932325Z",
+          "status": "accepted",
+          "listing_id": "seed_2e4bd06e9a3fadb0979b",
+          "resolved_url": "https://electromall.ma/produit/four-electric-krohler-fee-6883-wh-encastrable-blanc/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-electric-krohler-fee-6am7-bl-slim-noir/",
+          "raw_path": "data/raw/electromall/2026-12-11/232555_1cec6dbd9bcf46adaeacf13cc50b885b.html",
+          "observed_at_utc": "2026-12-11T23:25:55.954186Z",
+          "status": "accepted",
+          "listing_id": "seed_a0d0c5e27d9589f55872",
+          "resolved_url": "https://electromall.ma/produit/four-electric-krohler-fee-6am7-bl-slim-noir/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-electric-krohler-fee-6at9-bl-slim-noir-encastrable/",
+          "raw_path": "data/raw/electromall/2026-12-11/232559_cfffcb5bb4bb447984d89cce6e5dfa53.html",
+          "observed_at_utc": "2026-12-11T23:25:59.004210Z",
+          "status": "accepted",
+          "listing_id": "seed_8aece76ee51a63c1a771",
+          "resolved_url": "https://electromall.ma/produit/four-electric-krohler-fee-6at9-bl-slim-noir-encastrable/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-electric-krohler-fee-9272-in-encastrable/",
+          "raw_path": "data/raw/electromall/2026-12-11/232602_77fec697fb864a8d9ddf79904b7a4f69.html",
+          "observed_at_utc": "2026-12-11T23:26:02.049116Z",
+          "status": "accepted",
+          "listing_id": "seed_66136d9dff64f2be4677",
+          "resolved_url": "https://electromall.ma/produit/four-electric-krohler-fee-9272-in-encastrable/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-electric-krohler-fee-9374-blk-encastrable/",
+          "raw_path": "data/raw/electromall/2026-12-11/232605_50813d13b1e54350bff9c029d0af26db.html",
+          "observed_at_utc": "2026-12-11T23:26:05.112631Z",
+          "status": "accepted",
+          "listing_id": "seed_d6a58d535178181dca74",
+          "resolved_url": "https://electromall.ma/produit/four-electric-krohler-fee-9374-blk-encastrable/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-electrique-daiko-encastrable-60cm-volume-69l-fee742dk/",
+          "raw_path": "data/raw/electromall/2026-12-11/232608_99fc96338bb44fc298b2e95db2e9fa37.html",
+          "observed_at_utc": "2026-12-11T23:26:08.182114Z",
+          "status": "accepted",
+          "listing_id": "seed_35224c8e33a52dcd5bdf",
+          "resolved_url": "https://electromall.ma/produit/four-electrique-daiko-encastrable-60cm-volume-69l-fee742dk/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-electrique-daiko-encastrable-60cm-volume-69l-fee752dk/",
+          "raw_path": "data/raw/electromall/2026-12-11/232611_ba006d5034f7459b9415e5429d430265.html",
+          "observed_at_utc": "2026-12-11T23:26:11.212726Z",
+          "status": "accepted",
+          "listing_id": "seed_300d3e6bc781e6ec5638",
+          "resolved_url": "https://electromall.ma/produit/four-electrique-daiko-encastrable-60cm-volume-69l-fee752dk/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-electrique-daiko-encastrable-60cm-volume-69l-fee762edk/",
+          "raw_path": "data/raw/electromall/2026-12-11/232614_d23a3e83a84247568e6606277c06732b.html",
+          "observed_at_utc": "2026-12-11T23:26:14.323973Z",
+          "status": "accepted",
+          "listing_id": "seed_16b34177246c773c1bcd",
+          "resolved_url": "https://electromall.ma/produit/four-electrique-daiko-encastrable-60cm-volume-69l-fee762edk/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-electrique-daiko-encastrable-volume-69l-fee763edk/",
+          "raw_path": "data/raw/electromall/2026-12-11/232617_53eda92e5a984fc285e51adc65b61512.html",
+          "observed_at_utc": "2026-12-11T23:26:17.354183Z",
+          "status": "accepted",
+          "listing_id": "seed_1c2c676cd6f6083c390c",
+          "resolved_url": "https://electromall.ma/produit/four-electrique-daiko-encastrable-volume-69l-fee763edk/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-electrique-encastrable-60-cm-volume-64-litres-daiko-fee732dk/",
+          "raw_path": "data/raw/electromall/2026-12-11/232620_02a0fc0f50144835be50a3c2182e5fe5.html",
+          "observed_at_utc": "2026-12-11T23:26:20.374477Z",
+          "status": "accepted",
+          "listing_id": "seed_fcd781e7e89b7388c6fe",
+          "resolved_url": "https://electromall.ma/produit/four-electrique-encastrable-60-cm-volume-64-litres-daiko-fee732dk/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-electrique-encastrable-60-cm-volume-64-litres-daiko-fee762dk/",
+          "raw_path": "data/raw/electromall/2026-12-11/232623_ebf3b2013e034555ac990abdf647c8ec.html",
+          "observed_at_utc": "2026-12-11T23:26:23.461275Z",
+          "status": "accepted",
+          "listing_id": "seed_2fbe0b2f2904ca8f9eab",
+          "resolved_url": "https://electromall.ma/produit/four-electrique-encastrable-60-cm-volume-64-litres-daiko-fee762dk/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-electrique-encastrable-60-cm-volume-64-litres-daiko-fee792edk/",
+          "raw_path": "data/raw/electromall/2026-12-11/232626_99f438d523b64210a7cc5b7d0273965a.html",
+          "observed_at_utc": "2026-12-11T23:26:26.511992Z",
+          "status": "accepted",
+          "listing_id": "seed_27d004cf9cb323d241d1",
+          "resolved_url": "https://electromall.ma/produit/four-electrique-encastrable-60-cm-volume-64-litres-daiko-fee792edk/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-electrique-itimat-de-haute-qualite-35l/",
+          "raw_path": "data/raw/electromall/2026-12-11/232629_41d1511d351c45c4bf0d1f38c75fddbc.html",
+          "observed_at_utc": "2026-12-11T23:26:29.527833Z",
+          "status": "accepted",
+          "listing_id": "seed_57e4bec2404f1f542ed0",
+          "resolved_url": "https://electromall.ma/produit/four-electrique-itimat-de-haute-qualite-35l/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-electrique-itimat-de-haute-qualite-45l/",
+          "raw_path": "data/raw/electromall/2026-12-11/232632_80ea184cb4994862978e2634df4cb849.html",
+          "observed_at_utc": "2026-12-11T23:26:32.580112Z",
+          "status": "accepted",
+          "listing_id": "seed_553fb5c1a0bd4e1565c9",
+          "resolved_url": "https://electromall.ma/produit/four-electrique-itimat-de-haute-qualite-45l/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-electrique-supreme-46-solac-ma9s71000a/",
+          "raw_path": "data/raw/electromall/2026-12-11/232635_21a4524e7ea84033b43170c1a39cbd2a.html",
+          "observed_at_utc": "2026-12-11T23:26:35.608103Z",
+          "status": "accepted",
+          "listing_id": "seed_7b5e2d0b87a84004ddcf",
+          "resolved_url": "https://electromall.ma/produit/four-electrique-supreme-46-solac-ma9s71000a/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-electrolux-encastrable-mf9-chaleur-pulsee-inox-trio-aofge00bx/",
+          "raw_path": "data/raw/electromall/2026-12-11/232638_363b20b13a5d4ad5b6a1fee7a778c921.html",
+          "observed_at_utc": "2026-12-11T23:26:38.702126Z",
+          "status": "accepted",
+          "listing_id": "seed_65caf70a8ac04f5895c6",
+          "resolved_url": "https://electromall.ma/produit/four-electrolux-encastrable-mf9-chaleur-pulsee-inox-trio-aofge00bx/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-electrolux-encastrable-ut300-mf7-chaleur-brassee-inox-aohhe00bx/",
+          "raw_path": "data/raw/electromall/2026-12-11/232641_01e3393b11a343759fa81c570c18b440.html",
+          "observed_at_utc": "2026-12-11T23:26:41.715527Z",
+          "status": "accepted",
+          "listing_id": "seed_a4dd8a42a532657816fe",
+          "resolved_url": "https://electromall.ma/produit/four-electrolux-encastrable-ut300-mf7-chaleur-brassee-inox-aohhe00bx/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-encastrable-electrique-siera-fe69x/",
+          "raw_path": "data/raw/electromall/2026-12-11/232644_e30277da02c046529ed1e47e123033b5.html",
+          "observed_at_utc": "2026-12-11T23:26:44.752032Z",
+          "status": "accepted",
+          "listing_id": "seed_38960baee3d0bd7f26f1",
+          "resolved_url": "https://electromall.ma/produit/four-encastrable-electrique-siera-fe69x/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-encastrable-electrique-siera-fe78dxaf/",
+          "raw_path": "data/raw/electromall/2026-12-11/232647_01cfe098dc344fd49fd43a0e411ed95f.html",
+          "observed_at_utc": "2026-12-11T23:26:47.808179Z",
+          "status": "accepted",
+          "listing_id": "seed_b4ee6eaa6f933aec7d0a",
+          "resolved_url": "https://electromall.ma/produit/four-encastrable-electrique-siera-fe78dxaf/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-encastrable-gaz-siera-fg60x/",
+          "raw_path": "data/raw/electromall/2026-12-11/232650_3c8e9c3fd5d64c8bbdcf8cd9de87e032.html",
+          "observed_at_utc": "2026-12-11T23:26:50.863926Z",
+          "status": "accepted",
+          "listing_id": "seed_df40837734d296d5f41a",
+          "resolved_url": "https://electromall.ma/produit/four-encastrable-gaz-siera-fg60x/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-encastrable-hkm-oaf-6842-led-60-cm-electrique-multifonction-noir/",
+          "raw_path": "data/raw/electromall/2026-12-11/232653_c14912d5bceb4b69919ea72df37fe602.html",
+          "observed_at_utc": "2026-12-11T23:26:53.913128Z",
+          "status": "accepted",
+          "listing_id": "seed_a6d717c7e912b1bb6772",
+          "resolved_url": "https://electromall.ma/produit/four-encastrable-hkm-oaf-6842-led-60-cm-electrique-multifonction-noir/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-fmo-45-fs-p-tft-ch-xs-1160371369/",
+          "raw_path": "data/raw/electromall/2026-12-11/232656_b8bce1420ca344efbff739b51f9f4085.html",
+          "observed_at_utc": "2026-12-11T23:26:56.959166Z",
+          "status": "accepted",
+          "listing_id": "seed_d06d87d315a64a1bda6a",
+          "resolved_url": "https://electromall.ma/produit/four-fmo-45-fs-p-tft-ch-xs-1160371369/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-fmy-99-hs-xs-1160613706/",
+          "raw_path": "data/raw/electromall/2026-12-11/232700_051537159615485b938f63215a9cbacd.html",
+          "observed_at_utc": "2026-12-11T23:27:00.034546Z",
+          "status": "accepted",
+          "listing_id": "seed_eb686582e81572ecb9f8",
+          "resolved_url": "https://electromall.ma/produit/four-fmy-99-hs-xs-1160613706/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-fmy-99-p-xs-1160613708/",
+          "raw_path": "data/raw/electromall/2026-12-11/232703_b3dadfb12b9140939504183024befd49.html",
+          "observed_at_utc": "2026-12-11T23:27:03.078057Z",
+          "status": "accepted",
+          "listing_id": "seed_7acb5510c1a227a055ad",
+          "resolved_url": "https://electromall.ma/produit/four-fmy-99-p-xs-1160613708/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-franke-1160606097-fma-86-h-xs-maris-cristal-noir/",
+          "raw_path": "data/raw/electromall/2026-12-11/232706_d12d25cfb7be45e2a19a5df6b39f8b26.html",
+          "observed_at_utc": "2026-12-11T23:27:06.123329Z",
+          "status": "accepted",
+          "listing_id": "seed_4b6a17dcba91e50d1911",
+          "resolved_url": "https://electromall.ma/produit/four-franke-1160606097-fma-86-h-xs-maris-cristal-noir/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-franke-1160606098-fma-86-h-bk-noir/",
+          "raw_path": "data/raw/electromall/2026-12-11/232709_f16979ff8d79482f90e009b6393a0fee.html",
+          "observed_at_utc": "2026-12-11T23:27:09.187215Z",
+          "status": "accepted",
+          "listing_id": "seed_cac52889a3e68bc7e102",
+          "resolved_url": "https://electromall.ma/produit/four-franke-1160606098-fma-86-h-bk-noir/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-franke-fma-97-p-xs-noir-1160606100/",
+          "raw_path": "data/raw/electromall/2026-12-11/232712_44085180dfb3438991227936dbde1a66.html",
+          "observed_at_utc": "2026-12-11T23:27:12.230069Z",
+          "status": "accepted",
+          "listing_id": "seed_efb5b4710e827f40c1a6",
+          "resolved_url": "https://electromall.ma/produit/four-franke-fma-97-p-xs-noir-1160606100/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-franke-fma-97-p-xs-noir/",
+          "raw_path": "data/raw/electromall/2026-12-11/232715_7020ad19045246b9b9869f2ab510d3ce.html",
+          "observed_at_utc": "2026-12-11T23:27:15.257551Z",
+          "status": "accepted",
+          "listing_id": "seed_670f8af40f86e247dd68",
+          "resolved_url": "https://electromall.ma/produit/four-franke-fma-97-p-xs-noir/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-franke-fmxo-86-s-xs-90cm-inox-1160613109/",
+          "raw_path": "data/raw/electromall/2026-12-11/232718_6f9f9072ba474f04af30ed4e505eb141.html",
+          "observed_at_utc": "2026-12-11T23:27:18.336732Z",
+          "status": "accepted",
+          "listing_id": "seed_e152de8cf73f40ddfa5e",
+          "resolved_url": "https://electromall.ma/produit/four-franke-fmxo-86-s-xs-90cm-inox-1160613109/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-franke-fmxo-86-s-xs-90cm-inox/",
+          "raw_path": "data/raw/electromall/2026-12-11/232721_f61c8232f2944d52b6e1d406e17a9e16.html",
+          "observed_at_utc": "2026-12-11T23:27:21.337912Z",
+          "status": "accepted",
+          "listing_id": "seed_ef72a1b39938e73737c6",
+          "resolved_url": "https://electromall.ma/produit/four-franke-fmxo-86-s-xs-90cm-inox/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-franke-fmy-99-hs-bk/",
+          "raw_path": "data/raw/electromall/2026-12-11/232724_d07e30bc7690487fa669ddb4fc224c83.html",
+          "observed_at_utc": "2026-12-11T23:27:24.407659Z",
+          "status": "accepted",
+          "listing_id": "seed_d97f54be63d863d4f741",
+          "resolved_url": "https://electromall.ma/produit/four-franke-fmy-99-hs-bk/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-franke-fsl-82-h-xs-1160609445/",
+          "raw_path": "data/raw/electromall/2026-12-11/232727_e400a43cddaa452b826712cfbaddee33.html",
+          "observed_at_utc": "2026-12-11T23:27:27.458007Z",
+          "status": "accepted",
+          "listing_id": "seed_1bc82ef95fcbc1b0fa62",
+          "resolved_url": "https://electromall.ma/produit/four-franke-fsl-82-h-xs-1160609445/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-franke-fsl86-h-bk-noir-1160609447/",
+          "raw_path": "data/raw/electromall/2026-12-11/232729_d93dda4efc1e4e94a021e89d30db2079.html",
+          "observed_at_utc": "2026-12-11T23:27:29.853178Z",
+          "status": "accepted",
+          "listing_id": "seed_fd5a6ad6ce14a82f12a9",
+          "resolved_url": "https://electromall.ma/produit/four-franke-fsl86-h-bk-noir-1160609447/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-franke-fsm-86-h-bk-noir1160606091/",
+          "raw_path": "data/raw/electromall/2026-12-11/232733_e3ed25c144d141c4abd812a273912d53.html",
+          "observed_at_utc": "2026-12-11T23:27:33.570700Z",
+          "status": "accepted",
+          "listing_id": "seed_81baa6a65735ce41060d",
+          "resolved_url": "https://electromall.ma/produit/four-franke-fsm-86-h-bk-noir1160606091/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-franke-fsm-86-he-xs-noir1160605988/",
+          "raw_path": "data/raw/electromall/2026-12-11/232735_caf2532ecab64ed897b624bc6cbf53b6.html",
+          "observed_at_utc": "2026-12-11T23:27:35.937695Z",
+          "status": "accepted",
+          "listing_id": "seed_dd67afbbea64a39daefc",
+          "resolved_url": "https://electromall.ma/produit/four-franke-fsm-86-he-xs-noir1160605988/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-franke-fsm-97-p-xs-noir/",
+          "raw_path": "data/raw/electromall/2026-12-11/232739_08d72304e4e44a5f984f15b1740c28d1.html",
+          "observed_at_utc": "2026-12-11T23:27:39.681037Z",
+          "status": "accepted",
+          "listing_id": "seed_44fa0121bb9230cb85e9",
+          "resolved_url": "https://electromall.ma/produit/four-franke-fsm-97-p-xs-noir/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-fs-913-m-ch-dct-tft-1160373685/",
+          "raw_path": "data/raw/electromall/2026-12-11/232742_005f90664d774e24b84cdd9fca779f35.html",
+          "observed_at_utc": "2026-12-11T23:27:42.726082Z",
+          "status": "accepted",
+          "listing_id": "seed_c18cad09cd8668b2d36f",
+          "resolved_url": "https://electromall.ma/produit/four-fs-913-m-ch-dct-tft-1160373685/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-fsm-97-p-xs-1160606096/",
+          "raw_path": "data/raw/electromall/2026-12-11/232745_6b6b9eb03fe64e8a8ac482d46c4a08c7.html",
+          "observed_at_utc": "2026-12-11T23:27:45.784118Z",
+          "status": "accepted",
+          "listing_id": "seed_add957563c66c957d594",
+          "resolved_url": "https://electromall.ma/produit/four-fsm-97-p-xs-1160606096/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-gorenje-bo-615-e01xk-electrique-multifonction-60-cm-inox/",
+          "raw_path": "data/raw/electromall/2026-12-11/232748_18d8c63ec07045a19c050e7792af91f7.html",
+          "observed_at_utc": "2026-12-11T23:27:48.185871Z",
+          "status": "accepted",
+          "listing_id": "seed_9df82f57fa6ef8d6697b",
+          "resolved_url": "https://electromall.ma/produit/four-gorenje-bo-615-e01xk-electrique-multifonction-60-cm-inox/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-hkm-mfa614x-electrique-multifonction-60cm-70-l-inox/",
+          "raw_path": "data/raw/electromall/2026-12-11/232752_86ba861d5d684f36ba6670b745c2259b.html",
+          "observed_at_utc": "2026-12-11T23:27:52.379529Z",
+          "status": "accepted",
+          "listing_id": "seed_536aa6e3ed5d99499db2",
+          "resolved_url": "https://electromall.ma/produit/four-hkm-mfa614x-electrique-multifonction-60cm-70-l-inox/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-hkm-mfa629bl-multifonction-13prog-noir/",
+          "raw_path": "data/raw/electromall/2026-12-11/232754_e80c80a4db254e02b0ffcd0a74e2a46c.html",
+          "observed_at_utc": "2026-12-11T23:27:54.939007Z",
+          "status": "accepted",
+          "listing_id": "seed_73a795b474691890f5e1",
+          "resolved_url": "https://electromall.ma/produit/four-hkm-mfa629bl-multifonction-13prog-noir/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-itimat-i-08tt-40dvg-electrique-40l-double-vitrage-gris/",
+          "raw_path": "data/raw/electromall/2026-12-11/232757_d05a412636b34971a26e1312fc1a7238.html",
+          "observed_at_utc": "2026-12-11T23:27:57.954481Z",
+          "status": "accepted",
+          "listing_id": "seed_6a559a31cabadfc7bf33",
+          "resolved_url": "https://electromall.ma/produit/four-itimat-i-08tt-40dvg-electrique-40l-double-vitrage-gris/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-itimat-i-28-50n-electrique-50l-noir-inox/",
+          "raw_path": "data/raw/electromall/2026-12-11/232801_2b661dff68e247788f31d2dd4af63cca.html",
+          "observed_at_utc": "2026-12-11T23:28:01.042262Z",
+          "status": "accepted",
+          "listing_id": "seed_2aeedbf1273e887540cf",
+          "resolved_url": "https://electromall.ma/produit/four-itimat-i-28-50n-electrique-50l-noir-inox/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-itimat-i-60fl-dv-electrique-60l-double-vitrage/",
+          "raw_path": "data/raw/electromall/2026-12-11/232804_29d4dc3df2d649a484f1e823435f38da.html",
+          "observed_at_utc": "2026-12-11T23:28:04.101897Z",
+          "status": "accepted",
+          "listing_id": "seed_52e6af190fa2ee35f9cb",
+          "resolved_url": "https://electromall.ma/produit/four-itimat-i-60fl-dv-electrique-60l-double-vitrage/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-moulinex-ox444810/",
+          "raw_path": "data/raw/electromall/2026-12-11/232806_327337dc61f243309d37b95691dff57b.html",
+          "observed_at_utc": "2026-12-11T23:28:06.436552Z",
+          "status": "accepted",
+          "listing_id": "seed_ed9eb9e2731b28d7181c",
+          "resolved_url": "https://electromall.ma/produit/four-moulinex-ox444810/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-moulinex-ox484810/",
+          "raw_path": "data/raw/electromall/2026-12-11/232810_92779d54240a48e99934ecae857b315a.html",
+          "observed_at_utc": "2026-12-11T23:28:10.188018Z",
+          "status": "accepted",
+          "listing_id": "seed_6619d443d65aa0a00737",
+          "resolved_url": "https://electromall.ma/produit/four-moulinex-ox484810/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-moulinex-ox495810-optimo-60l/",
+          "raw_path": "data/raw/electromall/2026-12-11/232813_5d89a44cc51d49e19bc0a90aaef5148f.html",
+          "observed_at_utc": "2026-12-11T23:28:13.213391Z",
+          "status": "accepted",
+          "listing_id": "seed_71ed6497f900923c124a",
+          "resolved_url": "https://electromall.ma/produit/four-moulinex-ox495810-optimo-60l/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-multifonction-encastrable-60l-noir-nv60k5140bb-sg/",
+          "raw_path": "data/raw/electromall/2026-12-11/232816_157daa7341fd4c99b5df22a9561efa59.html",
+          "observed_at_utc": "2026-12-11T23:28:16.297373Z",
+          "status": "accepted",
+          "listing_id": "seed_aee91fbf538749b859af",
+          "resolved_url": "https://electromall.ma/produit/four-multifonction-encastrable-60l-noir-nv60k5140bb-sg/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-nikai-nt6001rctd-60l-double-vitrage/",
+          "raw_path": "data/raw/electromall/2026-12-11/232819_4718eef0d3f34f34925570c0e52d3da3.html",
+          "observed_at_utc": "2026-12-11T23:28:19.558869Z",
+          "status": "accepted",
+          "listing_id": "seed_6dc9d94393e020aeb184",
+          "resolved_url": "https://electromall.ma/produit/four-nikai-nt6001rctd-60l-double-vitrage/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-posable-moulinex-ox4858/",
+          "raw_path": "data/raw/electromall/2026-12-11/232822_c8fafeab4c754bd4abd717aadd68219f.html",
+          "observed_at_utc": "2026-12-11T23:28:22.554797Z",
+          "status": "accepted",
+          "listing_id": "seed_8b996bef54a430b7b76e",
+          "resolved_url": "https://electromall.ma/produit/four-posable-moulinex-ox4858/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-posable-moulinex-ox4958/",
+          "raw_path": "data/raw/electromall/2026-12-11/232825_4c6bd01dcecb4f5d95f7064a51f0c8cb.html",
+          "observed_at_utc": "2026-12-11T23:28:25.428359Z",
+          "status": "accepted",
+          "listing_id": "seed_92a739fbafc54dacc198",
+          "resolved_url": "https://electromall.ma/produit/four-posable-moulinex-ox4958/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-samsung-electrique-60cm-inox-nv60k3110bs-sg/",
+          "raw_path": "data/raw/electromall/2026-12-11/232828_52f069317c3444e5b745f2db6c3d8446.html",
+          "observed_at_utc": "2026-12-11T23:28:28.487293Z",
+          "status": "accepted",
+          "listing_id": "seed_4287a20075e4b67cc2db",
+          "resolved_url": "https://electromall.ma/produit/four-samsung-electrique-60cm-inox-nv60k3110bs-sg/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-siera-lx4570-45l-silver/",
+          "raw_path": "data/raw/electromall/2026-12-11/232831_941b99291838444cac6823c77da3d123.html",
+          "observed_at_utc": "2026-12-11T23:28:31.527668Z",
+          "status": "accepted",
+          "listing_id": "seed_255106e410434f5bfef7",
+          "resolved_url": "https://electromall.ma/produit/four-siera-lx4570-45l-silver/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-siera-m3551-electrique-35l-noir/",
+          "raw_path": "data/raw/electromall/2026-12-11/232834_4fe3524cf6214ee2a9c968eae7e0b126.html",
+          "observed_at_utc": "2026-12-11T23:28:34.779764Z",
+          "status": "accepted",
+          "listing_id": "seed_fe4051c0228e4d2f9bc6",
+          "resolved_url": "https://electromall.ma/produit/four-siera-m3551-electrique-35l-noir/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-siera-posable-lx4570/",
+          "raw_path": "data/raw/electromall/2026-12-11/232837_99ef39e56abd4349b36022ff47a692c0.html",
+          "observed_at_utc": "2026-12-11T23:28:37.600084Z",
+          "status": "accepted",
+          "listing_id": "seed_552496392d913b0fc965",
+          "resolved_url": "https://electromall.ma/produit/four-siera-posable-lx4570/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-teffo-tff050-50l-double-vitrage-rose/",
+          "raw_path": "data/raw/electromall/2026-12-11/232840_b56056fef871444e826f586c6dd8020e.html",
+          "observed_at_utc": "2026-12-11T23:28:40.663752Z",
+          "status": "accepted",
+          "listing_id": "seed_478e5bc4a2bedf1d9c3d",
+          "resolved_url": "https://electromall.ma/produit/four-teffo-tff050-50l-double-vitrage-rose/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-tekplus-b-451-electrique-encastrable/",
+          "raw_path": "data/raw/electromall/2026-12-11/232843_7cf69d33237a41c9a02cb88d30ba2bb5.html",
+          "observed_at_utc": "2026-12-11T23:28:43.699396Z",
+          "status": "accepted",
+          "listing_id": "seed_9b4f1fa5f693ba98866f",
+          "resolved_url": "https://electromall.ma/produit/four-tekplus-b-451-electrique-encastrable/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/four-tivoli-100cm-inox/",
+          "raw_path": "data/raw/electromall/2026-12-11/232846_90e4f1a5c7d14d418571084b456ef2d4.html",
+          "observed_at_utc": "2026-12-11T23:28:46.744041Z",
+          "status": "accepted",
+          "listing_id": "seed_b2f92a1e76c40df0a754",
+          "resolved_url": "https://electromall.ma/produit/four-tivoli-100cm-inox/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/friteuse-tefal-easy-fry-oven-grill-9en1-fw501815/",
+          "raw_path": "data/raw/electromall/2026-12-11/232849_dce62fee9dbd49328741e75df9b4155b.html",
+          "observed_at_utc": "2026-12-11T23:28:49.840150Z",
+          "status": "accepted",
+          "listing_id": "seed_c416b0b5706442917a76",
+          "resolved_url": "https://electromall.ma/produit/friteuse-tefal-easy-fry-oven-grill-9en1-fw501815/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/indesit-li8-s1e-s-refrigerateur/",
+          "raw_path": "data/raw/electromall/2026-12-11/232852_10d04775d7824e4687f126969d04c062.html",
+          "observed_at_utc": "2026-12-11T23:28:52.864135Z",
+          "status": "accepted",
+          "listing_id": "seed_ad590f2976b4bdab542a",
+          "resolved_url": "https://electromall.ma/produit/indesit-li8-s1e-s-refrigerateur/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/lave-linge-7kg-ww70t3010bs/",
+          "raw_path": "data/raw/electromall/2026-12-11/232855_df8f57074c014187b13cb2f68608671f.html",
+          "observed_at_utc": "2026-12-11T23:28:55.938701Z",
+          "status": "accepted",
+          "listing_id": "seed_2e3a586faa55b1b3fe73",
+          "resolved_url": "https://electromall.ma/produit/lave-linge-7kg-ww70t3010bs/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/lave-linge-8kg-ww80t3040bs/",
+          "raw_path": "data/raw/electromall/2026-12-11/232858_8222a035c4f440a7a2be623841c01c24.html",
+          "observed_at_utc": "2026-12-11T23:28:58.963235Z",
+          "status": "accepted",
+          "listing_id": "seed_d044dbff6daebdd78c22",
+          "resolved_url": "https://electromall.ma/produit/lave-linge-8kg-ww80t3040bs/",
+          "availability_status": "available"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/lave-linge-a-vapeur-dune-capacite-de-6-5kg-avec-bouton-chrome-2/",
+          "raw_path": "data/raw/electromall/2026-12-11/232902_ab27a5f26c2143949604e0fe38afcb76.html",
+          "observed_at_utc": "2026-12-11T23:29:02.003601Z",
+          "status": "accepted",
+          "listing_id": "seed_b63bd46ceb7f159c7bc1",
+          "resolved_url": "https://electromall.ma/produit/lave-linge-a-vapeur-dune-capacite-de-6-5kg-avec-bouton-chrome-2/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/lave-linge-addwash-10-5-kg-ww10t654dln/",
+          "raw_path": "data/raw/electromall/2026-12-11/232905_ae94f38bf4cf4bbd9aa69c8e56439632.html",
+          "observed_at_utc": "2026-12-11T23:29:05.113197Z",
+          "status": "accepted",
+          "listing_id": "seed_288f2af6f706856187d8",
+          "resolved_url": "https://electromall.ma/produit/lave-linge-addwash-10-5-kg-ww10t654dln/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/lave-linge-addwash-7-kg-ww70t554dan/",
+          "raw_path": "data/raw/electromall/2026-12-11/232908_a928bb612ce8400e90f6d81fe97cc4d4.html",
+          "observed_at_utc": "2026-12-11T23:29:08.199042Z",
+          "status": "accepted",
+          "listing_id": "seed_06ce9e0a8a4d34fb6ae1",
+          "resolved_url": "https://electromall.ma/produit/lave-linge-addwash-7-kg-ww70t554dan/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/lave-linge-addwash-8-kg-ww80t554dan/",
+          "raw_path": "data/raw/electromall/2026-12-11/232911_f3d6b908c0554707800366757036bcd7.html",
+          "observed_at_utc": "2026-12-11T23:29:11.175001Z",
+          "status": "accepted",
+          "listing_id": "seed_77b7e48b6b1a7799c60b",
+          "resolved_url": "https://electromall.ma/produit/lave-linge-addwash-8-kg-ww80t554dan/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/lave-linge-addwash-9-kg-ww90t654dln/",
+          "raw_path": "data/raw/electromall/2026-12-11/232914_7e98cf665dda4a68b6d3d7e89b21fa5f.html",
+          "observed_at_utc": "2026-12-11T23:29:14.264724Z",
+          "status": "accepted",
+          "listing_id": "seed_ccb9e685e1ffc0f029e9",
+          "resolved_url": "https://electromall.ma/produit/lave-linge-addwash-9-kg-ww90t654dln/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/lave-linge-ecobubble-7-kg-ww70ta046ax/",
+          "raw_path": "data/raw/electromall/2026-12-11/232917_2e3b3dc2295a45159cc1114fab659ea3.html",
+          "observed_at_utc": "2026-12-11T23:29:17.289522Z",
+          "status": "accepted",
+          "listing_id": "seed_f57a0fdfe0e60ce900f9",
+          "resolved_url": "https://electromall.ma/produit/lave-linge-ecobubble-7-kg-ww70ta046ax/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/lave-linge-f4v7vwp2t-9-kg-68l/",
+          "raw_path": "data/raw/electromall/2026-12-11/232920_3918e779e2c748ef99ef1e3c68ddba96.html",
+          "observed_at_utc": "2026-12-11T23:29:20.358069Z",
+          "status": "accepted",
+          "listing_id": "seed_06e9257ad96303b5d066",
+          "resolved_url": "https://electromall.ma/produit/lave-linge-f4v7vwp2t-9-kg-68l/",
+          "availability_status": "unavailable"
+        },
+        {
+          "retailer_id": "electromall",
+          "target_url": "https://electromall.ma/produit/lave-linge-frontal-8-kg-1200-tr-m-inverterawf8221sm7/",
+          "raw_path": "data/raw/electromall/2026-12-11/232923_ec79401081904a87af9e54663fb31176.html",
+          "observed_at_utc": "2026-12-11T23:29:23.373051Z",
+          "status": "accepted",
+          "listing_id": "seed_414ea13f267e21c8c368",
+          "resolved_url": "https://electromall.ma/produit/lave-linge-frontal-8-kg-1200-tr-m-inverterawf8221sm7/",
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "retailer_id": "electroplus",
+      "status": "no_new_listings",
+      "counts": {
+        "scope_excluded": 8
+      },
+      "discovered_seeds": 8,
+      "stopped_on_access_response": false,
+      "outcomes": [
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/bosch-trio-cuisson-four-76-l-air-fry-plaque-gaz-75-cm-hotte-60-cm-hua736er0-pcq7a5i90-dhu635hza",
+          "raw_path": "data/raw/electroplus/2026-12-11/231916_ae6a18209c8b4ea392d997ab335b6d6b.html",
+          "observed_at_utc": "2026-12-11T23:19:16.201767Z",
+          "status": "scope_excluded",
+          "scope_reason": "bundle",
+          "raw_title": "Bosch Trio Cuisson - Four 76 L Air Fry, Plaque gaz 75 cm, Hotte 60 cm - HUA736ER0 + PCQ7A5I90 + DHU635HZA"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/haier-four-encastrable-i-turn-series-2-70-l-nettoyage-hydrolytique-catalytique-wi-fi-bluetooth-hwo60sm2f5xh",
+          "raw_path": "data/raw/electroplus/2026-12-11/231919_01a9764f5f114fabb9b3cce9ee766c70.html",
+          "observed_at_utc": "2026-12-11T23:19:19.421526Z",
+          "status": "scope_excluded",
+          "scope_reason": "bundle",
+          "raw_title": "Haier Four Encastrable I-Turn Series 2 – 70 L, Nettoyage Hydrolytique + Catalytique, Wi-Fi & Bluetooth – HWO60SM2F5XH"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/haier-h6-id-series-2-four-encastrable-multifonction-78-l-convection-ventilateur-nettoyage-hydrolitique-h6-id2p3t1htb",
+          "raw_path": "data/raw/electroplus/2026-12-11/231922_d5ccd4076c2145118b31acde8c95ecfb.html",
+          "observed_at_utc": "2026-12-11T23:19:22.144240Z",
+          "status": "scope_excluded",
+          "scope_reason": "bundle",
+          "raw_title": "Haier H6 ID Series 2 – Four encastrable multifonction 78 L, convection + ventilateur, nettoyage hydrolitique – H6 ID2P3T1HTB"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/candy-four-multifonction-65-l-chaleur-tournante-gril-inox-fcp502xe",
+          "raw_path": "data/raw/electroplus/2026-12-11/231925_380928fde08646adb1671be23a0b4c2d.html",
+          "observed_at_utc": "2026-12-11T23:19:25.165840Z",
+          "status": "scope_excluded",
+          "scope_reason": "bundle",
+          "raw_title": "Candy Four multifonction – 65 L, chaleur tournante + gril, inox – FCP502X/E"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/candy-refrigerateur-combine-encastrable-70-cm-total-no-frost-382-l-wi-fi-bluetooth-hon-silencieux-33-db-cnbqt3719ew",
+          "raw_path": "data/raw/electroplus/2026-12-11/231928_32cbb7a787364135af779f32407a9a29.html",
+          "observed_at_utc": "2026-12-11T23:19:28.254410Z",
+          "status": "scope_excluded",
+          "scope_reason": "bundle",
+          "raw_title": "Candy Réfrigérateur combiné encastrable 70 cm - Total No Frost, 382 L, Wi-Fi + Bluetooth (hOn), silencieux 33 dB - CNBQT3719EW"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/haier-hachoir-i-master-series-5-bol-en-verre-0-5-l-4-lames-inox-vitesse-variable-fonction-pulse-systeme-de-securite-elements-lavables-au-lave-vaisselle-hch5b1-011",
+          "raw_path": "data/raw/electroplus/2026-12-11/231931_612cbd7fe3b6405cb09fa376b8098a76.html",
+          "observed_at_utc": "2026-12-11T23:19:31.346397Z",
+          "status": "scope_excluded",
+          "scope_reason": "bundle",
+          "raw_title": "Haier Hachoir I-Master Series 5 – Bol en verre 0,5 L, 4 lames inox, vitesse variable + fonction Pulse, système de sécurité, éléments lavables au lave-vaisselle – HCH5B1 011"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/lg-refrigerateur-4-portes-quatro-638-l-doorcooling-gr-l257kljw",
+          "raw_path": "data/raw/electroplus/2026-12-11/231934_c7e6645e9f5e443fae6931dc0b665eb9.html",
+          "observed_at_utc": "2026-12-11T23:19:34.341878Z",
+          "status": "scope_excluded",
+          "scope_reason": "category_unresolved",
+          "raw_title": "LG side-by-side 2 Portes Quatro – 638 L, DoorCooling+ - GR-L257KLJW"
+        },
+        {
+          "retailer_id": "electroplus",
+          "target_url": "https://electroplus.ma/products/samsung-refrigerateur-side-by-side-bespoke-ai-617-l-distributeur-eau-glace-wi-fi-smartthings-noir-doi-rs70f64k1fma",
+          "raw_path": "data/raw/electroplus/2026-12-11/231937_00bed8fd106646d6b33d0640468d1c0e.html",
+          "observed_at_utc": "2026-12-11T23:19:37.423942Z",
+          "status": "scope_excluded",
+          "scope_reason": "bundle",
+          "raw_title": "Samsung Réfrigérateur Side by Side Bespoke AI - 617 L, distributeur eau + glace, Wi-Fi SmartThings, Noir DOI - RS70F64K1FMA"
+        }
+      ]
+    },
+    {
+      "retailer_id": "tangerois",
+      "status": "no_new_listings",
+      "counts": {
+        "scope_excluded": 1
+      },
+      "discovered_seeds": 1,
+      "stopped_on_access_response": false,
+      "outcomes": [
+        {
+          "retailer_id": "tangerois",
+          "target_url": "https://tangerois.ma/lave-vaisselle/101193-tablette-lave-vaisselle-wpro.html",
+          "raw_path": "data/raw/tangerois/2026-12-11/231917_847cfc48b5c44b5ab65092c7f07905aa.html",
+          "observed_at_utc": "2026-12-11T23:19:17.432079Z",
+          "status": "scope_excluded",
+          "scope_reason": "accessory",
+          "raw_title": "TABLETTE LAVE VAISSELLE WPRO"
+        }
+      ]
+    }
+  ]
+}

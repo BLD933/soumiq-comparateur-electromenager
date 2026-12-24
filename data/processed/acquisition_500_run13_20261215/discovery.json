@@ -1,0 +1,427 @@
+{
+  "generated_at_utc": "2026-12-15T08:22:16Z",
+  "per_host_limit": 24,
+  "stopped": [
+    "electroclub",
+    "switch_electro"
+  ],
+  "excluded_systematic_tax_failures": [
+    "electrokoban",
+    "electromax"
+  ],
+  "hosts": [
+    {
+      "retailer_id": "electro_bousfiha",
+      "request_count": 24,
+      "responses": {
+        "home": 1,
+        "category": 22
+      },
+      "skipped": {},
+      "stopped_403_429": false,
+      "stopped_connection": false,
+      "raw_paths": [
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082021.208764_0000_c49dd86b1f724970a0c6897c04d00337.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082024.258841_0000_8bab6a4241cb42b0a0be9b13288c596e.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082027.308920_0000_38697432f5b94a0a9fbbf2776d798c92.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082030.359049_0000_1a21b2e401a545318e04d615968dd7f7.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082033.409128_0000_ae0e2c4dfeaa4843892fefbd40332279.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082036.459201_0000_2f8b4d3619824ed3a50d0caf710b204d.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082039.509273_0000_b9140d88a92543af9175001433145310.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082042.559333_0000_7d1cf0f199904b16a05504503170c7e1.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082045.609410_0000_4cb0589a012b4cc6b96ad632a4ff18ba.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082048.659481_0000_aefe760c01f64ff8b680305499cbbbda.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082051.709560_0000_b081bd08e8474bd5af508836054a7704.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082054.759635_0000_31d74cd3bcfb4e9daa2038fddd2693d5.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082057.809717_0000_2816a5c7beb94018bb2f202f1c0a3ec4.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082100.859789_0000_8eed69c8499a454d914bd5b69a77641f.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082103.909872_0000_5415e74fc4624f0598d2f5474b40dd21.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082106.959911_0000_6f0510e52edb448f9e373af1ab6779ef.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082110.009989_0000_e7765c6c3389408b843372b7cb902dcb.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082113.060061_0000_15949f54734744d094068a446438ede9.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082116.110140_0000_a400fcc7f2f14ad1bc48c446fb41c2d0.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082119.160214_0000_8e324c5f9fd6460a88132c1c262aa8a2.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082122.210338_0000_7a941f59423445e4a7f3286d4ef27a15.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082125.260393_0000_83fe2338ef6c4c03b3cae728b08422bb.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082128.310465_0000_2506e254e9744552b7e300de28c4a99b.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082131.360634_0000_a50fac2c4b0c47778b7d006aa20ce939.body"
+      ],
+      "errors": [
+        {
+          "requested_url": "https://electrobousfiha.com/139-congelateur-",
+          "response_url": "https://electrobousfiha.com/139-congelateur-",
+          "status_code": null,
+          "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electro_bousfiha/2026-12-15T082033.409128_0000_ae0e2c4dfeaa4843892fefbd40332279.body"
+        }
+      ],
+      "discovered_product_urls": 269,
+      "uncrawled_documents": 6
+    },
+    {
+      "retailer_id": "electromall",
+      "request_count": 12,
+      "responses": {
+        "sitemap": 12
+      },
+      "skipped": {},
+      "stopped_403_429": false,
+      "stopped_connection": false,
+      "raw_paths": [
+        "data/raw/acquisition_500_run13_20261215/discovery/electromall/2026-12-15T082021.195058_0000_6f15ad57f24a49a3af5665c64d72b699.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electromall/2026-12-15T082024.245136_0000_decbc0b9608d4c2cb8f1da79c54ffb46.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electromall/2026-12-15T082027.295240_0000_1e98ee26df0547d093203efb9365f5c4.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electromall/2026-12-15T082030.345328_0000_095b1c837bda4539a04d8f10797b78ff.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electromall/2026-12-15T082033.395406_0000_926e358e5a1049aa9a2fca6b8efb1faf.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electromall/2026-12-15T082037.027653_0000_2352322abf2d40f1aac18aba8bcbbcfa.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electromall/2026-12-15T082040.280529_0000_851b3609629742e1a1f48791a77104ea.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electromall/2026-12-15T082044.214721_0000_a36f3b87b034425ab63dbf058e8c2e75.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electromall/2026-12-15T082047.273812_0000_0919878753de49b882f4613919e60b60.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electromall/2026-12-15T082050.338486_0000_efa07eb32e8b4d29a923bb4087d6979a.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electromall/2026-12-15T082053.393713_0000_d6dd8ac712cf4f0ea4ad81b9c4f84209.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electromall/2026-12-15T082056.449783_0000_f2b9c04a54094e67bd83108893828186.body"
+      ],
+      "errors": [],
+      "discovered_product_urls": 9860,
+      "uncrawled_documents": 0
+    },
+    {
+      "retailer_id": "electroplace",
+      "request_count": 24,
+      "responses": {
+        "sitemap": 7,
+        "home": 1,
+        "category": 7
+      },
+      "skipped": {},
+      "stopped_403_429": false,
+      "stopped_connection": false,
+      "raw_paths": [
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082021.200374_0000_a6e2ed265ee34b7da112a45d5d73ceaf.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082026.200446_0000_5513eb4166b943e58926bdd2a6c4b78c.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082031.200786_0000_af07c1812a8b4cdab36437f1b98d71b4.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082036.201151_0000_816dd6731f994f679c1b4dfb44fe2655.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082041.201225_0000_44ef2f7b60644393ab79b2a38f5ef788.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082046.201298_0000_709890b440a74a6d8392b52f9d90b75c.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082051.201342_0000_b3d07bb3c0ca42838a1fe60864c762de.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082056.205425_0000_eabd21ff563949829b9d836b60cc6118.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082101.205502_0000_c776cd01e41a4222b3d48a9cb861641c.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082106.205582_0000_32c9242e4fea4e4a9a7eb1de6148e1b4.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082111.210728_0000_0f164b65a30a4275a5889b0c5fdb0160.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082116.213325_0000_b723269a0394485f84458f959339212c.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082121.213364_0000_891acf8fb353404590dc8040c343de5a.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082126.213432_0000_6252568eba19415e800617b95e440851.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082131.213538_0000_055deda8409146db81d3dad9be91336f.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082136.213623_0000_0c30d2274ada4dfb8885e66548a375af.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082141.213654_0000_798a93e9145448a2b01e16fd960bdb67.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082146.213751_0000_80be708cc38a4c58869a4741df534d41.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082151.213851_0000_762064dfa0464a80b9e2c703c75941e8.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082156.214289_0000_2283e2c13a8240668343c85df8aa4e32.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082201.214319_0000_f7891ed24ce84026b67338cc6f9029cd.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082206.214640_0000_76cd90252b934d55900b90aead050303.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082211.214700_0000_2212d81b61214ceabdf952a4d76edb08.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082216.214800_0000_71a8b0cf512841b9a6f7f8d8fa87fbf5.body"
+      ],
+      "errors": [
+        {
+          "requested_url": "https://electroplace.ma/collections/climatisation/products.json",
+          "response_url": "https://electroplace.ma/collections/climatisation/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082101.205502_0000_c776cd01e41a4222b3d48a9cb861641c.body"
+        },
+        {
+          "requested_url": "https://electroplace.ma/collections/cafetiere/products.json",
+          "response_url": "https://electroplace.ma/collections/cafetiere/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082106.205582_0000_32c9242e4fea4e4a9a7eb1de6148e1b4.body"
+        },
+        {
+          "requested_url": "https://electroplace.ma/collections/petit-electromenager-entretien-du-sol/products.json",
+          "response_url": "https://electroplace.ma/collections/petit-electromenager-entretien-du-sol/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082111.210728_0000_0f164b65a30a4275a5889b0c5fdb0160.body"
+        },
+        {
+          "requested_url": "https://electroplace.ma/collections/micro-ondes/products.json",
+          "response_url": "https://electroplace.ma/collections/micro-ondes/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082116.213325_0000_b723269a0394485f84458f959339212c.body"
+        },
+        {
+          "requested_url": "https://electroplace.ma/collections/lave-linge/products.json",
+          "response_url": "https://electroplace.ma/collections/lave-linge/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082121.213364_0000_891acf8fb353404590dc8040c343de5a.body"
+        },
+        {
+          "requested_url": "https://electroplace.ma/collections/lave-vaisselle-encastrable/products.json",
+          "response_url": "https://electroplace.ma/collections/lave-vaisselle-encastrable/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082126.213432_0000_6252568eba19415e800617b95e440851.body"
+        },
+        {
+          "requested_url": "https://electroplace.ma/collections/cuisine/products.json",
+          "response_url": "https://electroplace.ma/collections/cuisine/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082131.213538_0000_055deda8409146db81d3dad9be91336f.body"
+        },
+        {
+          "requested_url": "https://electroplace.ma/collections/petit-electro-entretien-de-sol/products.json",
+          "response_url": "https://electroplace.ma/collections/petit-electro-entretien-de-sol/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082136.213623_0000_0c30d2274ada4dfb8885e66548a375af.body"
+        },
+        {
+          "requested_url": "https://electroplace.ma/collections/fours/products.json",
+          "response_url": "https://electroplace.ma/collections/fours/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplace/2026-12-15T082141.213654_0000_798a93e9145448a2b01e16fd960bdb67.body"
+        }
+      ],
+      "discovered_product_urls": 2760,
+      "uncrawled_documents": 3
+    },
+    {
+      "retailer_id": "electroplus",
+      "request_count": 24,
+      "responses": {
+        "sitemap": 7,
+        "home": 1
+      },
+      "skipped": {},
+      "stopped_403_429": false,
+      "stopped_connection": false,
+      "raw_paths": [
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082021.199812_0000_bd6448b371b6487e8e442b3779737e51.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082024.249881_0000_509a20ffcfaa4dae96724a1e0039a6bf.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082027.299958_0000_e8cc3660d96d4470b7eb153d0ad13e60.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082030.350034_0000_53730499fe6d4cd29de53f1ee0283073.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082033.400157_0000_a808c08c677a458c9f1ae53d1d58bb5e.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082036.450233_0000_4861b94f69334c8a8f5a9eef29e0138f.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082039.500266_0000_7105af74157142c69a3a30624fda7ab8.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082042.550331_0000_759ddb1d177845f680dc30d737bc918b.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082045.600411_0000_7883a97339ab4ef7aca1e12b27a82b39.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082048.650490_0000_0f9a0402a6da4f03a2bfe6590d78c39d.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082051.700566_0000_dccad7f326be41be9a4899f7dea2f573.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082054.750646_0000_72b475e771df4fe6aeb76be69c072dec.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082057.800720_0000_4325904e22fc4bbb87e75f871f280f67.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082100.851272_0000_cadaf04ac82c418d9b98116bf4c08667.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082103.901337_0000_139ca1a710d94e52a68110ad6c1845da.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082106.951418_0000_34a268275bfd4cc388d88f05406fc8d2.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082110.004308_0000_64865873939046d7a5ddf6924068de87.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082113.054340_0000_fc4ed7bbf5324cb4824005f7595efc36.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082116.105332_0000_f0e6dfc3ae7f42fbb8fd48f73d15d34c.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082119.155413_0000_5cbc1c3f350342c883ff4bf1f1d22ded.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082122.205487_0000_600a5778b09c4ec8939c518b4b6889ba.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082125.255597_0000_388ef763fb604be48e66951a82aacc22.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082128.305707_0000_d8324fd3a4f44646850fbed446f0b26b.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082131.356016_0000_e0b4d23de204423098d81959d21fb4ee.body"
+      ],
+      "errors": [
+        {
+          "requested_url": "https://electroplus.ma/collections/congelateurs/products.json",
+          "response_url": "https://electroplus.ma/collections/congelateurs/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082045.600411_0000_7883a97339ab4ef7aca1e12b27a82b39.body"
+        },
+        {
+          "requested_url": "https://electroplus.ma/collections/aspirateurs-balai-sans-fil/products.json",
+          "response_url": "https://electroplus.ma/collections/aspirateurs-balai-sans-fil/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082048.650490_0000_0f9a0402a6da4f03a2bfe6590d78c39d.body"
+        },
+        {
+          "requested_url": "https://electroplus.ma/collections/climatiseurs/products.json",
+          "response_url": "https://electroplus.ma/collections/climatiseurs/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082051.700566_0000_dccad7f326be41be9a4899f7dea2f573.body"
+        },
+        {
+          "requested_url": "https://electroplus.ma/collections/plaques-de-cuisson/products.json",
+          "response_url": "https://electroplus.ma/collections/plaques-de-cuisson/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082054.750646_0000_72b475e771df4fe6aeb76be69c072dec.body"
+        },
+        {
+          "requested_url": "https://electroplus.ma/collections/micro-ondes/products.json",
+          "response_url": "https://electroplus.ma/collections/micro-ondes/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082057.800720_0000_4325904e22fc4bbb87e75f871f280f67.body"
+        },
+        {
+          "requested_url": "https://electroplus.ma/collections/cafetiere-expresso/products.json",
+          "response_url": "https://electroplus.ma/collections/cafetiere-expresso/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082100.851272_0000_cadaf04ac82c418d9b98116bf4c08667.body"
+        },
+        {
+          "requested_url": "https://electroplus.ma/collections/blenders/products.json",
+          "response_url": "https://electroplus.ma/collections/blenders/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082103.901337_0000_139ca1a710d94e52a68110ad6c1845da.body"
+        },
+        {
+          "requested_url": "https://electroplus.ma/collections/fers-a-repasser/products.json",
+          "response_url": "https://electroplus.ma/collections/fers-a-repasser/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082106.951418_0000_34a268275bfd4cc388d88f05406fc8d2.body"
+        },
+        {
+          "requested_url": "https://electroplus.ma/collections/air-fryer/products.json",
+          "response_url": "https://electroplus.ma/collections/air-fryer/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082110.004308_0000_64865873939046d7a5ddf6924068de87.body"
+        },
+        {
+          "requested_url": "https://electroplus.ma/collections/aspirateurs/products.json",
+          "response_url": "https://electroplus.ma/collections/aspirateurs/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082113.054340_0000_fc4ed7bbf5324cb4824005f7595efc36.body"
+        },
+        {
+          "requested_url": "https://electroplus.ma/collections/cafetieres-a-filtre/products.json",
+          "response_url": "https://electroplus.ma/collections/cafetieres-a-filtre/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082116.105332_0000_f0e6dfc3ae7f42fbb8fd48f73d15d34c.body"
+        },
+        {
+          "requested_url": "https://electroplus.ma/collections/centrales-vapeur/products.json",
+          "response_url": "https://electroplus.ma/collections/centrales-vapeur/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082119.155413_0000_5cbc1c3f350342c883ff4bf1f1d22ded.body"
+        },
+        {
+          "requested_url": "https://electroplus.ma/collections/mixeurs-plongeants/products.json",
+          "response_url": "https://electroplus.ma/collections/mixeurs-plongeants/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082122.205487_0000_600a5778b09c4ec8939c518b4b6889ba.body"
+        },
+        {
+          "requested_url": "https://electroplus.ma/collections/refrigerateurs/products.json",
+          "response_url": "https://electroplus.ma/collections/refrigerateurs/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082125.255597_0000_388ef763fb604be48e66951a82aacc22.body"
+        },
+        {
+          "requested_url": "https://electroplus.ma/collections/fours/products.json",
+          "response_url": "https://electroplus.ma/collections/fours/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082128.305707_0000_d8324fd3a4f44646850fbed446f0b26b.body"
+        },
+        {
+          "requested_url": "https://electroplus.ma/collections/machine-a-laver/products.json",
+          "response_url": "https://electroplus.ma/collections/machine-a-laver/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/electroplus/2026-12-15T082131.356016_0000_e0b4d23de204423098d81959d21fb4ee.body"
+        }
+      ],
+      "discovered_product_urls": 1007,
+      "uncrawled_documents": 20
+    },
+    {
+      "retailer_id": "goldvision",
+      "request_count": 13,
+      "responses": {
+        "home": 1,
+        "sitemap": 2,
+        "category": 6
+      },
+      "skipped": {},
+      "stopped_403_429": false,
+      "stopped_connection": false,
+      "raw_paths": [
+        "data/raw/acquisition_500_run13_20261215/discovery/goldvision/2026-12-15T082021.198480_0000_2fc8c6f6d8564dd9970f25e58ca762a1.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/goldvision/2026-12-15T082026.198582_0000_63dcd197e31c43189357efca929249ad.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/goldvision/2026-12-15T082031.198659_0000_fdc5b7fd1ffa4dc8a4a418593b00a6ee.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/goldvision/2026-12-15T082036.198740_0000_c216df58e04d4c71995d06fab3b239f0.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/goldvision/2026-12-15T082041.198815_0000_201b9f79a4cd4f3f9767748568bef0d9.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/goldvision/2026-12-15T082046.198895_0000_5027210e60ec493a92f6f88d00624162.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/goldvision/2026-12-15T082051.198972_0000_761fc9ce172a4b758c21c31dce30f1ce.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/goldvision/2026-12-15T082056.205499_0000_b0d729d40ca14d97b16bd520193a6df0.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/goldvision/2026-12-15T082101.207649_0000_c3e00de0e6f244d8ad8081ad641b1656.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/goldvision/2026-12-15T082106.208040_0000_10baa271c85e4cf3a21b9ff58f03627f.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/goldvision/2026-12-15T082111.210784_0000_f0e59d7987fa4efbbef87717d4eb2355.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/goldvision/2026-12-15T082116.210864_0000_c9cddaf37589468eb01c4ad8c056f3c5.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/goldvision/2026-12-15T082121.211020_0000_225a9cf7782d4c789e50a3745a417276.body"
+      ],
+      "errors": [
+        {
+          "requested_url": "https://goldvision.store/collections/congelateur-1/products.json",
+          "response_url": "https://goldvision.store/collections/congelateur-1/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/goldvision/2026-12-15T082036.198740_0000_c216df58e04d4c71995d06fab3b239f0.body"
+        },
+        {
+          "requested_url": "https://goldvision.store/collections/congelateur-vertical/products.json",
+          "response_url": "https://goldvision.store/collections/congelateur-vertical/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/goldvision/2026-12-15T082041.198815_0000_201b9f79a4cd4f3f9767748568bef0d9.body"
+        },
+        {
+          "requested_url": "https://goldvision.store/collections/refrigerateur/products.json",
+          "response_url": "https://goldvision.store/collections/refrigerateur/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/goldvision/2026-12-15T082046.198895_0000_5027210e60ec493a92f6f88d00624162.body"
+        },
+        {
+          "requested_url": "https://goldvision.store/collections/congelateur/products.json",
+          "response_url": "https://goldvision.store/collections/congelateur/products.json",
+          "status_code": 404,
+          "error": "HTTP 404",
+          "raw_path": "data/raw/acquisition_500_run13_20261215/discovery/goldvision/2026-12-15T082051.198972_0000_761fc9ce172a4b758c21c31dce30f1ce.body"
+        }
+      ],
+      "discovered_product_urls": 44,
+      "uncrawled_documents": 0
+    },
+    {
+      "retailer_id": "tangerois",
+      "request_count": 2,
+      "responses": {
+        "sitemap": 2
+      },
+      "skipped": {
+        "sitemap_query_or_fragment": 42
+      },
+      "stopped_403_429": false,
+      "stopped_connection": false,
+      "raw_paths": [
+        "data/raw/acquisition_500_run13_20261215/discovery/tangerois/2026-12-15T082021.209196_0000_f6d78eac3d544daf8a0562c897882449.body",
+        "data/raw/acquisition_500_run13_20261215/discovery/tangerois/2026-12-15T082024.260834_0000_a564e9fdaa604d5e9673046778d2ea27.body"
+      ],
+      "errors": [],
+      "discovered_product_urls": 3444,
+      "uncrawled_documents": 0
+    }
+  ],
+  "inventory_rows": 18275,
+  "complete_inventory_claim": false
+}

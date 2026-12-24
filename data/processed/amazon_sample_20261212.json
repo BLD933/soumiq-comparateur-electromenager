@@ -1,0 +1,686 @@
+{
+  "source_dataset": "Amazon Reviews 2023 (McAuley Lab, UCSD) — meta_Appliances",
+  "source_url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Appliances.jsonl.gz",
+  "dataset_landing": "https://amazon-reviews-2023.github.io/",
+  "license_note": "No explicit license field found on HuggingFace card (McAuley-Lab/Amazon-Reviews-2023, tags have no license) nor on UCSD/GitHub pages checked 2026-12-12. Publicly hosted by UCSD McAuley Lab for research use with citation (Hou et al. 2024, arXiv:2403.03952). NOT CC-BY verified — treat as research/test use only, cite, do not redistribute commercially. [INFERENCE on intended research use]",
+  "extraction": "Streamed gzip sequentially, stopped at 50 whole-appliance hits (scanned 1585 records, only first few MB transferred, <<50MB; full file is 66,406,659 bytes). Excluded categories containing 'Parts & Accessories' and replacement-part titles; then removed 2 mis-categorised LED-light parts and 1 duplicate ref. ref = first model-like token in title (letters+digits, len>=6); a few refs manually truncated where title punctuation merged tokens (EW30MC65JS, LBN10551SW, FFHN2740PS). Prices are dataset crawl-time USD, often null.",
+  "count": 47,
+  "products": [
+    {
+      "title": "GE GSS25GGHWW Side Refrigerator",
+      "brand": "GE",
+      "ref": "GSS25GGHWW",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00U7XR54E",
+      "url": "https://www.amazon.com/dp/B00U7XR54E",
+      "categories": [
+        "Appliances",
+        "Refrigerators, Freezers & Ice Makers",
+        "Refrigerators"
+      ]
+    },
+    {
+      "title": "KitchenAid Superba Series KUDS30SXSS Fully Integrated Dishwasher, Stainless Steel",
+      "brand": "KitchenAid",
+      "ref": "KUDS30SXSS",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B0052EK0MW",
+      "url": "https://www.amazon.com/dp/B0052EK0MW",
+      "categories": [
+        "Appliances",
+        "Dishwashers",
+        "Built-In Dishwashers"
+      ]
+    },
+    {
+      "title": "NewAir NBC126SS02 Beverage Refrigerator and Cooler, Holds up to 126 Cans, Cools Down to 37 Degrees Perfect for Beer Wine or Soda, 126 Can, Silver, 126 Can (Renewed)",
+      "brand": "Amazon Renewed",
+      "ref": "NBC126SS02",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B094MYFT1N",
+      "url": "https://www.amazon.com/dp/B094MYFT1N",
+      "categories": [
+        "Appliances",
+        "Refrigerators, Freezers & Ice Makers",
+        "Beverage Refrigerators"
+      ]
+    },
+    {
+      "title": "Frigidaire Professional FPID2495QF Fully Integrated Dishwasher",
+      "brand": "FRIGIDAIRE",
+      "ref": "FPID2495QF",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00T5K1924",
+      "url": "https://www.amazon.com/dp/B00T5K1924",
+      "categories": [
+        "Appliances",
+        "Dishwashers",
+        "Built-In Dishwashers"
+      ]
+    },
+    {
+      "title": "Maytag MFX2570AEB Ice2O 25 Cu. Ft. Black French Door Refrigerator - Energy Star",
+      "brand": "Pure Life Filter",
+      "ref": "MFX2570AEB",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B007ZRHOJQ",
+      "url": "https://www.amazon.com/dp/B007ZRHOJQ",
+      "categories": [
+        "Appliances",
+        "Refrigerators, Freezers & Ice Makers",
+        "Refrigerators"
+      ]
+    },
+    {
+      "title": "LG WM2450HRA 3.7cu.ft. Steam Front Control Washer, Red",
+      "brand": "LG",
+      "ref": "WM2450HRA",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00563VF32",
+      "url": "https://www.amazon.com/dp/B00563VF32",
+      "categories": [
+        "Appliances",
+        "Laundry Appliances",
+        "Washers & Dryers",
+        "Washers"
+      ]
+    },
+    {
+      "title": "Bosch WTE86300USAxxis 3.9 Cu. Ft. White Stackable Electric Front Load Dryer",
+      "brand": "BOSCH",
+      "ref": "WTE86300USAxx",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B004BX3O8C",
+      "url": "https://www.amazon.com/dp/B004BX3O8C",
+      "categories": [
+        "Appliances",
+        "Laundry Appliances",
+        "Washers & Dryers",
+        "Dryers"
+      ]
+    },
+    {
+      "title": "Bosch SHEM78Z55N 24\" 800 Series Full Console Recessed Handle Dishwasher with 16 Place Settings, Flexible 3rd Rack, Speed60 Cycle and Crystal Dry (Stainless Steel)",
+      "brand": "BOSCH",
+      "ref": "SHEM78Z55N",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B07WJJKJTC",
+      "url": "https://www.amazon.com/dp/B07WJJKJTC",
+      "categories": []
+    },
+    {
+      "title": "Electrolux EW30MC65JSWave-Touch 30\" Stainless Steel Electric Combination Wall Oven - Convection",
+      "brand": "Electrolux",
+      "ref": "EW30MC65JS",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B0041G7JZS",
+      "url": "https://www.amazon.com/dp/B0041G7JZS",
+      "categories": [
+        "Appliances",
+        "Ranges, Ovens & Cooktops",
+        "Wall Ovens",
+        "Single Wall Ovens"
+      ]
+    },
+    {
+      "title": "GE PDF820SSJSS Profile 24\" Stainless Steel Full Console Dishwasher - Energy Star",
+      "brand": "GE",
+      "ref": "PDF820SSJSS",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B01G9AUJLE",
+      "url": "https://www.amazon.com/dp/B01G9AUJLE",
+      "categories": [
+        "Appliances",
+        "Dishwashers",
+        "Built-In Dishwashers"
+      ]
+    },
+    {
+      "title": "Samsung RF266AEPN 26 cu. ft. French Door Refrigerator: Stainless Platinum",
+      "brand": "SAMSUNG",
+      "ref": "RF266AEPN",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B003GV3TKS",
+      "url": "https://www.amazon.com/dp/B003GV3TKS",
+      "categories": [
+        "Appliances",
+        "Refrigerators, Freezers & Ice Makers",
+        "Refrigerators"
+      ]
+    },
+    {
+      "title": "Danby DFF100C2WDD Frost-Free Refrigerator with Top-Mount Freezer, 9.9 Cubic Feet, White",
+      "brand": "Danby",
+      "ref": "DFF100C2WDD",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00O2MXB94",
+      "url": "https://www.amazon.com/dp/B00O2MXB94",
+      "categories": [
+        "Appliances",
+        "Refrigerators, Freezers & Ice Makers",
+        "Refrigerators"
+      ]
+    },
+    {
+      "title": "Maytag MVWB725BW 4.5 Cu. Ft. White Top Load Washer - Energy Star",
+      "brand": "Maytag",
+      "ref": "MVWB725BW",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00MFVPOLC",
+      "url": "https://www.amazon.com/dp/B00MFVPOLC",
+      "categories": [
+        "Appliances",
+        "Laundry Appliances",
+        "Washers & Dryers",
+        "Washers"
+      ]
+    },
+    {
+      "title": "Fisher & Paykel DE62T27G 6.2 cu. Ft. Top Load AeroSmart Electric Dryer - White",
+      "brand": "Fisher & Paykel",
+      "ref": "DE62T27G",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B0017SJOPG",
+      "url": "https://www.amazon.com/dp/B0017SJOPG",
+      "categories": [
+        "Appliances",
+        "Laundry Appliances",
+        "Washers & Dryers",
+        "Dryers"
+      ]
+    },
+    {
+      "title": "PTWN6050MWT General Electric GE Profile(TM) 3.6 DOE cu. ft. stainless steel capacity washer",
+      "brand": "General Electric",
+      "ref": "PTWN6050MWT",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B0046HGSYA",
+      "url": "https://www.amazon.com/dp/B0046HGSYA",
+      "categories": [
+        "Appliances",
+        "Laundry Appliances",
+        "Washers & Dryers",
+        "Washers"
+      ]
+    },
+    {
+      "title": "PremiumLevella PRF125DX Single Glass Door Merchandiser Refrigerator -Beverage Display Cooler-12.5 cu ft-Silver",
+      "brand": "PremiumLevella",
+      "ref": "PRF125DX",
+      "price": 1360.99,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B09HRB1TFD",
+      "url": "https://www.amazon.com/dp/B09HRB1TFD",
+      "categories": [
+        "Appliances",
+        "Refrigerators, Freezers & Ice Makers",
+        "Beverage Refrigerators"
+      ]
+    },
+    {
+      "title": "Cafe CVE28DP3ND1 27.8 cu. ft. Smart 4-Door French Door Refrigerator in Matte Black, Fingerprint Resistant and ENERGY STAR",
+      "brand": "Cafe",
+      "ref": "CVE28DP3ND1",
+      "price": 3999.0,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B083JN834K",
+      "url": "https://www.amazon.com/dp/B083JN834K",
+      "categories": [
+        "Appliances",
+        "Refrigerators, Freezers & Ice Makers",
+        "Refrigerators"
+      ]
+    },
+    {
+      "title": "GE CDT835SSJSS Cafe 24\" Stainless Steel Fully Integrated Dishwasher - Energy Star",
+      "brand": "GE",
+      "ref": "CDT835SSJSS",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B01G9ASTG6",
+      "url": "https://www.amazon.com/dp/B01G9ASTG6",
+      "categories": [
+        "Appliances",
+        "Dishwashers",
+        "Built-In Dishwashers"
+      ]
+    },
+    {
+      "title": "Frigidaire FFUF2021AW 33 Inch Freestanding Upright Freezer with 20 cu. ft. Capacity, Field Reversible Doors, Right Hinge, Automatic Defrost, Door Ajar Alarm, LED Lighting in White",
+      "brand": "FRIGIDAIRE",
+      "ref": "FFUF2021AW",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B09VHBCXM4",
+      "url": "https://www.amazon.com/dp/B09VHBCXM4",
+      "categories": [
+        "Appliances",
+        "Refrigerators, Freezers & Ice Makers",
+        "Freezers",
+        "Upright Freezers"
+      ]
+    },
+    {
+      "title": "LG WM2101HW 27 Front-Load Washer 4.0 cu. ft. Capacity, 8 Wash Cycles - White",
+      "brand": "LG",
+      "ref": "WM2101HW",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B0027ZENSG",
+      "url": "https://www.amazon.com/dp/B0027ZENSG",
+      "categories": [
+        "Appliances",
+        "Laundry Appliances",
+        "Washers & Dryers",
+        "Washers"
+      ]
+    },
+    {
+      "title": "LG LSXC22396D 22 Cu. Ft. Black Stainless InstaView Counter Depth Side-by-Side Refrigerator",
+      "brand": "LG",
+      "ref": "LSXC22396D",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B07DHXZFXV",
+      "url": "https://www.amazon.com/dp/B07DHXZFXV",
+      "categories": [
+        "Appliances",
+        "Refrigerators, Freezers & Ice Makers",
+        "Refrigerators"
+      ]
+    },
+    {
+      "title": "Whirlpool WTW7000DW 4.8 cu. ft. Cabrio HE Top Load Washer w/Exclusive ColorLast Option",
+      "brand": "Whirlpool",
+      "ref": "WTW7000DW",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00VGDUDZ2",
+      "url": "https://www.amazon.com/dp/B00VGDUDZ2",
+      "categories": [
+        "Appliances",
+        "Laundry Appliances",
+        "Washers & Dryers",
+        "Washers"
+      ]
+    },
+    {
+      "title": "LG WM3770HVA 27\" Front Load Washer with 4.5 cu. ft. Capacity, in Graphite Steel",
+      "brand": "LG",
+      "ref": "WM3770HVA",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B01N8RVEGB",
+      "url": "https://www.amazon.com/dp/B01N8RVEGB",
+      "categories": [
+        "Appliances",
+        "Laundry Appliances",
+        "Washers & Dryers",
+        "Washers"
+      ]
+    },
+    {
+      "title": "Bosch WTG86403UC 300 Series 24 Inch Smart Electric Dryer with 4 cu. ft. Capacity, Wi-Fi Enabled, 15 Dry Cycles, 4 Temperature Settings, Energy Star Certified, Sensor Controlled Condensation Dry, AntiVibration Design, Child Lock, Extra Fine Double Lint-Fil",
+      "brand": "BOSCH",
+      "ref": "WTG86403UC",
+      "price": 1099.0,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B08R978YDR",
+      "url": "https://www.amazon.com/dp/B08R978YDR",
+      "categories": [
+        "Appliances",
+        "Laundry Appliances",
+        "Washers & Dryers",
+        "Portable Dryers"
+      ]
+    },
+    {
+      "title": "Samsung DV40J3000EW 7.2 Cu. Ft. White Electric Dryer",
+      "brand": "SAMSUNG",
+      "ref": "DV40J3000EW",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00V4LN1YQ",
+      "url": "https://www.amazon.com/dp/B00V4LN1YQ",
+      "categories": [
+        "Appliances",
+        "Laundry Appliances",
+        "Washers & Dryers",
+        "Dryers"
+      ]
+    },
+    {
+      "title": "Whirlpool WGD9151YW Duet 6.7 Cu. Ft. White Stackable Gas Front Load Dryer",
+      "brand": "Whirlpool",
+      "ref": "WGD9151YW",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B005GSZ3JY",
+      "url": "https://www.amazon.com/dp/B005GSZ3JY",
+      "categories": [
+        "Appliances",
+        "Laundry Appliances",
+        "Washers & Dryers",
+        "Dryers"
+      ]
+    },
+    {
+      "title": "LG : DLG2526W 27 Gas Dryer with 7.0 cu. ft. Capacity - White",
+      "brand": "LG",
+      "ref": "DLG2526W",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B000OGUSBQ",
+      "url": "https://www.amazon.com/dp/B000OGUSBQ",
+      "categories": [
+        "Appliances",
+        "Laundry Appliances",
+        "Washers & Dryers",
+        "Dryers"
+      ]
+    },
+    {
+      "title": "LG WM3997HWA Ventless 4.3 Cu. Ft. Capacity Steam Washer/Dryer Combination with TurboWash, TrueBalance Anti-Vibration System, NeveRust Stainless Steel Drum, Allergiene Cycle in White",
+      "brand": "LG",
+      "ref": "WM3997HWA",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00LIAP2ZY",
+      "url": "https://www.amazon.com/dp/B00LIAP2ZY",
+      "categories": [
+        "Appliances",
+        "Laundry Appliances",
+        "Washers & Dryers",
+        "All-in-One Combination Washers & Dryers"
+      ]
+    },
+    {
+      "title": "Summit FF1935PLIM Refrigerator, Platinum",
+      "brand": "Summit",
+      "ref": "FF1935PLIM",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00E1TI0WQ",
+      "url": "https://www.amazon.com/dp/B00E1TI0WQ",
+      "categories": [
+        "Appliances",
+        "Refrigerators, Freezers & Ice Makers",
+        "Refrigerators"
+      ]
+    },
+    {
+      "title": "Bosch HBN5651UC 500 27\" Stainless Steel Electric Double Wall Oven - Convection",
+      "brand": "BOSCH",
+      "ref": "HBN5651UC",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00J4EBDB8",
+      "url": "https://www.amazon.com/dp/B00J4EBDB8",
+      "categories": [
+        "Appliances",
+        "Ranges, Ovens & Cooktops",
+        "Wall Ovens",
+        "Double Wall Ovens"
+      ]
+    },
+    {
+      "title": "Whirlpool : DU850SWPQ Dishwasher White-on-White",
+      "brand": "Whirlpool",
+      "ref": "DU850SWPQ",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B000E0IDQ4",
+      "url": "https://www.amazon.com/dp/B000E0IDQ4",
+      "categories": [
+        "Appliances",
+        "Dishwashers",
+        "Built-In Dishwashers"
+      ]
+    },
+    {
+      "title": "EdgeStar CRF321SS 3.1 Cu. Ft. Dorm Sized Energy Star Compact Fridge/Freezer",
+      "brand": "EdgeStar",
+      "ref": "CRF321SS",
+      "price": 299.0,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00OBWEGQC",
+      "url": "https://www.amazon.com/dp/B00OBWEGQC",
+      "categories": [
+        "Appliances",
+        "Refrigerators, Freezers & Ice Makers",
+        "Freezers",
+        "Upright Freezers"
+      ]
+    },
+    {
+      "title": "Samsung DV42H5400EF 7.5 Cu. Ft. Front-Load Electric Steam Dryer with Drying Rack, Merlot",
+      "brand": "SAMSUNG",
+      "ref": "DV42H5400EF",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00IU2H75Q",
+      "url": "https://www.amazon.com/dp/B00IU2H75Q",
+      "categories": []
+    },
+    {
+      "title": "Frigidaire FFRE4120SW 6.7 cu. ft. Large Capacity Free Standing Electric Dryer, 10 dry cycles, Quick Dry, Active Wear, Sanitize, Eco Dry, Anti-Wrinkle, Reversible Door option, in White",
+      "brand": "FRIGIDAIRE",
+      "ref": "FFRE4120SW",
+      "price": 764.99,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B0BBDN6KMJ",
+      "url": "https://www.amazon.com/dp/B0BBDN6KMJ",
+      "categories": [
+        "Appliances",
+        "Laundry Appliances",
+        "Washers & Dryers",
+        "Dryers"
+      ]
+    },
+    {
+      "title": "LG LBN10551SW10.0 Cu. Ft. Smooth White Counter Depth Bottom Freezer Refrigerator - Energy Star",
+      "brand": "LG",
+      "ref": "LBN10551SW",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00NN0XRWW",
+      "url": "https://www.amazon.com/dp/B00NN0XRWW",
+      "categories": [
+        "Appliances",
+        "Refrigerators, Freezers & Ice Makers",
+        "Refrigerators"
+      ]
+    },
+    {
+      "title": "Electrolux EI24ID50QS IQ-Touch 24\" Stainless Steel Fully Integrated Dishwasher - Energy Star",
+      "brand": "Electrolux",
+      "ref": "EI24ID50QS",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00JCG9H0W",
+      "url": "https://www.amazon.com/dp/B00JCG9H0W",
+      "categories": [
+        "Appliances",
+        "Dishwashers",
+        "Built-In Dishwashers"
+      ]
+    },
+    {
+      "title": "Frigidaire FFHN2740PS26.7 Cu. Ft. Stainless Steel French Door Refrigerator - Energy Star",
+      "brand": "FRIGIDAIRE",
+      "ref": "FFHN2740PS",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00C9YRSCS",
+      "url": "https://www.amazon.com/dp/B00C9YRSCS",
+      "categories": [
+        "Appliances",
+        "Refrigerators, Freezers & Ice Makers",
+        "Refrigerators"
+      ]
+    },
+    {
+      "title": "Maytag MEDB850YW Bravos 7.3 Cu. Ft. White With Steam Cycle Electric Front Load Dryer",
+      "brand": "Maytag",
+      "ref": "MEDB850YW",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B005SAFDK4",
+      "url": "https://www.amazon.com/dp/B005SAFDK4",
+      "categories": [
+        "Appliances",
+        "Laundry Appliances",
+        "Washers & Dryers",
+        "Dryers"
+      ]
+    },
+    {
+      "title": "Frigidaire 27\" Double Electric Self Cleaning Black Wall Oven FFET2725PB",
+      "brand": "FRIGIDAIRE",
+      "ref": "FFET2725PB",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00HQYICEO",
+      "url": "https://www.amazon.com/dp/B00HQYICEO",
+      "categories": [
+        "Appliances",
+        "Ranges, Ovens & Cooktops",
+        "Wall Ovens",
+        "Double Wall Ovens"
+      ]
+    },
+    {
+      "title": "LG WM1388HW 2.3 Cu. Ft. White Stackable Front Load Washer - Energy Star",
+      "brand": "LG",
+      "ref": "WM1388HW",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00QMPNOZK",
+      "url": "https://www.amazon.com/dp/B00QMPNOZK",
+      "categories": [
+        "Appliances",
+        "Laundry Appliances",
+        "Washers & Dryers",
+        "Washers"
+      ]
+    },
+    {
+      "title": "Amana ABB2224BRM 21.9 Cu. Ft. Stainless Steel Bottom Freezer Refrigerator - Energy Star",
+      "brand": "AMANA",
+      "ref": "ABB2224BRM",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00FYOORDS",
+      "url": "https://www.amazon.com/dp/B00FYOORDS",
+      "categories": [
+        "Appliances",
+        "Refrigerators, Freezers & Ice Makers",
+        "Refrigerators"
+      ]
+    },
+    {
+      "title": "GE JD630DFWW Electric Smoothtop Range Oven",
+      "brand": "GE",
+      "ref": "JD630DFWW",
+      "price": 1699.0,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00E4FKQA6",
+      "url": "https://www.amazon.com/dp/B00E4FKQA6",
+      "categories": [
+        "Appliances",
+        "Ranges, Ovens & Cooktops",
+        "Ranges",
+        "Freestanding Ranges"
+      ]
+    },
+    {
+      "title": "DRGB3601 36\" Pro-Style Gas Range With 4 Sealed Burners, 18,500 BTU Infrared Griddle, 5.2 cu. ft. Manual Clean Convection Oven and Infrared Broiler In Stainless Steel",
+      "brand": "General Electric",
+      "ref": "DRGB3601",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00A31P8LC",
+      "url": "https://www.amazon.com/dp/B00A31P8LC",
+      "categories": [
+        "Appliances",
+        "Ranges, Ovens & Cooktops",
+        "Ranges",
+        "Freestanding Ranges"
+      ]
+    },
+    {
+      "title": "LG WKEX200HBA 27 Inch Smart Electric Single Unit WashTower with 4.5 cu. ft. Washer Capacity, 7.4 cu. ft. Dryer Capacity",
+      "brand": "LG",
+      "ref": "WKEX200HBA",
+      "price": 1599.0,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B08NHVTM2G",
+      "url": "https://www.amazon.com/dp/B08NHVTM2G",
+      "categories": [
+        "Appliances",
+        "Laundry Appliances",
+        "Washers & Dryers",
+        "Dryers"
+      ]
+    },
+    {
+      "title": "GE GSS25GMHES Side Refrigerator",
+      "brand": "GE",
+      "ref": "GSS25GMHES",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B017UX9EFQ",
+      "url": "https://www.amazon.com/dp/B017UX9EFQ",
+      "categories": [
+        "Appliances",
+        "Refrigerators, Freezers & Ice Makers",
+        "Refrigerators"
+      ]
+    },
+    {
+      "title": "Blomberg BERU24100SS 24\" Freestanding Electric Range with 2.3 cu. ft. and True Convection Oven, Stainless Steel",
+      "brand": "Blomberg",
+      "ref": "BERU24100SS",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00FGX9X3Q",
+      "url": "https://www.amazon.com/dp/B00FGX9X3Q",
+      "categories": [
+        "Appliances",
+        "Ranges, Ovens & Cooktops",
+        "Ranges",
+        "Freestanding Ranges"
+      ]
+    },
+    {
+      "title": "LG LFX32945ST 32.0 Cu. Ft. Stainless Steel French Door Refrigerator - Energy Star",
+      "brand": "LG",
+      "ref": "LFX32945ST",
+      "price": null,
+      "price_currency": "USD (dataset: at time of crawling, https://amazon-reviews-2023.github.io/)",
+      "asin": "B00GXCQLYI",
+      "url": "https://www.amazon.com/dp/B00GXCQLYI",
+      "categories": [
+        "Appliances",
+        "Refrigerators, Freezers & Ice Makers",
+        "Refrigerators"
+      ]
+    }
+  ],
+  "with_price": 7
+}

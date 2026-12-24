@@ -1,0 +1,361 @@
+{
+  "frozen_at_utc": "2026-12-15T08:35:48Z",
+  "review_snapshot": "data/processed/acquisition_500_run13_20261215/stage2.sqlite",
+  "sha256": "2886088d24b24a1ac69a280f6bea1a0bd7a6d69b4937e4427c9cbce502d09f38",
+  "application_default_changed": false,
+  "historical_data_modified": false,
+  "project_freeze": "2026-12-17",
+  "submission": "2026-12-18",
+  "count_definition": "One complete normalized brand/category/full reference identity; >=2 distinct eligible retailers with available, positive integer MAD-cent primary offers; all member pairs compatible including same-retailer duplicates; independent human confirmation required. Priced-only and review opportunities are separate, not confirmations.",
+  "authorization": "User-reported permission, not independently verified written authorization. Config, live policy and per-host rate gates applied.",
+  "observations": "Latest accepted observation per listing; dates vary, not a simultaneous price survey.",
+  "original_strict_declarations": 120,
+  "new_human_confirmations": 0,
+  "remaining_to_500_confirmed": 380,
+  "gap_after_perfect_core_review": 230,
+  "gap_after_perfect_expanded_review": 206,
+  "status": "below_target_requires_new_retailer_evidence_and_human_review",
+  "scope_reports": {
+    "core": {
+      "db": "data/processed/acquisition_500_run13_20261215/stage2.sqlite",
+      "sha256": "2886088d24b24a1ac69a280f6bea1a0bd7a6d69b4937e4427c9cbce502d09f38",
+      "primary": "data/processed/acquisition_500_run13_20261215/stage2_core",
+      "scope": "core",
+      "categories": [
+        "refrigerator",
+        "dishwasher",
+        "oven",
+        "washing_machine"
+      ],
+      "primary_counts": {
+        "accepted": 2349,
+        "available": 1534,
+        "positive_priced": 1550,
+        "quarantine": 588,
+        "raw": 3356,
+        "scoped": 2937,
+        "unavailable": 799,
+        "unknown": 16,
+        "usable": 1534
+      },
+      "overlap_dir": "data/processed/acquisition_500_run13_20261215/stage2_core_overlap",
+      "merged_declarations_gate": "passed",
+      "failure": "",
+      "accepted_complete_file_groups": 121,
+      "prior_strict_declarations_passing_gate": 120,
+      "prior_strict_memberships_still_eligible_diagnostic": 120,
+      "strict_statuses": {
+        "existing_declaration_no_duplicate_review": 120,
+        "prior_review_opportunity": 104,
+        "incremental_review_opportunity": 46
+      },
+      "strict_ceiling": 270,
+      "clean_parent_strict": 237,
+      "strict_only_via_compatible_subset": 33,
+      "priced_ceiling": 272,
+      "core_strict": 270,
+      "additional_strict": 0,
+      "strict_by_category": {
+        "oven": 51,
+        "washing machine": 81,
+        "refrigerator": 91,
+        "dishwasher": 47
+      },
+      "retained_vs_run13": 224,
+      "gained_vs_run13": 46,
+      "gained_with_collected_member": 46,
+      "gained_from_singletons": 30,
+      "lost_vs_run13": 0,
+      "lost_keys": [],
+      "delta_vs_run13": 46,
+      "gained_vs_stage1_expanded": 42,
+      "lost_vs_stage1_expanded": 13,
+      "prior_review_reconciliation": {
+        "same_members": 104
+      },
+      "new_human_confirmations": 0,
+      "gap_if_all_strict_confirmed": 230,
+      "gap_if_only_core_confirmed": 230,
+      "review_identities_excluding_preserved_memberships": 150,
+      "prior_declarations_not_carried_over": false,
+      "review_spanning_pairs": 206,
+      "review_all_pairs": 270,
+      "annotation_columns": [
+        "label",
+        "variant_mismatch",
+        "canonical_group_id",
+        "reviewer",
+        "review_status",
+        "confirmation_basis",
+        "reviewed_at_utc",
+        "review_notes"
+      ],
+      "notes": "Provisional, not authenticated. No historical declaration imported into staging. Review a copy of spanning OR exhaustive, not both. All selected pairs including same-retailer duplicates are checked. A failed file gate requires independent reconciliation of preserved historical memberships as well. Never add snapshots or scopes.",
+      "incremental_spanning_pairs": 61,
+      "groups_by_parent_status": {
+        "clean": 130,
+        "conflicting": 20
+      },
+      "incremental_statuses": {
+        "clean": 42,
+        "conflicting": 4
+      }
+    },
+    "expanded": {
+      "db": "data/processed/acquisition_500_run13_20261215/stage2.sqlite",
+      "sha256": "2886088d24b24a1ac69a280f6bea1a0bd7a6d69b4937e4427c9cbce502d09f38",
+      "primary": "data/processed/acquisition_500_run13_20261215/stage2_primary",
+      "scope": "expanded",
+      "categories": [
+        "refrigerator",
+        "dishwasher",
+        "oven",
+        "washing_machine",
+        "air_fryer",
+        "coffee_machine",
+        "vacuum_cleaner",
+        "microwave",
+        "blender",
+        "iron",
+        "cooktop",
+        "air_conditioner",
+        "freezer"
+      ],
+      "primary_counts": {
+        "accepted": 2501,
+        "available": 1668,
+        "positive_priced": 1685,
+        "quarantine": 592,
+        "raw": 3356,
+        "scoped": 3093,
+        "unavailable": 816,
+        "unknown": 17,
+        "usable": 1668
+      },
+      "overlap_dir": "data/processed/acquisition_500_run13_20261215/stage2_expanded_overlap",
+      "merged_declarations_gate": "failed",
+      "failure": "invalid confirmation data/processed/matching_review_needed_20261211/confirmed_annotations_merged.csv:12: pair must contain two distinct eligible retailer listings",
+      "accepted_complete_file_groups": 0,
+      "prior_strict_declarations_passing_gate": 0,
+      "prior_strict_memberships_still_eligible_diagnostic": 114,
+      "strict_statuses": {
+        "preserved_membership_diagnostic_only": 114,
+        "prior_review_opportunity": 101,
+        "incremental_review_opportunity": 76,
+        "prior_membership_changed_needs_new_decision": 3
+      },
+      "strict_ceiling": 294,
+      "clean_parent_strict": 262,
+      "strict_only_via_compatible_subset": 32,
+      "priced_ceiling": 296,
+      "core_strict": 266,
+      "additional_strict": 28,
+      "strict_by_category": {
+        "oven": 52,
+        "washing machine": 81,
+        "refrigerator": 86,
+        "dishwasher": 47,
+        "freezer": 2,
+        "microwave": 9,
+        "air conditioner": 5,
+        "vacuum cleaner": 7,
+        "coffee machine": 1,
+        "air fryer": 2,
+        "cooktop": 2
+      },
+      "retained_vs_run13": 218,
+      "gained_vs_run13": 76,
+      "gained_with_collected_member": 74,
+      "gained_from_singletons": 30,
+      "lost_vs_run13": 6,
+      "lost_keys": [
+        [
+          "bosch",
+          "oven",
+          "hbg7341b1"
+        ],
+        [
+          "bosch",
+          "refrigerator",
+          "kgn56lb31u"
+        ],
+        [
+          "lg",
+          "refrigerator",
+          "grb460plgb"
+        ],
+        [
+          "samsung",
+          "refrigerator",
+          "rt35cg5400s9ma"
+        ],
+        [
+          "samsung",
+          "refrigerator",
+          "rt42cg6420s9"
+        ],
+        [
+          "whirlpool",
+          "refrigerator",
+          "wfnf81eox1"
+        ]
+      ],
+      "delta_vs_run13": 70,
+      "gained_vs_stage1_expanded": 53,
+      "lost_vs_stage1_expanded": 0,
+      "prior_review_reconciliation": {
+        "same_members": 101,
+        "lost_strict": 3
+      },
+      "new_human_confirmations": 0,
+      "gap_if_all_strict_confirmed": 206,
+      "gap_if_only_core_confirmed": 234,
+      "review_identities_excluding_preserved_memberships": 180,
+      "prior_declarations_not_carried_over": true,
+      "review_spanning_pairs": 237,
+      "review_all_pairs": 302,
+      "annotation_columns": [
+        "label",
+        "variant_mismatch",
+        "canonical_group_id",
+        "reviewer",
+        "review_status",
+        "confirmation_basis",
+        "reviewed_at_utc",
+        "review_notes"
+      ],
+      "notes": "Provisional, not authenticated. No historical declaration imported into staging. Review a copy of spanning OR exhaustive, not both. All selected pairs including same-retailer duplicates are checked. A failed file gate requires independent reconciliation of preserved historical memberships as well. Never add snapshots or scopes.",
+      "incremental_spanning_pairs": 91,
+      "groups_by_parent_status": {
+        "clean": 159,
+        "conflicting": 21
+      },
+      "incremental_statuses": {
+        "clean": 71,
+        "conflicting": 5
+      }
+    }
+  },
+  "scope_comparison": "Alternative exports of a single database, not additive. Relative to run13, expanded loses 6 previously strict keys. Expanded gate rejects the original complete declaration file; its 114 preserved strict memberships are diagnostic, not imported confirmations. See scope_differences.csv.",
+  "recommended_queue": "review_core/human_review_spanning.csv",
+  "review": "Work on a copy only. Use either spanning OR exhaustive pairs. Incremental files are subsets. Require named independent human decisions, keep variant conflicts visible, rerun complete-file gate. No assistant labels or automatic acceptance.",
+  "collection": {
+    "product_targets_planned": 410,
+    "unique_attempted_urls": 326,
+    "outcomes": {
+      "collection_failed": 112,
+      "accepted": 191,
+      "scope_excluded": 15,
+      "refreshed": 8
+    },
+    "new_primary_offers_expanded": 199,
+    "new_available_positive_expanded": 173,
+    "stage_reports": [
+      "stage1_checkpoint.json",
+      "stage2_checkpoint.json"
+    ],
+    "host_results": "batch_outcomes.csv",
+    "unattempted_due_to_429": {
+      "electroclub": 43,
+      "switch_electro": 41
+    },
+    "discovery_requests": 99,
+    "discovery_requests_by_host": {
+      "electro_bousfiha": 24,
+      "tangerois": 2,
+      "switch_electro": 0,
+      "electroplus": 24,
+      "electrokoban": 0,
+      "electromall": 12,
+      "goldvision": 13,
+      "electroplace": 24,
+      "electroclub": 0,
+      "electromax": 0
+    },
+    "access_stops": [
+      "electroclub",
+      "switch_electro"
+    ],
+    "systematic_HT": [
+      "electrokoban",
+      "electromax"
+    ],
+    "discovery_limits": [
+      "Partial, not exhaustive. Goldvision 44 links, 20 known, no complete new inventory identities from remainder.",
+      "Tangerois 0 imports on 19 attempts. Check model evidence before targeting new URLs; exclude packs and bundles.",
+      "128 older unavailable potential partner listings without positive prices were not refreshed.",
+      "No requests to paused sources after stop. No retry planned. Any future collection outside this snapshot, conditional on retailer rules and authorization."
+    ],
+    "alternatives": {
+      "already_strict": 5,
+      "alternative_not_fetched_freeze": 2,
+      "partner_unavailable_or_unvalidated": 3
+    }
+  },
+  "files": {
+    "alternate_leads.csv": "bffdea53527303b56269c0532ff4e34bb677cdf8c1bf36d79a06b2ea4483cb50",
+    "batch_outcomes.csv": "9e72c840a2a55fc19f79b2568188e99154b8587063849a5b92da3f777216c223",
+    "checkpoint_1.json": "d709eac28861e18f468d75c4bad1073bae9b107d9b2548006345dacc4b3eb5c4",
+    "discovery.json": "8c0df4d23d03e53290e596541c14876cdcf30452789b64c93a2b66923dc43584",
+    "initial_eligible.csv": "191fafc752eae5e9b3236fd6aa8b0af18c0ddadc350a114f75f568fdf40bd151",
+    "initial_exclusions.csv": "c788e1363796bb811bacc742534a538b5713d43cf458bf7ec2806dbffad97ea3",
+    "live_inventory.csv": "c429d16845fdcc73d93c2be2d12fe84a059b6363b5895f8190d46f7e826dacc7",
+    "offline/seeds.csv": "bbbe7ad52f4a05e24c74b8a212359f6ecc289f228c72c281206ec71255114642",
+    "offline/summary.json": "9c3b805ae6648f1b9e707dfa713f7311623eee4207fe159808c50d07eedbf73d",
+    "policy.json": "fe177a8d036c07ef56fe2bc563cb3c4e777c6ea7780e2c5bf5c92997b68aa34e",
+    "review_core/human_review.csv": "43a96979f0d0544cfe8ee9701f781f51c7c29f462fcce2e280e4d4dac9e7cb29",
+    "review_core/human_review_spanning.csv": "e467675647fdc55d63274ddd17ce5b91f53de53bf9a586b6e724c2a9ae9e853f",
+    "review_core/identity_delta.csv": "315734a0f95df5f7923ba1888fb2f21d25060fe76f70f52f43b7384297434cc5",
+    "review_core/incremental_spanning.csv": "5b37eda01457d7c5357d01d5cf70a91f046b6f1e4852a38d88862a2c7cf0b9f1",
+    "review_core/prior_104.csv": "f91b249b501a60a980042c2026e6985038b9e4f7c6594a2cb53228d3aa1272d5",
+    "review_core/review_identities.csv": "3ce384abdebc956b5de2defc00494afcdd11334ee1b3818f4979a987fbda56b8",
+    "review_core/strict_identities.csv": "424abfaabda1bcd3466580b4baeeb042e1cefb268a6ed20da95d90289aa17fe8",
+    "review_core/summary.json": "0c507fff443180c6bd5ebb00ec7f511b84a633a45270fa9d56b5d419a158d115",
+    "review_expanded/additional_categories_spanning.csv": "d5db0570b2e0c7d7b006fd0a27b54084e247c1c323bf378a095f42cfe0856944",
+    "review_expanded/declaration_reconciliation.csv": "842755089da2c4a8b7bf765a7af73a0cab14214b0984b2c0417e8b365f631b7a",
+    "review_expanded/human_review.csv": "0315ce3735e9bc258dacbca31584f72af8d2117c4a639873fda16dd071d15ffe",
+    "review_expanded/human_review_spanning.csv": "09d00d5b1bf95d0257619f779b8a81a391ccef10f37d9cb7c6fe3ab99d2e25d0",
+    "review_expanded/identity_delta.csv": "eacaa3e474424678fcc2882b6da65e8541372bc8a02443a113d11816fbfcc0d3",
+    "review_expanded/incremental_spanning.csv": "76822a99e3503882bcc5417c85cfbb554475343b5c63e63cd3180e8c6b8a4289",
+    "review_expanded/prior_104.csv": "72145dbd8b22147291c557afef86fea5749bd23214505e1e1ac5271fe4560d23",
+    "review_expanded/review_identities.csv": "0d984b3a0e0acbafb8f23724042272717ddf619dcdfffb92363ec9c862a43400",
+    "review_expanded/strict_identities.csv": "1dc4dd860f65dd2581c86a253037ca5b96de7d71f7ad601486d59aaf8c687caa",
+    "review_expanded/summary.json": "b8d55aeca564f2581da4da5499b80a4a06581c08027a38f2230835e4fbfff36e",
+    "scope_differences.csv": "fce05f850a18a901205001db4bdf14fade8e80e8f832c8a2c4e9a190ad94bdac",
+    "stage1.collection.json": "7abf02dc0850a811074388accf217b75b3c47cdeec07623ac137fc8617c36e89",
+    "stage1.sqlite": "a996e99387a5eb669b440d1f6edcfe005f977cbaf58d9d572081c1a578899789",
+    "stage1_checkpoint.json": "ada04935d9d473b279937283ad1c8c79c6cd4f4d9c974028ceefbf7a8c544bf1",
+    "stage1_primary/primary_offer_listings.csv": "f4110f6445da5e892feb89483a3a698af499dd1b0dbf122eb854a43a7e93a71b",
+    "stage1_primary/primary_offer_quality.csv": "15bf262e2ab85e4a33bd0dc26ca0e2c260ac49c2293ee808ff102265ec826583",
+    "stage1_primary/review_candidates.csv": "c94ceb19816d18d05689adfcc8ba3a8287b1306c12e9b21143fbee41c7e0703e",
+    "stage1_primary/scoped_listings.csv": "6f2a5e2a3ea8ab0264dadcebe49e8edbfcc79e41a5793293b72914203e9884d2",
+    "stage1_primary/summary.json": "e69b28b4dd4a482236f3fef1422a055d70f4fe6ff3437ba900ec71d449522fac",
+    "stage1_scope_losses.csv": "2046865e73fb2a7a2a58a01af267f36b3e5a4e16ce9853fdc00744dd367b1ba3",
+    "stage2.collection.json": "5c036b6878d8647e83ef23da575d2dd02fbd297d8889f54bbed461813ca5baf2",
+    "stage2.sqlite": "2886088d24b24a1ac69a280f6bea1a0bd7a6d69b4937e4427c9cbce502d09f38",
+    "stage2_checkpoint.json": "5cf240f45b696536f22ca13483bfcb6f03f0782e7afd4f5ff9fde966bccd31cb",
+    "stage2_core/primary_offer_listings.csv": "690a71b4f29e27be232e645e916bb7ea00d3c9d50125a46a8e2d37de7b1676da",
+    "stage2_core/primary_offer_quality.csv": "a211c7ca09b8b53c06f299f5c68f5ea0725be6a59f64f83bc7555fd11a03eb95",
+    "stage2_core/review_candidates.csv": "f417a7cac37db412ff06568cb419a34e1382517019bab09f5ce2283c5b26daf3",
+    "stage2_core/scoped_listings.csv": "97cada174cd4186082007c549b556c6806b0e5f3fce691a229b88035a757ad69",
+    "stage2_core/summary.json": "acca47615dee3d839d65c29f0be02d92ddec147dd47cdc4ec87d9d9fdf8269f8",
+    "stage2_core_overlap/human_review.csv": "65765e57c24403295f3d321ab74aa7990b3df7c43cd951b1e03abf78be72c801",
+    "stage2_core_overlap/products.csv": "69f8ab08c8ef70498af7a797132b51be6badec536943b9de57f21b3cc2899655",
+    "stage2_core_overlap/summary.json": "39b5d69c4a7d6d28b26844996b915dd6b6a840d15983d8482f4423d8a005b5c9",
+    "stage2_discovery_checkpoint.json": "2feac9295815fe051ab5ea8a2ac4a3a2f034dd99b0b59f0d56bf11c0d4a336c1",
+    "stage2_expanded_overlap/human_review.csv": "6a2b44d6d7322274c3ac06f07e37bc8a0765c2dc8b6a0ba6602fafa9354a0734",
+    "stage2_expanded_overlap/products.csv": "a65617f6f1469e5499d4cf9c49857b46ee6b45b2ecba7caddf0d5ec5aa7f1ea0",
+    "stage2_expanded_overlap/summary.json": "0f5f7a61aa24d7133606a65b53aad74d4f9af828b08ad603911deb47fbdf3022",
+    "stage2_identity_origins.csv": "4ee041d2788ef3f819fe1ac5391daa043dcbf1a71077d47f3eb057cf2b8e2256",
+    "stage2_options.csv": "b608b9645f6d5daaa1faf482cfa4afba97181168ff2851eb1f6da8100a5fd188",
+    "stage2_plan.json": "7e949384eb0ca914fc3a97af2545b393b135d5201f4642430aae75818be10976",
+    "stage2_primary/primary_offer_listings.csv": "36c4fc3749ee6b84b5a4a65e1188aa8ec1897134388b91caed4405e4614b396d",
+    "stage2_primary/primary_offer_quality.csv": "d1a2c9479d1ccdff7f4cda1099f8d7d9ae0bda489018cf0423f26dd4a9de1d66",
+    "stage2_primary/review_candidates.csv": "344a102c46426668779377e91b1361fc106bd9cf6da4595be5f85c3ee8f87e62",
+    "stage2_primary/scoped_listings.csv": "5f0111de248983e80ccad8390730f3f4e58922885197912d6c2a1677106f9ee2",
+    "stage2_primary/summary.json": "2e3fc537bb0536e8936fd962fcc47cd662d2a3561ec47b831c8d0a516107ef6f",
+    "stage2_seeds.csv": "ee00ee525c1d55cabd2419bfc11778b443f13d926d8931524a975aa8eb810313",
+    "supplemental_inventory.csv": "d984c606686d8cbd60888eaa617d25b4173271f6c751adab86c2d285273f68da",
+    "unattempted_paused.csv": "f0bbefd94522e975eebc98b21225c2c52e21ed4d0f1339de93debbfd66e5e4a7"
+  }
+}

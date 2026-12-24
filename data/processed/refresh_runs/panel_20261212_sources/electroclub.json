@@ -1,0 +1,17 @@
+{
+  "retailer_id": "electroclub",
+  "source_url": "https://electroclub.ma/",
+  "run_at_utc": "2026-12-12T02:40:43Z",
+  "selected_listings": 10,
+  "http_requests": 10,
+  "attempted_listings": 10,
+  "successful_parses": 0,
+  "failed_listings": 10,
+  "skipped_listings": 0,
+  "request_status": "failed",
+  "error": "https://electroclub.ma/refrigerateur/1053-bosch-kdn86ai3m8.html: ValueError: no unambiguous primary product offer; https://electroclub.ma/refrigerateur/1079-lg-gr-h702hlhu.html: ValueError: no unambiguous primary product offer; https://electroclub.ma/lavante-sechante/1787-lavante-sechante-lg-motion-direct-drive-wifithinq-128kg-f4v9bcp2ee.html: ValueError: no unambiguous primary product offer; https://electroclub.ma/machine-alaver/1422-lave-linge-bosch-8kg-1200-trsmin-wan2420xme.html: ValueError: no unambiguous primary product offer; https://electroclub.ma/machine-alaver/1449-lave-linge-samsung-8-kg-1-200-trmin-ai-ecobubble-bubble-shot-wi-fi-ww80fg5l32.html: ValueError: no unambiguous primary product offer; https://electroclub.ma/lave-vaisselle/1810-lave-vaisselle-13-couverts-inox-bosch.html: ValueError: no unambiguous primary product offer; https://electroclub.ma/encastrable/1526-four-franke-fsm-86-he-xs-noir.html: ValueError: no unambiguous primary product offer; https://electroclub.ma/accueil/1835-four-candy-encastrable-fcxne825vxw.html: ValueError: no unambiguous primary product offer; https://electroclub.ma/accueil/1875-four-bosch-electrique-mfonction-inox.html: ValueError: no unambiguous primary product offer; https://electroclub.ma/accueil/1878-four-bosch-electrique-mfonction-inox.html: ValueError: no unambiguous primary product offer",
+  "observed_date_range_this_run": [
+    "2026-12-12",
+    "2026-12-12"
+  ]
+}

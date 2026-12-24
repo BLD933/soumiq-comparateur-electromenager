@@ -1,0 +1,2897 @@
+{
+  "confirmed_annotation_audit": {
+    "groups": [],
+    "negative_pairs": 0,
+    "positive_pairs": 0,
+    "supplied": false
+  },
+  "conflicting_groups_detail": [
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "atb4600ca",
+      "listing_ids": [
+        "seed_3a4a69c99126e2ac936d",
+        "seed_5acfbac039d5c37927e2",
+        "seed_683bba1c629e87a984cb"
+      ],
+      "normalized_brand": "aeg",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_fb744771a875a535ef3a",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_unknown_both",
+        "dimensions_unknown_both",
+        "edition_conflict",
+        "energy_class_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "lwm8c1612s",
+      "listing_ids": [
+        "seed_6e7fd909a5122b35e5b2",
+        "seed_9a043bdf1b18b9c239a3"
+      ],
+      "normalized_brand": "aeg",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_cd5ba2297cdbf734e620",
+      "retailer_ids": [
+        "electromall",
+        "switch_electro"
+      ],
+      "risk_flags": [
+        "capacity_ambiguous",
+        "capacity_unknown_a",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_a"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "azb2h00bk",
+      "listing_ids": [
+        "seed_25f773d2c0f70fec1ec8",
+        "seed_b616da8e380656d1d0b6",
+        "sw_17c7b0f0f7d8"
+      ],
+      "normalized_brand": "arthur martin",
+      "normalized_category": "oven",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_4c0bd151cbfb5079a3d8",
+      "retailer_ids": [
+        "electromall",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_b",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "an5184jox",
+      "listing_ids": [
+        "seed_065144fe8c989b338548",
+        "seed_bf3a3023929284bb39dc"
+      ],
+      "normalized_brand": "arthur martin",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_f1eaace7b394b50dbd2c",
+      "retailer_ids": [
+        "electromall",
+        "switch_electro"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "ant7me32x2",
+      "listing_ids": [
+        "seed_8d11cd387a2f91f79995",
+        "seed_c2ac8c3730929dd5d5d1"
+      ],
+      "normalized_brand": "arthur martin",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_3bff2e89524cac945933",
+      "retailer_ids": [
+        "electromall",
+        "switch_electro"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 6,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "aqe4900aa",
+      "listing_ids": [
+        "seed_091e801da6e39e723d91",
+        "seed_a41761340594e646b9da",
+        "seed_c11ea8abdbd2bb53dd54",
+        "seed_c8c5aff7c498d53c3098"
+      ],
+      "normalized_brand": "arthur martin",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 3,
+      "provisional_group_id": "exact_5a98616187d51557ddbe",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_b",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 3
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "aww9023p5sc",
+      "listing_ids": [
+        "seed_5a4432e1548002cbb275",
+        "seed_cee366a0a697feb9ed81"
+      ],
+      "normalized_brand": "arthur martin",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_9f8359aa03644360aa91",
+      "retailer_ids": [
+        "electromall",
+        "switch_electro"
+      ],
+      "risk_flags": [
+        "capacity_ambiguous",
+        "capacity_unknown_a",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_a",
+        "power_unknown_both",
+        "spin_speed_unknown_a"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 3,
+      "exported": true,
+      "full_normalized_reference": "gn1406223px",
+      "listing_ids": [
+        "seed_01cd519d95db3688ed36",
+        "seed_8c33b4a79b037449cca6",
+        "seed_9a0ae6b47387efccd5b4"
+      ],
+      "normalized_brand": "beko",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_ca97f2a164a60492e852",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "finish_unknown_a",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "gn156320xp",
+      "listing_ids": [
+        "seed_85012c80093b7c92ee32",
+        "seed_c68ed37247d0410a523d"
+      ],
+      "normalized_brand": "beko",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 1,
+      "provisional_group_id": "exact_f14e61a3ef4ed6ba95b1",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 1
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "rcne730e40sxbr",
+      "listing_ids": [
+        "seed_201756fa064883b03e60",
+        "seed_c4cb682a8a6cf12e5722"
+      ],
+      "normalized_brand": "beko",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_fb65263c2460f79c448d",
+      "retailer_ids": [
+        "electromall",
+        "electroplace"
+      ],
+      "risk_flags": [
+        "capacity_unknown_a",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 6,
+      "conflicting_pair_count": 3,
+      "exported": true,
+      "full_normalized_reference": "rdng551m20tsx",
+      "listing_ids": [
+        "seed_3bdb191223aaae2548e9",
+        "seed_63c5dd04b6c569fcdc19",
+        "seed_c60e06b1d21d8b58fcac",
+        "seed_edd05c3350cb9dce381f"
+      ],
+      "normalized_brand": "beko",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 3,
+      "provisional_group_id": "exact_05120aca0ed39acccf35",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 3
+    },
+    {
+      "all_pairs_checked": 6,
+      "conflicting_pair_count": 6,
+      "exported": true,
+      "full_normalized_reference": "rdsa32sx",
+      "listing_ids": [
+        "seed_0715fdf57545797ecdc2",
+        "seed_14284c2c58b17bfc222e",
+        "seed_2c90e325ccbf9486e98a",
+        "seed_529e012a7fc93e15473c"
+      ],
+      "normalized_brand": "beko",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 4,
+      "provisional_group_id": "exact_9955b6569a217ade14d2",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 4
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "rdsa43sx",
+      "listing_ids": [
+        "seed_346af0d546c7296541cf",
+        "seed_404970b9aa92f292bfcd"
+      ],
+      "normalized_brand": "beko",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 1,
+      "provisional_group_id": "exact_dc0d5ebc51b9b40e81e2",
+      "retailer_ids": [
+        "electromall",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 1
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "rdsg550m20sxb",
+      "listing_ids": [
+        "seed_a32aabc2ab324e48a57b",
+        "seed_b4409f1af53fd62f685f"
+      ],
+      "normalized_brand": "beko",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_8769a1d1f5e53a06bf36",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "b5dft512442mg",
+      "listing_ids": [
+        "seed_1b69afcfd30ee1133499",
+        "seed_6c8af8da329f17d09fd3"
+      ],
+      "normalized_brand": "beko",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_fd036f0513a393ab5e61",
+      "retailer_ids": [
+        "electromall",
+        "switch_electro"
+      ],
+      "risk_flags": [
+        "capacity_ambiguous",
+        "capacity_unknown_both",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 6,
+      "conflicting_pair_count": 3,
+      "exported": true,
+      "full_normalized_reference": "bm1wfu37200bs",
+      "listing_ids": [
+        "seed_4daf712ebcca30d4a796",
+        "seed_5df2759f5eeab42efa7e",
+        "seed_7f67c0cf7645711199af",
+        "sw_4039d4bac57f"
+      ],
+      "normalized_brand": "beko",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 3,
+      "provisional_group_id": "exact_279af1db8695615157bc",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_b",
+        "title_inferred_reference"
+      ],
+      "usable_retailer_count": 3
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "sms46ni01b",
+      "listing_ids": [
+        "seed_27756261423f148219ed",
+        "seed_62b685de47f164d37efc",
+        "seed_fc1afdd373daf3e4250e"
+      ],
+      "normalized_brand": "bosch",
+      "normalized_category": "dishwasher",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_3b5cdb86f8537932d046",
+      "retailer_ids": [
+        "electromall",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_unknown_both",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "sms4hmb62t",
+      "listing_ids": [
+        "seed_3a27a2d3d6a81d28c149",
+        "seed_7fa25cb27ed82aa56753",
+        "seed_80c808760300290775c2"
+      ],
+      "normalized_brand": "bosch",
+      "normalized_category": "dishwasher",
+      "priced_retailer_count": 3,
+      "provisional_group_id": "exact_8814361ecdbd1ea3fe9b",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "switch_electro"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_b",
+        "energy_class_unknown_both",
+        "finish_unknown_b",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 3
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "gin81aef0u",
+      "listing_ids": [
+        "seed_82e7ce19eb2eef2cb33f",
+        "seed_e505b37754e7ac01c5a7"
+      ],
+      "normalized_brand": "bosch",
+      "normalized_category": "freezer",
+      "priced_retailer_count": 1,
+      "provisional_group_id": "exact_bd92a175da21c52ed00a",
+      "retailer_ids": [
+        "electromall",
+        "electroplus"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_b",
+        "energy_class_unknown_both",
+        "finish_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 1
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "gsn36vl30u",
+      "listing_ids": [
+        "seed_b901ed5079b04c56d7ac",
+        "seed_f7913219a2fa0594161c"
+      ],
+      "normalized_brand": "bosch",
+      "normalized_category": "freezer",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_dfa5fe71f46e54da45c3",
+      "retailer_ids": [
+        "electromall",
+        "electroplus"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_b",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_a",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "bfl520ms0",
+      "listing_ids": [
+        "seed_2e2fd390a9edc17386ba",
+        "seed_471f8737955266723e92",
+        "seed_dac0fd9bc1702a99c566"
+      ],
+      "normalized_brand": "bosch",
+      "normalized_category": "microwave",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_4ede4e6329844d6be5d9",
+      "retailer_ids": [
+        "electromall",
+        "electroplace",
+        "electroplus"
+      ],
+      "risk_flags": [
+        "capacity_unknown_b",
+        "dimensions_unknown_both",
+        "edition_unknown_a",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 6,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "hbf512bs1t",
+      "listing_ids": [
+        "ep_e6902afca50c",
+        "seed_6f6a64f9d81c97533537",
+        "seed_779de6f31860b3220014",
+        "sw_40bc1703655f"
+      ],
+      "normalized_brand": "bosch",
+      "normalized_category": "oven",
+      "priced_retailer_count": 4,
+      "provisional_group_id": "exact_d7a761611908814de6c4",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_a",
+        "power_unknown_both",
+        "spin_speed_unknown_both",
+        "title_inferred_reference"
+      ],
+      "usable_retailer_count": 4
+    },
+    {
+      "all_pairs_checked": 6,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "vgd553fb0",
+      "listing_ids": [
+        "seed_648eeb748551f4871177",
+        "seed_75d810b2c38c9545ad90",
+        "seed_b432aab1fd41306393b3",
+        "seed_e47dcf5d702255d760d4"
+      ],
+      "normalized_brand": "bosch",
+      "normalized_category": "oven",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_1e0a3c2ecf4ae74864fe",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_unknown_both",
+        "dimensions_unknown_both",
+        "edition_unknown_b",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 6,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "kfn96vpea",
+      "listing_ids": [
+        "seed_40319ad3201ec7ec81ab",
+        "seed_8b45fbcaf06cc273260f",
+        "seed_976097a85ccfdbd021ee",
+        "seed_e0f0625253dd1337cc44"
+      ],
+      "normalized_brand": "bosch",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 4,
+      "provisional_group_id": "exact_ee41f9c627444daf03d2",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall",
+        "electroplus",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_unknown_both",
+        "dimensions_unknown_a",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 4
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "ksv36vl30u",
+      "listing_ids": [
+        "ep_f0ac142e5e18",
+        "seed_17aac67df6173c2c5f20"
+      ],
+      "normalized_brand": "bosch",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_2ab488cc19cdfd717dee",
+      "retailer_ids": [
+        "electromall",
+        "electroplus"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_b",
+        "energy_class_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both",
+        "title_inferred_reference"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "wan2821xme",
+      "listing_ids": [
+        "seed_526df15225f680370b9c",
+        "seed_63d311d5ed831d9fc3ef",
+        "seed_e8a0c3f3bc1056513f5a"
+      ],
+      "normalized_brand": "bosch",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 3,
+      "provisional_group_id": "exact_250633e5ed05eea44bb8",
+      "retailer_ids": [
+        "electroplus",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_a",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both"
+      ],
+      "usable_retailer_count": 3
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "wga254axeg",
+      "listing_ids": [
+        "seed_5cc9e4b227b34a042008",
+        "seed_9f122b9df7e3af33fda9",
+        "seed_b2b7573117158de4d7a9"
+      ],
+      "normalized_brand": "bosch",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_8860b2b2c3b2e3f27fb6",
+      "retailer_ids": [
+        "electromall",
+        "electroplace",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_b",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 3,
+      "exported": true,
+      "full_normalized_reference": "wgb2560xme",
+      "listing_ids": [
+        "seed_0a97e8eecb863c1adf5f",
+        "seed_4e496bde76dc482fcd61",
+        "seed_9b7cf846d09b0c417336"
+      ],
+      "normalized_brand": "bosch",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_158bc38e3fa8c912c628",
+      "retailer_ids": [
+        "electromall",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_b",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_conflict"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 6,
+      "conflicting_pair_count": 4,
+      "exported": true,
+      "full_normalized_reference": "wgk244zxme",
+      "listing_ids": [
+        "seed_1e6071fbe595f685710e",
+        "seed_cd73e0337196d0208325",
+        "seed_dc7fe0469d72ebd03714",
+        "seed_ffd29206e05ba2edfc1d"
+      ],
+      "normalized_brand": "bosch",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 4,
+      "provisional_group_id": "exact_a4d546c6da1f25f84a1d",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_unknown_b",
+        "dimensions_unknown_both",
+        "edition_unknown_a",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both"
+      ],
+      "usable_retailer_count": 4
+    },
+    {
+      "all_pairs_checked": 10,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "wgk264zxme",
+      "listing_ids": [
+        "seed_05f3d51c7b364e8e8c21",
+        "seed_1af3d63f5d6a5ba1f10c",
+        "seed_afa96f8c001466d488b5",
+        "seed_c4aff8cfb16b15308eaf",
+        "seed_df5e6cb85fef1e06880f"
+      ],
+      "normalized_brand": "bosch",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 5,
+      "provisional_group_id": "exact_d694cf06cd05332bd8fa",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall",
+        "electroplus",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both"
+      ],
+      "usable_retailer_count": 5
+    },
+    {
+      "all_pairs_checked": 6,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "wlz2421sma",
+      "listing_ids": [
+        "seed_4d4892bb22efd0af1cd1",
+        "seed_a84677cbe57431ec6ca6",
+        "seed_fe375a148207926d8aa0",
+        "sw_a0db5d03d0a0"
+      ],
+      "normalized_brand": "bosch",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 4,
+      "provisional_group_id": "exact_c8176afa9d85a39b643d",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_a",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "title_inferred_reference"
+      ],
+      "usable_retailer_count": 4
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "ca38fl7nwbx",
+      "listing_ids": [
+        "seed_70eeb25264b3314d6b51",
+        "seed_946ddb4d89798ad8fac9"
+      ],
+      "normalized_brand": "candy",
+      "normalized_category": "microwave",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_bfd78335a08458844b5a",
+      "retailer_ids": [
+        "electroplace",
+        "electroplus"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "power_ambiguous",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "cmg2071ds",
+      "listing_ids": [
+        "seed_2cec558e60609b69cc8c",
+        "seed_ba0d0c6173e52f4ca8b3"
+      ],
+      "normalized_brand": "candy",
+      "normalized_category": "microwave",
+      "priced_retailer_count": 0,
+      "provisional_group_id": "exact_40d301a2103c57367073",
+      "retailer_ids": [
+        "electroplace",
+        "electroplus"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_a",
+        "power_ambiguous",
+        "power_unknown_a",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 0
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "chsbso6174b15",
+      "listing_ids": [
+        "seed_c1db36f0e1748d06bbac",
+        "seed_cb3875ea259651bdaa3b"
+      ],
+      "normalized_brand": "candy",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 1,
+      "provisional_group_id": "exact_0bc21602fc3fc553838d",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 1
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "chsvn174x",
+      "listing_ids": [
+        "seed_10dc23a8626ef534f870",
+        "seed_6cf053379185d8c88f44",
+        "seed_d067d18a16df942eeb33"
+      ],
+      "normalized_brand": "candy",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 3,
+      "provisional_group_id": "exact_ec4934f42abbe83ee2ee",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_a",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 3
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "cncq2t518ex",
+      "listing_ids": [
+        "seed_153989e1cc08b147421c",
+        "seed_8a877c58c910c02adf7f",
+        "seed_fee218d796b818382447"
+      ],
+      "normalized_brand": "candy",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_26ec4a95950b079fa451",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electroplus",
+        "switch_electro"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "cncq2t618exma",
+      "listing_ids": [
+        "seed_63aee36bdacada64dc3f",
+        "seed_dc6ee63a1e04c55998b3"
+      ],
+      "normalized_brand": "candy",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_4425094f87ad017edcc7",
+      "retailer_ids": [
+        "electromall",
+        "electroplus"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "cohs38fs15",
+      "listing_ids": [
+        "seed_217f713664493205355c",
+        "seed_8741afd3af8022b08075",
+        "seed_eda7dc3c2ed011a8afdc"
+      ],
+      "normalized_brand": "candy",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_0472e6f54213ef043b84",
+      "retailer_ids": [
+        "electroplus",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_a",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "hwo38mg6hxb",
+      "listing_ids": [
+        "seed_13ea82678136d258f12e",
+        "seed_45539468dced2acd0254",
+        "seed_e6633f9f5a3a410d1923"
+      ],
+      "normalized_brand": "haier",
+      "normalized_category": "microwave",
+      "priced_retailer_count": 3,
+      "provisional_group_id": "exact_35adf1e2d949d7869ed6",
+      "retailer_ids": [
+        "electromall",
+        "electroplace",
+        "electroplus"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_a",
+        "finish_unknown_both",
+        "power_ambiguous",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 3
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "hwo60sm5b5bh",
+      "listing_ids": [
+        "seed_1ac4873f41ae31b6fcbd",
+        "seed_7f3ede95a9aa0356bcb6"
+      ],
+      "normalized_brand": "haier",
+      "normalized_category": "oven",
+      "priced_retailer_count": 0,
+      "provisional_group_id": "exact_5d668d11961036c5b354",
+      "retailer_ids": [
+        "electromall",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_conflict",
+        "energy_class_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 0
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "hbqw5719e",
+      "listing_ids": [
+        "seed_6fe15ca420237a5f8da9",
+        "seed_aedbb8d86eebf2b781b5"
+      ],
+      "normalized_brand": "haier",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_1bda37153b9cfbb7c656",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electroplus"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_a",
+        "energy_class_unknown_both",
+        "finish_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "hdpr3618dnpd",
+      "listing_ids": [
+        "seed_1767f666449d6e200412",
+        "seed_946a0f76a27fe8ab5233",
+        "seed_ef3281dbd1ff5cce38ed"
+      ],
+      "normalized_brand": "haier",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_f6b6005b6d55ff6fabb7",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall",
+        "electroplus"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_b",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 6,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "hpr5718enmx",
+      "listing_ids": [
+        "ep_7628c3ded7ea",
+        "seed_3301dd2f02df46ccd9bb",
+        "seed_6fb8f816bb81d7a8745f",
+        "seed_7c239c8082559b4c668e"
+      ],
+      "normalized_brand": "haier",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 4,
+      "provisional_group_id": "exact_4eae7a5c409ef8855926",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall",
+        "electroplus",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both",
+        "title_inferred_reference"
+      ],
+      "usable_retailer_count": 4
+    },
+    {
+      "all_pairs_checked": 6,
+      "conflicting_pair_count": 4,
+      "exported": true,
+      "full_normalized_reference": "grb342plgb",
+      "listing_ids": [
+        "seed_2376fecb73d9cafb9a12",
+        "seed_56b53bf4256ba3bb5811",
+        "seed_a7322f80e84044f043c6",
+        "seed_a741ab2a9286b3e6debc"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_bc8dedacfcf9c2afed37",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 6,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "grb402plgb",
+      "listing_ids": [
+        "ep_2ddfbb68e714",
+        "seed_31212b1f41f6f26dfa02",
+        "seed_93c1740e5c49876b891d",
+        "seed_a2d5193dc72213fd6621"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_f351a5da47c168fd4d4d",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall",
+        "electroplus",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "finish_unknown_a",
+        "power_unknown_both",
+        "spin_speed_unknown_both",
+        "title_inferred_reference"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "grb402sqcb",
+      "listing_ids": [
+        "seed_0306b3a4abe5653493f5",
+        "seed_af73f298cc116b70188a"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 0,
+      "provisional_group_id": "exact_e5b42956e35458991ebc",
+      "retailer_ids": [
+        "electromall",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 0
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "grb432rlcn",
+      "listing_ids": [
+        "seed_677b0a0efddf409bdf3b",
+        "seed_6f773211696e59b14efd"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 0,
+      "provisional_group_id": "exact_8900e986cf29022949a4",
+      "retailer_ids": [
+        "electromall",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 0
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "grb47fmlae",
+      "listing_ids": [
+        "seed_78224aa955d04a508e62",
+        "seed_8e4e65c09eac4371c358",
+        "seed_c723ed636523039b78bd"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 0,
+      "provisional_group_id": "exact_e6e105ec489ca077be40",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 0
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "grc502hlcu",
+      "listing_ids": [
+        "seed_84e55b435b8bc7546f44",
+        "seed_e386cdbaf1844fe63d5d"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 0,
+      "provisional_group_id": "exact_e01be6264d94a136a745",
+      "retailer_ids": [
+        "electromall",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 0
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "grc562hlcl",
+      "listing_ids": [
+        "ep_cb0179f9788b",
+        "seed_2ca7b9d209d8b71113ad",
+        "seed_cc6828fed7cebeceecfb"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_c4adad94b98dfb431fb2",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electroplus",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_a",
+        "power_unknown_both",
+        "spin_speed_unknown_both",
+        "title_inferred_reference"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "grh572hlhu",
+      "listing_ids": [
+        "seed_794dfa4937655f814135",
+        "seed_b847cc7a3bafc6bf7f11"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 0,
+      "provisional_group_id": "exact_62b59fa1950d385f1cce",
+      "retailer_ids": [
+        "electromall",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 0
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "grh602hlhu",
+      "listing_ids": [
+        "seed_3cc06323176afc04635e",
+        "seed_739823ee53e58adb2bbe"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 0,
+      "provisional_group_id": "exact_847d2be2f15d45d57fe2",
+      "retailer_ids": [
+        "electromall",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 0
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "grh702hlhu",
+      "listing_ids": [
+        "seed_3cbe478388eb8dec41a9",
+        "seed_3d8ed5a94e5e36b06019",
+        "seed_a2f9b0fcb51061969f02"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_c774fcf833f27ef80fbe",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_a",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 2,
+      "exported": false,
+      "full_normalized_reference": "grh802hlhm",
+      "listing_ids": [
+        "seed_01ec1d026142a29d88ba",
+        "seed_20495af5c6b799c35417",
+        "seed_cea89b22a03b146cb646"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 0,
+      "provisional_group_id": "exact_92493f02782746fa1af6",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_a",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 0
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "grh802hlhu",
+      "listing_ids": [
+        "seed_941f8861ac93478e92d3",
+        "seed_e141ea6a2c5ac11fc52d"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 0,
+      "provisional_group_id": "exact_33965d4081714da93dac",
+      "retailer_ids": [
+        "electromall",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 0
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "grq29ftqkl",
+      "listing_ids": [
+        "seed_c213245db34d9dfaeb8c",
+        "seed_f03368b03abb4413e144"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 0,
+      "provisional_group_id": "exact_7608a16e8c6d761eb577",
+      "retailer_ids": [
+        "electromall",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_unknown_a",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 0
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 3,
+      "exported": true,
+      "full_normalized_reference": "f0z9dfp24",
+      "listing_ids": [
+        "seed_2c1799482c9da5f96247",
+        "seed_76c42357821d9548de0b",
+        "seed_af1adc237520e288f114"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 3,
+      "provisional_group_id": "exact_5e6396092ef6e196c747",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "switch_electro"
+      ],
+      "risk_flags": [
+        "capacity_ambiguous",
+        "capacity_unknown_both",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_a",
+        "finish_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 3
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "f2v3hypkp",
+      "listing_ids": [
+        "seed_485eedec78367f907eb3",
+        "seed_5c1622dd803820204bef",
+        "seed_b2a8874dd8668dfda873"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 1,
+      "provisional_group_id": "exact_c5f3c48e271f88b43289",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_b"
+      ],
+      "usable_retailer_count": 1
+    },
+    {
+      "all_pairs_checked": 6,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "f2v3pypkp",
+      "listing_ids": [
+        "seed_15c1a05e93f172dc2b8a",
+        "seed_8569d443e8c2993a666e",
+        "seed_e19841f5498ead37c786",
+        "sw_60b98c451d4c"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 3,
+      "provisional_group_id": "exact_4122e081606696e2d81b",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_b",
+        "spin_speed_unknown_both",
+        "title_inferred_reference"
+      ],
+      "usable_retailer_count": 3
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "f2y1vyp6j",
+      "listing_ids": [
+        "seed_0f3beaf332bc116a1350",
+        "seed_968c784b204ebaa7210b",
+        "seed_d8654ee55f2a1dcbfa12"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_f8f1263ce34cda2c533a",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall",
+        "switch_electro"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "f4v5rgp2t",
+      "listing_ids": [
+        "seed_8d3f675a2ba202d063ab",
+        "seed_a8fa779f15fc596fcfb2",
+        "seed_f9f1ff5bd56c3e025def"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_5a273cae740218307f45",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "switch_electro"
+      ],
+      "risk_flags": [
+        "capacity_ambiguous",
+        "capacity_unknown_b",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "finish_unknown_a",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "f4v5vgp2t",
+      "listing_ids": [
+        "seed_2b26afe2c14be44f83f3",
+        "seed_48146ec92355d55605d3",
+        "seed_900f45c7956071378428"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 3,
+      "provisional_group_id": "exact_22e946686053742a28d7",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "switch_electro"
+      ],
+      "risk_flags": [
+        "capacity_ambiguous",
+        "capacity_unknown_a",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_b",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 3
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "f4v9bcp2ee",
+      "listing_ids": [
+        "seed_4a48a9312b6f81398597",
+        "seed_5dea46139cdf64015ca5"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_8ac0746c897fe74b95ca",
+      "retailer_ids": [
+        "electromall",
+        "switch_electro"
+      ],
+      "risk_flags": [
+        "capacity_ambiguous",
+        "capacity_unknown_both",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_b",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "f4v9rcp2e",
+      "listing_ids": [
+        "seed_2d3ae27eff7aea34a961",
+        "seed_baae002ab484bf4e6fa9"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 1,
+      "provisional_group_id": "exact_f9252b70a26efac39ab4",
+      "retailer_ids": [
+        "electroplus",
+        "switch_electro"
+      ],
+      "risk_flags": [
+        "capacity_ambiguous",
+        "capacity_unknown_b",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 1
+    },
+    {
+      "all_pairs_checked": 6,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "f4v9rwp2e",
+      "listing_ids": [
+        "seed_35fc8f8fc38d2cb14ee8",
+        "seed_4c295c3ea8404e3f431e",
+        "seed_ec22904f5bf77ec7ac90",
+        "seed_f1b87fa35c6e62dcfc7f"
+      ],
+      "normalized_brand": "lg",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_1a4426baec6239351cc1",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_b"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "mdrf632fig46d",
+      "listing_ids": [
+        "seed_5d662747632369329a51",
+        "seed_c771cd774278a2353f2b"
+      ],
+      "normalized_brand": "midea",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 1,
+      "provisional_group_id": "exact_168878f52ab4f5b1eba4",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 1
+    },
+    {
+      "all_pairs_checked": 6,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "dw60m5050fs",
+      "listing_ids": [
+        "seed_5dda82c25bb738c964a6",
+        "seed_e8988135cf1b168f208b",
+        "seed_f4d509d89264a09b783f",
+        "sw_9197abe64da9"
+      ],
+      "normalized_brand": "samsung",
+      "normalized_category": "dishwasher",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_b4dabe31f0b43f41d5d4",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_unknown_a",
+        "capacity_unknown_both",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both",
+        "title_inferred_reference"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "mg23k3515ak",
+      "listing_ids": [
+        "seed_21908ca508c63ceb1ad0",
+        "seed_319e494bc15a5ebfcd09"
+      ],
+      "normalized_brand": "samsung",
+      "normalized_category": "microwave",
+      "priced_retailer_count": 1,
+      "provisional_group_id": "exact_ea5211faa7ebbff5830d",
+      "retailer_ids": [
+        "electromall",
+        "electroplus"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_b",
+        "power_ambiguous",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 1
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 2,
+      "exported": false,
+      "full_normalized_reference": "rs68a8820b1",
+      "listing_ids": [
+        "seed_06c20927e95df189529f",
+        "seed_80bb3f655770082db8ef",
+        "seed_88e32202e8a1ba4a2abc"
+      ],
+      "normalized_brand": "samsung",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 0,
+      "provisional_group_id": "exact_c0f2cbc21d520f4d931f",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_ambiguous",
+        "capacity_unknown_b",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_b",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 0
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 2,
+      "exported": false,
+      "full_normalized_reference": "rs68a8820sl",
+      "listing_ids": [
+        "seed_27e8b9a4c785a6fc645d",
+        "seed_2e0fbdfcac33b1827b74",
+        "seed_e56f898fa7794070e078"
+      ],
+      "normalized_brand": "samsung",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 1,
+      "provisional_group_id": "exact_6de5a66b1159e4315f98",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_a",
+        "finish_unknown_b",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 1
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "rs70f64k1fma",
+      "listing_ids": [
+        "seed_6c3d81b372434a678f15",
+        "seed_71aae810ae133337de9f"
+      ],
+      "normalized_brand": "samsung",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_d98afed07c94ecde584c",
+      "retailer_ids": [
+        "electromall",
+        "electroplace"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_a",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "rt30a3100sa",
+      "listing_ids": [
+        "ep_b49dbdafe218",
+        "seed_191996074c69485ad855",
+        "seed_fad903b84dafcca4fdf3"
+      ],
+      "normalized_brand": "samsung",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 1,
+      "provisional_group_id": "exact_b59e5d5ff9521e917853",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_unknown_a",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 1
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "rt35b5152s8",
+      "listing_ids": [
+        "seed_a020c306a0e65e98ad31",
+        "seed_b6c9f1546d1cd1c45fa0"
+      ],
+      "normalized_brand": "samsung",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 1,
+      "provisional_group_id": "exact_2d85c3cc1432cb440b80",
+      "retailer_ids": [
+        "electromall",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_b",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 1
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "rt42cg6420s9",
+      "listing_ids": [
+        "seed_07b19ce7feb38a5fcf74",
+        "seed_4fbf29d144ec55f83336"
+      ],
+      "normalized_brand": "samsung",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 1,
+      "provisional_group_id": "exact_af67d3db10fbc360841c",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_unknown_both",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 1
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "wd90hg6u94bb",
+      "listing_ids": [
+        "seed_59d6883d751fa2cd6f9e",
+        "seed_c0c4170779c321c3c0ba"
+      ],
+      "normalized_brand": "samsung",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_4bd420c288fe8535ad34",
+      "retailer_ids": [
+        "electromall",
+        "switch_electro"
+      ],
+      "risk_flags": [
+        "capacity_ambiguous",
+        "capacity_unknown_both",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "ww70t3010bs",
+      "listing_ids": [
+        "seed_2e3a586faa55b1b3fe73",
+        "seed_f637f92784eb39e2f066",
+        "sw_5a53b3a5a5a4"
+      ],
+      "normalized_brand": "samsung",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_d5afdf55298690f77946",
+      "retailer_ids": [
+        "electromall",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "title_inferred_reference"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 3,
+      "exported": true,
+      "full_normalized_reference": "ww80t3040bs",
+      "listing_ids": [
+        "seed_aade3e5f46f6ce7c41c9",
+        "seed_d044dbff6daebdd78c22",
+        "seed_debed1ff9a7d5a09442c"
+      ],
+      "normalized_brand": "samsung",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_076edb42fedc620221e5",
+      "retailer_ids": [
+        "electromall",
+        "electroplace",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_conflict"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 6,
+      "conflicting_pair_count": 3,
+      "exported": true,
+      "full_normalized_reference": "ww80ta046ax",
+      "listing_ids": [
+        "el_9414df956754",
+        "seed_64607bc2e41093606b99",
+        "seed_92e07369b644480b59b4",
+        "seed_b8a43a7c2d108d53d1da"
+      ],
+      "normalized_brand": "samsung",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_31521bacd3541ffc6c4e",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall",
+        "electroplace",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "ww90dg6u34lx",
+      "listing_ids": [
+        "seed_3ef9376e14cddb9a2e51",
+        "seed_ac79f9dc1a8de6fa7585",
+        "seed_dd7f15d1d3e7832f6a7d"
+      ],
+      "normalized_brand": "samsung",
+      "normalized_category": "washing machine",
+      "priced_retailer_count": 3,
+      "provisional_group_id": "exact_174babb1930401941a90",
+      "retailer_ids": [
+        "electromall",
+        "electroplus",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_b"
+      ],
+      "usable_retailer_count": 3
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "wqp63609",
+      "listing_ids": [
+        "seed_1774840c1e57cc3167bf",
+        "seed_af5e7696cb3a26139d28"
+      ],
+      "normalized_brand": "schneider",
+      "normalized_category": "dishwasher",
+      "priced_retailer_count": 1,
+      "provisional_group_id": "exact_4d48f897c88b4b2db893",
+      "retailer_ids": [
+        "electromall",
+        "switch_electro"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 1
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "schdf106",
+      "listing_ids": [
+        "seed_4fd1b21fc32bd1b2cd2f",
+        "seed_a9575322fe4a415b7e99"
+      ],
+      "normalized_brand": "schneider",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_180c914ac68cf95a6d60",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "f120sd",
+      "listing_ids": [
+        "ep_d0dd8eeb3a73",
+        "seed_0ab478b7b44be7131532",
+        "seed_e9564e28892561d7d005"
+      ],
+      "normalized_brand": "tcl",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_a5f50a62cec18d3da928",
+      "retailer_ids": [
+        "electroplus",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both",
+        "title_inferred_reference"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "p540tmg",
+      "listing_ids": [
+        "seed_20002774e761ec9c22ff",
+        "seed_cc4ef9c6dca707911bcd"
+      ],
+      "normalized_brand": "tcl",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 1,
+      "provisional_group_id": "exact_b2831f0ae65d9fbd0538",
+      "retailer_ids": [
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_b",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 1
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": false,
+      "full_normalized_reference": "wfe2b19x",
+      "listing_ids": [
+        "seed_40e28463cbd225bb9d25",
+        "seed_b0ee9185c5305de29b21"
+      ],
+      "normalized_brand": "whirlpool",
+      "normalized_category": "dishwasher",
+      "priced_retailer_count": 1,
+      "provisional_group_id": "exact_570f84354429fc189c8d",
+      "retailer_ids": [
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 1
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "wbmf605372xna",
+      "listing_ids": [
+        "seed_2f1b171a0dd5499e2dd7",
+        "seed_386c48720169f33126f0",
+        "sw_c2fac3ed94e9"
+      ],
+      "normalized_brand": "whirlpool",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_0154816daf7948504a9c",
+      "retailer_ids": [
+        "electromall",
+        "electroplace",
+        "switch_electro"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both",
+        "title_inferred_reference"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "wtmf601312bna",
+      "listing_ids": [
+        "seed_706ec9e86423cc5303c3",
+        "seed_95a5154821159e501604",
+        "seed_f09a1c94f7001ab49d34"
+      ],
+      "normalized_brand": "whirlpool",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_d1790d4ab73b451fef7a",
+      "retailer_ids": [
+        "electromall",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "wtmf601312xna",
+      "listing_ids": [
+        "seed_20005ac62e6bd0c1ef3f",
+        "seed_95eef0a10cf1433455d7",
+        "seed_e4ae0fa4ffe8822f9d5b"
+      ],
+      "normalized_brand": "whirlpool",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_2cbc003ab33163c9a214",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "wtms551221xna",
+      "listing_ids": [
+        "seed_3ec2ed871991c4455586",
+        "seed_a95bf31d62d3a96fb4e3",
+        "seed_af96fe22b7e57219c312"
+      ],
+      "normalized_brand": "whirlpool",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_ee1ccf8c1743cab564c8",
+      "retailer_ids": [
+        "electromall",
+        "switch_electro",
+        "tangerois"
+      ],
+      "risk_flags": [
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_conflict",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 1,
+      "conflicting_pair_count": 1,
+      "exported": true,
+      "full_normalized_reference": "wtms551251xna",
+      "listing_ids": [
+        "seed_3121e150dbb18fe4d9d6",
+        "seed_556b9a764f8a12ce3f05"
+      ],
+      "normalized_brand": "whirlpool",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_3880f06d8dd18f632ea2",
+      "retailer_ids": [
+        "electromall",
+        "switch_electro"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_b",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    },
+    {
+      "all_pairs_checked": 3,
+      "conflicting_pair_count": 2,
+      "exported": true,
+      "full_normalized_reference": "wtms601301xna",
+      "listing_ids": [
+        "seed_14518c2dd8c9c6d66a1d",
+        "seed_4cb6d0f2b28162a0a1d6",
+        "seed_e9369784c5b1fa4ddff8"
+      ],
+      "normalized_brand": "whirlpool",
+      "normalized_category": "refrigerator",
+      "priced_retailer_count": 2,
+      "provisional_group_id": "exact_3f112367d872f1336fd4",
+      "retailer_ids": [
+        "electro_bousfiha",
+        "electromall",
+        "switch_electro"
+      ],
+      "risk_flags": [
+        "capacity_conflict",
+        "dimensions_unknown_both",
+        "edition_unknown_both",
+        "energy_class_unknown_both",
+        "finish_unknown_a",
+        "power_unknown_both",
+        "spin_speed_unknown_both"
+      ],
+      "usable_retailer_count": 2
+    }
+  ],
+  "counts": {
+    "already_confirmed_groups_excluded_from_gap_queue": 0,
+    "by_category": {
+      "air conditioner": {
+        "clean_usable_ge2_groups": 5,
+        "exported_products": 5,
+        "priced_ge2_groups": 5,
+        "provisional_groups_ge2_retailers": 5,
+        "retained_groups_ge2_retailers": 5,
+        "usable_ge2_groups": 5
+      },
+      "air fryer": {
+        "clean_usable_ge2_groups": 2,
+        "exported_products": 2,
+        "priced_ge2_groups": 2,
+        "provisional_groups_ge2_retailers": 3,
+        "retained_groups_ge2_retailers": 3,
+        "usable_ge2_groups": 2
+      },
+      "blender": {
+        "provisional_groups_ge2_retailers": 1,
+        "retained_groups_ge2_retailers": 1
+      },
+      "coffee machine": {
+        "clean_usable_ge2_groups": 1,
+        "exported_products": 1,
+        "priced_ge2_groups": 1,
+        "provisional_groups_ge2_retailers": 2,
+        "retained_groups_ge2_retailers": 2,
+        "usable_ge2_groups": 1
+      },
+      "cooktop": {
+        "clean_usable_ge2_groups": 2,
+        "exported_products": 2,
+        "priced_ge2_groups": 2,
+        "provisional_groups_ge2_retailers": 2,
+        "retained_groups_ge2_retailers": 2,
+        "usable_ge2_groups": 2
+      },
+      "dishwasher": {
+        "clean_usable_ge2_groups": 45,
+        "conflicting_usable_ge2_groups": 3,
+        "exported_products": 48,
+        "priced_ge2_groups": 49,
+        "priced_ge3_groups": 7,
+        "provisional_groups_ge2_retailers": 67,
+        "retained_groups_ge2_retailers": 67,
+        "usable_ge2_groups": 48,
+        "usable_ge3_groups": 7
+      },
+      "freezer": {
+        "clean_usable_ge2_groups": 2,
+        "conflicting_usable_ge2_groups": 1,
+        "exported_products": 3,
+        "priced_ge2_groups": 3,
+        "provisional_groups_ge2_retailers": 4,
+        "retained_groups_ge2_retailers": 4,
+        "usable_ge2_groups": 3
+      },
+      "microwave": {
+        "clean_usable_ge2_groups": 8,
+        "conflicting_usable_ge2_groups": 3,
+        "exported_products": 11,
+        "priced_ge2_groups": 11,
+        "priced_ge3_groups": 1,
+        "provisional_groups_ge2_retailers": 16,
+        "retained_groups_ge2_retailers": 16,
+        "usable_ge2_groups": 11,
+        "usable_ge3_groups": 1
+      },
+      "oven": {
+        "clean_usable_ge2_groups": 50,
+        "conflicting_usable_ge2_groups": 3,
+        "exported_products": 53,
+        "priced_ge2_groups": 54,
+        "priced_ge3_groups": 12,
+        "provisional_groups_ge2_retailers": 75,
+        "retained_groups_ge2_retailers": 73,
+        "usable_ge2_groups": 53,
+        "usable_ge3_groups": 12
+      },
+      "refrigerator": {
+        "clean_usable_ge2_groups": 72,
+        "conflicting_usable_ge2_groups": 31,
+        "exported_products": 103,
+        "priced_ge2_groups": 103,
+        "priced_ge3_groups": 15,
+        "provisional_groups_ge2_retailers": 173,
+        "retained_groups_ge2_retailers": 172,
+        "usable_ge2_groups": 103,
+        "usable_ge3_groups": 15
+      },
+      "vacuum cleaner": {
+        "clean_usable_ge2_groups": 7,
+        "exported_products": 7,
+        "priced_ge2_groups": 7,
+        "provisional_groups_ge2_retailers": 8,
+        "retained_groups_ge2_retailers": 8,
+        "usable_ge2_groups": 7
+      },
+      "washing machine": {
+        "clean_usable_ge2_groups": 68,
+        "conflicting_usable_ge2_groups": 22,
+        "exported_products": 90,
+        "priced_ge2_groups": 90,
+        "priced_ge3_groups": 14,
+        "provisional_groups_ge2_retailers": 131,
+        "retained_groups_ge2_retailers": 131,
+        "usable_ge2_groups": 90,
+        "usable_ge3_groups": 14
+      }
+    },
+    "clean_groups": 394,
+    "clean_priced_ge2_groups": 264,
+    "clean_priced_ge3_groups": 31,
+    "clean_usable_ge2_groups": 262,
+    "clean_usable_ge3_groups": 31,
+    "complete_exact_key_eligible_listings": 2341,
+    "conflicting_groups": 90,
+    "conflicting_usable_ge2_groups": 63,
+    "eligible_scoped_retailer_listings": 2501,
+    "evidence_raw_path_hash_status_counts": {
+      "hashed_retained_bytes": 3039
+    },
+    "exported_groups_exactly_matching_supplied_confirmations": 0,
+    "exported_priced_listings_in_products": 717,
+    "exported_products": 325,
+    "exported_usable_listings_in_products": 717,
+    "funnel_groups": {
+      "after_allowed_category_groups_ge2_retailers": 487,
+      "after_brand_conflict_exclusion_groups_ge2_retailers": 487,
+      "after_valid_model_reference_groups_ge2_retailers": 484,
+      "provisional_exact_key_groups_ge2_retailers": 487
+    },
+    "funnel_listings_excluded": {
+      "brand_conflict": 2,
+      "category_not_allowed_complete_key": 0,
+      "implausible_model_reference": 94,
+      "incomplete_exact_key": 160
+    },
+    "human_review_pairs": 723,
+    "independently_confirmed_cross_retailer_products_gate": 0,
+    "out_of_stock": {
+      "group_retailer_pairs_priced_unavailable": 0,
+      "groups_with_any_priced_unavailable_retailer": 0,
+      "priced_ge2_but_usable_lt2_groups": 2
+    },
+    "pairs_in_retained_groups": {
+      "all_pairs_checked": 921,
+      "conflicting_pairs": 137,
+      "cross_retailer_pairs": 918
+    },
+    "priced_ge2_groups": 327,
+    "priced_ge3_groups": 49,
+    "primary_parser_accepted_listings": 2501,
+    "retained_groups_ge2_retailers": 484,
+    "risk_flag_counts_in_retained_groups": {
+      "capacity_ambiguous": 15,
+      "capacity_conflict": 66,
+      "capacity_unknown_a": 148,
+      "capacity_unknown_b": 142,
+      "capacity_unknown_both": 148,
+      "dimensions_unknown_a": 13,
+      "dimensions_unknown_b": 11,
+      "dimensions_unknown_both": 894,
+      "edition_conflict": 2,
+      "edition_unknown_a": 64,
+      "edition_unknown_b": 48,
+      "edition_unknown_both": 774,
+      "energy_class_unknown_both": 921,
+      "finish_conflict": 61,
+      "finish_unknown_a": 232,
+      "finish_unknown_b": 192,
+      "finish_unknown_both": 144,
+      "power_ambiguous": 5,
+      "power_unknown_a": 6,
+      "power_unknown_b": 11,
+      "power_unknown_both": 902,
+      "spin_speed_conflict": 4,
+      "spin_speed_unknown_a": 69,
+      "spin_speed_unknown_b": 51,
+      "spin_speed_unknown_both": 688,
+      "title_inferred_reference": 169
+    },
+    "scoped_listings": 3356,
+    "unknown_availability_priced": {
+      "group_retailer_pairs_priced_unknown": 2,
+      "groups_with_any_priced_unknown_retailer": 2
+    },
+    "usable_ge2_groups": 325,
+    "usable_ge3_groups": 49
+  },
+  "definitions": {
+    "accepted": "present in primary_offer_listings.csv with primary_offer_status == primary_parser_accepted; the accepted ID set must equal the scoped eligible ID set and match the latest DB observation per listing.",
+    "clean": "Group where every within-group pair passes comparison() with no *_conflict, *_ambiguous or condition_or_bundle_risk flag (the confirmed_counts contradiction test). Unknown attributes do not block cleanliness and are not treated as equal.",
+    "conflicting": "Group with at least one non-clean pair. Conflicting groups with >= 2 usable retailers are still exported, flagged variant_check_status=conflicting, listed in conflicting_groups_detail, and queued for review; they are never counted in clean_* totals and no subgroup is silently salvaged.",
+    "eligible": "scoped_listings.csv scope_status == in_scope and source_type == retailer (audit_matching.load_inputs), DB field agreement enforced.",
+    "gap_queue_exclusion": "Only with --exclude-confirmed-groups AND --confirmed-annotations: groups whose retained member set exactly equals a gate-validated confirmed group are omitted from products.csv/human_review.csv and counted in already_confirmed_groups_excluded_from_gap_queue. Without the flag (default) behaviour is unchanged: confirmed groups are exported and marked. Subset/superset overlaps are never partially salvaged.",
+    "human_review_csv": "audit_matching PAIR_FIELDS pair schema (includes every CONFIRMATION_FIELDS column) for all cross-retailer pairs in exported groups, with comparison signals and retained-evidence hashes. All annotation fields (label, variant_mismatch, canonical_group_id, reviewer, review_status, confirmation_basis, reviewed_at_utc, review_notes) are blank; a reviewer must fill them independently before confirmed_counts can accept them.",
+    "priced_retailer": "Distinct retailer with >= 1 retained listing whose catalog price_mad_cents is a positive integer (any availability).",
+    "priced_unavailable_retailer": "Distinct retailer with >= 1 retained priced listing whose availability_status == unavailable (out of stock). Reported separately; never counted as usable.",
+    "priced_unknown_availability_retailer": "Distinct retailer with >= 1 retained priced listing whose availability is neither available nor unavailable. Whitespace-free unknown stock is never treated as available or out of stock.",
+    "priority": "Exported groups are ordered tier 1 (clean, >=2 usable retailers) before tier 2 (conflicting, >=2 usable retailers); within a tier by retained listing count ascending (fastest reviews first), then usable retailer count descending, then (brand, category, reference). priority_rank is the 1-based rank in that order among exported (gap-queue) groups. Priced groups with <2 usable retailers are counted in out_of_stock/priced counts but never exported: that would lower the usable-price gate.",
+    "products_csv": "One row per retained group with >= 2 usable distinct retailers. offers_json lists every priced retained listing in the group (usable, unavailable and unknown-availability separated by availability_status/usable_available_offer) with integer price_mad_cents, product/source URL, observed/collected UTC times, observation ID, raw_path, parser version and evidence_sha256.",
+    "provisional_exact_key_groups_ge2_retailers": "Complete exact_key (normalized brand + prepared category + full normalized reference) buckets over eligible listings with >= 2 distinct retailers, before brand/reference/price filters. This is the run13-comparable funnel stage.",
+    "retained": "Complete-key eligible listings in an allowed category, without a brand_conflict review flag, and whose normalized reference passes appliance_compare.preparation.valid_model_reference.",
+    "usable_retailer": "Distinct retailer with >= 1 retained listing that is priced and availability_status == available (usable_available_offer == 1 in the catalog export)."
+  },
+  "interpretation": "Provisional exact-key overlap candidates only. A candidate group, an exported product row, or a blank review-queue pair is NOT a human confirmation, a canonical product, or a leakage-safe group. Human-confirmed counts come only from the existing confirmed_counts gate on an explicitly supplied file.",
+  "limitations": [
+    "Exact-key groups are deterministic proposals, not independently validated products; unknown attributes remain unknown, never equal.",
+    "A clean group is only confirmable in principle: it still needs explicit independent human annotations passing confirmed_counts.",
+    "Conflicting groups are reported and queued, never subgroup-salvaged or silently dropped.",
+    "Prices are the latest catalog observation per listing (integer MAD cents); VAT treatment is whatever the primary-offer export recorded, not independently verified here.",
+    "No DB writes, canonical assignments, labels, folds, or network requests occur. Prior output directories are never overwritten."
+  ],
+  "provenance": {
+    "cli": "/home/bld/Courses_Vault/40-Data-and-Databases/Data-Science/project/.venv/bin/python scripts/export_overlap_coverage.py",
+    "inputs": {
+      "catalog_dir": "data/processed/acquisition_500_run13_20261215/stage2_primary",
+      "catalog_summary": {
+        "path": "data/processed/acquisition_500_run13_20261215/stage2_primary/summary.json",
+        "sha256": "2e3fc537bb0536e8936fd962fcc47cd662d2a3561ec47b831c8d0a516107ef6f"
+      },
+      "confirmed_annotations": null,
+      "db": {
+        "path": "data/processed/acquisition_500_run13_20261215/stage2.sqlite",
+        "sha256": "2886088d24b24a1ac69a280f6bea1a0bd7a6d69b4937e4427c9cbce502d09f38",
+        "sha256_after": "2886088d24b24a1ac69a280f6bea1a0bd7a6d69b4937e4427c9cbce502d09f38"
+      },
+      "primary_offer_listings": {
+        "path": "data/processed/acquisition_500_run13_20261215/stage2_primary/primary_offer_listings.csv",
+        "sha256": "36c4fc3749ee6b84b5a4a65e1188aa8ec1897134388b91caed4405e4614b396d"
+      },
+      "scoped_listings": {
+        "path": "data/processed/acquisition_500_run13_20261215/stage2_primary/scoped_listings.csv",
+        "sha256": "5f0111de248983e80ccad8390730f3f4e58922885197912d6c2a1677106f9ee2"
+      }
+    },
+    "operations": "audit_matching.load_inputs (read-only DB + scoped CSV agreement); audit_matching.exact_key/comparison for identity and variant checks; valid_model_reference for reference plausibility; audit_matching.confirmed_counts only when --confirmed-annotations is supplied; audit_matching.raw_evidence for retained-evidence hashes in the review queue.",
+    "output_dir": "data/processed/acquisition_500_run13_20261215/stage2_expanded_overlap",
+    "working_directory": "/home/bld/Courses_Vault/40-Data-and-Databases/Data-Science/project"
+  },
+  "rule_version": "overlap_coverage_v1"
+}

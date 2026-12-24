@@ -1,0 +1,196 @@
+{
+  "task": "Reach 500+ independently confirmed appliance products with cross-retailer prices",
+  "count_rule": "One complete normalized brand/category/full reference identity; >=2 distinct eligible retailers with available, positive integer MAD-cent primary offers; all member pairs compatible including same-retailer duplicates; independent human confirmation required. Priced-only and review opportunities are separate, not confirmations.",
+  "generated_at_utc": "2026-12-15T08:15:01Z",
+  "inputs": {
+    "data/processed/catalog_expanded_run13.sqlite": "f7fe97c34f107d8e0c336a7ae47fba13a140bae29c8085a33f7f89fad639f569",
+    "data/processed/run13_catalog/scoped_listings.csv": "f852ebb58e5d7c3c0586bc6dae602acca63e53aaceb34e50d324ae93a28399f2",
+    "data/processed/run13_catalog/primary_offer_listings.csv": "ea74cad182921a1ac872e7a59f4d463f62dd14cbe8e5ae3cbb84fcca2674d70a",
+    "data/processed/feasibility_500_audit_20261215/verified_offline_20261215/acquisition_singletons.csv": "a7fe51ad9cedc37cfd934f2d31661aef75c4c4aedb09e18a86947561ca3173c5",
+    "data/processed/feasibility_500_audit_20261215/verified_offline_20261215/identity_mapping.csv": "41ce26b98848c610793f773b0390e66b9981028ec7856e04bee1356ddaf33079",
+    "config/sources.toml": "cd1ca9db60016a27dea6480999f61c8711fc3b043ef57d777833f4db1b045d93",
+    "data/processed/acquisition_500_run13_20261215/policy.json": "fe177a8d036c07ef56fe2bc563cb3c4e777c6ea7780e2c5bf5c92997b68aa34e",
+    "data/processed/acquisition_500_run13_20261215/offline/seeds.csv": "bbbe7ad52f4a05e24c74b8a212359f6ecc289f228c72c281206ec71255114642"
+  },
+  "source_gates": {
+    "electro_bousfiha": {
+      "host": "electrobousfiha.com",
+      "selected": true,
+      "access": "verified_accessible",
+      "retention": "user_reported_granted",
+      "rpm": 20,
+      "delay": 3.05,
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/electro_bousfiha/2026-12-15T081303.852319_0000_5dbb147e16d94173a3a3d7be10c05c6c.body",
+      "stopped": false,
+      "rejections": [],
+      "gate_error": null
+    },
+    "tangerois": {
+      "host": "tangerois.ma",
+      "selected": true,
+      "access": "verified_accessible",
+      "retention": "user_reported_granted",
+      "rpm": 20,
+      "delay": 3.05,
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/tangerois/2026-12-15T081303.853251_0000_3b6f43dc89484140997ee0aa4d9c4a20.body",
+      "stopped": false,
+      "rejections": [],
+      "gate_error": null
+    },
+    "switch_electro": {
+      "host": "switchelectro.ma",
+      "selected": true,
+      "access": "verified_accessible",
+      "retention": "user_reported_granted",
+      "rpm": 20,
+      "delay": 3.05,
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/switch_electro/2026-12-15T081303.852969_0000_4b81386c16844375917a012ca39805a7.body",
+      "stopped": false,
+      "rejections": [],
+      "gate_error": null
+    },
+    "electroplus": {
+      "host": "electroplus.ma",
+      "selected": true,
+      "access": "verified_accessible",
+      "retention": "user_reported_granted",
+      "rpm": 20,
+      "delay": 3.05,
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/electroplus/2026-12-15T081303.853405_0000_2a21304c9cba4178a1d0cdf815fbd6ea.body",
+      "stopped": false,
+      "rejections": [],
+      "gate_error": null
+    },
+    "electrokoban": {
+      "host": "electrokoban.ma",
+      "selected": true,
+      "access": "verified_accessible",
+      "retention": "user_reported_granted",
+      "rpm": 20,
+      "delay": 3.05,
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/electrokoban/2026-12-15T081303.853918_0000_abb1fb0268874c4dacddb80623e83ebd.body",
+      "stopped": false,
+      "rejections": [],
+      "gate_error": null
+    },
+    "electromall": {
+      "host": "electromall.ma",
+      "selected": true,
+      "access": "verified_accessible",
+      "retention": "user_reported_granted",
+      "rpm": 20,
+      "delay": 3.05,
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/electromall/2026-12-15T081303.855161_0000_b4a41bf8d73b48f69ace910a48a78318.body",
+      "stopped": false,
+      "rejections": [],
+      "gate_error": null
+    },
+    "goldvision": {
+      "host": "goldvision.store",
+      "selected": true,
+      "access": "verified_accessible",
+      "retention": "user_reported_granted",
+      "rpm": 12,
+      "delay": 5.0,
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/goldvision/2026-12-15T081303.855879_0000_64fa62dc2c1e47e18970727dc7d7c063.body",
+      "stopped": false,
+      "rejections": [],
+      "gate_error": null
+    },
+    "electroplace": {
+      "host": "electroplace.ma",
+      "selected": true,
+      "access": "verified_accessible",
+      "retention": "user_reported_granted",
+      "rpm": 12,
+      "delay": 5.0,
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/electroplace/2026-12-15T081303.856839_0000_ac6ce27b83234d93b98da160a64c6e12.body",
+      "stopped": false,
+      "rejections": [],
+      "gate_error": null
+    },
+    "electroclub": {
+      "host": "electroclub.ma",
+      "selected": true,
+      "access": "verified_accessible",
+      "retention": "user_reported_granted",
+      "rpm": 12,
+      "delay": 5.0,
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/electroclub/2026-12-15T081303.857839_0000_328e1fa8380747ebbdbc2147ab3bdbfa.body",
+      "stopped": false,
+      "rejections": [],
+      "gate_error": null
+    },
+    "electromax": {
+      "host": "electromax.ma",
+      "selected": true,
+      "access": "verified_accessible",
+      "retention": "user_reported_granted",
+      "rpm": 12,
+      "delay": 5.0,
+      "policy": "data/raw/acquisition_500_run13_20261215/policy/electromax/2026-12-15T081303.858481_0000_3e5bac87cf57430794c5b37a33da1c36.body",
+      "stopped": false,
+      "rejections": [],
+      "gate_error": null
+    }
+  },
+  "authorization": "Configured, user-reported permission; no independent review of written authorization. Digitronics and other paused retailers excluded from collection.",
+  "scope": {
+    "core": [
+      "refrigerator",
+      "dishwasher",
+      "oven",
+      "washing_machine"
+    ],
+    "additional": [
+      "air_fryer",
+      "coffee_machine",
+      "vacuum_cleaner",
+      "microwave",
+      "blender",
+      "iron",
+      "cooktop",
+      "air_conditioner",
+      "freezer"
+    ],
+    "excluded": "cooker",
+    "count": "core and expanded independently; application baseline unchanged"
+  },
+  "initial_plan": {
+    "candidates": 375,
+    "retained": 258,
+    "rejected": {
+      "already strict": 55,
+      "prior failure: ValueError: explicit tax-exclusive offer; TTC comparability unresolved": 53,
+      "prior failure: ValueError: no unambiguous primary product offer": 1,
+      "partner not eligible": 8
+    },
+    "keys": 162,
+    "singleton_targets": 40,
+    "per_host": {
+      "electroclub": 44,
+      "electromax": 7,
+      "electroplace": 12,
+      "electroplus": 54,
+      "electromall": 83,
+      "switch_electro": 42,
+      "tangerois": 7,
+      "electrokoban": 9
+    },
+    "genuine_rechecks": 42,
+    "discovery_cap_per_host": 24,
+    "product_seed_cap_per_host_per_batch": 150,
+    "staging": "data/processed/acquisition_500_run13_20261215/stage1.sqlite",
+    "protocol": "identified one worker per enabled host, live policy and same-host HTTPS canonical query-free URL/redirect checks, stop 403/429; new DB only"
+  },
+  "baseline_declared_strict": 120,
+  "prior_unconfirmed": 104,
+  "strict_opportunity_limit_before": 224,
+  "minimum_gain_needed": 276,
+  "best_case_initial_plan_limit": 386,
+  "initial_best_case_shortfall": 114,
+  "blockers": [
+    "Actual parser, tax, stock, price, timestamp and variant passes unknown until collection and re-export",
+    "Need additional qualifying evidence beyond initial pool and independent human decisions; no assistant labels."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "rule_version": "matching_review_v2",
+  "input_rows_sha256": "1c0a2cf8f0203efecb563f4496482ceb5ea87672472cb1d852db236dbd94620a",
+  "raw_listings": 3165,
+  "scope_counts": {
+    "in_scope": 2914,
+    "excluded": 230,
+    "review": 21
+  },
+  "scope_reasons": {
+    "ambiguous_category": 6,
+    "bundle": 18,
+    "category_unresolved": 15,
+    "not_a_retailer_offer": 152,
+    "out_of_scope": 56,
+    "reviewed_category_page": 1,
+    "reviewed_standalone_freezer": 1,
+    "reviewed_standalone_microwave": 1,
+    "reviewed_surveillance_camera": 1,
+    "target_category": 2914
+  },
+  "in_scope_by_retailer": {
+    "digitronics": 267,
+    "electro_bousfiha": 101,
+    "electroclub": 193,
+    "electrokoban": 12,
+    "electromall": 1347,
+    "electromax": 65,
+    "electroplace": 71,
+    "electroplus": 206,
+    "goldvision": 10,
+    "switch_electro": 250,
+    "tangerois": 392
+  },
+  "in_scope_by_category": {
+    "cooker": 26,
+    "dishwasher": 422,
+    "oven": 576,
+    "refrigerator": 1019,
+    "washing_machine": 871
+  },
+  "in_scope_with_resolved_brand": 2630,
+  "review_pairs": 35339,
+  "review_buckets": {
+    "borderline": 107,
+    "exact_reference": 1297,
+    "high_similarity": 11,
+    "low_similarity": 1191,
+    "variant_risk": 32733
+  },
+  "top_k_per_other_retailer": 5,
+  "annotations": 0,
+  "canonical_assignments_created": 0,
+  "reviewed_scope_exclusions": 4,
+  "scope_decisions_path": "data/processed/matching_review/scope_decisions.csv",
+  "limitations": [
+    "Scope decisions are deterministic proposals, not human validation.",
+    "Non-retailer comparator aggregates are excluded from retailer matching.",
+    "Title-inferred references and finish/capacity signals need review; raw values are retained.",
+    "TF-IDF cosine scores are not probabilities; bucket thresholds are uncalibrated review heuristics.",
+    "Top-k blocking can miss matches, especially when brand or category is unresolved.",
+    "No fold assignments: establish reviewed product-family groups before model evaluation.",
+    "Latest failed or unknown checks remain missing/unknown; no older-price fallback."
+  ]
+}

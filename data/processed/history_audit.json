@@ -1,0 +1,1621 @@
+{
+  "audit_version": "history_feasibility_v1",
+  "audit_date_utc": "2026-12-04",
+  "decision": "audited",
+  "scope": {
+    "project_root": "/home/bld/Courses_Vault/40-Data-and-Databases/Data-Science/project",
+    "database_open_mode": "SQLite URI mode=ro; original database never written",
+    "database_path": "data/processed/catalog.sqlite",
+    "database_sha256_at_inspection": "4e5eafc6120feb4f692f7b76f3cb9c49267665d221b6e985e1c32adf1429efa7",
+    "only_created_artifact": "data/processed/history_audit.json",
+    "existing_audit_at_start": "absent, confirmed by read",
+    "inspection_methods": [
+      "Read-only SQLite queries against catalog and retained backup",
+      "Recursive project-only raw inventory and metadata/hash inspection",
+      "Project export CSV header and row-count inventory",
+      "15 retained primary JSON-LD price samples across seven configured sources",
+      "Retained ChofPrix dated-offer JSONL and matching HTML dates/prices",
+      "Project git reachable-history inspection with --all",
+      "Public primary-source methodology/history pages read without browser, login, guessed APIs or retailer collection"
+    ],
+    "excluded": [
+      ".git internals except git read-only history commands",
+      ".venv",
+      "__pycache__",
+      ".pytest_cache",
+      "Credentials and local session settings",
+      "All paths outside this project",
+      "Foreign history datasets"
+    ],
+    "local_inputs_read": [
+      "appliance_compare/schema.py",
+      "appliance_compare/labels.py",
+      "appliance_compare/refresh.py",
+      "appliance_compare/sources/electrokoban.py",
+      "config/sources.toml",
+      "scripts/request_historical_data.py",
+      "scripts/request_source_permissions.md",
+      "data/processed/feasibility_report.md",
+      "data/processed/collection_runs/refresh_2026-12-04.json",
+      "data/raw/user_supplied/2026-12-01/store_permissions.json"
+    ],
+    "project_data_artifacts": [
+      "data/processed/canonical_products.csv",
+      "data/processed/catalog.sqlite",
+      "data/processed/collection_runs.csv",
+      "data/processed/collection_runs/latest.json",
+      "data/processed/collection_runs/refresh_2026-12-04.json",
+      "data/processed/feasibility_report.csv",
+      "data/processed/field_dictionary.csv",
+      "data/processed/listings.csv",
+      "data/processed/matching_review/review_candidates.csv",
+      "data/processed/matching_review/scoped_listings.csv",
+      "data/processed/matching_review/summary.json",
+      "data/processed/model_predictions.csv",
+      "data/processed/morocco_store_candidates.csv",
+      "data/processed/morocco_store_coverage.csv",
+      "data/processed/morocco_store_evidence.csv",
+      "data/processed/morocco_store_identity_conflicts.csv",
+      "data/processed/price_labels.csv",
+      "data/processed/price_observations.csv",
+      "data/processed/retailers.csv",
+      "data/processed/store_discovery_manufacturer.csv",
+      "data/processed/store_discovery_parent.csv",
+      "data/processed/store_discovery_regional.csv",
+      "data/processed/store_discovery_retailers.csv",
+      "data/processed/stores.csv"
+    ],
+    "coverage_limit": "Raw bodies were not all semantically reparsed. All retained JSON response metadata with a SHA-256 field were validated; 15 price samples and the two retained provider-dated offers were inspected semantically. Filename and directory dates are inventory only, not verified price-history timestamps."
+  },
+  "database_inventory": {
+    "counts": {
+      "listings": 360,
+      "price_observations": 1171,
+      "canonical_products": 4,
+      "collection_runs": 7
+    },
+    "sources": [
+      {
+        "retailer_id": "electro_bousfiha",
+        "observation_count": 74,
+        "listing_count": 6,
+        "observed_first": "2026-12-01T21:49:29Z",
+        "observed_last": "2026-12-04T15:08:58.140628Z",
+        "collected_first": "2026-12-01T21:49:39Z",
+        "collected_last": "2026-12-04T15:08:58.140628Z",
+        "distinct_observation_dates": 4
+      },
+      {
+        "retailer_id": "electrokoban",
+        "observation_count": 162,
+        "listing_count": 27,
+        "observed_first": "2026-12-02T00:40:02Z",
+        "observed_last": "2026-12-04T15:10:04.674651Z",
+        "collected_first": "2026-12-02T00:40:14Z",
+        "collected_last": "2026-12-04T15:10:04.674651Z",
+        "distinct_observation_dates": 3
+      },
+      {
+        "retailer_id": "electromall",
+        "observation_count": 150,
+        "listing_count": 50,
+        "observed_first": "2026-12-02T00:42:45Z",
+        "observed_last": "2026-12-04T15:11:14.143892Z",
+        "collected_first": "2026-12-02T00:42:52Z",
+        "collected_last": "2026-12-04T15:11:14.143892Z",
+        "distinct_observation_dates": 2
+      },
+      {
+        "retailer_id": "electroplus",
+        "observation_count": 210,
+        "listing_count": 60,
+        "observed_first": "2026-12-01T23:07:19Z",
+        "observed_last": "2026-12-04T15:11:44.404215Z",
+        "collected_first": "2026-12-01T23:07:27Z",
+        "collected_last": "2026-12-04T15:11:44.404215Z",
+        "distinct_observation_dates": 3
+      },
+      {
+        "retailer_id": "leprix",
+        "observation_count": 258,
+        "listing_count": 129,
+        "observed_first": "2026-12-01T23:59:27Z",
+        "observed_last": "2026-12-04T15:15:14.497634Z",
+        "collected_first": "2026-12-01T23:59:34Z",
+        "collected_last": "2026-12-04T15:15:14.497634Z",
+        "distinct_observation_dates": 2
+      },
+      {
+        "retailer_id": "switch_electro",
+        "observation_count": 242,
+        "listing_count": 81,
+        "observed_first": "2026-12-01T22:56:17Z",
+        "observed_last": "2026-12-04T15:12:48.419930Z",
+        "collected_first": "2026-12-01T22:56:35Z",
+        "collected_last": "2026-12-04T15:12:48.419930Z",
+        "distinct_observation_dates": 3
+      },
+      {
+        "retailer_id": "tangerois",
+        "observation_count": 75,
+        "listing_count": 7,
+        "observed_first": "2026-12-01T22:31:50Z",
+        "observed_last": "2026-12-04T15:09:03.241567Z",
+        "collected_first": "2026-12-01T22:32:00Z",
+        "collected_last": "2026-12-04T15:09:03.241567Z",
+        "distinct_observation_dates": 4
+      }
+    ],
+    "overall_timestamps": {
+      "observed_first": "2026-12-01T21:49:29Z",
+      "observed_last": "2026-12-04T15:15:14.497634Z",
+      "collected_first": "2026-12-01T21:49:39Z",
+      "collected_last": "2026-12-04T15:15:14.497634Z"
+    },
+    "observation_dates": [
+      {
+        "date_utc": "2026-12-01",
+        "observations": 282
+      },
+      {
+        "date_utc": "2026-12-02",
+        "observations": 172
+      },
+      {
+        "date_utc": "2026-12-03",
+        "observations": 357
+      },
+      {
+        "date_utc": "2026-12-04",
+        "observations": 360
+      }
+    ],
+    "maximum_distinct_observation_dates_per_listing": 4,
+    "parser_status_counts": [
+      {
+        "parser_version": "electro_bousfiha_v1",
+        "availability_status": "available",
+        "count": 55,
+        "min_price_mad_cents": 14900,
+        "max_price_mad_cents": 1999000
+      },
+      {
+        "parser_version": "electro_bousfiha_v1",
+        "availability_status": "unavailable",
+        "count": 13,
+        "min_price_mad_cents": null,
+        "max_price_mad_cents": null
+      },
+      {
+        "parser_version": "electrokoban_v1",
+        "availability_status": "available",
+        "count": 135,
+        "min_price_mad_cents": 10000,
+        "max_price_mad_cents": 53110000
+      },
+      {
+        "parser_version": "electromall_v1",
+        "availability_status": "available",
+        "count": 50,
+        "min_price_mad_cents": 199800,
+        "max_price_mad_cents": 1415900
+      },
+      {
+        "parser_version": "electromall_v1",
+        "availability_status": "unknown",
+        "count": 50,
+        "min_price_mad_cents": null,
+        "max_price_mad_cents": null
+      },
+      {
+        "parser_version": "electroplus_v1",
+        "availability_status": "available",
+        "count": 98,
+        "min_price_mad_cents": 129900,
+        "max_price_mad_cents": 1299900
+      },
+      {
+        "parser_version": "electroplus_v1",
+        "availability_status": "unavailable",
+        "count": 52,
+        "min_price_mad_cents": null,
+        "max_price_mad_cents": null
+      },
+      {
+        "parser_version": "leprix_v1",
+        "availability_status": "unknown",
+        "count": 129,
+        "min_price_mad_cents": 169900,
+        "max_price_mad_cents": 2279900
+      },
+      {
+        "parser_version": "primary_offer_v1",
+        "availability_status": "available",
+        "count": 192,
+        "min_price_mad_cents": 14900,
+        "max_price_mad_cents": 1999000
+      },
+      {
+        "parser_version": "primary_offer_v1",
+        "availability_status": "collection_failed",
+        "count": 3,
+        "min_price_mad_cents": null,
+        "max_price_mad_cents": null
+      },
+      {
+        "parser_version": "primary_offer_v1",
+        "availability_status": "unavailable",
+        "count": 35,
+        "min_price_mad_cents": null,
+        "max_price_mad_cents": null
+      },
+      {
+        "parser_version": "primary_offer_v1",
+        "availability_status": "unknown",
+        "count": 130,
+        "min_price_mad_cents": 169900,
+        "max_price_mad_cents": 2279900
+      },
+      {
+        "parser_version": "switch_electro_v1",
+        "availability_status": "available",
+        "count": 160,
+        "min_price_mad_cents": 24900,
+        "max_price_mad_cents": 1890000
+      },
+      {
+        "parser_version": "switch_electro_v1",
+        "availability_status": "unavailable",
+        "count": 1,
+        "min_price_mad_cents": null,
+        "max_price_mad_cents": null
+      },
+      {
+        "parser_version": "tangerois_v1",
+        "availability_status": "available",
+        "count": 68,
+        "min_price_mad_cents": 149900,
+        "max_price_mad_cents": 799900
+      }
+    ],
+    "collection_runs": [
+      {
+        "retailer_id": "electro_bousfiha",
+        "started_at_utc": "2026-12-04T15:08:43Z",
+        "finished_at_utc": "2026-12-04T15:08:59Z",
+        "status": "partial"
+      },
+      {
+        "retailer_id": "tangerois",
+        "started_at_utc": "2026-12-04T15:08:43Z",
+        "finished_at_utc": "2026-12-04T15:09:04Z",
+        "status": "success"
+      },
+      {
+        "retailer_id": "electrokoban",
+        "started_at_utc": "2026-12-04T15:08:43Z",
+        "finished_at_utc": "2026-12-04T15:10:04Z",
+        "status": "success"
+      },
+      {
+        "retailer_id": "electromall",
+        "started_at_utc": "2026-12-04T15:08:43Z",
+        "finished_at_utc": "2026-12-04T15:11:14Z",
+        "status": "partial"
+      },
+      {
+        "retailer_id": "electroplus",
+        "started_at_utc": "2026-12-04T15:08:43Z",
+        "finished_at_utc": "2026-12-04T15:11:44Z",
+        "status": "success"
+      },
+      {
+        "retailer_id": "switch_electro",
+        "started_at_utc": "2026-12-04T15:08:43Z",
+        "finished_at_utc": "2026-12-04T15:12:48Z",
+        "status": "partial"
+      },
+      {
+        "retailer_id": "leprix",
+        "started_at_utc": "2026-12-04T15:08:43Z",
+        "finished_at_utc": "2026-12-04T15:15:14Z",
+        "status": "success"
+      }
+    ],
+    "collection_report_paths": [
+      "data/processed/collection_runs/latest.json",
+      "data/processed/collection_runs/refresh_2026-12-04.json",
+      "data/processed/collection_runs.csv"
+    ],
+    "collection_report_limits": "Only seven runs, all December 4, are persisted in collection_runs. Historical raw directories or listing observation timestamps do not prove earlier collection runs were fully recorded.",
+    "csv_inventory": [
+      {
+        "path": "data/processed/canonical_products.csv",
+        "rows": 4,
+        "fields": [
+          "canonical_product_id",
+          "brand",
+          "model_reference",
+          "category",
+          "capacity",
+          "dimensions",
+          "energy_class"
+        ]
+      },
+      {
+        "path": "data/processed/collection_runs.csv",
+        "rows": 7,
+        "fields": [
+          "run_id",
+          "retailer_id",
+          "started_at_utc",
+          "finished_at_utc",
+          "status",
+          "report_json"
+        ]
+      },
+      {
+        "path": "data/processed/feasibility_report.csv",
+        "rows": 17,
+        "fields": [
+          "source",
+          "category",
+          "listing_count",
+          "distinct_product_reference_count",
+          "matched_cross_store_candidate_count",
+          "observation_date_range",
+          "valid_daily_coverage_count",
+          "failed_check_count",
+          "history_provenance_status"
+        ]
+      },
+      {
+        "path": "data/processed/field_dictionary.csv",
+        "rows": 85,
+        "fields": [
+          "table",
+          "field",
+          "type",
+          "meaning",
+          "missing_semantics"
+        ]
+      },
+      {
+        "path": "data/processed/listings.csv",
+        "rows": 360,
+        "fields": [
+          "listing_id",
+          "retailer_id",
+          "seller_id",
+          "source_product_id",
+          "canonical_product_id",
+          "product_url",
+          "raw_title",
+          "raw_brand",
+          "raw_model",
+          "raw_category",
+          "raw_capacity",
+          "raw_energy_class",
+          "first_seen_at_utc",
+          "last_seen_at_utc"
+        ]
+      },
+      {
+        "path": "data/processed/matching_review/review_candidates.csv",
+        "rows": 274,
+        "fields": [
+          "listing_id_a",
+          "listing_id_b",
+          "blocking_brand",
+          "blocking_category",
+          "tfidf_cosine",
+          "reference_equal",
+          "variant_review_flags",
+          "review_bucket",
+          "retailer_id_a",
+          "raw_title_a",
+          "product_url_a",
+          "prepared_reference_a",
+          "reference_source_a",
+          "prepared_capacity_a",
+          "capacity_unit_a",
+          "finish_tokens_a",
+          "latest_price_mad_cents_a",
+          "latest_availability_status_a",
+          "retailer_id_b",
+          "raw_title_b",
+          "product_url_b",
+          "prepared_reference_b",
+          "reference_source_b",
+          "prepared_capacity_b",
+          "capacity_unit_b",
+          "finish_tokens_b",
+          "latest_price_mad_cents_b",
+          "latest_availability_status_b",
+          "same_product",
+          "is_same_variant",
+          "same_model_diff_variant",
+          "reviewer",
+          "review_notes"
+        ]
+      },
+      {
+        "path": "data/processed/matching_review/scoped_listings.csv",
+        "rows": 360,
+        "fields": [
+          "listing_id",
+          "retailer_id",
+          "seller_id",
+          "source_product_id",
+          "canonical_product_id",
+          "product_url",
+          "raw_title",
+          "raw_brand",
+          "raw_model",
+          "raw_category",
+          "raw_capacity",
+          "raw_energy_class",
+          "first_seen_at_utc",
+          "last_seen_at_utc",
+          "source_type",
+          "latest_price_mad_cents",
+          "latest_availability_status",
+          "latest_observed_at_utc",
+          "normalized_title",
+          "normalized_brand",
+          "prepared_category",
+          "prepared_reference",
+          "reference_source",
+          "prepared_capacity",
+          "capacity_unit",
+          "finish_tokens",
+          "scope_status",
+          "scope_reason",
+          "review_flags",
+          "preparation_rule"
+        ]
+      },
+      {
+        "path": "data/processed/model_predictions.csv",
+        "rows": 0,
+        "fields": [
+          "prediction_id",
+          "canonical_product_id",
+          "as_of_utc",
+          "drop_probability",
+          "prediction_status",
+          "horizon_days",
+          "model_version"
+        ]
+      },
+      {
+        "path": "data/processed/morocco_store_candidates.csv",
+        "rows": 163,
+        "fields": [
+          "store_id",
+          "retailer_name",
+          "store_name",
+          "city",
+          "address",
+          "official_website",
+          "evidence_url",
+          "evidence_urls",
+          "evidence_level",
+          "checked_on",
+          "permission_status",
+          "permission_record_ids",
+          "public_redistribution",
+          "latitude",
+          "longitude",
+          "location_verified",
+          "identity_status",
+          "source_record_count",
+          "source_record_ids",
+          "source_files",
+          "notes"
+        ]
+      },
+      {
+        "path": "data/processed/morocco_store_coverage.csv",
+        "rows": 29,
+        "fields": [
+          "city",
+          "candidate_entries",
+          "official_source_entries",
+          "directory_or_snippet_entries",
+          "user_only_entries"
+        ]
+      },
+      {
+        "path": "data/processed/morocco_store_evidence.csv",
+        "rows": 199,
+        "fields": [
+          "source_record_id",
+          "candidate_store_id",
+          "inclusion_status",
+          "exclusion_reason",
+          "retailer_name",
+          "store_name",
+          "city",
+          "address",
+          "official_website",
+          "evidence_url",
+          "evidence_level",
+          "checked_on",
+          "permission_status",
+          "latitude",
+          "longitude",
+          "location_verified",
+          "notes",
+          "source_file"
+        ]
+      },
+      {
+        "path": "data/processed/morocco_store_identity_conflicts.csv",
+        "rows": 4,
+        "fields": [
+          "store_id_a",
+          "store_id_b",
+          "source_record_a",
+          "source_record_b",
+          "status",
+          "reason"
+        ]
+      },
+      {
+        "path": "data/processed/price_labels.csv",
+        "rows": 0,
+        "fields": [
+          "canonical_product_id",
+          "baseline_date_utc",
+          "reference_price_cents",
+          "minimum_future_price_cents",
+          "qualifying_date_utc",
+          "coverage_days",
+          "expected_days",
+          "label",
+          "rule_version"
+        ]
+      },
+      {
+        "path": "data/processed/price_observations.csv",
+        "rows": 1171,
+        "fields": [
+          "observation_id",
+          "listing_id",
+          "observed_at_utc",
+          "price_mad_cents",
+          "struck_price_mad_cents",
+          "promotion_flag",
+          "availability_status",
+          "source_url",
+          "raw_path",
+          "collected_at_utc",
+          "parser_version"
+        ]
+      },
+      {
+        "path": "data/processed/retailers.csv",
+        "rows": 7,
+        "fields": [
+          "retailer_id",
+          "name",
+          "source_url",
+          "source_type",
+          "access_checked_at"
+        ]
+      },
+      {
+        "path": "data/processed/store_discovery_manufacturer.csv",
+        "rows": 86,
+        "fields": [
+          "retailer_name",
+          "store_name",
+          "city",
+          "address",
+          "official_website",
+          "evidence_url",
+          "evidence_level",
+          "checked_on",
+          "permission_status",
+          "latitude",
+          "longitude",
+          "location_verified",
+          "notes"
+        ]
+      },
+      {
+        "path": "data/processed/store_discovery_parent.csv",
+        "rows": 18,
+        "fields": [
+          "retailer_name",
+          "store_name",
+          "city",
+          "address",
+          "official_website",
+          "evidence_url",
+          "evidence_level",
+          "checked_on",
+          "permission_status",
+          "latitude",
+          "longitude",
+          "location_verified",
+          "notes"
+        ]
+      },
+      {
+        "path": "data/processed/store_discovery_regional.csv",
+        "rows": 49,
+        "fields": [
+          "retailer_name",
+          "store_name",
+          "city",
+          "address",
+          "official_website",
+          "evidence_url",
+          "evidence_level",
+          "checked_on",
+          "permission_status",
+          "latitude",
+          "longitude",
+          "location_verified",
+          "notes"
+        ]
+      },
+      {
+        "path": "data/processed/store_discovery_retailers.csv",
+        "rows": 27,
+        "fields": [
+          "retailer_name",
+          "store_name",
+          "city",
+          "address",
+          "official_website",
+          "evidence_url",
+          "evidence_level",
+          "checked_on",
+          "permission_status",
+          "latitude",
+          "longitude",
+          "location_verified",
+          "notes"
+        ]
+      },
+      {
+        "path": "data/processed/stores.csv",
+        "rows": 0,
+        "fields": [
+          "store_id",
+          "retailer_id",
+          "name",
+          "address",
+          "city",
+          "latitude",
+          "longitude",
+          "location_source_url",
+          "location_verified"
+        ]
+      }
+    ],
+    "non_history_artifacts": "Store candidates, location evidence, field dictionary and matching-review exports are discovery/preparation outputs, not older merchant-price observations."
+  },
+  "retained_raw_evidence": {
+    "file_count": 2487,
+    "file_suffix_counts": {
+      ".html": 2121,
+      ".json": 361,
+      ".jsonl": 1,
+      ".md": 3,
+      ".sqlite": 1
+    },
+    "directory_inventory": [
+      {
+        "directory": "data/raw/chofprix/2026-12-01",
+        "file_count": 3
+      },
+      {
+        "directory": "data/raw/collection_backups/2026-12-04",
+        "file_count": 1
+      },
+      {
+        "directory": "data/raw/electro_bousfiha/2026-12-01",
+        "file_count": 58
+      },
+      {
+        "directory": "data/raw/electro_bousfiha/2026-12-02",
+        "file_count": 24
+      },
+      {
+        "directory": "data/raw/electro_bousfiha/2026-12-03",
+        "file_count": 135
+      },
+      {
+        "directory": "data/raw/electro_bousfiha/2026-12-04",
+        "file_count": 10
+      },
+      {
+        "directory": "data/raw/electrokoban/2026-12-02",
+        "file_count": 90
+      },
+      {
+        "directory": "data/raw/electrokoban/2026-12-03",
+        "file_count": 112
+      },
+      {
+        "directory": "data/raw/electrokoban/2026-12-04",
+        "file_count": 54
+      },
+      {
+        "directory": "data/raw/electromall/2026-12-02",
+        "file_count": 150
+      },
+      {
+        "directory": "data/raw/electromall/2026-12-03",
+        "file_count": 59
+      },
+      {
+        "directory": "data/raw/electromall/2026-12-04",
+        "file_count": 100
+      },
+      {
+        "directory": "data/raw/electroplus/2026-12-01",
+        "file_count": 60
+      },
+      {
+        "directory": "data/raw/electroplus/2026-12-03",
+        "file_count": 153
+      },
+      {
+        "directory": "data/raw/electroplus/2026-12-04",
+        "file_count": 120
+      },
+      {
+        "directory": "data/raw/leprix/2026-12-01",
+        "file_count": 136
+      },
+      {
+        "directory": "data/raw/leprix/2026-12-02",
+        "file_count": 121
+      },
+      {
+        "directory": "data/raw/leprix/2026-12-03",
+        "file_count": 27
+      },
+      {
+        "directory": "data/raw/leprix/2026-12-04",
+        "file_count": 258
+      },
+      {
+        "directory": "data/raw/switch_electro/2026-12-01",
+        "file_count": 138
+      },
+      {
+        "directory": "data/raw/switch_electro/2026-12-02",
+        "file_count": 29
+      },
+      {
+        "directory": "data/raw/switch_electro/2026-12-03",
+        "file_count": 307
+      },
+      {
+        "directory": "data/raw/switch_electro/2026-12-04",
+        "file_count": 162
+      },
+      {
+        "directory": "data/raw/tangerois/2026-12-01",
+        "file_count": 12
+      },
+      {
+        "directory": "data/raw/tangerois/2026-12-02",
+        "file_count": 21
+      },
+      {
+        "directory": "data/raw/tangerois/2026-12-03",
+        "file_count": 129
+      },
+      {
+        "directory": "data/raw/tangerois/2026-12-04",
+        "file_count": 14
+      },
+      {
+        "directory": "data/raw/user_supplied/2026-12-01",
+        "file_count": 3
+      },
+      {
+        "directory": "data/raw/user_supplied/2026-12-03",
+        "file_count": 1
+      }
+    ],
+    "response_metadata_integrity": {
+      "metadata_with_hash": 360,
+      "matching_raw_hash": 360,
+      "invalid_json_metadata": [],
+      "observations_linked_to_matching_url_and_collection_time_metadata": 359,
+      "url_or_collection_timestamp_mismatches": [],
+      "legacy_observations_without_equivalent_response_sidecars": 811,
+      "failed_observations_without_body_or_sidecar": 1,
+      "raw_body_missing_for_nonnull_database_raw_path": 0,
+      "raw_metadata_collection_range": {
+        "first": "2026-12-01T18:42:43.358597+00:00",
+        "last": "2026-12-04T15:15:14.497634Z"
+      }
+    },
+    "legacy_integrity_limit": "811 older database observations refer to existing HTML bodies but lack the response URL/timestamp/SHA-256 sidecar standard used on December 4. Existing file bytes are inspectable; their original response metadata cannot be independently reconstructed from filesystem dates.",
+    "backup": {
+      "path": "data/raw/collection_backups/2026-12-04/2026-12-04T150843Z_31c62c9c.sqlite",
+      "observations": 811,
+      "first_observed": "2026-12-01T21:49:29Z",
+      "last_observed": "2026-12-03T15:40:46Z",
+      "observation_ids_already_in_current_database": 811,
+      "new_or_older_history_not_in_current_database": 0,
+      "interpretation": "Pre-refresh snapshot, not an independent dataset and not additive observations."
+    },
+    "provider_dated_offer_sample": {
+      "jsonl_path": "data/raw/chofprix/2026-12-01/184243358597-frl3374b.offers.jsonl",
+      "metadata_path": "data/raw/chofprix/2026-12-01/184243358597-frl3374b.json",
+      "provider_product_url": "https://www.chofprix.ma/produit/beko-frl3374b-air-fryer-digitale-7-6l",
+      "retained_rows": [
+        {
+          "provider": "chofprix",
+          "provider_product_url": "https://www.chofprix.ma/produit/beko-frl3374b-air-fryer-digitale-7-6l",
+          "provider_reference": "FRL-3374-B",
+          "brand": "BEKO",
+          "title": "Beko FRL3374B air fryer digitale 7.6L",
+          "retailer_name": "Electroplanet",
+          "provider_offer_url": "https://www.chofprix.ma/go/180",
+          "merchant_product_url": null,
+          "displayed_price_mad_cents": 199900,
+          "availability_status": "available",
+          "provider_observation_time_text": "Prix et stock relevés le 07/09/2026 20:57",
+          "observed_at_utc": null,
+          "timestamp_status": "provider_local_timezone_unverified",
+          "collected_at_utc": "2026-12-01T18:42:43.358597+00:00",
+          "raw_path": "data/raw/chofprix/2026-12-01/184243358597-frl3374b.html",
+          "parser_version": "chofprix_pilot_v1",
+          "accepted_for_labels": false,
+          "publication_permission": "unconfirmed"
+        },
+        {
+          "provider": "chofprix",
+          "provider_product_url": "https://www.chofprix.ma/produit/beko-frl3374b-air-fryer-digitale-7-6l",
+          "provider_reference": "FRL-3374-B",
+          "brand": "BEKO",
+          "title": "Beko FRL3374B Air Fryer digitale 7,6L",
+          "retailer_name": "Tangerois",
+          "provider_offer_url": "https://www.chofprix.ma/go/310",
+          "merchant_product_url": null,
+          "displayed_price_mad_cents": 119900,
+          "availability_status": "unavailable",
+          "provider_observation_time_text": "Prix et stock relevés le 15/09/2026 19:26",
+          "observed_at_utc": null,
+          "timestamp_status": "provider_local_timezone_unverified",
+          "collected_at_utc": "2026-12-01T18:42:43.358597+00:00",
+          "raw_path": "data/raw/chofprix/2026-12-01/184243358597-frl3374b.html",
+          "parser_version": "chofprix_pilot_v1",
+          "accepted_for_labels": false,
+          "publication_permission": "unconfirmed"
+        }
+      ],
+      "provider_displayed_date_range_unverified_timezone": {
+        "first": "2026-09-07 20:57",
+        "last": "2026-09-15 19:26"
+      },
+      "html_contains_both_displayed_dates_and_prices": true,
+      "price_currency_evidence": "Retained Product/AggregateOffer/Offer JSON-LD explicitly states priceCurrency=MAD; displayed DH amounts 1999 and 1199 become integer cents 199900 and 119900.",
+      "usable_for_labels": false,
+      "reasons": [
+        "Only two observations, belonging to different merchants on different days; not two complete fixed-selected-retailer minima.",
+        "The 1199 MAD Tangerois displayed amount is attached to an unavailable offer and cannot form an available minimum.",
+        "Provider local timezone unverified; observed_at_utc intentionally null.",
+        "Merchant destination URLs not resolved in retained extraction.",
+        "Both records explicitly accepted_for_labels=false; publication permission unconfirmed.",
+        "The apparent 40% difference over eight days is not a valid positive under the fixed-retailer target."
+      ]
+    },
+    "other_local_history_export_result": "No additional historical price export, spreadsheet, parquet archive or collection log was discovered in the project artifact inventory. User-supplied markdown files are request drafts, and store_permissions.json contains no product prices."
+  },
+  "timestamp_findings": {
+    "all_database_observation_and_collection_timestamps_parse_as_offset_aware_utc": true,
+    "observations_with_observed_timestamp_after_collection_timestamp": 0,
+    "observed_and_collected_timestamp_differ_count": 811,
+    "collection_minus_observation_seconds": {
+      "minimum": 0.0,
+      "maximum": 581.0
+    },
+    "legacy_timestamp_semantics": "Legacy source adapters stamp observations with collection-run time and write response collection time separately. Their nonzero differences, up to 581 seconds, are not historical source dates.",
+    "excluded_date_fields": [
+      {
+        "field": "filesystem mtime/ctime, filename or directory date",
+        "reason": "Not an offer observation timestamp."
+      },
+      {
+        "field": "git author/commit date",
+        "reason": "Repository event, not the time a merchant offer was observed."
+      },
+      {
+        "field": "priceValidUntil/validThrough",
+        "examples": [
+          "2026-12-16",
+          "2026-12-19",
+          "2027-12-31"
+        ],
+        "reason": "Offer validity or schema template date, not evidence of past price checks."
+      },
+      {
+        "field": "datePublished/dateModified/pageUpdatedAt",
+        "examples": [
+          "2025-02-20T12:19:48+00:00",
+          "2025-12-29T15:08:08+00:00",
+          "2026-04-28T00:05:51+00:00"
+        ],
+        "reason": "Page publication/change metadata, not a dated merchant-price record. No pageUpdatedAt-based history was accepted."
+      },
+      {
+        "field": "struck/list/promotion price",
+        "reason": "Marketing amount without an independently observed date; not an earlier offer price."
+      }
+    ],
+    "raw_dates_not_in_database": "Raw HTML exists in source/day folders without database observations on those days, including leprix December 2/3 and electromall December 3. This does not establish complete retailer checks or justify creating missing observations.",
+    "existing_report_discrepancies": [
+      {
+        "path": "data/processed/feasibility_report.md",
+        "finding": "Per-source min-to-max ranges do not mean observations exist on every day: electromall and leprix have only two distinct dates; switch_electro and electroplus three. Overall four-date count is correct."
+      },
+      {
+        "path": "data/processed/feasibility_report.md",
+        "finding": "Database canonical metadata currently includes hua736ea0t and boschsms46ni20v; prose HBA736EA0T is not an independently validated match identity."
+      }
+    ]
+  },
+  "price_unit_and_semantic_findings": {
+    "database_nonnull_price_count": 1017,
+    "database_noninteger_price_count": 0,
+    "database_nonpositive_nonnull_price_count": 0,
+    "database_struck_price_nonnull_count": 0,
+    "currency_schema_limit": "Database column names declare MAD cents but there is no per-observation currency column. SQL type checks cannot independently establish raw currency, tax basis or correct product association.",
+    "sample_count": 15,
+    "raw_sample_currency": "All inspected primary JSON-LD prices/priceSpecifications state MAD. Decimal MAD multiplied by 100 is the intended unit; 8750.00 MAD is 875000 cents, not 53110000.",
+    "fresh_parser_contract": "appliance_compare/refresh.py requires priceCurrency=MAD, uses exact Decimal*100 conversion, rejects nonpositive/fractional cents, excludes ListPrice specifications, and leaves comparator availability unknown.",
+    "semantic_failures": [
+      {
+        "listing_id": "ek_6b7bde8fa285",
+        "legacy_observation_id": "33787e678b42149e990747b4",
+        "legacy_raw_path": "data/raw/electrokoban/2026-12-03/153713845.html",
+        "legacy_stored_price_mad_cents": 53110000,
+        "primary_raw_current_price_mad": "8750.00",
+        "primary_raw_list_price_mad": "9500.00",
+        "primary_raw_current_price_cents": 875000,
+        "fresh_observation_id": "87341bb3eba4cae6536756ee",
+        "fresh_raw_path": "data/raw/electrokoban/2026-12-04/151004_d8b21b1eff7c48f9bb716f179d5b7e78.html",
+        "fresh_stored_price_mad_cents": 875000,
+        "finding": "Same primary raw current amount on both retained pages. Difference in recorded values is parser inconsistency, not a proven price collapse."
+      },
+      {
+        "listing_id": "ek_27e7706e36a6",
+        "observation_id": "c1d17d8369b66241268c2de7",
+        "raw_path": "data/raw/electrokoban/2026-12-02/004014446.html",
+        "legacy_stored_price_mad_cents": 25000,
+        "legacy_status": "available",
+        "primary_raw_price_mad": "5149.00",
+        "primary_raw_availability": "https://schema.org/OutOfStock",
+        "finding": "Legacy amount/status conflict with the primary offer; the page cannot substantiate an available 250 MAD historical observation."
+      }
+    ],
+    "tax_comparability": {
+      "status": "unresolved",
+      "raw_paths": [
+        "data/raw/electrokoban/2026-12-03/153713845.html",
+        "data/raw/electrokoban/2026-12-04/151004_d8b21b1eff7c48f9bb716f179d5b7e78.html",
+        "data/raw/electrokoban/2026-12-02/004014446.html"
+      ],
+      "finding": "Primary priceSpecifications explicitly carry valueAddedTaxIncluded=false. MAD identity alone does not establish a common TTC comparison basis. No VAT multiplication or unit correction was applied by this audit."
+    },
+    "samples": [
+      {
+        "retailer_id": "electro_bousfiha",
+        "listing_id": "eb_bf5324bad1f0",
+        "observation_id": "8d09341c7e5e766a9d4fb6ee",
+        "observed_at_utc": "2026-12-01T21:49:29Z",
+        "parser_version": "electro_bousfiha_v1",
+        "recorded_price_mad_cents": 549900,
+        "source_url": "https://electrobousfiha.com/2-portes/9141-haier-s5-70cm-464l-noir-brosse.html",
+        "raw_path": "data/raw/electro_bousfiha/2026-12-01/214939199.html",
+        "raw_jsonld_products": [
+          {
+            "name": "REFRIGERATEUR HAIER S5 70CM 464L NOIR BROSSE",
+            "url": null,
+            "offers": [
+              {
+                "@type": "Offer",
+                "price": "5499",
+                "priceCurrency": "MAD",
+                "availability": "https://schema.org/InStock",
+                "priceValidUntil": "2026-12-16"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "retailer_id": "electro_bousfiha",
+        "listing_id": "eb_f8c0214d90e1",
+        "observation_id": "4f2691d4f2f785f82d1d94e7",
+        "observed_at_utc": "2026-12-04T15:08:57.513283Z",
+        "parser_version": "primary_offer_v1",
+        "recorded_price_mad_cents": 14900,
+        "source_url": "https://electrobousfiha.com/accueil/20392-tefal-poele-inox-20cm.html",
+        "raw_path": "data/raw/electro_bousfiha/2026-12-04/150857_bb74c1457d404c02bb91b5747f0af568.html",
+        "raw_jsonld_products": [
+          {
+            "name": "Tefal Poêle inox 20cm",
+            "url": null,
+            "offers": [
+              {
+                "@type": "Offer",
+                "price": "149",
+                "priceCurrency": "MAD",
+                "availability": "https://schema.org/InStock",
+                "priceValidUntil": "2026-12-19"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "retailer_id": "electrokoban",
+        "listing_id": "ek_27e7706e36a6",
+        "observation_id": "c1d17d8369b66241268c2de7",
+        "observed_at_utc": "2026-12-02T00:40:02Z",
+        "parser_version": "electrokoban_v1",
+        "recorded_price_mad_cents": 25000,
+        "source_url": "https://electrokoban.ma/product/arthur-martin-lave-vaisselle-asf5206lox/",
+        "raw_path": "data/raw/electrokoban/2026-12-02/004014446.html",
+        "raw_jsonld_products": [
+          {
+            "name": "Arthur Martin Lave-vaisselle ASF5206LOX",
+            "url": "https://electrokoban.ma/product/arthur-martin-lave-vaisselle-asf5206lox/",
+            "offers": [
+              {
+                "@type": "Offer",
+                "availability": "https://schema.org/OutOfStock",
+                "priceValidUntil": "2027-12-31",
+                "priceSpecification": [
+                  {
+                    "@type": "UnitPriceSpecification",
+                    "price": "5149.00",
+                    "priceCurrency": "MAD",
+                    "valueAddedTaxIncluded": false,
+                    "validThrough": "2027-12-31"
+                  },
+                  {
+                    "@type": "UnitPriceSpecification",
+                    "price": "6307.00",
+                    "priceCurrency": "MAD",
+                    "valueAddedTaxIncluded": false,
+                    "validThrough": "2027-12-31",
+                    "priceType": "https://schema.org/ListPrice"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "retailer_id": "electrokoban",
+        "listing_id": "ek_6b7bde8fa285",
+        "observation_id": "87341bb3eba4cae6536756ee",
+        "observed_at_utc": "2026-12-04T15:10:04.674651Z",
+        "parser_version": "primary_offer_v1",
+        "recorded_price_mad_cents": 875000,
+        "source_url": "https://electrokoban.ma/product/smart-tv-tcl-75p7k-qled-75-pouces-uhd-4k-google-tv/",
+        "raw_path": "data/raw/electrokoban/2026-12-04/151004_d8b21b1eff7c48f9bb716f179d5b7e78.html",
+        "raw_jsonld_products": [
+          {
+            "name": "Smart TV TCL 75P7K QLED 75 pouces UHD 4K Google TV",
+            "url": "https://electrokoban.ma/product/smart-tv-tcl-75p7k-qled-75-pouces-uhd-4k-google-tv/",
+            "offers": [
+              {
+                "@type": "Offer",
+                "availability": "https://schema.org/InStock",
+                "priceValidUntil": "2027-12-31",
+                "priceSpecification": [
+                  {
+                    "@type": "UnitPriceSpecification",
+                    "price": "8750.00",
+                    "priceCurrency": "MAD",
+                    "valueAddedTaxIncluded": false,
+                    "validThrough": "2027-12-31"
+                  },
+                  {
+                    "@type": "UnitPriceSpecification",
+                    "price": "9500.00",
+                    "priceCurrency": "MAD",
+                    "valueAddedTaxIncluded": false,
+                    "validThrough": "2027-12-31",
+                    "priceType": "https://schema.org/ListPrice"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "retailer_id": "electrokoban",
+        "listing_id": "ek_6b7bde8fa285",
+        "observation_id": "33787e678b42149e990747b4",
+        "observed_at_utc": "2026-12-03T15:29:29Z",
+        "parser_version": "electrokoban_v1",
+        "recorded_price_mad_cents": 53110000,
+        "source_url": "https://electrokoban.ma/product/smart-tv-tcl-75p7k-qled-75-pouces-uhd-4k-google-tv/",
+        "raw_path": "data/raw/electrokoban/2026-12-03/153713845.html",
+        "raw_jsonld_products": [
+          {
+            "name": "Smart TV TCL 75P7K QLED 75 pouces UHD 4K Google TV",
+            "url": "https://electrokoban.ma/product/smart-tv-tcl-75p7k-qled-75-pouces-uhd-4k-google-tv/",
+            "offers": [
+              {
+                "@type": "Offer",
+                "availability": "https://schema.org/InStock",
+                "priceValidUntil": "2027-12-31",
+                "priceSpecification": [
+                  {
+                    "@type": "UnitPriceSpecification",
+                    "price": "8750.00",
+                    "priceCurrency": "MAD",
+                    "valueAddedTaxIncluded": false,
+                    "validThrough": "2027-12-31"
+                  },
+                  {
+                    "@type": "UnitPriceSpecification",
+                    "price": "9500.00",
+                    "priceCurrency": "MAD",
+                    "valueAddedTaxIncluded": false,
+                    "validThrough": "2027-12-31",
+                    "priceType": "https://schema.org/ListPrice"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "retailer_id": "electromall",
+        "listing_id": "em_9c0c5864a5f0",
+        "observation_id": "d47c29e02a54341d4f42a7df",
+        "observed_at_utc": "2026-12-02T00:56:19Z",
+        "parser_version": "electromall_v1",
+        "recorded_price_mad_cents": 309900,
+        "source_url": "https://electromall.ma/produit/candy-congel-200l-cmch200fsm/",
+        "raw_path": "data/raw/electromall/2026-12-02/005626089.html",
+        "raw_jsonld_products": [
+          {
+            "name": "Congélateur Candy CMCH200FSM 200 L Gris",
+            "url": "https://electromall.ma/produit/candy-congel-200l-cmch200fsm/",
+            "offers": [
+              {
+                "@type": "Offer",
+                "price": "3099",
+                "priceCurrency": "MAD",
+                "availability": "https://schema.org/InStock",
+                "priceValidUntil": "2027-12-31",
+                "priceSpecification": [
+                  {
+                    "@type": "UnitPriceSpecification",
+                    "price": "3099",
+                    "priceCurrency": "MAD",
+                    "validThrough": "2027-12-31"
+                  },
+                  {
+                    "@type": "UnitPriceSpecification",
+                    "price": "4089",
+                    "priceCurrency": "MAD",
+                    "validThrough": "2027-12-31",
+                    "priceType": "https://schema.org/ListPrice"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": null,
+            "url": "https://electromall.ma/produit/candy-congel-200l-cmch200fsm/#product",
+            "offers": []
+          }
+        ]
+      },
+      {
+        "retailer_id": "electromall",
+        "listing_id": "em_437e7c723139",
+        "observation_id": "fc5cda1e93da914e76c5d5a6",
+        "observed_at_utc": "2026-12-04T15:11:14.143892Z",
+        "parser_version": "primary_offer_v1",
+        "recorded_price_mad_cents": 773000,
+        "source_url": "https://electromall.ma/produit/lave-vaisselle-dfc287hvs-lg-14-cvrt-noir/",
+        "raw_path": "data/raw/electromall/2026-12-04/151114_ab56f37e56cd442191fcde7edaa25649.html",
+        "raw_jsonld_products": [
+          {
+            "name": "LAVE VAISSELLE LG DFC287HVS 14 CVRT Silver",
+            "url": "https://electromall.ma/produit/lave-vaisselle-dfc287hvs-lg-14-cvrt-noir/",
+            "offers": [
+              {
+                "@type": "Offer",
+                "price": "7730",
+                "priceCurrency": "MAD",
+                "availability": "https://schema.org/InStock",
+                "priceValidUntil": "2027-12-31",
+                "priceSpecification": [
+                  {
+                    "@type": "UnitPriceSpecification",
+                    "price": "7730",
+                    "priceCurrency": "MAD",
+                    "validThrough": "2027-12-31"
+                  },
+                  {
+                    "@type": "UnitPriceSpecification",
+                    "price": "8430",
+                    "priceCurrency": "MAD",
+                    "validThrough": "2027-12-31",
+                    "priceType": "https://schema.org/ListPrice"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": null,
+            "url": "https://electromall.ma/produit/lave-vaisselle-dfc287hvs-lg-14-cvrt-noir/#product",
+            "offers": []
+          }
+        ]
+      },
+      {
+        "retailer_id": "electroplus",
+        "listing_id": "ep_f0ac142e5e18",
+        "observation_id": "51b292cf3c3253335fdf370b",
+        "observed_at_utc": "2026-12-01T23:07:19Z",
+        "parser_version": "electroplus_v1",
+        "recorded_price_mad_cents": 819900,
+        "source_url": "https://electroplus.ma/products/bosch-refrigerateur-poselibre-serie-4-346-l-inox-led-vitafresh-super-cooling-ksv36vl30u",
+        "raw_path": "data/raw/electroplus/2026-12-01/230731527.html",
+        "raw_jsonld_products": [
+          {
+            "name": "Bosch Réfrigérateur Pose‑Libre Série 4 – 346 L, Inox, LED, VitaFresh, Super Cooling – KSV36VL30U",
+            "url": "https://electroplus.ma/products/bosch-refrigerateur-poselibre-serie-4-346-l-inox-led-vitafresh-super-cooling-ksv36vl30u",
+            "offers": [
+              {
+                "@type": "Offer",
+                "price": "8199.0",
+                "priceCurrency": "MAD",
+                "availability": "https://schema.org/InStock"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "retailer_id": "electroplus",
+        "listing_id": "ep_a05b46ef3597",
+        "observation_id": "d22111546c73dee97a495b94",
+        "observed_at_utc": "2026-12-04T15:11:41.123977Z",
+        "parser_version": "primary_offer_v1",
+        "recorded_price_mad_cents": 199900,
+        "source_url": "https://electroplus.ma/products/candy-four-encastrable-60-cm-70-l-8-fonctions-chaleur-tournante-nettoyage-aquactiva-glissieres-telescopiques-fidc-x625-l",
+        "raw_path": "data/raw/electroplus/2026-12-04/151141_b1d7b215d3994c6aa193f1415e06137f.html",
+        "raw_jsonld_products": [
+          {
+            "name": "Candy Four encastrable 60 cm – 70 L, 8 fonctions, chaleur tournante, nettoyage Aquactiva, glissières télescopiques – FIDCP X625 L",
+            "url": "https://electroplus.ma/products/candy-four-encastrable-60-cm-70-l-8-fonctions-chaleur-tournante-nettoyage-aquactiva-glissieres-telescopiques-fidc-x625-l",
+            "offers": [
+              {
+                "@type": "Offer",
+                "price": "1999.0",
+                "priceCurrency": "MAD",
+                "availability": "https://schema.org/InStock"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "retailer_id": "leprix",
+        "listing_id": "lp_f47d84fff71d",
+        "observation_id": "b1ffe0f73a4cc64f3d550f23",
+        "observed_at_utc": "2026-12-01T23:59:27Z",
+        "parser_version": "leprix_v1",
+        "recorded_price_mad_cents": 685900,
+        "source_url": "https://www.leprix.ma/gros-electromenager/arthur-martin/ajf3542jox.htm",
+        "raw_path": "data/raw/leprix/2026-12-01/235934052.html",
+        "raw_jsonld_products": [
+          {
+            "name": "Arthur Martin AJF3542JOX",
+            "url": "https://www.leprix.ma/gros-electromenager/arthur-martin/ajf3542jox.htm",
+            "offers": [
+              {
+                "@type": "AggregateOffer",
+                "lowPrice": 6859,
+                "priceCurrency": "MAD"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "retailer_id": "leprix",
+        "listing_id": "lp_9d2012eac59e",
+        "observation_id": "6693df55ec75ade28ade145f",
+        "observed_at_utc": "2026-12-04T15:15:14.497634Z",
+        "parser_version": "primary_offer_v1",
+        "recorded_price_mad_cents": 255900,
+        "source_url": "https://www.leprix.ma/gros-electromenager/whirlpool/omr35hr0x.htm",
+        "raw_path": "data/raw/leprix/2026-12-04/151514_1f1c14006d21416f95bd8d4516db0d11.html",
+        "raw_jsonld_products": [
+          {
+            "name": "Whirlpool OMR35HR0X",
+            "url": "https://www.leprix.ma/gros-electromenager/whirlpool/omr35hr0x.htm",
+            "offers": [
+              {
+                "@type": "AggregateOffer",
+                "lowPrice": 2559,
+                "priceCurrency": "MAD"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "retailer_id": "switch_electro",
+        "listing_id": "sw_bd68c720f6ba",
+        "observation_id": "2177784e03d700466b0f2d46",
+        "observed_at_utc": "2026-12-01T22:56:17Z",
+        "parser_version": "switch_electro_v1",
+        "recorded_price_mad_cents": 24900,
+        "source_url": "https://switchelectro.ma/products/camera-hikvision-3k-etanche-20m-ds-2ce16k0t-exlf",
+        "raw_path": "data/raw/switch_electro/2026-12-01/225635084.html",
+        "raw_jsonld_products": [
+          {
+            "name": "Caméra Hikvision 3K 5MP étanche 20M DS-2CE16K0T-EXLF",
+            "url": "https://switchelectro.ma/products/camera-hikvision-3k-etanche-20m-ds-2ce16k0t-exlf",
+            "offers": [
+              {
+                "@type": "Offer",
+                "price": "249.00",
+                "priceCurrency": "MAD",
+                "availability": "http://schema.org/InStock"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "retailer_id": "switch_electro",
+        "listing_id": "sw_17c7b0f0f7d8",
+        "observation_id": "7e639d379bc213845f65c2f4",
+        "observed_at_utc": "2026-12-04T15:12:48.419930Z",
+        "parser_version": "primary_offer_v1",
+        "recorded_price_mad_cents": 273900,
+        "source_url": "https://switchelectro.ma/products/four-arthur-martin-electrique-multifonction-60cm-noir-azb2h00bk",
+        "raw_path": "data/raw/switch_electro/2026-12-04/151248_3c6faafc7eb2468999b96ad421e8b49a.html",
+        "raw_jsonld_products": [
+          {
+            "name": "Four Arthur Martin électrique multifonction 60 cm noir AZB2H00BK",
+            "url": "https://switchelectro.ma/products/four-arthur-martin-electrique-multifonction-60cm-noir-azb2h00bk",
+            "offers": [
+              {
+                "@type": "Offer",
+                "price": "2739.00",
+                "priceCurrency": "MAD",
+                "availability": "http://schema.org/InStock"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "retailer_id": "tangerois",
+        "listing_id": "tg_32e1e93b7fc5",
+        "observation_id": "52e8d1e5fda355f8806c30c8",
+        "observed_at_utc": "2026-12-01T22:31:50Z",
+        "parser_version": "tangerois_v1",
+        "recorded_price_mad_cents": 629900,
+        "source_url": "https://tangerois.ma/2portes/102639-refrigerateur-nf-70cm-450l-silver-a-ocean.html",
+        "raw_path": "data/raw/tangerois/2026-12-01/223159930.html",
+        "raw_jsonld_products": [
+          {
+            "name": "REFRIGERATEUR NF 70CM 450L SILVER A+ OCEAN",
+            "url": null,
+            "offers": [
+              {
+                "@type": "Offer",
+                "price": "6299",
+                "priceCurrency": "MAD",
+                "availability": "https://schema.org/InStock",
+                "priceValidUntil": "2026-12-16"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "retailer_id": "tangerois",
+        "listing_id": "tg_26485e5b340e",
+        "observation_id": "085b034f78a2ec77c0bd777f",
+        "observed_at_utc": "2026-12-04T15:09:03.241567Z",
+        "parser_version": "primary_offer_v1",
+        "recorded_price_mad_cents": 175000,
+        "source_url": "https://tangerois.ma/Airfryer/96015-friteuse-satisfry-air-fryer-large-5l-russell-hobbs.html",
+        "raw_path": "data/raw/tangerois/2026-12-04/150903_ee7e9584d398431585a8db5b7b1cbdeb.html",
+        "raw_jsonld_products": [
+          {
+            "name": "FRITEUSE SATISFRY AIR FRYER LARGE 5L RUSSELL HOBBS",
+            "url": null,
+            "offers": [
+              {
+                "@type": "Offer",
+                "price": "1750",
+                "priceCurrency": "MAD",
+                "availability": "https://schema.org/InStock",
+                "priceValidUntil": "2026-12-19"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "restriction": "Retained sample findings are not a complete revalidation of all legacy observations; neither legacy price drops nor model targets may be assumed valid from stored integer values alone."
+  },
+  "git_dataset_lineage": {
+    "scope": "All locally reachable refs, within project paths; no remote fetch, reflog recovery or out-of-project search.",
+    "commands": [
+      "git log --all --format=%H,%aI,%cI,%s --name-status -- data config/sources.toml scripts/request_historical_data.py scripts/request_source_permissions.md",
+      "git ls-files -- data",
+      "git log --all --format=%H,%aI,%cI,%s --name-status -- ."
+    ],
+    "tracked_data_files_at_inspection": 0,
+    "commits_touching_inspected_dataset_paths": 0,
+    "reachable_project_commit_ids": [
+      "8950e0cd10eeccd93e035721e772bbc5ed3a3d11",
+      "66dcd9208c77c0982fd38a2214442adec5638318",
+      "e4803b5eaa61622a11228e3da9e31e2f11844bc2",
+      "4aa702ce848349822231bb6374d06b08c85aac4e",
+      "5d674e274d00da502a8ad10f7c78703c2a6c3efc"
+    ],
+    "project_commit_date_range": "2026-11-30",
+    "finding": "Five reachable commits concern planning/brief documents. No committed dataset revision supplies older observation records; no git date is used as an observation date."
+  },
+  "public_primary_source_research": [
+    {
+      "url": "https://www.chofprix.ma/barometre-prix-maroc",
+      "consulted_on_utc": "2026-12-04",
+      "access": "Public page retrieved successfully via read; no browser/session.",
+      "source_displayed_update": "4 décembre 2026 à 12:00; timezone not specified",
+      "evidence": "Says observed price history retained over at most 180 days; compares first and last available daily best prices, not a fixed selected retailer universe. Shows 97 active appliance products, not 97 products with eligible 15-day outcomes. Beko example is 1999 MAD September 7 to 1199 MAD September 15 2026. Other displayed dates span August 28 to December 4 in the example table; this is not an inspected full export range. Currency explicitly MAD displayed DH.",
+      "history_status": "Promising Moroccan provider-held history lead, not a usable retained product history export.",
+      "permission": "Page permits citation with source and consultation date; this is not a bulk extraction/redistribution licence. Provider export request remains pending per user, not claimed sent or replied by audit.",
+      "next_access_blocker": "Obtain authorized merchant-level dated export, timezone, actual day coverage, availability semantics, stable seller/listing IDs and original source URLs; verify fixed-retailer minima rather than first/last comparator best prices.",
+      "imported_observations": 0
+    },
+    {
+      "url": "https://www.chofprix.ma/mentions-legales",
+      "consulted_on_utc": "2026-12-04",
+      "access": "Public page retrieved successfully.",
+      "source_displayed_update": "08/10/2026",
+      "evidence": "Data may derive from automated collection, open-page imports or manual admin entries. Offers may be expired or erroneous. Own content/organization/interface may not be reproduced without authorization; merchant rights remain separate.",
+      "history_status": "Permission/provenance constraints only, not observations.",
+      "permission": "Public viewing and citation do not establish a history-export licence or permission to republish merchant data.",
+      "imported_observations": 0
+    },
+    {
+      "url": "https://avita.ma/methodologie",
+      "consulted_on_utc": "2026-12-04",
+      "access": "Public page retrieved successfully independently of any parent-provided description.",
+      "source_displayed_reference_date": "11 novembre 2026",
+      "evidence": "States 32758 non-parapharmacy offers, including appliances, are historical with last update June 9 2026 and not reverified; no scheduled automatic price updates. Availability reflects observation time, and offers may disappear from comparison without erasing stored history.",
+      "history_status": "Potential provider archive request lead, but a historical snapshot is not a daily sequence or verified 15-day outcome.",
+      "permission": "No applicable dataset redistribution licence established on inspected methodology page. Not configured/enabled by this audit.",
+      "next_access_blocker": "Ask provider whether older merchant-level offer sequences actually exist and can be licensed; request dates/timezone/stock/identity/coverage, not just a June 9 snapshot.",
+      "imported_observations": 0
+    },
+    {
+      "url": "https://comptoirelectro.ma/methodologie/",
+      "consulted_on_utc": "2026-12-04",
+      "access": "Public page retrieved successfully.",
+      "source_displayed_observation_date": null,
+      "evidence": "Says prices regularly collected and verified from Moroccan merchants; each product page displays last verification date. No daily archive, feed export or retained 15-day record sequence was exposed on inspected page.",
+      "history_status": "Research/export request lead only; regular updates do not prove retained history.",
+      "permission": "Existing source selected=false; pending request per user. No independent written reuse/redistribution grant inspected; settings unchanged.",
+      "next_access_blocker": "Await provider response on export availability and intended reuse; establish dated per-merchant sequences and availability before considering labels.",
+      "imported_observations": 0
+    },
+    {
+      "url": "https://www.leprix.ma/gros-electromenager/arthur-martin/ajf3542jox.htm",
+      "consulted_on_utc": "2026-12-04",
+      "access": "Public comparator product page retrieved successfully; no merchant page fetched.",
+      "source_displayed_observation_date": null,
+      "evidence": "Advertises daily checks and shows one merchant offer/current aggregate. Inspected content contains no dated sequence; retained JSON-LD is AggregateOffer priceCurrency=MAD, not merchant observation history.",
+      "history_status": "Provider-held history remains unverified; no traceable history endpoint configured.",
+      "permission": "Configured retention status is user_reported_granted, not independently reviewed written authorization. Historical export request pending per user; no sending/reply claim made.",
+      "next_access_blocker": "Provider-authorized dated export with merchant attribution, source URLs, timezone and availability; separate historical retention from daily-update marketing.",
+      "imported_observations": 0
+    },
+    {
+      "url": "https://prixmaroc.org/fr/about",
+      "consulted_on_utc": "2026-12-04",
+      "access": "Current read failed: getaddrinfo ENOTFOUND prixmaroc.org.",
+      "source_displayed_observation_date": null,
+      "evidence": "Local request checklist records an earlier search-indexed API claim; direct access failed in this audit, so neither operational documented API nor data licence was verified.",
+      "history_status": "Unreachable research lead, not usable retained history.",
+      "permission": "Unknown; no credentials, endpoint guessing or workaround attempted.",
+      "next_access_blocker": "Reachable official documentation and explicit applicable export/API licence; provider response needed.",
+      "imported_observations": 0
+    },
+    {
+      "url": "https://karimiddouch.org/taman/",
+      "consulted_on_utc": "2026-12-04",
+      "access": "Public primary methodology/download-link page retrieved successfully; linked datasets not downloaded.",
+      "source_displayed_observation_date": null,
+      "evidence": "Public CSV/JSON links expose daily/monthly aggregate indices and category product counts, not offer-level appliance histories. Methodology carries missing product prices forward up to seven days and filters extreme changes. Source listed as Jumia Maroc.",
+      "published_download_urls": [
+        "https://karimiddouch.org/taman/data/daily_index.csv",
+        "https://karimiddouch.org/taman/data/monthly_index.csv",
+        "https://karimiddouch.org/taman/data/monthly_change_pct.csv",
+        "https://karimiddouch.org/taman/data/daily_product_counts.csv",
+        "https://karimiddouch.org/taman/data/index.json"
+      ],
+      "history_status": "Documented aggregate feed, unsuitable for fixed-retailer observed-price labels. Link targets not retrieved; no time series date range verified.",
+      "permission": "Page allows published indices with attribution Taman Morocco Daily Price Index; does not authorize inaccessible underlying merchant data.",
+      "next_access_blocker": "Would require separately authorized raw per-merchant observations without forward-filled missing checks; do not substitute an index.",
+      "imported_observations": 0
+    }
+  ],
+  "permission_and_access_status": {
+    "existing_request_emails": "Pending according to user. This audit neither sends emails nor verifies delivery or replies.",
+    "configuration": "No source gate, permission field, selected flag or request rate changed. Existing user_reported_granted fields and local metadata are reports, not independently inspected written agreements.",
+    "foreign_history": "No foreign dataset fetched or imported. Instructor approval remains mandatory before any foreign-history substitution.",
+    "network_limits_respected": [
+      "Only public search and primary-source content reads",
+      "No new retailer collection",
+      "No private or guessed endpoint",
+      "No login or browser session",
+      "No protection bypass",
+      "No historical data imported into original DB"
+    ]
+  },
+  "concrete_next_blockers": [
+    {
+      "priority": 1,
+      "blocker": "Authorized existing Moroccan merchant-level history export not yet received.",
+      "required_evidence": "Provider response/licence covering local retention, academic analysis and separately public redistribution/application use, with actual dated sample/export and provenance. Prioritize ChofPrix retained-history claim and existing leprix/Comptoir requests; Avita only if a sequence exists, not merely a historical snapshot."
+    },
+    {
+      "priority": 3,
+      "blocker": "Legacy amount/availability parsing and TTC comparability have concrete raw contradictions.",
+      "required_evidence": "Revalidate derived legacy observations against retained primary offers without overwriting raw evidence; resolve valueAddedTaxIncluded=false and related-product/list-price selection before claiming historical price movements."
+    },
+    {
+      "priority": 4,
+      "blocker": "Existing canonical assignments are not independent human-reviewed ground truth.",
+      "required_evidence": "Human review with actual annotator provenance and matching seller/model/variant identifiers. No annotation or permission claim fabricated by audit."
+    }
+  ],
+  "verification": {
+    "mode": "Read-only evidence inspection; no reusable code added, so no test run required.",
+    "sql_examples": [
+      "SELECT l.retailer_id,count(*),min(o.observed_at_utc),max(o.observed_at_utc),min(o.collected_at_utc),max(o.collected_at_utc),count(distinct substr(o.observed_at_utc,1,10)) FROM price_observations o JOIN listings l USING(listing_id) GROUP BY l.retailer_id",
+      "SELECT substr(observed_at_utc,1,10),count(*) FROM price_observations GROUP BY 1",
+      "SELECT parser_version,availability_status,count(*),min(price_mad_cents),max(price_mad_cents) FROM price_observations GROUP BY 1,2",
+      "SELECT count(*) FROM price_observations WHERE price_mad_cents IS NOT NULL AND (typeof(price_mad_cents)!='integer' OR price_mad_cents<=0)",
+      "SELECT retailer_id,started_at_utc,finished_at_utc,status FROM collection_runs"
+    ],
+    "results": [
+      "1171 observation records, 360 listings, four canonical products, zero label rows",
+      "Seven conditional valid baseline minima across 16 product/date rows; zero qualifying positives and zero complete negatives",
+      "All 360 retained hashed response sidecars match raw bodies; 359 DB URL/collection-time links match",
+      "811 pre-refresh observation IDs are wholly contained in current DB; no extra history in backup",
+      "No reachable dataset commits or tracked data files"
+    ],
+    "tool_limitations": "Initial broad find timed out; replaced with narrower literal/path inspection. One sample-inspection eval timed out during optional repeated date-marker scans after all 15 samples and core inventories had completed; subsequent evidence reads completed and no partial scan is represented as exhaustive semantic validation."
+  }
+}

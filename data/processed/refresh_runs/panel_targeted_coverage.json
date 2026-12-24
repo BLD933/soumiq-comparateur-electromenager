@@ -1,0 +1,76 @@
+{
+  "generated_at_utc": "2026-12-22T02:00:02Z",
+  "expected_file": "data/processed/refresh_runs/panel_targeted_expected.json",
+  "source_report_dir": "data/processed/refresh_runs/panel_targeted_sources",
+  "retailers": {
+    "electromall": {
+      "mode": "primary_refresh",
+      "expected_listings": 76,
+      "report_present": true,
+      "request_status": "success",
+      "successful_parses": 76,
+      "successful_today_listings": 76,
+      "error": null,
+      "ok": true
+    },
+    "electromax": {
+      "mode": "primary_refresh",
+      "expected_listings": 3,
+      "report_present": true,
+      "request_status": "success",
+      "successful_parses": 3,
+      "successful_today_listings": 3,
+      "error": null,
+      "ok": true
+    },
+    "electroplace": {
+      "mode": "primary_refresh",
+      "expected_listings": 6,
+      "report_present": true,
+      "request_status": "success",
+      "successful_parses": 6,
+      "successful_today_listings": 6,
+      "error": null,
+      "ok": true
+    },
+    "tangerois": {
+      "mode": "primary_refresh",
+      "expected_listings": 3,
+      "report_present": true,
+      "request_status": "success",
+      "successful_parses": 3,
+      "successful_today_listings": 3,
+      "error": null,
+      "ok": true
+    }
+  },
+  "deferred": {
+    "goldvision": {
+      "expected_listings": 0,
+      "mode": "deferred",
+      "reason": "deferred_by_workflow"
+    },
+    "electroclub": {
+      "expected_listings": 2,
+      "mode": "deferred",
+      "reason": "deferred_by_workflow; gate: access_status=blocked_http_429"
+    },
+    "electrokoban": {
+      "expected_listings": 0,
+      "mode": "deferred",
+      "reason": "deferred_by_workflow"
+    },
+    "digitronics": {
+      "expected_listings": 5,
+      "mode": "deferred",
+      "reason": "deferred_by_workflow; gate: access_status=blocked_http_403"
+    },
+    "switch_electro": {
+      "expected_listings": 7,
+      "mode": "deferred",
+      "reason": "gate: access_status=blocked_http_429"
+    }
+  },
+  "failures": [],
+  "ok": true
+}

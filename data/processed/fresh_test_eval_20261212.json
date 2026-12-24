@@ -1,0 +1,529 @@
+{
+  "status": "fresh_test_completed_zero_genuinely_new_listings",
+  "model": "data/processed/training_run11_fullsign_v82/models/matcher_pipeline.joblib",
+  "classifier_classes": [
+    0,
+    1
+  ],
+  "positive_index": 1,
+  "threshold": 0.5,
+  "fresh_db": "data/processed/catalog_fresh_test_20261212.sqlite",
+  "raw_dir": "data/raw/fresh_test_20261212",
+  "collect_results": {
+    "run_at_utc": "2026-12-12T01:32:04Z",
+    "results": {
+      "digitronics": {
+        "retailer_id": "digitronics",
+        "source_url": "https://digitronics.ma/",
+        "run_at_utc": "2026-12-12T01:32:04Z",
+        "request_status": "partial",
+        "availability_status": "available",
+        "listing_count": 56,
+        "observation_count": 56,
+        "error": "https://digitronics.ma/fr/produit/tcl-f120sd-refrigerateur-90-l-classe-a-compact-et-silencieux: title does not match category refrigerators: Mini Bar TCL 90 Litres Silver (F120SD); https://digitronics.ma/fr/produit/samsung-rr39c7df5s9-375-l: title does not match category refrigerators: Samsung RR39C7DF5S9 375 L; https://digitronics.ma/fr/produit/daiko-refrigerateur: title does not match category refrigerators: Daiko FHM400SD Mini-bar Thermoélectrique 40 L; https://digitronics.ma/fr/produit/genial-geo1012ss-mini-four-electrique-9l-650w: title does not match category ovens: Génial Mini Four Électrique –9L–650W",
+        "raw_path": null
+      },
+      "electroclub": {
+        "retailer_id": "electroclub",
+        "source_url": "https://electroclub.ma/",
+        "run_at_utc": "2026-12-12T01:32:04Z",
+        "request_status": "success",
+        "availability_status": "available",
+        "listing_count": 60,
+        "observation_count": 60,
+        "error": null,
+        "raw_path": null
+      },
+      "electroplace": {
+        "retailer_id": "electroplace",
+        "source_url": "https://electroplace.ma/",
+        "run_at_utc": "2026-12-12T01:32:04Z",
+        "request_status": "success",
+        "availability_status": "available",
+        "listing_count": 50,
+        "observation_count": 50,
+        "error": null,
+        "raw_path": null
+      },
+      "electromax": {
+        "retailer_id": "electromax",
+        "source_url": "https://electromax.ma/",
+        "run_at_utc": "2026-12-12T01:32:04Z",
+        "request_status": "partial",
+        "availability_status": "available",
+        "listing_count": 56,
+        "observation_count": 56,
+        "error": "https://electromax.ma/product/refrigerateur-haier-s5-70cm-464l-noir-brosse-hpr5718enmb/: title does not match category refrigerators: REFRIGERATEUR HAIER S5 70CM 464L NOIR BROSSE HPR5718ENMB au Maroc | ElectroMax; https://electromax.ma/product/ref-lg-2-portes-271l-net-inox-gr-b352wlcc/: title does not match category refrigerators: REF LG 2 PORTES 271L NET INOX GR-B352WLCC; https://electromax.ma/product/four-micro-onde-encastrable-25l-inox-efm-25-xg-in/: title does not match category ovens: KROHLER EFM-25-XG-IN FOUR À MICRO-ONDES ENCASTRABLE 25 L INOX au Maroc | ElectroMax; https://electromax.ma/product/four-a-micro-ondes-encastrable-inox-ammfb25bg/: title does not match category ovens: ARTHUR MARTIN AMMFB25BG FOUR À MICRO-ONDES ENCASTRABLE GRIL 25 L INOX",
+        "raw_path": null
+      },
+      "goldvision": {
+        "retailer_id": "goldvision",
+        "source_url": "https://goldvision.store/",
+        "run_at_utc": "2026-12-12T01:32:04Z",
+        "request_status": "success",
+        "availability_status": "available",
+        "listing_count": 20,
+        "observation_count": 20,
+        "error": null,
+        "raw_path": null
+      }
+    }
+  },
+  "counts": {
+    "fresh_db_listings_total": 242,
+    "fresh_db_by_retailer": {
+      "digitronics": 56,
+      "electroclub": 60,
+      "electromax": 56,
+      "electroplace": 50,
+      "goldvision": 20
+    },
+    "not_in_run11_eligible": 18,
+    "not_in_run11_eligible_by_retailer": {
+      "electroclub": 5,
+      "electromax": 2,
+      "electroplace": 1,
+      "goldvision": 10
+    },
+    "not_in_run11_eligible_in_scope": 0,
+    "not_in_run11_eligible_in_scope_by_retailer": {},
+    "not_in_run11_scoped_at_all": 0,
+    "in_run11_scoped_but_not_eligible": 18,
+    "fresh_usable_complete_exact_key": 0,
+    "scope_status_of_new": {
+      "review": 12,
+      "excluded": 6
+    },
+    "not_in_eligible_complete_exact_key_any_scope": 0,
+    "new_in_scope_by_retailer_complete_key": {}
+  },
+  "run11_eligible_listings": 2914,
+  "run11_scoped_listings": 3165,
+  "pair_counts_before_cap": {
+    "A_fresh_vs_run11_exact_same": 0,
+    "B_fresh_vs_run11_near_different": 0,
+    "C_fresh_vs_fresh_same_ref_same": 0
+  },
+  "pair_counts_after_cap": {
+    "A_fresh_vs_run11_exact_same": 0,
+    "B_fresh_vs_run11_near_different": 0,
+    "C_fresh_vs_fresh_same_ref_same": 0
+  },
+  "sets": {
+    "A_fresh_vs_run11_exact_same": {
+      "metrics": {
+        "n": 0,
+        "expected_label": 1,
+        "threshold": 0.5,
+        "accuracy": null,
+        "TP": 0,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0,
+        "mean_prob_same": null,
+        "n_capped_at": 150,
+        "n_available_before_cap": 0
+      },
+      "error_count": 0,
+      "errors": [],
+      "pairs": []
+    },
+    "B_fresh_vs_run11_near_different": {
+      "metrics": {
+        "n": 0,
+        "expected_label": 0,
+        "threshold": 0.5,
+        "accuracy": null,
+        "TP": 0,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0,
+        "mean_prob_same": null,
+        "n_capped_at": 150,
+        "n_available_before_cap": 0
+      },
+      "error_count": 0,
+      "errors": [],
+      "pairs": []
+    },
+    "C_fresh_vs_fresh_same_ref_same": {
+      "metrics": {
+        "n": 0,
+        "expected_label": 1,
+        "threshold": 0.5,
+        "accuracy": null,
+        "TP": 0,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0,
+        "mean_prob_same": null,
+        "n_capped_at": 150,
+        "n_available_before_cap": 0
+      },
+      "error_count": 0,
+      "errors": [],
+      "pairs": []
+    }
+  },
+  "overall": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "FP": 0,
+    "FN": 0,
+    "mean_prob_same": null
+  },
+  "definitions": {
+    "A": "fresh(new id, in_scope) vs run11 eligible, same exact_key(brand,category,reference all nonempty), no spec conflict via audit_matching.comparison; expected SAME",
+    "B": "fresh vs run11 eligible, same brand+category, and (different reference edit_distance<=2 OR same reference with spec-conflict status in comparison); expected DIFFERENT",
+    "C": "fresh vs fresh, cross-retailer, same exact_key; expected SAME (conflict_attrs recorded per pair)",
+    "cap": "each set sorted by (listing_id_a, listing_id_b) and capped at 150",
+    "fresh_rows": "fresh DB listings -> latest price join -> appliance_compare.preparation.prepare_listing (same as scoped construction); kept if listing_id not in run11 eligible and scope_status==in_scope",
+    "labels": "rule-derived pseudo-labels from exact-key/spec rules, not human review"
+  },
+  "not_eligible_fresh_listings_detail": [
+    {
+      "listing_id": "ec_082c21eab355",
+      "retailer_id": "electroclub",
+      "raw_title": "BOSCH KDN55NL2M8",
+      "raw_brand": "Bosch",
+      "raw_model": "KDN55NL2M8",
+      "fresh_prepared_scope_status": "review",
+      "fresh_scope_reason": "category_unresolved",
+      "run11_scope_status": "review",
+      "run11_scope_reason": "category_unresolved",
+      "fresh_exact_key": [
+        "bosch",
+        "",
+        "kdn55nl2m8"
+      ],
+      "normalized_brand": "bosch",
+      "prepared_category": null,
+      "prepared_reference": "kdn55nl2m8"
+    },
+    {
+      "listing_id": "ec_3388f16694ba",
+      "retailer_id": "electroclub",
+      "raw_title": "LAVANTE SÉCHANTE LG MOTION DIRECT DRIVE WIFIThinq  12/8KG F4V9BCP2EE",
+      "raw_brand": "Lg",
+      "raw_model": "F4V9BCP2EE",
+      "fresh_prepared_scope_status": "review",
+      "fresh_scope_reason": "category_unresolved",
+      "run11_scope_status": "review",
+      "run11_scope_reason": "category_unresolved",
+      "fresh_exact_key": [
+        "lg",
+        "",
+        "f4v9bcp2ee"
+      ],
+      "normalized_brand": "lg",
+      "prepared_category": null,
+      "prepared_reference": "f4v9bcp2ee"
+    },
+    {
+      "listing_id": "ec_4d23fdb8f86d",
+      "retailer_id": "electroclub",
+      "raw_title": "LAVANTE SÉCHANTE LG MOTION DIRECT DRIVE  15/8KG F0L9DGP2S",
+      "raw_brand": "Lg",
+      "raw_model": "F0L9DGP2S",
+      "fresh_prepared_scope_status": "review",
+      "fresh_scope_reason": "category_unresolved",
+      "run11_scope_status": "review",
+      "run11_scope_reason": "category_unresolved",
+      "fresh_exact_key": [
+        "lg",
+        "",
+        "f0l9dgp2s"
+      ],
+      "normalized_brand": "lg",
+      "prepared_category": null,
+      "prepared_reference": "f0l9dgp2s"
+    },
+    {
+      "listing_id": "ec_c0593dbbcdde",
+      "retailer_id": "electroclub",
+      "raw_title": "LAVANTE SÉCHANTE LG MOTION DIRECT DRIVE 10,5/7KG  F4V9RCP2E",
+      "raw_brand": "Lg",
+      "raw_model": "F4V9RCP2E",
+      "fresh_prepared_scope_status": "review",
+      "fresh_scope_reason": "category_unresolved",
+      "run11_scope_status": "review",
+      "run11_scope_reason": "category_unresolved",
+      "fresh_exact_key": [
+        "lg",
+        "",
+        "f4v9rcp2e"
+      ],
+      "normalized_brand": "lg",
+      "prepared_category": null,
+      "prepared_reference": "f4v9rcp2e"
+    },
+    {
+      "listing_id": "ec_fa08525f1c5d",
+      "retailer_id": "electroclub",
+      "raw_title": "EFRIGERATEUR BOSCH COMBINE ENCASTRABLE KIR81AF30U",
+      "raw_brand": "Bosch",
+      "raw_model": "KIR81AF30U",
+      "fresh_prepared_scope_status": "review",
+      "fresh_scope_reason": "category_unresolved",
+      "run11_scope_status": "review",
+      "run11_scope_reason": "category_unresolved",
+      "fresh_exact_key": [
+        "bosch",
+        "",
+        "kir81af30u"
+      ],
+      "normalized_brand": "bosch",
+      "prepared_category": null,
+      "prepared_reference": "kir81af30u"
+    },
+    {
+      "listing_id": "el_ab5ace51138a",
+      "retailer_id": "electroplace",
+      "raw_title": "LAVANTE-SÉCHANTE TCL 10KG/6KG 1200 TR/MIN GRIS FONCÉ – C2110WDG",
+      "raw_brand": "TCL",
+      "raw_model": "TCL 10KG",
+      "fresh_prepared_scope_status": "review",
+      "fresh_scope_reason": "category_unresolved",
+      "run11_scope_status": "review",
+      "run11_scope_reason": "category_unresolved",
+      "fresh_exact_key": [
+        "tcl",
+        "",
+        "tcl10kg"
+      ],
+      "normalized_brand": "tcl",
+      "prepared_category": null,
+      "prepared_reference": "tcl10kg"
+    },
+    {
+      "listing_id": "emx_a8ad389fe14f",
+      "retailer_id": "electromax",
+      "raw_title": "ITIMAT BEST COOKER FOUR ÉLECTRIQUE POSE LIBRE 60L",
+      "raw_brand": "ITIMATE",
+      "raw_model": null,
+      "fresh_prepared_scope_status": "review",
+      "fresh_scope_reason": "ambiguous_category",
+      "run11_scope_status": "review",
+      "run11_scope_reason": "ambiguous_category",
+      "fresh_exact_key": [
+        "",
+        "",
+        ""
+      ],
+      "normalized_brand": null,
+      "prepared_category": null,
+      "prepared_reference": null
+    },
+    {
+      "listing_id": "emx_e017a414155f",
+      "retailer_id": "electromax",
+      "raw_title": "MAL MIDEA 7KG 1200T MF100W70/T au Maroc | ElectroMax",
+      "raw_brand": "MIDEA",
+      "raw_model": "MF100W70",
+      "fresh_prepared_scope_status": "review",
+      "fresh_scope_reason": "category_unresolved",
+      "run11_scope_status": "review",
+      "run11_scope_reason": "category_unresolved",
+      "fresh_exact_key": [
+        "midea",
+        "",
+        "mf100w70"
+      ],
+      "normalized_brand": "midea",
+      "prepared_category": null,
+      "prepared_reference": "mf100w70"
+    },
+    {
+      "listing_id": "gv_0dba5703085a",
+      "retailer_id": "goldvision",
+      "raw_title": "MINI BAR GOLDVISION BLACK",
+      "raw_brand": "GoldVision",
+      "raw_model": null,
+      "fresh_prepared_scope_status": "review",
+      "fresh_scope_reason": "category_unresolved",
+      "run11_scope_status": "review",
+      "run11_scope_reason": "category_unresolved",
+      "fresh_exact_key": [
+        "",
+        "",
+        ""
+      ],
+      "normalized_brand": null,
+      "prepared_category": null,
+      "prepared_reference": null
+    },
+    {
+      "listing_id": "gv_3c422e60f7c9",
+      "retailer_id": "goldvision",
+      "raw_title": "MACHINE A LAVER AUTOMATIQUE 6KG SILVER GRIS + AFFICHEUR 1200TR",
+      "raw_brand": "GoldVision",
+      "raw_model": null,
+      "fresh_prepared_scope_status": "excluded",
+      "fresh_scope_reason": "bundle",
+      "run11_scope_status": "excluded",
+      "run11_scope_reason": "bundle",
+      "fresh_exact_key": [
+        "",
+        "washing machine",
+        ""
+      ],
+      "normalized_brand": null,
+      "prepared_category": "washing_machine",
+      "prepared_reference": null
+    },
+    {
+      "listing_id": "gv_4fa18cdc7af4",
+      "retailer_id": "goldvision",
+      "raw_title": "MACHINE A LAVER AUTOMATIQUE 9KG SILVER GRIS + AFFICHEUR 1200TR GR PORTE",
+      "raw_brand": "GoldVision",
+      "raw_model": null,
+      "fresh_prepared_scope_status": "excluded",
+      "fresh_scope_reason": "bundle",
+      "run11_scope_status": "excluded",
+      "run11_scope_reason": "bundle",
+      "fresh_exact_key": [
+        "",
+        "washing machine",
+        ""
+      ],
+      "normalized_brand": null,
+      "prepared_category": "washing_machine",
+      "prepared_reference": null
+    },
+    {
+      "listing_id": "gv_7549a59ddca4",
+      "retailer_id": "goldvision",
+      "raw_title": "MACHINE A LAVER AUTOMATIQUE 8KG SILVER GRIS + AFFICHEUR 1200TR GR PORTE",
+      "raw_brand": "GoldVision",
+      "raw_model": null,
+      "fresh_prepared_scope_status": "excluded",
+      "fresh_scope_reason": "bundle",
+      "run11_scope_status": "excluded",
+      "run11_scope_reason": "bundle",
+      "fresh_exact_key": [
+        "",
+        "washing machine",
+        ""
+      ],
+      "normalized_brand": null,
+      "prepared_category": "washing_machine",
+      "prepared_reference": null
+    },
+    {
+      "listing_id": "gv_774f7b26b7e6",
+      "retailer_id": "goldvision",
+      "raw_title": "MACHINE A LAVER AUTOMATIQUE 7KG SILVER GRIS + AFFICHEUR 1200TR PT PORTE",
+      "raw_brand": "GoldVision",
+      "raw_model": null,
+      "fresh_prepared_scope_status": "excluded",
+      "fresh_scope_reason": "bundle",
+      "run11_scope_status": "excluded",
+      "run11_scope_reason": "bundle",
+      "fresh_exact_key": [
+        "",
+        "washing machine",
+        ""
+      ],
+      "normalized_brand": null,
+      "prepared_category": "washing_machine",
+      "prepared_reference": null
+    },
+    {
+      "listing_id": "gv_82d5d6a8c43f",
+      "retailer_id": "goldvision",
+      "raw_title": "MACHINE A LAVER AUTOMATIQUE 7KG SILVER GRIS + AFFICHEUR 1200TR GR PORTE",
+      "raw_brand": "GoldVision",
+      "raw_model": null,
+      "fresh_prepared_scope_status": "excluded",
+      "fresh_scope_reason": "bundle",
+      "run11_scope_status": "excluded",
+      "run11_scope_reason": "bundle",
+      "fresh_exact_key": [
+        "",
+        "washing machine",
+        ""
+      ],
+      "normalized_brand": null,
+      "prepared_category": "washing_machine",
+      "prepared_reference": null
+    },
+    {
+      "listing_id": "gv_92de5bfe4bb1",
+      "retailer_id": "goldvision",
+      "raw_title": "TABLE DE CUISSON INOX",
+      "raw_brand": "GoldVision",
+      "raw_model": null,
+      "fresh_prepared_scope_status": "review",
+      "fresh_scope_reason": "category_unresolved",
+      "run11_scope_status": "review",
+      "run11_scope_reason": "category_unresolved",
+      "fresh_exact_key": [
+        "",
+        "",
+        ""
+      ],
+      "normalized_brand": null,
+      "prepared_category": null,
+      "prepared_reference": null
+    },
+    {
+      "listing_id": "gv_bace025bc5c4",
+      "retailer_id": "goldvision",
+      "raw_title": "MACHINE A LAVER AUTOMATIQUE 6KG BLANC + AFFICHEUR 1200TR",
+      "raw_brand": "GoldVision",
+      "raw_model": null,
+      "fresh_prepared_scope_status": "excluded",
+      "fresh_scope_reason": "bundle",
+      "run11_scope_status": "excluded",
+      "run11_scope_reason": "bundle",
+      "fresh_exact_key": [
+        "",
+        "washing machine",
+        ""
+      ],
+      "normalized_brand": null,
+      "prepared_category": "washing_machine",
+      "prepared_reference": null
+    },
+    {
+      "listing_id": "gv_dce8ae0b4214",
+      "retailer_id": "goldvision",
+      "raw_title": "TABLE DE CUISSON INOX",
+      "raw_brand": "GoldVision",
+      "raw_model": null,
+      "fresh_prepared_scope_status": "review",
+      "fresh_scope_reason": "category_unresolved",
+      "run11_scope_status": "review",
+      "run11_scope_reason": "category_unresolved",
+      "fresh_exact_key": [
+        "",
+        "",
+        ""
+      ],
+      "normalized_brand": null,
+      "prepared_category": null,
+      "prepared_reference": null
+    },
+    {
+      "listing_id": "gv_e72be72a3db9",
+      "retailer_id": "goldvision",
+      "raw_title": "MINI BAR GOLDVISION SILVER",
+      "raw_brand": "GoldVision",
+      "raw_model": null,
+      "fresh_prepared_scope_status": "review",
+      "fresh_scope_reason": "category_unresolved",
+      "run11_scope_status": "review",
+      "run11_scope_reason": "category_unresolved",
+      "fresh_exact_key": [
+        "",
+        "",
+        ""
+      ],
+      "normalized_brand": null,
+      "prepared_category": null,
+      "prepared_reference": null
+    }
+  ],
+  "zero_pairs_explanation": "All 242 fresh listings (listing_id = sha256(product_url)[:12] per adapter) were already present in the run11 scoped snapshot; 224 were run11-eligible and 18 were scoped-but-not-eligible (12 review, 6 excluded under prepare_listing; 0 in_scope; 0 with a complete brand+category+reference exact_key in any scope). Per the assignment rule (keep only listing_ids NOT in run11 eligible, then same-scope preparation as eligible), no genuinely new in-scope listings remain, so sets A/B/C are empty and accuracy is undefined (null), not 0. The collect caps (max_per_category=15; digitronics paginated) retrace the first pages of the same catalogs used for run11, and no new product URLs appeared since that snapshot."
+}

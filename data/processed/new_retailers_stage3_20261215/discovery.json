@@ -1,0 +1,59 @@
+{
+  "generated_at_utc": "2026-12-15T10:55:53Z",
+  "cap": 60,
+  "hosts": [
+    {
+      "retailer_id": "electroexpert",
+      "requests": 5,
+      "stopped": true,
+      "sitemaps": 1,
+      "pages": 1,
+      "product_urls": 244,
+      "error": "",
+      "errors": [
+        {
+          "url": "https://electroexpert.ma/sitemap_index.xml",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://electroexpert.ma/collections/refrigerateurs",
+          "status": 429,
+          "error": "HTTP 429"
+        }
+      ]
+    },
+    {
+      "retailer_id": "electrobayti",
+      "requests": 60,
+      "stopped": false,
+      "sitemaps": 15,
+      "pages": 32,
+      "product_urls": 933,
+      "error": "",
+      "errors": []
+    },
+    {
+      "retailer_id": "enandn",
+      "requests": 60,
+      "stopped": false,
+      "sitemaps": 2,
+      "pages": 55,
+      "product_urls": 514,
+      "error": "",
+      "errors": [
+        {
+          "url": "https://enandn.com/sitemap.xml",
+          "status": 404,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://enandn.com/sitemap_index.xml",
+          "status": 404,
+          "error": "HTTP 404"
+        }
+      ]
+    }
+  ],
+  "inventory_rows": 1691
+}

@@ -1,0 +1,226 @@
+{
+  "status": "passed",
+  "frozen_files_verified_unchanged": 31,
+  "unchanged_inputs": {
+    "config/sources.toml": true,
+    "data/processed/catalog.sqlite": true,
+    "data/processed/catalog_expanded.sqlite": true,
+    "data/processed/catalog_harvest/endpoints.csv": true,
+    "data/processed/catalog_harvest/summary.json": true,
+    "data/processed/catalog_overlap.sqlite": true,
+    "data/processed/catalog_overlap_run/final_validation.json": true,
+    "data/processed/catalog_overlap_run/strict_final_cohorts.json": true,
+    "data/processed/catalog_topup.sqlite": true,
+    "data/processed/exact_key_audit_overlap/audit_sample.csv": true,
+    "data/processed/exact_key_audit_overlap/borderline_variant_queue.csv": true,
+    "data/processed/exact_key_audit_overlap/exact_key_audit_sample.csv": true,
+    "data/processed/exact_key_audit_overlap/exact_key_groups.csv": true,
+    "data/processed/exact_key_audit_overlap/exact_key_pairs.csv": true,
+    "data/processed/exact_key_audit_overlap/listing_evidence.json": true,
+    "data/processed/exact_key_audit_overlap/summary.json": true,
+    "data/processed/overlap_catalog/priced_primary_offer_listings.csv": true,
+    "data/processed/overlap_catalog/primary_offer_listings.csv": true,
+    "data/processed/overlap_catalog/primary_offer_quality.csv": true,
+    "data/processed/overlap_catalog/raw_tables/canonical_products.csv": true,
+    "data/processed/overlap_catalog/raw_tables/collection_runs.csv": true,
+    "data/processed/overlap_catalog/raw_tables/listings.csv": true,
+    "data/processed/overlap_catalog/raw_tables/model_predictions.csv": true,
+    "data/processed/overlap_catalog/raw_tables/price_labels.csv": true,
+    "data/processed/overlap_catalog/raw_tables/price_observations.csv": true,
+    "data/processed/overlap_catalog/raw_tables/retailers.csv": true,
+    "data/processed/overlap_catalog/raw_tables/stores.csv": true,
+    "data/processed/overlap_catalog/review_candidates.csv": true,
+    "data/processed/overlap_catalog/scoped_listings.csv": true,
+    "data/processed/overlap_catalog/summary.json": true,
+    "data/processed/verified_store_locations.csv": true
+  },
+  "priced_listings": 1076,
+  "review_pairs": 337,
+  "priced_groups": 211,
+  "outcomes": {
+    "uncertain": 286,
+    "proposed_variant_mismatch": 46,
+    "proposed_negative": 5
+  },
+  "group_statuses": {
+    "unresolved_insufficient_evidence": 168,
+    "unresolved_conflict": 43
+  },
+  "unknown_core_spec_pair_counts": {
+    "finish": 199,
+    "condition": 337,
+    "capacity": 131,
+    "spin_speed": 48
+  },
+  "human_annotation_fields_all_blank": true,
+  "raw_evidence_files_verified": 637,
+  "independently_confirmed_products": 0,
+  "known_15_day_outcomes": 0,
+  "application_counts": {
+    "in_scope_listings": 1657,
+    "primary_parser_accepted": 1657,
+    "available_priced_offers": 1064,
+    "provisional_exact_groups": 345,
+    "confirmed_products": 0
+  },
+  "verified_store_markers": 1,
+  "evaluation_status": "blocked",
+  "model_artifacts_written": [],
+  "generated_artifacts_sha256": {
+    "data/processed/exact_key_audit_overlap/priced_evidence_review/all_exact_pairs_review.csv": "9008339e4cef98d55cd16250523699144e6548e2b31926bbd1c2b525008134f3",
+    "data/processed/exact_key_audit_overlap/priced_evidence_review/group_proposals.csv": "69ee3953162ab33c2fd57afac6126b7f37df1efb6a5c1a9137685ec81406a293",
+    "data/processed/exact_key_audit_overlap/priced_evidence_review/human_review.csv": "d99733fb83328b8e0ee92d7bfee1eaaf5920ad52f3d7b8634a98c1b310b5404d",
+    "data/processed/exact_key_audit_overlap/priced_evidence_review/primary_listing_evidence.json": "02af72d00947f893864385bdce62edd1e0f5608e07bf036d30670a80eaf8508a",
+    "data/processed/exact_key_audit_overlap/priced_evidence_review/raw_hashes.csv": "7f75a79b99bad02a27d190722d6d678651a91fac8ed69eeef157388be0429b7c",
+    "data/processed/exact_key_audit_overlap/priced_evidence_review/sample_review.csv": "c781f5aae304f1a3abaf6bcb8b239d9725445145bbd255ec78bb3a69e611209d",
+    "data/processed/exact_key_audit_overlap/priced_evidence_review/summary.json": "5fa2403feeef19524dd628d243130be993c902037872a1fc00af2dd288515ada"
+  },
+  "spot_checks": [
+    {
+      "pair_id": "pair_b64c790b7d6b22e7e7d0",
+      "proposal": "uncertain",
+      "conflicts": [],
+      "unknown_core_specs": [
+        "capacity",
+        "finish",
+        "condition"
+      ],
+      "titles": {
+        "a": "TCL Réfrigérateur 90 L Porte Réversible 3 Étagères Verre Silencieux - F120SD",
+        "b": "Réfrigérateur TCL 95 L F120SD"
+      },
+      "primary_specs": {
+        "a": {
+          "capacity": [
+            "90 l"
+          ],
+          "condition": [
+            "NewCondition"
+          ],
+          "dimensions": [],
+          "edition": [],
+          "energy_class": [],
+          "finish": [],
+          "power": [],
+          "spin_speed": []
+        },
+        "b": {
+          "capacity": [
+            "120 l",
+            "95 l"
+          ],
+          "condition": [],
+          "dimensions": [
+            "449x842x485 mm (source axis order)"
+          ],
+          "edition": [],
+          "energy_class": [],
+          "finish": [],
+          "power": [],
+          "spin_speed": []
+        }
+      }
+    },
+    {
+      "pair_id": "pair_a472ace88380dce2e8d6",
+      "proposal": "proposed_variant_mismatch",
+      "conflicts": [
+        "finish: [\"inox\"] != [\"grey\"]"
+      ],
+      "unknown_core_specs": [
+        "condition"
+      ],
+      "titles": {
+        "a": "Haier Réfrigérateur 2 portes 70 cm – 464 L, No Frost, 38 dB, Inox – HPR5718ENMX",
+        "b": "REFRIGERATEUR HAIER S5 70CM 464L GRIS  NO FROST"
+      },
+      "primary_specs": {
+        "a": {
+          "capacity": [
+            "464 l"
+          ],
+          "condition": [
+            "NewCondition"
+          ],
+          "dimensions": [],
+          "edition": [],
+          "energy_class": [],
+          "finish": [
+            "inox"
+          ],
+          "power": [],
+          "spin_speed": []
+        },
+        "b": {
+          "capacity": [
+            "464 l"
+          ],
+          "condition": [],
+          "dimensions": [],
+          "edition": [],
+          "energy_class": [],
+          "finish": [
+            "grey"
+          ],
+          "power": [],
+          "spin_speed": []
+        }
+      }
+    },
+    {
+      "pair_id": "pair_b4391e4d942595fcca05",
+      "proposal": "uncertain",
+      "conflicts": [],
+      "unknown_core_specs": [
+        "finish",
+        "condition"
+      ],
+      "titles": {
+        "a": "Lave Vaisselle Bosch SMS6EMI62V 14 couverts Inox",
+        "b": "Bosch Lave-vaisselle pose-libre 60 cm – 14 couverts, 44 dB, Acier brossé anti-traces, HomeConnect & varioSpeed Plus – SMS6EMI62V"
+      },
+      "primary_specs": {
+        "a": {
+          "capacity": [
+            "14 places"
+          ],
+          "condition": [],
+          "dimensions": [],
+          "edition": [],
+          "energy_class": [],
+          "finish": [
+            "inox"
+          ],
+          "power": [],
+          "spin_speed": []
+        },
+        "b": {
+          "capacity": [
+            "14 places"
+          ],
+          "condition": [
+            "NewCondition"
+          ],
+          "dimensions": [],
+          "edition": [],
+          "energy_class": [],
+          "finish": [],
+          "power": [],
+          "spin_speed": []
+        }
+      }
+    }
+  ],
+  "post_edit_tests": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest tests.test_review_exact_sample tests.test_app tests.test_audit_matching -v",
+    "tests_passed": 43,
+    "seconds": 1.809
+  },
+  "browser_checks": {
+    "rendered_counts_verified": true,
+    "unknown_history_warning_visible": true,
+    "store_map_disclaimer_visible": true,
+    "official_branch_marker_rendered": true,
+    "new_human_review_download_button_visible": true
+  }
+}

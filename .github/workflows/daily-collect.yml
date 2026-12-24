@@ -1,0 +1,193 @@
+name: Daily panel price collection
+
+# Locked design (grilling session, 2026-12-12; panel expanded 2026-12-13):
+# - Fixed 808-listing panel: every distinct listing_id with a price
+#   observation on 2026-12-12 UTC (file name refresh_panel_300.csv retained
+#   for path stability), weighted quotas.
+# - 1x/day 02:00 UTC: recheck panel so baselines gain next-check labeled pairs.
+# - Cumulative DB: data/processed/catalog_expanded_run14.sqlite (checked in/out).
+# - Goldvision and Jumia are excluded from the primary selection and run
+#   only via scripts/panel_run.py dedicated, which applies the
+#   config/sources.toml gates (access/retention/selected/rate) before any
+#   fetch and writes a per-retailer report even when blocked. Their fixed
+#   5s pacing is a 12/min ceiling: blocked if config rate is < 12/min.
+#   Dedicated scope is discovery (max 10/category, <=44 requests each),
+#   NOT the 20 goldvision / 207 electroclub panel listings; coverage
+#   records that gap explicitly instead of hiding it. Jumia is
+#   discovery-only (0 fixed panel listings) and succeeds on new parses.
+# - Electroclub is paused after HTTP 429 on 2026-12-17. Its panel is
+#   explicitly deferred by the source gate, never counted as successful.
+# - Coverage uses distinct selected listing IDs with successful primary_v2
+#   observations today, including same-day skips in partially failed runs.
+# - Digitronics is paused after HTTP 403 responses in the 2026-12-13 panel
+#   runs (config selected=false, 0/min) and listed as deferred below, so its
+#   270 panel listings are reported rather than fetched or silently dropped.
+# - Primary retailers run via collect_daily --refresh-known selection mode:
+#   gated sources are rejected before any fetch, one thread per source/host
+#   at the config rate (delay max(3.05s, 60/rpm)), HTTP 403/429 stops the
+#   host, --max-requests-per-source 400 caps redirects+requests per source.
+#   Listings already parsed successfully today (UTC) are skipped by refresh
+#   and counted in coverage via successful_today_listings.
+# - Commit partial successes always; the guard step then runs
+#   panel_run.coverage --fail-on-zero: it fails AFTER commit if any expected
+#   primary/dedicated retailer has no report or zero successful parses today.
+#   Deferred/partial scope is recorded in panel_daily_coverage.json, not hidden.
+# - concurrency (below, shared name with daily-targeted-recheck) serializes
+#   both workflows so they never mutate the same DB concurrently.
+# - Commit step never picks a side on a binary DB conflict: fast-forward
+#   only, otherwise preserve the run commit on a side branch and fail.
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: panel-collection-main
+  cancel-in-progress: false
+
+jobs:
+  panel-refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install pinned requirements
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Validate and preserve prior app export
+        run: |
+          python -c 'from pathlib import Path; from appliance_compare.app_data import load_catalog; load_catalog(Path("."), snapshot="run14")'
+          cp data/processed/run14_catalog/primary_offer_listings.csv "$RUNNER_TEMP/prior_offers.csv"
+          sha256sum "$RUNNER_TEMP/prior_offers.csv" | cut -d ' ' -f 1 > "$RUNNER_TEMP/prior_hash"
+
+      - name: Clear stale source reports
+        run: |
+          rm -rf data/processed/refresh_runs/panel_daily_sources data/processed/refresh_runs/panel_daily_expected.json data/processed/refresh_runs/panel_daily_coverage.json
+          mkdir -p data/processed/refresh_runs/panel_daily_sources
+
+      - name: Prepare panel selection + expected coverage
+        run: |
+          python scripts/panel_run.py prepare \
+            --panel data/processed/refresh_panel_300.csv \
+            --primary-out /tmp/panel_primary.csv \
+            --expected-out data/processed/refresh_runs/panel_daily_expected.json \
+            --dedicated goldvision,jumia \
+            --deferred digitronics
+
+      - name: Refresh panel (primary retailers)
+        run: |
+          python scripts/collect_daily.py --refresh-known \
+            --db data/processed/catalog_expanded_run14.sqlite \
+            --config config/sources.toml \
+            --raw-dir data/raw \
+            --report data/processed/refresh_runs/panel_daily.json \
+            --listing-selection /tmp/panel_primary.csv \
+            --max-requests-per-source 400 \
+            --max-selection-per-source 300 \
+            --max-selection-total 1000 \
+            --source-report-dir data/processed/refresh_runs/panel_daily_sources || true
+          # exit code is intentionally not decisive here: partial data is
+          # committed below and the coverage guard is the authority.
+
+      - name: Refresh Goldvision + Jumia via gated dedicated adapters
+        run: |
+          python scripts/panel_run.py dedicated \
+            --config config/sources.toml \
+            --db data/processed/catalog_expanded_run14.sqlite \
+            --raw-dir data/raw \
+            --source-report-dir data/processed/refresh_runs/panel_daily_sources \
+            --retailers goldvision,jumia \
+            --panel data/processed/refresh_panel_300.csv \
+            --max-per-category 10 || true
+          # gated/blocked/failed retailers still get a report; coverage decides.
+
+      - name: Record coverage (committed below with partial data)
+        run: |
+          python scripts/panel_run.py coverage \
+            --expected data/processed/refresh_runs/panel_daily_expected.json \
+            --source-report-dir data/processed/refresh_runs/panel_daily_sources \
+            --output data/processed/refresh_runs/panel_daily_coverage.json || true
+          # never blocks the commit; the guard step after commit re-runs.py
+          # with --fail-on-zero and is the authority.
+
+      - name: Export hash-verified app offers before committing refreshed DB
+        run: |
+          python scripts/export_primary_offers.py \
+            --db data/processed/catalog_expanded_run14.sqlite \
+            --output-dir "$RUNNER_TEMP/run14_catalog" \
+            --verified-prior "$RUNNER_TEMP/prior_offers.csv" \
+            --verified-prior-sha256 "$(cat "$RUNNER_TEMP/prior_hash")"
+          mkdir -p data/processed/run14_catalog
+          cp "$RUNNER_TEMP/run14_catalog/"* data/processed/run14_catalog/
+
+      - name: Commit panel DB + reports (never clobber a moved main)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/processed/catalog_expanded_run14.sqlite data/processed/run14_catalog data/processed/refresh_runs data/processed/collection_runs/latest.json
+          if git diff --cached --quiet; then
+            echo "no panel changes to commit"
+          else
+            git commit -m "chore: daily panel refresh (run14 cumulative)"
+          fi
+          # The SQLite DB is binary: never resolve a conflict by picking a
+          # side (--theirs/--ours silently discards the other run's rows).
+          # Push only when origin/main is still an ancestor (fast-forward).
+          # If main moved (human push or another run), preserve this run's
+          # commit on a new side branch, leave main untouched, and fail;
+          # a human merges the SQLite files (e.g. row-wise) deliberately.
+          git fetch origin main
+          if git merge-base --is-ancestor origin/main HEAD; then
+            git push origin HEAD:main
+          else
+            branch="data/panel-conflict-$(date -u +%Y%m%dT%H%M%SZ)-${GITHUB_RUN_ID:-manual}"
+            echo "::error::origin/main moved during this run; not rebasing the binary DB onto it."
+            echo "::error::this run's DB commit is preserved on branch $branch for manual SQLite merge; main DB untouched."
+            git push origin HEAD:"refs/heads/$branch" || echo "::error::side-branch preservation push also failed; see uploaded artifact"
+            exit 1
+          fi
+
+      - name: Upload panel DB + reports (always, even on failure)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: panel-nightly-${{ github.run_id }}
+          path: |
+            data/processed/catalog_expanded_run14.sqlite
+            data/processed/refresh_runs/**
+            data/processed/run14_catalog/**
+          retention-days: 30
+          if-no-files-found: warn
+
+      # Public-repository artifacts are not private evidence storage.
+      - name: Retain raw evidence only in a private repository
+        if: always() && github.event.repository.private == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: panel-nightly-evidence-${{ github.run_id }}
+          path: data/raw/**
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Guard - coverage must list every panel retailer
+        if: always()
+        run: |
+          python scripts/panel_run.py coverage \
+            --expected data/processed/refresh_runs/panel_daily_expected.json \
+            --source-report-dir data/processed/refresh_runs/panel_daily_sources \
+            --output data/processed/refresh_runs/panel_daily_coverage.json \
+            --fail-on-zero

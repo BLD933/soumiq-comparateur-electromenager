@@ -1,0 +1,3207 @@
+{
+  "started_at_utc": "2026-12-04T17:43:53Z",
+  "finished_at_utc": "2026-12-04T17:53:20Z",
+  "source_db": "data/processed/catalog_topup.sqlite",
+  "baseline_listing_count": 793,
+  "prepared_input": "data/processed/matching_review_topup/scoped_listings.csv",
+  "raw_dir": "data/raw/catalog_harvest/20261204T174353Z_0f6e127d12594a9ab25a3d96b2bc40af",
+  "database_sha256_before": "80d060e4b5b85d7b5f20ee2457b1eb77069a92a4fcfa26cde7c31b39c0d6d408",
+  "database_sha256_after": "80d060e4b5b85d7b5f20ee2457b1eb77069a92a4fcfa26cde7c31b39c0d6d408",
+  "database_unchanged": true,
+  "inventory_count": 18551,
+  "eligible_count": 2585,
+  "new_seed_count": 2270,
+  "requests": 378,
+  "failures": 180,
+  "complete_catalogue_claim": false,
+  "request_ledger_note": "This network run predates the final harvester hardening: it attempted unadvertised Shopify sitemap paths and did not yet apply robots rules to requests. The current scripts/harvest_catalog_urls.py removes those guessed paths and enforces robots rules; it will not reproduce this exact request ledger.",
+  "unadvertised_sitemap_probes": [
+    {"retailer_id": "switch_electro", "url": "https://switchelectro.ma/sitemap_products_1.xml", "status_code": 400},
+    {"retailer_id": "switch_electro", "url": "https://switchelectro.ma/sitemap_collections_1.xml", "status_code": 400},
+    {"retailer_id": "electroplus", "url": "https://electroplus.ma/sitemap_products_1.xml", "status_code": 404},
+    {"retailer_id": "electroplus", "url": "https://electroplus.ma/sitemap_collections_1.xml", "status_code": 404}
+  ],
+  "robots_retrospective": {"user_agent": "EHTP-Academic-Collection/1.0 (educational research)", "switch_electro_disallowed_requested_urls": 62, "prioritized_seed_urls_disallowed": 0, "method": "Checked saved robots.txt files against endpoint ledger and prioritized_seeds.csv without network requests."},
+  "retailers": [
+    {
+      "retailer_id": "electro_bousfiha",
+      "inventory_count": 44,
+      "product_inventory_count": 44,
+      "eligible_count": 7,
+      "new_eligible_count": 4,
+      "requests": 6,
+      "failures": 4,
+      "excluded_query_strings": 0,
+      "stopped_on_403_429": false,
+      "successful_sitemap_documents": 0,
+      "discovered_sitemap_documents": 4,
+      "shopify_evidence": false,
+      "discovered_collections": 0,
+      "traversed_collections": 0,
+      "sitemap_product_handles": 0,
+      "feed_product_handles": 0,
+      "feed_handles_not_in_query_free_sitemaps": [],
+      "endpoint_coverage": "incomplete",
+      "complete_catalogue_claim": false,
+      "gaps": [
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electrobousfiha.com/sitemap.xml",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electrobousfiha.com/sitemap_index.xml",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electrobousfiha.com/wp-sitemap.xml",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electrobousfiha.com/1_index_sitemap.xml",
+          "error": "HTTP 404"
+        }
+      ],
+      "priority_counts": {
+        "2": 4
+      },
+      "seed_count": 4
+    },
+    {
+      "retailer_id": "tangerois",
+      "inventory_count": 4800,
+      "product_inventory_count": 4343,
+      "eligible_count": 362,
+      "new_eligible_count": 297,
+      "requests": 5,
+      "failures": 1,
+      "excluded_query_strings": 42,
+      "stopped_on_403_429": false,
+      "successful_sitemap_documents": 2,
+      "discovered_sitemap_documents": 3,
+      "shopify_evidence": false,
+      "discovered_collections": 0,
+      "traversed_collections": 0,
+      "sitemap_product_handles": 0,
+      "feed_product_handles": 0,
+      "feed_handles_not_in_query_free_sitemaps": [],
+      "endpoint_coverage": "incomplete",
+      "complete_catalogue_claim": false,
+      "gaps": [
+        {
+          "kind": "endpoint_failure",
+          "url": "https://tangerois.ma/sitemap.xml",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=product",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=category",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=cms",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-cheque-payment",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-cheque-validation",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-bankwire-validation",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-bankwire-payment",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-cashondelivery-validation",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-ps_checkpayment-payment",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-ps_checkpayment-validation",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-ps_emailsubscription-verification",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-ps_shoppingcart-ajax",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-ps_wirepayment-payment",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-ps_wirepayment-validation",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-blogcategory",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-blogpost",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-blogposts",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-blogsearch",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-blogtag",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-pagepost",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-portfolio",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-portfoliocategory",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-portfolios",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-productsearch",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-project",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-projectcategory",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-projects",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-favorite",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-psframework-compare",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-ps_cashondelivery-validation",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-paypal-payment",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-paypal-validation",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-fabfacebookpixel-addtocart",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-fabfacebookpixel-executor",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-fabfacebookpixel-catalogexport",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-fabfacebookpixel-storecatalog",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-filterproductspro-search",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-cmi-payment",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-cmi-validation",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-facebookproductsfeed-AdminFeedsAjax",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-facebookconversiontrackingplus-AdminExportCustomers",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://tangerois.ma/index.php?controller=module-ps_emailalerts-account",
+          "provenance": "https://tangerois.ma/1_fr_0_sitemap.xml"
+        }
+      ],
+      "priority_counts": {
+        "1": 1,
+        "2": 245,
+        "3": 51
+      },
+      "seed_count": 297
+    },
+    {
+      "retailer_id": "switch_electro",
+      "inventory_count": 752,
+      "product_inventory_count": 745,
+      "eligible_count": 107,
+      "new_eligible_count": 57,
+      "requests": 132,
+      "failures": 3,
+      "excluded_query_strings": 127,
+      "stopped_on_403_429": false,
+      "successful_sitemap_documents": 4,
+      "discovered_sitemap_documents": 6,
+      "shopify_evidence": true,
+      "discovered_collections": 61,
+      "traversed_collections": 61,
+      "sitemap_product_handles": 0,
+      "feed_product_handles": 744,
+      "feed_handles_not_in_query_free_sitemaps": [
+        "adaptateur-av-vers-hdmi",
+        "air-fryer-chaud-5-5l-avec-ecran-tactile-proficook-pc-fr-1239-h",
+        "air-fryer-clatronic-5l-fr-3782-h-inox",
+        "air-fryer-echolink-digital-5l-1600w-af616d",
+        "air-fryer-heinrichs-8l-hfr-8205",
+        "air-fryer-reki-noir-10-5l",
+        "air-fryer-reki-noir-8-5l",
+        "air-fryer-sharp-7-litres-8-programmes-ecran-tactile-led-1650w",
+        "air-fryer-sharp-8l-12-programmes-ecran-tactile-led-1800w-japan",
+        "air-fryer-sonifer-noir-5l-1450w-sf-1013",
+        "air-fryer-tefal-dual-easy-fry-xxl-11l-ey942he0",
+        "air-fryer-tefal-easy-fry-max-digitale-5l-ey245810",
+        "air-fryer-tefal-easy-fry-mega-ss-7-5l-ey855d10",
+        "amazfit-band-5",
+        "apple-iphone-17-pro-max-512gb-cosmic-orange",
+        "apple-iphone-17-pro-max-512gb-deep-blue",
+        "armoire-informatique-4u",
+        "aspirateur-balai-bosch-18-v-sans-fil-unlimited-6-1-batterie-2-5-ah-li-ion-bcs61113",
+        "aspirateur-balai-rechargeable-bosch-2-en-1-readyyy-18v-noir-bbhf220",
+        "aspirateur-balai-rechargeable-bosch-2-en-1-readyyy-serie-2-gris-bbhf214g",
+        "aspirateur-balai-rechargeable-bosch-2-en-1-serie-4-flexxo-gen2-28v-bleu-bch3k2851",
+        "aspirateur-balai-rechargeable-bosch-2-en-1-unlimited-7-proanimal-18v-rouge-bcs711pet",
+        "aspirateur-balai-rechargeable-bosch-serie-6-athlet-prosilence-28vmax-blanc-bch86sil1",
+        "aspirateur-balai-rechargeable-bosch-unlimited-6-serie-6-18v-bleu-bcs611p4a",
+        "aspirateur-balai-samsung-21-6v-vs15a6031r4-ma",
+        "aspirateur-balai-sans-fil-lg-cordzero-a9k-proplus-a9k-proplus",
+        "aspirateur-balai-sans-fil-lg-cordzero-a9t-ultra-avec-station-all-in-one-a9t-ultra",
+        "aspirateur-balai-sans-fil-lg-cordzero™-a9k-solo",
+        "aspirateur-balai-sans-fil-xiaomi-mijia-vacuum-cleaner-4",
+        "aspirateur-balai-sans-fil-xiaomi-mijia-vacuum-cleaner-4-pro",
+        "aspirateur-balai-sans-fil-xiaomi-mijia-vacuum-cleaner-4c",
+        "aspirateur-balai-sans-fil-xiaomi-vacuum-cleaner-g20",
+        "aspirateur-balai-schneider-filaire-600-w-bac-1-l-vbc3-sch",
+        "aspirateur-balai-schneider-filaire-600-w-bac-1-l-vbc3a-sch",
+        "aspirateur-bosch-sans-sac-serie-2-bgc05aaa1",
+        "aspirateur-cylindrique-samsung-vc18m2120sb-ma",
+        "aspirateur-dyson-gen5-detect",
+        "aspirateur-hoover-balai-h-free-100-rouge",
+        "aspirateur-karcher-eau-et-poussiere-30l-wd6-p",
+        "aspirateur-laveur-xiaomi-truclean-w30-pro",
+        "aspirateur-shark-lavables-et-reutilisables-vaduda052",
+        "aspirateurs-samsung-powerstick-vs6000",
+        "bande-lumineuse-connectee-wifi-multicolore-tp-link-tapo-l920-5",
+        "barre-de-son-samsung-hw-b400f-mv",
+        "barre-de-son-samsung-hw-b450f-mv",
+        "barre-de-son-samsung-q-series-3-1-2-avec-caisson-hw-q600f",
+        "barre-de-son-sony-ht-a3000",
+        "barre-de-son-sony-ht-g700-3-1-dts",
+        "barre-de-son-sony-ht-s100f-c",
+        "barre-de-son-sony-ht-s2000",
+        "barre-de-son-sony-ht-s20r-5-1",
+        "barre-de-son-sony-ht-s400-ht-s400-c-af1",
+        "barre-de-son-sony-usb-et-bluetooth-ht-s100f-ce3",
+        "beko-refrigerateur-combine-nofrost-b1rcna400s",
+        "bespoke-congelateur-convertible-en-refrigerateur-315l-no-frost-samsung-rz32t774005",
+        "blender-bol-en-verre-black-decker-1-5l-400w",
+        "blender-braun-powerblend-3-800-w-1-5-l-blanc-et-noir-jb-3150",
+        "blender-daiko-2en1-en-acier-inoxydable-bol-en-verre-de-1-5-l",
+        "blender-jata-1000-w-bol-en-verre-1-75-l-inox-jebt5310",
+        "blender-moulinex-1-75l-lm241",
+        "blender-ninja-intelligent-1-9l-1200w-tb201eu",
+        "blender-severin-600-w-1-5-l-noir-sm-3707",
+        "blender-taurus-power-max-1300-1-5l",
+        "bloc-alimentation-16-port-20a",
+        "bloc-alimentation-5-port-5a",
+        "bloc-alimentation-8-port-10a",
+        "cable-hdmi-2-0-high-speed-wdlink-4k-ultra-hd-25-metres",
+        "cable-hdmi-fibre-2-0v-4k-30m-wdlink",
+        "cable-reseau-rj45-1-5m",
+        "cable-reseau-rj45-10m",
+        "cable-reseau-rj45-15m",
+        "cable-reseau-rj45-20m",
+        "cable-reseau-rj45-3m",
+        "cable-reseau-rj45-5m",
+        "cable-reseau-rj45-cat6-hikvision-bobine-305m",
+        "cadre-personnalisable-samsung-vg-scfh55bwbmv",
+        "camera-2mp-dome-hdw1200mp-3-6mm-dahua",
+        "camera-4-mp-etanche-unv-ipc2314le-adf28km-wp",
+        "camera-bullet-imou-ip-2mp-wifi-infrarouge-de-30m-zoom-numerique-16x-ipc-g26ep",
+        "camera-dahua-2mp-audio-hac-hdw1200emp-a",
+        "camera-dahua-2mp-dome-cooper-hac-t2a21p",
+        "camera-dahua-2mp-etanche-cooper-hac-b2a21p",
+        "camera-dahua-2mp-etanche-hac-hfw1200tp",
+        "camera-dahua-2mp-zoom-hac-hdbw1200rp-z",
+        "camera-dahua-5mp-cooper-etanche-hac-b2a51",
+        "camera-dahua-5mp-cooper-hac-t2a51p",
+        "camera-dahua-dh-hac-hdw2401mp-4mp-3-6mm-dome",
+        "camera-dahua-hd-5-mp-hac-hfw1500cmp",
+        "camera-de-surveillance-hikvision-turret-varifocale-2-7-13-5mm-motorisee-5mp-ds-2ce79h0t-it3zfc",
+        "camera-de-surveillance-interieure-wi-fi-imou-ranger-2-3mp-ipc-k2ep-3r1w",
+        "camera-exterieure-ezviz-eb8-4g-lte-2k-sans-fil",
+        "camera-hikvision-3k-etanche-20m-ds-2ce16k0t-exlf",
+        "camera-hikvision-etanch-exir-2mp-it3-40m-ds-2ce17d0t-it3f",
+        "camera-imou-exterieur-wifi-cruiser-sc-3k-5mp-ipc-k7fp-5h0we",
+        "camera-imou-sans-fil-ranger-2mp-ptz-wi-fi-ip",
+        "camera-ip-imou-bullet-2mp-wifi-vision-nocture-intelligente-en-couleur-ipc-f22fep",
+        "camera-ip-imou-ranger-2mp-wifi",
+        "camera-ip-imou-ranger-4mp-wifi",
+        "camera-ip-imou-turret-2mp-wi-fi-avec-eclairage-intrarouge-30m-ipc-t26ep",
+        "camera-ip-imou-turret-4mp-wi-fi-avec-eclairage-intrarouge-30m-ip67-ipc-s42fp",
+        "camera-ip-imou-wi-fi-avec-eclairage-2-projecteurs-detection-ir-conversation-bidirectionnelle-ipc-l26p",
+        "camera-sans-fill-ezviz-h6c-2k",
+        "camera-smart-home-ezviz-h6c",
+        "camera-smart-home-tp-link-tapo-c200",
+        "camera-solaire-pt-hikvision-4mp-4g-ds-2cfsp4-4g",
+        "camera-uniarch-3mp-hd-outdoor-bullet-wi-fi-uho-b2d-m3f34d",
+        "camera-uniarch-5mp-hd-outdoor-bullet-wi-fi-uho-b2d-m5f34d",
+        "camera-uniarch-exterieure-wifi-3k-5mp-uho-p1a-m5f4d",
+        "camera-wi-fi-ezviz-h8c-3mp-rotative-2k-h265",
+        "camera-wi-fi-pour-maison-intelligente-ezviz-cs-h3c",
+        "camera-wifi-de-securite-ai-panoramique-et-inclinable-topo-c225",
+        "candy-plaque-vitroceramique-4-foyers-noir-6500-w-ch64ccb",
+        "chargeur-apple-20w-usb-c-power-adapter",
+        "chauffage-a-gaz-daiko-flamme-bleue-3600w-chg7003dk",
+        "chauffage-a-gaz-daiko-flamme-bleue-3600w-gris-chg7002dk",
+        "chauffage-bain-dhuile-digital-daiko-11-elements-cbhr1190edk",
+        "chauffage-bain-dhuile-wifi-daiko-11-elements-cbhr1150ewdk",
+        "chauffage-bain-dhuile-wifi-daiko-13-elements-cbhr1350ewdk",
+        "chauffage-electrique-a-quartz-sonic-noir-ceq-822nsc",
+        "chauffage-electrique-daiko-bain-dhuile-7-elements",
+        "chauffage-electrique-daiko-bain-dhuile-9-elements",
+        "chauffage-electrique-quartz-sonic-800-w-ceq-822gsc",
+        "chauffage-quartz-sonic-1200w-gris-ceqh1200sc",
+        "chauffage-quartz-sonic-1600w-gris-ceq1676gsc",
+        "chauffage-quartz-sonic-1600w-noir-ceq1676nsc",
+        "chauffage-soufflant-sonic-spark-2000-w-cev2002sc",
+        "chauffe-eau-a-gaz-chaffoteaux-leon-6l-cf-lpg",
+        "chauffe-eau-a-gaz-daiko-automatique-10l-ecran-led-daffichage",
+        "chauffe-eau-a-gaz-daiko-automatique-6l-ecran-led-ceg-652ek",
+        "chauffe-eau-a-gaz-junkers-bosch-11-l-min-hydropower-therm-4300-cbh11",
+        "chauffe-eau-a-gaz-junkers-bosch-11-l-min-tic-tic-therm-4100-cbt11",
+        "chauffe-eau-a-gaz-junkers-bosch-6-l-min-tic-tic-therm-4100-cbt16",
+        "chauffe-eau-a-gaz-junkers-bosch-6l-min-electronique",
+        "chauffe-eau-daiko-electrique-100-l",
+        "chauffe-eau-daiko-electrique-65-l",
+        "chauffe-eau-electrique-ariston-andris-30l-pl",
+        "chauffe-eau-electrique-ariston-pro1-r-50l-pl",
+        "chauffe-eau-electrique-arthur-martin-digital-50l",
+        "chauffe-eau-electrique-bosch-50-l-cbe50",
+        "chauffe-eau-electrique-candy-50l-ctr50rs",
+        "chauffe-eau-electrique-candy-80l-ctr80rs",
+        "chauffe-eau-electrique-chaffoteaux-50-l-vertical-chx50rpl",
+        "chauffe-eau-electrique-d30-15fg-midea-1500w-30l",
+        "chauffe-eau-electrique-junkers-30l",
+        "chauffe-eau-electrique-junkers-80-l-cbe80",
+        "chauffe-eau-electrique-junkers-bosch-100-l-horizontal-tronic-1000-t-cbo10",
+        "chauffe-eau-electrique-junkers-bosch-100-l-vertical-tronic-2000-t-cbe10",
+        "chauffe-eau-electrique-junkers-bosch-120-l-vertical-tronic-2000-t-cbe12",
+        "chauffe-eau-electrique-junkers-bosch-150-l-horizontal-tronic-1000-t-cbo15",
+        "chauffe-eau-electrique-junkers-bosch-150-l-vertical-tronic-2000-t-cb150",
+        "chauffe-eau-electrique-junkers-bosch-200-l-vertical-tronic-1000-t-cb200",
+        "chauffe-eau-electrique-junkers-bosch-300-l-vertical-tronic-1000-t-cb300",
+        "chauffe-eau-electrique-junkers-bosch-80-l-horizontal-tronic-1000-t-cbo80",
+        "chauffe-eau-electrique-marina-slim-30-litres-blanc",
+        "chauffe-eau-electrique-smart-slim-gris-fonce-avec-telecommande-30l",
+        "chauffe-eau-electrique-smart-slim-gris-fonce-avec-telecommande-50l",
+        "chauffe-eau-junkers-bosch-electrique-50-l",
+        "chauffe-eau-siera-a-gaz-6l-jsd12-6a",
+        "climatiseur-arthur-martin-12000-btu-msv123h1wbi",
+        "climatiseur-arthur-martin-9000-btu-inverter-msv093h1wbi",
+        "climatiseur-bosch-9000-inverter-cll5000i-2",
+        "climatiseur-carrier-deshumidificateur-cdf-20q7-20l",
+        "climatiseur-carrier-mobile-12000-btu-51qpd012ns-1",
+        "climatiseur-carrier-mural-ae-pro-inverter-r32-12-000-btu-42qhe12d8sh",
+        "climatiseur-carrier-mural-ae-pro-inverter-r32-18-000-btu-42qhe18d8sh",
+        "climatiseur-carrier-mural-ae-pro-inverter-r32-24-000-btu-42qhe24d8sh",
+        "climatiseur-carrier-mural-ae-pro-inverter-r32-9-000-btu-42qhe09d8sh",
+        "climatiseur-carrier-mural-ambi-inverter-r32-12-000-btu-42qce012d8sp",
+        "climatiseur-carrier-mural-ambi-inverter-r32-18-000-btu-42qce018d8sp",
+        "climatiseur-carrier-mural-ambi-inverter-r32-24-000-btu-42qce024d8sp",
+        "climatiseur-carrier-mural-ambi-inverter-r32-9-000-btu-42qce009d8sp",
+        "climatiseur-carrier-mural-cyro-inverter-r32-12-000-btu-42qce012d8se",
+        "climatiseur-carrier-mural-cyro-inverter-r32-18-000-btu-42qce018d8se",
+        "climatiseur-carrier-mural-cyro-inverter-r32-24-000-btu-42qce024d8se",
+        "climatiseur-carrier-mural-cyro-inverter-r32-9-000-btu-42qce009d8se",
+        "climatiseur-daiko-18000-btu-inverter-wifi-noir-acw18qinv410bk",
+        "climatiseur-daiko-smart-12000-btu-inverter-wifi-r32-miroir-noir-acw12qinv32bk",
+        "climatiseur-daiko-smart-9000-btu-inverter-wifi-r32-miroir-noir-acw09qinv32bk",
+        "climatiseur-daiko-split-mural-smart-wifi-9000-btu-inverter",
+        "climatiseur-lg-clim-invert-wifi-12000-btu-d13ajh-sj1",
+        "climatiseur-lg-clim-invert-wifi-18000-btu-d19akh-sk1",
+        "climatiseur-lg-clim-invert-wifi-24000-btu-d24akh-sa1",
+        "climatiseur-lg-clim-invert-wifi-d10awh-sw1",
+        "climatiseur-midea-12000-mobile-noir-mppdb-12hrn7",
+        "climatiseur-mobile-daiko-9000-btu-pacw09r410xk",
+        "climatiseur-mobile-midea-mppd-12crn1-qb6g1j-blanc-3-5-kw",
+        "climatiseur-mobile-whirlpool-9000-btu-blanc-pacf29co-w",
+        "climatiseur-mural-midea-xtreme-inverter-9000-btu-msxtreme-09hrdn1",
+        "climatiseur-samsung-inverterai-ar50-12000-btu-ar50f12c",
+        "climatiseur-spit-morsat-18000-but-h-mac18ki",
+        "climatiseur-spit-morsat-9000-but-h-mac09k",
+        "climatiseur-split-midea-xtreme-9000-btu-on-off-reversible-msxtreme-09hrn1",
+        "climatiseur-split-mural-daiko-smart-inverter-12000-btu-noir-acw12qinv410bk",
+        "climatiseur-tcl-12000-btu-on-off-blanc",
+        "climatiseur-tcl-18000-btu-inverter",
+        "climatiseur-tcl-18000btu-inventer",
+        "climatiseur-tcl-24000btu-inventer",
+        "climatiseur-tcl-inverter-12000btu",
+        "climatiseur-tcl-inverter-9000btu",
+        "climatiseur-universal-uni-12-12000-btu",
+        "climatiseur-universal-uni-18-18000-btu",
+        "climatiseur-universal-uni-9-9000-btu",
+        "congelateur-armoire-arthur-martin-auf1690bos-169l-silver",
+        "congelateur-armoire-bosch-serie-4-congelateur-inox-gsn36vlep",
+        "congelateur-armoire-indesit-no-frost-tiroirs-6-228l-ui6f1t-s",
+        "congelateur-armoire-whirlpool-245l-silver-uw61sex",
+        "congelateur-armoire-whirlpool-260l-titanium-inox-wuff602292xma",
+        "congelateur-armoire-whirlpool-290l-titanium-inox-wuff606312xma",
+        "congelateur-arthur-martin-186l-silver-acf1860bos",
+        "congelateur-arthur-martin-96l-silve-acf9600aos",
+        "congelateur-arthur-martin-coffre-142-litres-silver-acf1440aos",
+        "congelateur-candy-200l-gris-cmch150fsm",
+        "congelateur-candy-vertical-82l-gris-cctus542xh",
+        "congelateur-coffre-whirlpool-138l-cf20s-2",
+        "congelateur-coffre-whirlpool-205l-blanc-wcf28wna",
+        "congelateur-coffre-whirlpool-212l-silver-wcf28s",
+        "congelateur-coffre-whirlpool-252l-blanc-cf350-blanc",
+        "congelateur-coffre-whirlpool-298l-blanc-wcf35da-xna",
+        "congelateur-coffre-whirlpool-312l-blanc-cf430-blanc",
+        "congelateur-daiko-100l",
+        "congelateur-daiko-90l-silver-cgc90xdk",
+        "congelateur-daiko-vertical-210l-3605dk",
+        "congelateur-encastrable-aeg-204-l-no-frost-abe818f6nc",
+        "congelateur-royal-102l-3-tiroirs-ch1500",
+        "congelateur-royal-6-tiroirs-168l-a-cv-300ds",
+        "congelateur-samsung-une-porte-315l-net-rz32m7110s9",
+        "congelateur-samsung-vertical-twin-323l-inox-rz32c7bees9",
+        "congelateur-vertical-aeg-no-frost-280-l-inox-anti-traces-agb728e3nx",
+        "congelateur-whirlpool-223l-twin-vertical-uw6-f1h-s-ex",
+        "congelateur-whirlpool-coffre-posable-cf162",
+        "congelateur-whirlpool-vertical-85l-silver-wtz551101sna",
+        "cuisiniere-a-gaz-whirlpool-60-60-cm-inox-ws67g1cmx-mea",
+        "cuisiniere-a-gaz-whirlpool-90-60-cm-inox-wm9gc6dcx-jm",
+        "cuisiniere-a-induction-whirlpool-60-60-cm-inox-ws68ib8acx-fr",
+        "cuisiniere-active-chef-4-feux-avec-four-inox-fonte-5604sfof",
+        "cuisiniere-aeg-90-cm-5-feux-gaz-four-electrique-127-l-cgb943z6cm",
+        "cuisiniere-aeg-90-cm-5-feux-gaz-four-gaz-127-l-cgb923z5cm",
+        "cuisiniere-arthur-martin-60-cm-4-feux-gaz-inox-akg601a1ox",
+        "cuisiniere-arthur-martin-60-cm-4-feux-gaz-inox-akg611a3ox",
+        "cuisiniere-arthur-martin-60-cm-4-feux-gaz-inox-akg633a7ox",
+        "cuisiniere-arthur-martin-60-cm-4-feux-gaz-noir-akg6000a1y",
+        "cuisiniere-arthur-martin-90-cm-4-feux-gaz-inox-akg911a5ox",
+        "cuisiniere-arthur-martin-90-cm-5-feux-gaz-inox-akg933a7ox",
+        "cuisiniere-bosch-hgp3i8w50s",
+        "cuisiniere-bosch-hjy5g7v61s",
+        "cuisiniere-bosch-serie-2-90-cm-inox-125-l-hgv1f0u51s",
+        "cuisiniere-daiko-a-gaz-60-cm-4-bruleurs-support-de-casserole-en-fonte",
+        "cuisiniere-daiko-a-gaz-90-cm-5-bruleurs-cag8064dk",
+        "cuisiniere-daiko-a-gaz-90-cm-5-bruleurs-wok-cag9195xck",
+        "cuisiniere-franke-5-feux-142-l-americ-fck-965-tc-gmg-t414-gf-c-16",
+        "cuisiniere-franke-5-feux-142-l-americ-fck-965-tc-gmg-t414-xs-c-16",
+        "cuisiniere-franke-5-feux-142-l-sauter-fck-965-14-tc-gmg-xs-c-16",
+        "cuisiniere-franke-5-feux-142-l-trend-line-fck-965-14-tc-gmg-xs-16",
+        "cuisiniere-semi-professionnelle-arthur-martin-90-cm-5-feux-gaz-inox-akg9241z5x",
+        "cuisiniere-whirlpool-gaz-inox-ws68g8chx-e",
+        "dahua-5mp-starlight-quick-to-install-hac-hdw1500tlmqp",
+        "daiko-94l-mini-refrigerateur",
+        "daiko-aspirateur-sans-sac-de-1-2l",
+        "daiko-aspirateur-sans-sac-de-2-2l",
+        "dash-camera-hikvision-1080p-30fps-ae-dc2018-d1",
+        "dash-camera-hikvision-ae-dc4328-k5",
+        "deshumidificateur-xiaomi-smart-dehumidifier-lite-13-l-jour-bhr8374eu",
+        "disque-dur-interne-western-digital-wd-blue-1-to-wd10ezex",
+        "dvr-dahua-2mp-16channel-xvr4116hs-i",
+        "dvr-dahua-4-channel-penta-brid-720p-compact-1u",
+        "dvr-dahua-5mp-16-channel-xvr5116hs-s2",
+        "dvr-dahua-5mp-4channel-dhi-xvr5104",
+        "dvr-dahua-5mp-8-channel-dahua-dh-xvr5104hs-i3",
+        "dvr-dahua-5mp-8-channel-xvr5108hs-i3",
+        "dvr-dahua-8-channel-penta-brid-720p-compact-1u",
+        "dvr-enregistreur-video-reseau-8-16-canaux-8poe-mini-1u-lite",
+        "dvr-hik-vision-4channel-5mp-ds-7204hqhi-k1",
+        "dvr-hik-vision-5mp-8-channel-ds-7208hqhi-k1",
+        "electrique-prise-dalimentation-multiprise-a-4-comprend-220v-3000w-8ports-usb-a-et-4-pour-charge-son-telephone-portable-tablette",
+        "enceinte-music-samsung-frame-hw-ls60d",
+        "enceinte-samsung-sans-fil-music-studio-5-wi-fi-bluetooth-ls50h-2026",
+        "enceinte-samsung-sound-tower-st50f-bluetooth-ipx4",
+        "enceinte-sound-tower-samsung-mx-st40b-zn",
+        "enceinte-sound-tower-samsung-mx-st40f",
+        "ezviz-c3tn-color-smart-home-camera",
+        "ezviz-c8c-lite-camera-de-surveillance-wi-fi-exterieure-1080p",
+        "ezviz-cb3-2k-camera-exterieure-wi-fi-sans-fil",
+        "ezviz-h3c-2k-wi-fi-smart-home-camera",
+        "ezviz-h8c-pro-3k-camera-exterieure-wi-fi-sans-fil",
+        "ezviz-serrure-intelligente-dl05",
+        "ezviz-smart-bulb-lb1",
+        "ezviz-smart-lock-serrure-electronique-dl50fvs",
+        "fiche-connecteur-bnc",
+        "fiche-dalimentation-male",
+        "filtre-a-osmose-inverse-7-etapes-filtres-a-eau-au-maroc",
+        "four-a-micro-ondes-whirlpool-20-l-blanc-mwp-101-w",
+        "four-arthur-martin-56l-inox-azb1000aax",
+        "four-arthur-martin-electrique-multifonction-60cm-noir-azb2h00bk",
+        "four-bosch-electrique-multifonction-inox-hbf512bs1t",
+        "four-candy-electrique-multifonction-60cm-inox-fct612x",
+        "four-candy-electrique-multifonction-60cm-noir-fidcpn615l-1",
+        "four-candy-electrique-multifonction-70l-10prg-inox-fidcx665",
+        "four-candy-encastrable-70l-fct615x",
+        "four-candy-encastrable-fcs612n-e-70l",
+        "four-electrique-candy-multifonction-60cm-inox-fidcpx625l",
+        "four-encastrable-arthur-martin-60-cm-azb3h00bx",
+        "four-encastrable-arthur-martin-60-cm-multifonction-chaleur-pulsee-inox-aofge00bx",
+        "four-encastrable-bosch-hbf512bb1t-noir-mat-simplicite-et-performance",
+        "four-encastrable-bosch-serie-4-76-l-noir-avec-fonction-vapeur-et-air-fry-hua736ea0t",
+        "four-encastrable-candy-65l-fidcx602-inox",
+        "four-encastrable-electrique-bosch-serie-2-inox-66-l-hbf011br0t",
+        "four-encastrable-electrique-bosch-serie-2-inox-66-l-hbf134bs0r",
+        "four-encastrable-electrique-bosch-serie-6-inox-71-l-hba357ys0",
+        "four-encastrable-gaz-bosch-serie-4-90-cm-noir-inox-vgd553fb0",
+        "four-encastrable-whirlpool-71-l-inox-omk38hu0x",
+        "four-encastrable-whirlpool-71-l-inox-omk58cu1sx",
+        "four-encastrable-whirlpool-71-l-inox-omr35hr0x",
+        "four-encastrable-whirlpool-71-l-inox-omr55hr0x",
+        "four-encastrable-whirlpool-71-l-inox-omsk58hu1sx",
+        "four-encastrable-whirlpool-73-l-inox-akz96230ix",
+        "four-encastrable-whirlpool-90-cm-101-l-inox-mxak7fix",
+        "four-encastrable-whirlpool-w-collection-73-l-inox-w7-om44s1-p",
+        "friteuse-a-air-digitale-multifonctions-daiko-9-l-fsh9874edk",
+        "friteuse-sans-huile-bosch-serie-6-7-2-l-noir-maf671b0",
+        "friteuse-sans-huile-connectee-xiaomi-smart-air-fryer-6-5-l",
+        "friteuse-sans-huile-xiaomi-air-fryer-6-5-l-noire",
+        "friteuse-sans-huile-xiaomi-air-fryer-essential-6-l",
+        "friteuse-sans-huile-xiaomi-dual-zone-air-fryer-10-l",
+        "friteuse-sans-huile-xiaomi-dual-zone-air-fryer-12-l",
+        "grill-panini-daiko-2-en-1-inox-2200w-pn4474gmxk",
+        "grill-panini-daiko-pn-4274gmxk-ouverture-a-90-et-180",
+        "grill-panini-en-acier-inoxydable",
+        "grill-panini-en-acier-inoxydable-pn-4264xk-ouverture-a-90-et-180",
+        "grill-panini-orvica-orv-206-pn-ouverture-a-90-et-180",
+        "hachoir-vertical-black-decker-500ml-4-lames-fc500-b5",
+        "hdmi-2-0-wdlink-4k-1-5-metre",
+        "hdmi-2-0-wdlink-4k-10-metres",
+        "hdmi-2-0-wdlink-4k-15-metres",
+        "hdmi-2-0-wdlink-4k-20-metres",
+        "hdmi-2-0-wdlink-4k-3-metres",
+        "hdmi-2-0-wdlink-4k-5-metres",
+        "hdmi-30m-1",
+        "hdmi-60-m",
+        "hdmi-cable-1-5-m",
+        "hdmi-cable-10m",
+        "hdmi-cable-15-m",
+        "hdmi-cable-20-m",
+        "hdmi-cable-25-m",
+        "hdmi-cable-3-m",
+        "hdmi-cable-30-m",
+        "hdmi-cable-5m",
+        "hik-vision-2mp-2mp-outdoor-mini-bullet-camera-ds-2ce16d0t-exif",
+        "hikvision-ds-2ce16h0t-itf-mini-camera-analogique-etanche-ir-ip67-2-8mm-5mp",
+        "hikvision-ds-2ce76d0texipf-2mp-indoor-ir-20m-2-8mm",
+        "hikvision-ds-2ce76h0t-itmf-5mp-turbo-hd-analog-ir-mini-dome",
+        "home-cinema-samsung-barre-de-son-2-1-120w-hw-c450-zf",
+        "home-cinema-samsung-barre-de-son-540-w-hw-q930f-mv",
+        "home-cinema-samsung-hw-s800d",
+        "hotte-ariston-60-cm-inox-3-vitesses-sl-16-1-ix",
+        "hotte-arthur-martin-60cm-sous-meuble-inox-aht6125x",
+        "hotte-arthur-martin-60cm-sous-meuble-noir-aht6125b",
+        "hotte-arthur-martin-90cm-decorative-inox-afb90566dx",
+        "hotte-telescopique-gork-inox-60-cm-d008-inox",
+        "imou-camera-ip-wi-fi-ranger-2-2k-3mp-ipc-k2ep-3h1w",
+        "imou-camera-wifi-ranger-dual-indoor-ipc-s2xp-6m0wed-6mp",
+        "iphone-17-pro-max-256gb-cosmic-orange",
+        "kit-2-cpl-av600-wifi-n-300-mbps-tl-wpa4220kit",
+        "kit-alarme-hikvision-ax-pro",
+        "lavante-sechante-21-12kg-inox-wd21t6300gv",
+        "lave-a-vaisselle-arthur-martin-14c-inox-asm48311sx",
+        "lave-linge-4-kg-general-semi-automatique-mls1702-07pc",
+        "lave-linge-automatique-top-goldenstar-9-kg-gris-xqb90-1690",
+        "lave-linge-automatique-top-tcl-8-kg-gris-f708tlg",
+        "lave-linge-bosch-serie-6-11-kg-wgk264zxme",
+        "lave-linge-royal-rs95",
+        "lave-linge-samsung-ai-ecobubble™-8-kg-ww80fg5l32abmf",
+        "lave-linge-sechant-aeg-10-6-kg-1600-tr-min-silver-lwm8c1612s",
+        "lave-linge-sechant-arthur-martin-7-5-4-5-kg-1200-tr-min-inverter-silver-aww7524adsa",
+        "lave-linge-sechant-arthur-martin-serie-500-9-6-kg-1200-tr-min-inverter-dark-silver-aww9023p5sc",
+        "lave-linge-sechant-arthur-martin-serie-900-13-9-kg-1400-tr-min-inverter-dark-silver-aww1342r9sc",
+        "lave-linge-sechant-lg-10-5-7-kg-silver-f4v5rgp2t",
+        "lave-linge-sechant-lg-12-kg-8-kg-f4v9bcp2ee",
+        "lave-linge-sechant-lg-15-kg-8-kg-f0z6drp24",
+        "lave-linge-sechant-lg-20-kg-10-kg-f0z9dfp24",
+        "lave-linge-sechant-samsung-wd90hg5u34bxmf",
+        "lave-linge-sechant-whirlpool-11kg-7kg-1600-tr-min-silver-fwdd117168sbs",
+        "lave-linge-sechant-whirlpool-9kg-6kg-1400-tr-min-silver-fwdg96148sbs",
+        "lave-vaisse-whirloopl-inox-wsfe2b19-ix-10cv-a",
+        "lave-vaisselle-arthur-martin-13c-inox-ass47311sx",
+        "lave-vaisselle-arthur-martin-pose-libre-13-couverts-inox-aff1360vsa",
+        "lave-vaisselle-beko-13-couvers-5-programmes-silver-dvn05321s",
+        "lave-vaisselle-beko-13-couverts-5-programmes-noir-dvn05321b",
+        "lave-vaisselle-beko-13-couverts-dvnp4321s",
+        "lave-vaisselle-beko-13-couverts-encastrable-din34322-1",
+        "lave-vaisselle-beko-14-couvers-5-programmes-silver-bdfn15430x",
+        "lave-vaisselle-beko-15-couvers-8-programmes-silver-bdfn38640xc",
+        "lave-vaisselle-beko-silver-13c-dvn04321s",
+        "lave-vaisselle-bosch-12c-sms25ai00v-inox",
+        "lave-vaisselle-bosch-acier-brosse-anti-traces-60cm-sms46ni20v",
+        "lave-vaisselle-bosch-inox-13c-sms4emi60",
+        "lave-vaisselle-bosch-serie-4-14-couverts-noir-6-programmes-sms46nb20v",
+        "lave-vaisselle-bosch-serie-6-14-couverts-sms6emi62v",
+        "lave-vaisselle-bosch-sms44di01t-12c-serie-4-inox",
+        "lave-vaisselle-candy-gris-13c-cdpn1l390px",
+        "lave-vaisselle-candy-rapido-5-programmes-13-couverts-noir-cf3e9l0b",
+        "lave-vaisselle-daiko-dw-1297dk-12-couverts-4-programmes",
+        "lave-vaisselle-krohler-13couverts-klv-y-1d-g",
+        "lave-vaisselle-lg-14-couverts-quadwash-dfc532fp",
+        "lave-vaisselle-lg-14-couverts-quadwash-smart-a-inox-dfb512fp",
+        "lave-vaisselle-lg-acier-inoxydable-anti-traces-13-couverts",
+        "lave-vaisselle-lg-inox-14c-dfb325hs",
+        "lave-vaisselle-lg-quadwash™-truesteam™-14-couverts-dfc435fp",
+        "lave-vaisselle-midea-14cv-8-prog-inox-wqp14-w7633c",
+        "lave-vaisselle-samsung-13-couverts-5-programmes-gris-dw60m5050fs",
+        "lave-vaisselle-samsung-14-couverts-dw60m5070fs",
+        "lave-vaisselle-whirlpool-silver-5p-13-couverts-60cm-wfc3b19x",
+        "lg-washtower™-12-kg-10-kg-w4w8bvpkzhm",
+        "machine-a-laver-10kg-candy-hcu12102drre-1-s",
+        "machine-a-laver-7kg-1200tr-inox-samsung-ww70t3010bs",
+        "machine-a-laver-arthur-martin-6kg-1200tr-dark-grey-awf6028m6ga",
+        "machine-a-laver-arthur-martin-sechante-10kg-6kg-1600tr-silver-aw7w3164ls",
+        "machine-a-laver-arthur-martin-sechante-8-5kg-1200tr-silver-aww8024p3sc",
+        "machine-a-laver-beko-12kg-8kg-gris-manhattan-b5dft512442mg",
+        "machine-a-laver-beko-7kg-1200t-gris-bm1wfu37200bs",
+        "machine-a-laver-beko-9kg-1200t-gris-bm1wft39200bs",
+        "machine-a-laver-bosch-8kg-1200trs-serie-4-silver-wlz2421sma",
+        "machine-a-laver-candy-7kg-1200trs-silver-31010418",
+        "machine-a-laver-candy-8kg-1000tr-noir-cs1082dbb",
+        "machine-a-laver-candy-9kg-1400tr-cso494twmbg-1-15",
+        "machine-a-laver-daiko-9kg-a-inverter™-wi1079cx109k",
+        "machine-a-laver-echolink-10kg-1400tr-malxqg100-1414",
+        "machine-a-laver-echolink-6kg-1200tr-malwqg60-1014",
+        "machine-a-laver-echolink-8kg-1200tr-malxqg100-1414",
+        "machine-a-laver-haier-9kg-1400tr-hw90-bp14929as",
+        "machine-a-laver-hisense-10-5kg-1400tr-vapeur-inverter-wf3s1043bt4",
+        "machine-a-laver-kelon-front-7kg-1200t-silev-wfvb7012mu",
+        "machine-a-laver-lg-8-5kg-1400-tr-ix-f2v5pgp2t",
+        "machine-a-laver-lg-f2v3pypkp-8kg-silver",
+        "machine-a-laver-lg-f4v5vyp2t-9kg",
+        "machine-a-laver-lg-sechante-10-5-7kg-f4v9rcp2e",
+        "machine-a-laver-lg-sechante-9kg-6kg-inox-f4v5vgp2t",
+        "machine-a-laver-samsung-18-5kg-11kg-sechante-1400t-wd18t6300gv-mf",
+        "machine-a-laver-samsung-8-kg-1400t-ecobubble-inox-ww80ta046ax1mf",
+        "machine-a-laver-samsung-ecobuble-9kg-ai-ww90dg6u34lxmf",
+        "machine-a-laver-sechante-samsung-10kg-wd10t654dbn-mf",
+        "machine-a-laver-sechante-samsung-8kg-wd80t654dbn-mf",
+        "machine-a-laver-sechante-samsung-9kg-6kg-wd90hg6u94bb",
+        "machine-a-laver-sechante-samsung-9kg-wd90t654dbn-mf",
+        "machine-a-laver-sechante-samsung-lav-sech-12kg-wd12tp34dsx-mf-slv",
+        "machine-a-laver-tcl-top-12kg-gris",
+        "machine-a-laver-xiaomi-8kg-mijia-front-load-washer-1400tr",
+        "machine-a-laver-xiaomi-9kg-mijia-front-load-washer-dryer-1400tr",
+        "micro-ondes-combine-whirlpool-33l-inox-mwp3391sx",
+        "micro-ondes-whirlpool-20l-noire-mwp-103-b",
+        "mini-bar-arthur-martin-42l-arb5000bos",
+        "mini-bar-candy-42-l-noir-chasd4351ebc15",
+        "mini-bar-kelon-krd-59syec-45l-slv-kelon",
+        "mini-bar-lg-92-l-silver-gl-131slqp",
+        "mini-bar-refrigerateur-47l-schneider-a-lammoniaque",
+        "mini-bar-refrigerateur-genial-double-porte-90l-gmb93sdhs",
+        "mini-bar-silencieux-schneider-35-5l-xc-60",
+        "mini-lave-vaisselle-revolution-3c-5l-rv-dw503",
+        "mini-lave-vaisselle-revolution-3c-5l-rv-dw504",
+        "mini-prise-connectee-wifi-tapo-p115",
+        "mini-prise-tapo-p100-connectee-wifi-tp-link",
+        "mini-refrigerateur-orvica-48l",
+        "mixeur-plongeant-bosch-clevermixx-400-w-blanc-et-rouge-msm24100",
+        "mixeur-plongeant-jata-800-w-inox-avec-hachoir-jebt9590",
+        "mixeur-plongeant-jata-inox-brosse-1000-w-bt166",
+        "modem-routeur-mobile-4g-lte-150-mbps-wifi-300-mbps-m7200",
+        "moniteur-pc-xiaomi-p24fda-ragl",
+        "moniteur-pc-xiaomi-p27fda-ragl",
+        "moniteur-pc-xiaomi-p27fda-rggl",
+        "moniteur-pc-xiaomi-p27qda-ragl",
+        "moniteur-pc-xiaomi-p27qda-rgpgl",
+        "monsieur-cuisine-silvercrest-smart-robot-multifonctions-1000w-blanc",
+        "moulinex-easy-fry-surface-xl-4l-air-fryer-noir-1",
+        "ninja-machine-a-boissons-glacees-slushi-fs301eu",
+        "ninja-woodfire-electric-bbq-grill-smoker-og701uk",
+        "pack-4-cameras-bullet-2-full-hd-2mp-1-nvr-4-canaux-kit-nvr1104hs-w-s2-4-f22fe",
+        "pack-arthur-martin-four-plaque-hotte-encastrable",
+        "pack-arthur-martin-machine-a-laver-lave-a-vaisselle",
+        "pack-beko-refrigerateur-combine-nofrost-b1rcna400s-machine-a-laver-7kg-1200t-gris-bm1wfu37200bs",
+        "pack-black-decker-blender-hachoir",
+        "pack-bocsh-refrigerateur-combine-inox-330-l-no-frost-machine-a-laver-8kg",
+        "pack-candy-refrigerateur-combine-inox-355l-no-frost-machine-a-laver-8kg",
+        "pack-electromenager-candy-lave-linge-8kg-cs1082dgg-refrigerateur-combine-ecn2cqteb186",
+        "pack-lg-refrigerateur-combine-inox-341-l-no-frost-machine-a-laver-8kg-tv-55-crystal-uhd-4k-smart-tv",
+        "pack-samsung-refrigerateur-combine-340l-no-frost-machine-a-laver-7kg-tv-55-crystal-uhd-4k",
+        "pack-whirlpool-four-electrique-plaque-4f-grille-hotte-60cm-inox",
+        "panini-grill-electrique-moulinex-optigrill-xl-2100-w-noir-gi727810",
+        "panini-taurus-asteria-grille-2200w",
+        "panneau-solaire-ezviz-pour-camera-ezviz-sur-batterie-cs-cmt-solar-panel",
+        "pawer-bank-20000-mah-n614",
+        "petrin-7-l-avec-bol-en-acier-inoxydable",
+        "petrin-bosch-1000w-rouge-gris-mum58420",
+        "petrin-daiko-5l-1000w-rp6670k",
+        "petrin-daiko-rp13094edk-digital-13l-en-acier-inoxydable",
+        "petrin-digital-8l-en-acier-inoxydable",
+        "petrin-digital-inox-11l-daiko-rp11084edk",
+        "planche-de-cuisson-daiko-electrique-temperature-reglable-pg-6273dk",
+        "plaque-arthur-martin-4f-60cm-inox-ags6404sx",
+        "plaque-arthur-martin-4f-60cm-inox-ags6424sx",
+        "plaque-arthur-martin-5-feux-90cm-inox-ags9536x",
+        "plaque-arthur-martin-75-cm-en-verre-noir-agg7536k",
+        "plaque-arthur-martin-domino-2-feux-noir-agc3322nvk",
+        "plaque-candy-60cm-4-feux-grilles-fonte-inox-chg6lx",
+        "plaque-candy-60cm-chw60lx-4f",
+        "plaque-candy-75cm-5f-inox-grille-en-fonte-chg74wpx",
+        "plaque-de-cuisson-a-gaz-4-feux-whirlpool-gma6410-ix",
+        "plaque-de-cuisson-a-gaz-60-cm-4-bruleurs",
+        "plaque-de-cuisson-a-gaz-60-cm-4-bruleurs-1",
+        "plaque-de-cuisson-a-gaz-70-cm-5-bruleurs",
+        "plaque-de-cuisson-a-gaz-75-cm-encastrable-et-avec-pose-libre-5-bruleurs",
+        "plaque-de-cuisson-a-gaz-daiko-75-cm-5-bruleurs-verre-trempe-pcg5w75fcgk",
+        "plaque-de-cuisson-a-gaz-daiko-90-cm-5-bruleurs-verre-trempe-pcg5w90fcgk",
+        "plaque-de-cuisson-a-gaz-hanz-4-feux-inox-60-cm-7-kw-hz60220dlg",
+        "plaque-de-cuisson-cork-a-gaz-2-feux-ka001",
+        "plaque-de-cuisson-cork-a-gaz-4-feux-gbh60",
+        "plaque-de-cuisson-daiko-a-gaz-60-cm-4-bruleurs",
+        "plaque-de-cuisson-daiko-a-gaz-60-cm-4-bruleurs-1",
+        "plaque-de-cuisson-daiko-a-gaz-70-cm-5-bruleurs",
+        "plaque-de-cuisson-daiko-a-gaz-70-cm-5-bruleurs-1",
+        "plaque-de-cuisson-electrique-gork-4-foyers-ms161",
+        "plaque-de-cuisson-gaz-elegance-60-cm-inox-4-bruleurs-63gt-ix",
+        "plaque-de-cuisson-gaz-sivir-60-cm-inox-4-bruleurs-m6-408",
+        "plaque-de-cuisson-gork-hbs-5715-inox-5-feux",
+        "plaque-de-cuisson-sivir-4-feux-a-gaz-6-18-kw-60-cm-m6-40b-m6-40bf",
+        "plaque-gork-4-feux-inox-60-cm-bh60-fx1",
+        "plaque-haier-4z-60cm-vitroceramique-noir-hah64excp",
+        "plaque-vitroceramique-domino-gork-2-foyers-ms231",
+        "plaque-whirlpool-4f-grille-en-fonte-inox-tgml661ix",
+        "plaque-whirlpool-tgm750-ix-5f-75cm-inox",
+        "point-d-acces-tp-link-archer-c24-ac750-dual-band-wi-fi",
+        "point-dacces-wifi-6-ax1800-reyee-rg-rap2260g-interieur",
+        "point-dacces-wifi-mesh-bi-bande-ac1350-poe-gigabit-plafonnier",
+        "pont-sans-fil-reyee-rg-est310-v2-5ghz-802-11ac-mimo-portee-1-km-ptp-ptmp",
+        "protection-box-eaton-4000w",
+        "purificateur-dair-xiaomi-smart-air-purifier-4-compact-bhr5860eu",
+        "purificateur-dair-xiaomi-smart-air-purifier-4-lite-43-m2-bhr5274gl",
+        "recepteur-bein-sport-abonnement-12mois-premium",
+        "recepteur-bein-sport-abonnement-12mois-ultimate",
+        "recepteur-bein-sport-abonnement-3mois-premium",
+        "recepteur-bein-sport-abonnement-3mois-ultimate",
+        "recepteur-bein-sport-abonnement-6mois-premium",
+        "recepteur-bein-sport-abonnement-6mois-ultimate",
+        "recepteur-xiaomi-mi-box-s-4k-ultra-hd-android-tv-mi-box-s",
+        "refregirateur-lg-2-portes-statique-275l-net-inox",
+        "refrigerateur-1-porte-sivir-92-l-classe-a-gris-sbc-95",
+        "refrigerateur-arthur-martin-2-portes-460l-inox-rtm4302c-s",
+        "refrigerateur-arthur-martin-2-portes-no-frost-536l-allure-inox-rtm5002c-s",
+        "refrigerateur-arthur-martin-328l-combine-no-frost-inox-rbe3100aa",
+        "refrigerateur-arthur-martin-4-portes-inox-496l-aqe4900aa",
+        "refrigerateur-arthur-martin-413l-2-porte-rte4100aa",
+        "refrigerateur-arthur-martin-463l-2-porte-rte4600aa",
+        "refrigerateur-arthur-martin-comb-no-frost-324-l-ant5mf32u0",
+        "refrigerateur-arthur-martin-comb-no-frost-341l-ant7me32x2",
+        "refrigerateur-arthur-martin-combine-510l-inox-an5184jox",
+        "refrigerateur-beko-2-portes-430l-defrost-silver-rdsa43s",
+        "refrigerateur-beko-2-portes-nf-a-455l-silver-rdng551m20tsx",
+        "refrigerateur-beko-2portes-gris-rdsa35x",
+        "refrigerateur-beko-rdsa32sx-2-portes-320l-defrost-gris",
+        "refrigerateur-beko-rdsa43sx-310l-2-portes-silver",
+        "refrigerateur-bosch-serie-4-420-l-inox-total-no-frost-kdn53nl22n",
+        "refrigerateur-candy-combine-442-l-70cm-inox-ccg5t718ex15",
+        "refrigerateur-combine-candy-cncq2t518ex-279-l-55-cm-no-frost-inox",
+        "refrigerateur-combine-encastrable-beko-no-frost-254-l-blanc-bcna300e3w",
+        "refrigerateur-combine-samsung-no-frost-340l-metal-graphite-rb34c600fs9",
+        "refrigerateur-combine-tcl-384l-total-no-frost-inverter-noir-inox-p521bfbn",
+        "refrigerateur-combine-whirlpool-301l-titanium-inox-no-frost-wbmf605342xna",
+        "refrigerateur-combine-whirlpool-316-l-no-frost-inox-wbmf605372xna",
+        "refrigerateur-double-porte-lg-395-l-silver-gr-b422plbm",
+        "refrigerateur-encastrable-whirlpool-arg-18080-a-couleur-blanche",
+        "refrigerateur-haier-combine-encastrable-no-frost-281-l-wi-fi-serie-6-hbqw5519e",
+        "refrigerateur-haier-multi-portes-402l-inox-hfr3718enmm",
+        "refrigerateur-hisense-combine-300l-no-forst-inox-rb390n4aie",
+        "refrigerateur-lg-2-portes-272l-net-inox-gr-b342plgb",
+        "refrigerateur-lg-combine-no-frost-333-l-noir-gr-b499nqdm",
+        "refrigerateur-lg-gr-b460plgb-2-portes-395l-net-inox",
+        "refrigerateur-samsung-deux-portes-no-frost-345-l-inox-rt35cg5400s9m",
+        "refrigerateur-simple-porte-380l-inox-lrt5mf38u1",
+        "refrigerateur-table-top-2-portes-sivir-86-l-gris-sbd-90",
+        "refrigerateur-table-top-candy-90-l-silver-cohs38fs15",
+        "refrigerateur-tcl-2-portes-no-frost-465-l-inox-p605tmn",
+        "refrigerateur-tcl-415l-deux-portes-silver-no-frost-p540tmg",
+        "refrigerateur-tcl-f120sd",
+        "refrigerateur-whirlpool-306l-noir-wtmf601301bna",
+        "refrigerateur-whirlpool-314-l-inox-no-frost-wtmf641352xna",
+        "rj45-bobine-cat6-305m",
+        "robot-aspirateur-laveur-tapo-rv20-max-plus-magslim™-lidar-avec-aspiration-5300-pa-et-station-de-vidage-automatique",
+        "robot-aspirateur-laveur-xiaomi-robot-vacuum-h50-pro-avec-station",
+        "robot-aspirateur-tapo-rv20-max-laveur-ultra-fin-avec-hyper-aspiration",
+        "robot-aspirateur-tapo-rv30-max-plus-laveur-navigation-double-hyper-aspiration-et-vidage-automatique",
+        "robot-petrin-multifonctions-1000w-5l-clatronic-km-3709",
+        "routeur-gigabit-wifi-bi-bande-ac1750-mbps-archer-c7",
+        "routeur-sans-fil-n-300-mbps-tl-wr845n",
+        "routeur-tp-link-wifi-6-ax1500",
+        "routeur-tp-link-wifi-6-ax3000-gigabit-bi-bande",
+        "routeur-wi-fi-6-ax1800-bi-bande-mr70x",
+        "routeur-wi-fi-dual-band-ac1900-mr50g",
+        "routeur-wi-fi-n-300-mbps-tl-wr840n",
+        "routeur-wifi-bi-bande-ac750-mbps-archer-c20",
+        "rowenta-x-force-flex-9-60-aqua-100-aw-aspirateur-balai-sans-fil-rh20c0wo",
+        "samsung-aspirateur-1-3l-2000w-vcc4581v3k",
+        "samsung-lav-sech-wd11db7b85gbmf-11kg-1400t-ai-noir-samsung",
+        "samsung21kg-wd16t6300gv-mf-caviar-1100-tr",
+        "seche-linge-arthur-martin-serie-500-8-kg-pompe-a-chaleur-inverter-adh803j5sc",
+        "seche-linge-whirlpool-8kg-pompe-a-chaleur-blanc-c-wd-84m-wbs-fr",
+        "smart-door-lock-wdlink-wd04",
+        "smart-lock-imou-serrure-intelligente-k1s-w",
+        "smart-lock-wdlink-wd07p",
+        "sonnette-a-judas-sans-fil-ezviz-dp2c",
+        "soundbar-samsung-essential-c-series-hw-c400",
+        "support-ecran-nb-ergonomic-f160-17-32",
+        "support-ecran-nb-ergonomic-f80-17-30",
+        "support-mural-mobile-pour-tv-14-47-tvb-302",
+        "support-mural-tv-fixe-14-42",
+        "support-mural-tv-led-lcd-26-63",
+        "support-mural-tv-led-lcd-40-80",
+        "support-v-star-mural-tv-cp602",
+        "tapo-camera-surveillance-wifi-interieure-3k3mp-c211",
+        "tcl-55-qd-miniled-google-tv-55c6k-2025",
+        "tcl-65-qd-miniled-google-tv-65c6k-2025",
+        "tcl-75-qd-miniled-google-tv-75c6k-2025",
+        "tcl-85-qd-miniled-google-tv-85c6k-2025",
+        "tcl-tcl-55-smart-tv-qd-mini-led-4k-ultra-hd-google-tv-55p8l",
+        "televiseur-lg-85-nano-4k-uhd-ai-smart-tv-webos-26-85nu850b",
+        "televiseur-lg-nanocell-ai-4k-uhd-smart-tv-85-85nu840b6la",
+        "televiseur-lg-smart-tv-full-hd-43-43lm6370pva",
+        "televiseur-samsung-50-mini-led-4k-smart-tv-vision-ai-m70h-ua50m70hauxmv",
+        "televiseur-samsung-oled-vision-ai-smart-tv-4k-55-qa55s85faexmv",
+        "televiseur-samsung-qled-vision-ai-smart-tv-4k-55-qa55q8faauxmv",
+        "televiseur-tcl-55-google-tv-4k-uhd-55p6l",
+        "televiseur-tcl-qled-smart-google-tv-40-40s5k",
+        "tenda-ac10-routeur-wifi-sans-fil-gigabit-ac1200",
+        "tenda-ac6-routeur-wi-fi-double-bande-ac1200",
+        "tl-pink-kit-de-2x-mini-cpl-av600-tl-pa411kit-v4",
+        "tp-link-archer-c50-ac1200-dual-band-access-point",
+        "tp-link-deco-e4-pack-de-3-systeme-wifi-mesh-1-2-g",
+        "tp-link-deco-m5-pack-de-3-systeme-wifi-mesh-1-3-g",
+        "tp-link-routeur-ac1200-dual-band-wi-fi-archer-c54",
+        "tp-link-switch-reseau-10-100-mbps-a-8-ports-tl-sf1008d",
+        "tp-link-switch-reseau-10-100-mbps-a-8-ports-tl-sf1008d-1",
+        "tp-link-switch-reseau-gigabit-a-5-ports",
+        "tp-link-switch-reseau-gigabit-a-5-ports-tl-sg1008d",
+        "tp-link-tapo-c320ws-camera-de-securite-ip-interieure",
+        "tp-link-tapo-c645d-kit-camera-de-securite-ip-exterieure",
+        "tp-link-tapo-l900-5-bande-lumineuse-connectee-wifi-rvb",
+        "tp-link-tapo-smart-bulb-l530b",
+        "trio-sivir-four-encastrable-60cm-plaque-de-cuisson-60cm-hotte-60cm",
+        "tv-32-mecool-hd-google-tv-hdr10",
+        "tv-32-techvision-full-hd-tv-fq-32",
+        "tv-50-mecool-ultra-hd-4k-google-tv-m50q1",
+        "tv-alphavision-32-led-hd-32sm",
+        "tv-haier-43-smart-tv-4k-uhd-avec-google-tv-dolby-audio-h43k85fux",
+        "tv-haier-50-smart-tv-4k-uhd-avec-google-tv-dolby-audio-h50k85fux",
+        "tv-haier-75-smart-tv-led-4k-uhd-h75k85gux",
+        "tv-hisense-32-led-hd-serie-32a4q",
+        "tv-lg-55-nano-4k-uhd-ai-smart-tv-webos-26-55nu850b6",
+        "tv-lg-55-qned-ai-4k-55hdr10-webos25-2025-55qned70a6a",
+        "tv-lg-65-nanocell-uhd-4k-65nu850b6la",
+        "tv-lg-65-qned-evo-ai-mini-led-4k-65qned84b6t-2026",
+        "tv-lg-65-qned-evo-ai-mini-led-4k-dolby-vision-65qned93b6a-2026",
+        "tv-lg-75-nano-4k-uhd-smart-tv-ai-2026-75nu850b6la",
+        "tv-lg-qned-ai-mini-led-4k-uhd-65-webos-smart-tv-65qned70b6t",
+        "tv-morsat-43-smart-tv-android-14-fhd-43sm",
+        "tv-samsung-100-mini-led-4k-smart-tv-m90h-2026-ua100m90huxmv",
+        "tv-samsung-100-neo-qled-4k-mini-led-smart-tv-qa100qn80f",
+        "tv-samsung-43-cristal-uhd-4k-smart-tv-43u8000",
+        "tv-samsung-43-full-hd-43f6000f",
+        "tv-samsung-50-cristal-uhd-4k-smart-tv-50u8000",
+        "tv-samsung-50-intelligent-4k-uhd-cristal-u8200f-2025",
+        "tv-samsung-50-mini-led-full-hd-smart-tv-ua50m60hauxmv-m60h-2026",
+        "tv-samsung-55-cristal-uhd-4k-smart-tv-55u8000",
+        "tv-samsung-55-crystal-uhd-4k-vision-ai-smart-tv-ua55u8000huxmv-u8000h-2026",
+        "tv-samsung-65-intelligent-4k-uhd-cristal-u8200f-2025",
+        "tv-samsung-65-mini-led-4k-smart-tv-m70h-ua65m70hauxmv",
+        "tv-samsung-65-mini-led-4k-smart-tv-m80h-2026-ua65m80hauxmv",
+        "tv-samsung-70-crystal-uhd-4k-smart-tv-europe-ua70du7000",
+        "tv-samsung-75-crystal-uhd-4k-u8000h-ua75u8000huxmv",
+        "tv-samsung-75-mini-led-4k-vision-ai-smart-tv-75m70h-2026",
+        "tv-samsung-85-crystal-uhd-4k-smart-tv-ua85u8000f",
+        "tv-samsung-85-mini-led-4k-smart-tv-m70h-2026-ua85m70hauxmv",
+        "tv-samsung-85-mini-led-4k-smart-tv-m80h-2026-ua85m80hauxmv",
+        "tv-samsung-85-neo-qled-4k-mini-led-vision-ai-qa85qn70hauxmv-qn70h-2026",
+        "tv-samsung-98-crystal-uhd-4k-tizen-os-smart-tv-98du9000",
+        "tv-samsung-98-qled-4k-smart-tv-qa98q8f",
+        "tv-samsung-98-qled-4k-uhd-qa98q80c",
+        "tv-tcl-115-qd-mini-led-4k-google-tv-115c7k",
+        "tv-tcl-43-google-tv-full-hd-43s5k",
+        "tv-tcl-43-premium-qled-google-tv-4k-uhd-43p7l",
+        "tv-tcl-43-qled-google-tv-43p7k-2025",
+        "tv-tcl-4k-uhd-75-google-tv-hdr10-dolby-audio-75p6l",
+        "tv-tcl-50-qled-4k-uhd-google-tv-50p7l",
+        "tv-tcl-50-qled-google-tv-50p7k-2025",
+        "tv-tcl-55-led-4k-hdr-google-tv-55p6k",
+        "tv-tcl-55-qled-google-tv-55p7k-2025",
+        "tv-tcl-55-qled-google-tv-55p8k-2025",
+        "tv-tcl-55-smart-tv-qd-mini-led-4k-55c7k",
+        "tv-tcl-55-smart-tv-qled-google-tv-55p7l",
+        "tv-tcl-65-premium-qled-uhd-4k-google-tv-2026-65p8l",
+        "tv-tcl-65-qd-mini-led-4k-google-tv-65c7k",
+        "tv-tcl-65-qd-mini-led-4k-google-tv-65c8k",
+        "tv-tcl-65-qd-mini-led-4k-google-tv-65c8l",
+        "tv-tcl-65-qled-google-tv-65p7k-2025",
+        "tv-tcl-65-qled-google-tv-65p8k-2025",
+        "tv-tcl-65-smart-tv-qled-google-tv-65p7l",
+        "tv-tcl-75-premium-qled-uhd-4k-google-tv-2026-75p8l",
+        "tv-tcl-75-qd-mini-led-4k-google-tv-75c7k",
+        "tv-tcl-75-qd-mini-led-4k-google-tv-75c8k",
+        "tv-tcl-75-qled-4k-google-tv-75t6d",
+        "tv-tcl-75-qled-google-tv-75p7k-2025",
+        "tv-tcl-75-qled-google-tv-75p8k-2025",
+        "tv-tcl-75-smart-tv-qled-google-tv-75p7l",
+        "tv-tcl-85-premium-qled-uhd-4k-google-tv-2026-85p8l",
+        "tv-tcl-85-qd-mini-led-4k-google-tv-85c7k",
+        "tv-tcl-85-qled-google-tv-85p8k-2025",
+        "tv-tcl-85-sqd-mini-led-4k-google-tv-85x11l",
+        "tv-tcl-98-qd-mini-led-4k-google-tv-98c7k",
+        "tv-tcl-98-sqd-mini-led-4k-google-tv-98x11l",
+        "tv-tcl-qd-mini-led-4k-uhd-50-google-tv-144hz-dolby-vision-iq-50c6k",
+        "tv-tcl-qd-mini-led-4k-uhd-98-google-tv-144hz-dolby-vision-iq-98p8l",
+        "tv-tcl-qled-4k-uhd-85-google-tv-dolby-vision-atmos-85p7l",
+        "tv-threestar-43-smart-tv-led-hd-ts43led500",
+        "tv-xiaomi-55-4k-uhd-google-tv-smart-tv-l55mb-ame",
+        "uniarch-panda-s-wi-fi-pt-camera-pro-s3e-pro",
+        "uniarch-panda-s-wi-fi-pt-camera-pro-s3e-pro-3k-5mp",
+        "unv-ipc3526le-adf28k-wp",
+        "ventilateur-brumisateur-euro-vif-fs40-31048",
+        "ventilateur-colonne-xiaomi-smart-tower-fan-2",
+        "ventilateur-de-sol-daiko-18-vtf-1864xdk",
+        "ventilateur-sur-pied-daiko-16-avec-telecommande-vtsr-1662ndk",
+        "ventilateur-sur-pied-itimat-16-avec-telecommande-it-wf2009r",
+        "ventilateur-sur-pied-xiaomi-mi-smart-standing-fan-2-lite",
+        "ventilateur-xiaomi-smart-standing-air-circulation-fan",
+        "verrouillage-intelligent-par-empreinte-digitale-version-non-wi-fi-l2",
+        "vga-vers-hdmi",
+        "xiaomi-mijia-smart-air-purifier-6-purificateur-dair-intelligent-blanc",
+        "xiaomi-robot-vacuum-s40c",
+        "xiaomi-smart-air-purifier-4-48-m-64-db-blanc",
+        "xiaomi-smart-tower-heater-lite-lsnfj02lx",
+        "xiaomi-sound-party-mdz-39-db-1",
+        "xiaomi-soundbar-pro-2-1-ch",
+        "xiaomi-truclean-w20-wet-dry-vacuum",
+        "xiaomi-tv-stick-4k-2nd-gen",
+        "xvr-dahua-16-channel-5mp-xvr5116hs-i2",
+        "xvr-dahua-4-channel-5mp-xvr5104hs-i2",
+        "xvr-dahua-8-channel-5mp-xvr5108hs-i2",
+        "xx-climatiseur-samsung-smartcool-ar40-18000btu-ar40h18c"
+      ],
+      "endpoint_coverage": "incomplete",
+      "complete_catalogue_claim": false,
+      "gaps": [
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Samsung",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Samsung&f=ptype%3ATV%7Cptype%3AT%C3%A9l%C3%A9viseur%7Cptype%3ABarre+de+son%7Cptype%3AAudio%7Cptype%3ASupport+TV%7Cptype%3AAccessoire+TV%7Cptype%3ABox+Android%7Cptype%3ABox+TV+%2F+R%C3%A9cepteur%7Cptype%3AR%C3%A9cepteur%7Cptype%3AVid%C3%A9oprojecteur",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=LG&f=ptype%3ATV%7Cptype%3AT%C3%A9l%C3%A9viseur%7Cptype%3ABarre+de+son%7Cptype%3AAudio%7Cptype%3ASupport+TV%7Cptype%3AAccessoire+TV%7Cptype%3ABox+Android%7Cptype%3ABox+TV+%2F+R%C3%A9cepteur%7Cptype%3AR%C3%A9cepteur%7Cptype%3AVid%C3%A9oprojecteur",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Hisense&f=ptype%3ATV%7Cptype%3AT%C3%A9l%C3%A9viseur%7Cptype%3ABarre+de+son%7Cptype%3AAudio%7Cptype%3ASupport+TV%7Cptype%3AAccessoire+TV%7Cptype%3ABox+Android%7Cptype%3ABox+TV+%2F+R%C3%A9cepteur%7Cptype%3AR%C3%A9cepteur%7Cptype%3AVid%C3%A9oprojecteur",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Haier&f=ptype%3ATV%7Cptype%3AT%C3%A9l%C3%A9viseur%7Cptype%3ABarre+de+son%7Cptype%3AAudio%7Cptype%3ASupport+TV%7Cptype%3AAccessoire+TV%7Cptype%3ABox+Android%7Cptype%3ABox+TV+%2F+R%C3%A9cepteur%7Cptype%3AR%C3%A9cepteur%7Cptype%3AVid%C3%A9oprojecteur",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=TCL&f=ptype%3ATV%7Cptype%3AT%C3%A9l%C3%A9viseur%7Cptype%3ABarre+de+son%7Cptype%3AAudio%7Cptype%3ASupport+TV%7Cptype%3AAccessoire+TV%7Cptype%3ABox+Android%7Cptype%3ABox+TV+%2F+R%C3%A9cepteur%7Cptype%3AR%C3%A9cepteur%7Cptype%3AVid%C3%A9oprojecteur",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Xiaomi&f=ptype%3ATV%7Cptype%3AT%C3%A9l%C3%A9viseur%7Cptype%3ABarre+de+son%7Cptype%3AAudio%7Cptype%3ASupport+TV%7Cptype%3AAccessoire+TV%7Cptype%3ABox+Android%7Cptype%3ABox+TV+%2F+R%C3%A9cepteur%7Cptype%3AR%C3%A9cepteur%7Cptype%3AVid%C3%A9oprojecteur",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Sony&f=ptype%3ATV%7Cptype%3AT%C3%A9l%C3%A9viseur%7Cptype%3ABarre+de+son%7Cptype%3AAudio%7Cptype%3ASupport+TV%7Cptype%3AAccessoire+TV%7Cptype%3ABox+Android%7Cptype%3ABox+TV+%2F+R%C3%A9cepteur%7Cptype%3AR%C3%A9cepteur%7Cptype%3AVid%C3%A9oprojecteur",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Toshiba&f=ptype%3ATV%7Cptype%3AT%C3%A9l%C3%A9viseur%7Cptype%3ABarre+de+son%7Cptype%3AAudio%7Cptype%3ASupport+TV%7Cptype%3AAccessoire+TV%7Cptype%3ABox+Android%7Cptype%3ABox+TV+%2F+R%C3%A9cepteur%7Cptype%3AR%C3%A9cepteur%7Cptype%3AVid%C3%A9oprojecteur",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Samsung",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Samsung&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=LG&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Bosch&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Hisense&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Beko&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Whirlpool&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Candy&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Arthur+Martin&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=AEG&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Haier&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=TCL&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Xiaomi&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Midea&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Franke&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Schneider&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Daiko&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Sharp&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Indesit&f=ptype%3AR%C3%A9frig%C3%A9rateur%7Cptype%3AMini-bar%7Cptype%3ACong%C3%A9lateur%7Cptype%3ACONGELATEUR",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Samsung",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Samsung&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=LG&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Bosch&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Hisense&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Beko&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Whirlpool&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Candy&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Arthur+Martin&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=AEG&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Haier&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=TCL&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Xiaomi&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Midea&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Franke&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Schneider&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Daiko&f=ptype%3ALave-linge%7Cptype%3AMachine+%C3%A0+laver%7Cptype%3ALave-linge+s%C3%A9chant%7Cptype%3AS%C3%A8che-linge%7Cptype%3ALave-vaisselle",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/machine-a-laver?f=cap%3A5+kg%7Ccap%3A5.5+kg%7Ccap%3A6+kg%7Ccap%3A7+kg",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/machine-a-laver?f=cap%3A8+kg",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/machine-a-laver?f=cap%3A9+kg",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/machine-a-laver?f=cap%3A10+kg%7Ccap%3A10.5+kg",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/machine-a-laver?f=cap%3A11+kg%7Ccap%3A12+kg",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/machine-a-laver?f=cap%3A13+kg%7Ccap%3A14+kg%7Ccap%3A15+kg%7Ccap%3A16+kg%7Ccap%3A18.5+kg%7Ccap%3A20+kg%7Ccap%3A21+kg",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/lave-linge-sechant?f=cap%3A8+kg",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/lave-linge-sechant?f=cap%3A9+kg",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/lave-linge-sechant?f=cap%3A10+kg",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Bosch",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Bosch&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Whirlpool&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Candy&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Arthur+Martin&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=AEG&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Haier&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Franke&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Daiko&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Moulinex&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Rowenta&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Ariston&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Black%2BDecker&f=ptype%3AFour%7Cptype%3AFour+encastrable%7Cptype%3APlaque+de+cuisson%7Cptype%3AHotte%7Cptype%3AMicro-ondes%7Cptype%3ACuisini%C3%A8re%7Cptype%3ATiroir+chauffant%7Cptype%3APetit+%C3%A9lectrom%C3%A9nager%7Cptype%3AMachine+%C3%A0+caf%C3%A9%7Cptype%3AMoulin+%C3%A0+caf%C3%A9%7Cptype%3AFriteuse%7Cptype%3AAspirateur%7Cptype%3AUstensiles+de+cuisine",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Samsung",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Samsung&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=LG&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Bosch&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Hisense&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Whirlpool&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Candy&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Arthur+Martin&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Haier&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=TCL&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Xiaomi&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Midea&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Carrier&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Daiko&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Ariston&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Junkers&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=De%27Longhi&f=ptype%3AClimatiseur%7Cptype%3AChauffage%7Cptype%3AChauffe-eau%7Cptype%3ACHAUFFE-EAU%7Cptype%3AVentilateur%7Cptype%3APurificateur+d%E2%80%99air%7Cptype%3AFiltre+%C3%A0+eau",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Xiaomi",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Xiaomi&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Hikvision&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Dahua&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=EZVIZ&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Imou&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=TP-Link&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=D-Link&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Uniview&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=beIN+SPORTS&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Mercusys&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Tenda&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Amazfit&f=ptype%3ACam%C3%A9ra+de+surveillance%7Cptype%3APack+vid%C3%A9osurveillance%7Cptype%3AEnregistreur+DVR%2FNVR%7Cptype%3AAccessoire+vid%C3%A9osurveillance%7Cptype%3AAlarme+et+s%C3%A9curit%C3%A9%7Cptype%3AMaison+connect%C3%A9e%7Cptype%3ASerrure+connect%C3%A9e%7Cptype%3ASonnette+connect%C3%A9e%7Cptype%3ARouteur+et+point+d%27acces%7Cptype%3AR%C3%A9seau+et+Wi-Fi%7Cptype%3AInformatique%7Cptype%3ASmartphone%7Cptype%3ATrottinette+%C3%A9lectrique%7Cptype%3AC%C3%A2ble+et+connectique%7Cptype%3A%C3%89lectricit%C3%A9",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/top-vente?f=brand%3ALG%7Cbrand%3ASamsung",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/electromenager?f=brand%3ASamsung",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Samsung",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=LG",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Xiaomi",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Bosch",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Hisense",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Beko",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Arthur+Martin",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Whirlpool",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=AEG",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Haier",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Candy",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Franke",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=TCL",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Midea",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Carrier",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Schneider",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=TP-Link",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Hikvision",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Dahua",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=EZVIZ",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Sony",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=beIN+SPORTS",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Daiko",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/collections/vendors?q=Imou",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/sitemap_products_1.xml?from=5627551678627&to=9236112703651",
+          "provenance": "https://switchelectro.ma/sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/sitemap_products_2.xml?from=9236260618403&to=15550423531683",
+          "provenance": "https://switchelectro.ma/sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/sitemap_pages_1.xml?from=66888532131&to=167498088611",
+          "provenance": "https://switchelectro.ma/sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://switchelectro.ma/sitemap_collections_1.xml?from=217086722211&to=515086385315",
+          "provenance": "https://switchelectro.ma/sitemap.xml"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://switchelectro.ma/sitemap_products_1.xml",
+          "error": "HTTP 400"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://switchelectro.ma/sitemap_collections_1.xml",
+          "error": "HTTP 400"
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "collection_feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections.json",
+          "returned_collections": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/accessoires-cameras/products.json",
+          "returned_products": 18,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/accessoires-hi-tech/products.json",
+          "returned_products": 10,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/accessoires-tp-link/products.json",
+          "returned_products": 12,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/accessoires-tv/products.json",
+          "returned_products": 29,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/adaptateurs/products.json",
+          "returned_products": 2,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/air-fryer/products.json",
+          "returned_products": 20,
+          "possible_truncation": true
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://switchelectro.ma/collections/all.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/all/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/android-tv/products.json",
+          "returned_products": 5,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/arthur-martin/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/aspirateurs/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/barre-de-son/products.json",
+          "returned_products": 18,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/bein-sports/products.json",
+          "returned_products": 6,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/blenders-et-mixeurs/products.json",
+          "returned_products": 13,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/box-android-recepteur/products.json",
+          "returned_products": 8,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/cablage/products.json",
+          "returned_products": 9,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/cable-hdmi/products.json",
+          "returned_products": 16,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/cable-reseau/products.json",
+          "returned_products": 8,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/camera-sans-fil-wifi-imou/products.json",
+          "returned_products": 13,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/cameras/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/cameras-et-videosurveillance/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/cameras-sans-fil/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/cameras-sans-fil-wifi-tapo/products.json",
+          "returned_products": 5,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/chauffage/products.json",
+          "returned_products": 14,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/chauffage-daiko/products.json",
+          "returned_products": 7,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/chauffage-orvica/products.json",
+          "returned_products": 0,
+          "possible_truncation": false
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/chauffage-xiaomi/products.json",
+          "returned_products": 1,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/chauffe-eau/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/chauffe-eau-electrique/products.json",
+          "returned_products": 16,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/chauffe-eau-gaz/products.json",
+          "returned_products": 5,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/clim-chauffage/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/climatisation/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/congelateur/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/cuisine-petit-electromenager/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/cuisiniere/products.json",
+          "returned_products": 24,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/ezviz-camera/products.json",
+          "returned_products": 12,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/fours/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/froid/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/lavage/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/lave-linge-sechant/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/lave-vaisselle/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/les-minis/products.json",
+          "returned_products": 13,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/les-packs-electromenager/products.json",
+          "returned_products": 11,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/machine-a-laver/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/maison-connectee/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/mini-led-samsung/products.json",
+          "returned_products": 10,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/moniteurs-pc/products.json",
+          "returned_products": 5,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/objets-connectes/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/ordinateurs-et-telephonie/products.json",
+          "returned_products": 4,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/par-pouce/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/petit-electro/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/plaques-de-cuisson/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/plaques-de-cuisson-et-les-fours/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/promo-tv-samsung/products.json",
+          "returned_products": 11,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/refrigerateur/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/reseau/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/televiseur/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/top-vente/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/traitement-air-eau/products.json",
+          "returned_products": 6,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/tv-son/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/tv-tcl/products.json",
+          "returned_products": 30,
+          "possible_truncation": true
+        },
+        {
+          "kind": "feed_pagination_unavailable_without_query",
+          "url": "https://switchelectro.ma/collections/xiaomi-maison-connectee/products.json",
+          "returned_products": 15,
+          "possible_truncation": true
+        }
+      ],
+      "priority_counts": {
+        "1": 13,
+        "2": 40,
+        "3": 4
+      },
+      "seed_count": 57
+    },
+    {
+      "retailer_id": "electroplus",
+      "inventory_count": 1126,
+      "product_inventory_count": 1002,
+      "eligible_count": 206,
+      "new_eligible_count": 106,
+      "requests": 185,
+      "failures": 172,
+      "excluded_query_strings": 1,
+      "stopped_on_403_429": false,
+      "successful_sitemap_documents": 11,
+      "discovered_sitemap_documents": 13,
+      "shopify_evidence": true,
+      "discovered_collections": 84,
+      "traversed_collections": 84,
+      "sitemap_product_handles": 1002,
+      "feed_product_handles": 0,
+      "feed_handles_not_in_query_free_sitemaps": [],
+      "endpoint_coverage": "incomplete",
+      "complete_catalogue_claim": false,
+      "gaps": [
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electroplus.ma/collections/lave-vaisselle?s=YnJhbmQ9TEc%3D",
+          "provenance": "collection_discovery"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/sitemap_products_1.xml",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/sitemap_collections_1.xml",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/air-fryer.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/air-fryer/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/all-products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/all-products/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/aspirateurs.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/aspirateurs/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/aspirateurs-balai-sans-fil.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/aspirateurs-balai-sans-fil/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/aspirateurs-robot.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/aspirateurs-robot/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/barres-de-son.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/barres-de-son/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/batteurs.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/batteurs/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/beaute-et-bien-etre.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/beaute-et-bien-etre/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/blenders.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/blenders/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/boissons-smoothies.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/boissons-smoothies/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/bouilloires.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/bouilloires/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/cafetiere-expresso.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/cafetiere-expresso/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/cafetieres-a-filtre.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/cafetieres-a-filtre/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/centrales-vapeur.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/centrales-vapeur/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/centrifugeuses.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/centrifugeuses/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/chauffage.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/chauffage/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/chauffe-eau.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/chauffe-eau/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/climatiseurs.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/climatiseurs/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/combine.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/combine/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/confort-climatique.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/confort-climatique/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/congelateurs.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/congelateurs/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/cuisiniere.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/cuisiniere/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/cuisson-et-preparation.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/cuisson-et-preparation/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/cuisson-rapide.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/cuisson-rapide/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/defroisseurs-portables.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/defroisseurs-portables/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/destockage.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/destockage/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/divertissement-a-domicile.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/divertissement-a-domicile/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/duo.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/duo/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/enceintes.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/enceintes/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/epilation.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/epilation/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/expresso-automatiques.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/expresso-automatiques/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/extracteurs-de-jus.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/extracteurs-de-jus/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/fers-a-repasser.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/fers-a-repasser/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/fours.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/fours/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/frontpage.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/frontpage/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/green-friday.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/green-friday/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/grille-pain.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/grille-pain/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/grills-et-raclettes.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/grills-et-raclettes/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/hachoirs.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/hachoirs/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/home-cinema.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/home-cinema/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/hottes.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/hottes/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/humidificateurs.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/humidificateurs/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/iphone.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/iphone/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/lavante-sechante.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/lavante-sechante/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/lave-vaisselle.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/lave-vaisselle/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/machine-a-laver.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/machine-a-laver/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/machines-a-capsules.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/machines-a-capsules/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/massage-et-relaxation.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/massage-et-relaxation/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/micro-ondes.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/micro-ondes/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/mixeurs-plongeants.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/mixeurs-plongeants/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/moulins-a-cafe.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/moulins-a-cafe/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/multicuiseurs.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/multicuiseurs/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/nettoyeur-a-vapeur.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/nettoyeur-a-vapeur/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/nettoyeur-a-vitres.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/nettoyeur-a-vitres/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/nouveautes.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/nouveautes/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/pack-cuisine-complete.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/pack-cuisine-complete/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/pack-maison-essentiel.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/pack-maison-essentiel/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/pack-trio-essentiel.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/pack-trio-essentiel/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/packs-essentiels.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/packs-essentiels/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/packs-maison-lg-bosch.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/packs-maison-lg-bosch/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/petit-dejeuner.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/petit-dejeuner/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/petit-electromenager.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/petit-electromenager/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/petrins.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/petrins/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/plaques-de-cuisson.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/plaques-de-cuisson/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/preparation-culinaire.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/preparation-culinaire/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/presse-agrumes.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/presse-agrumes/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/produits-recommandes.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/produits-recommandes/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/promotions.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/promotions/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/purificateurs-air.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/purificateurs-air/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/refrigerateurs.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/refrigerateurs/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/robots-multifonctions.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/robots-multifonctions/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/samsung-galaxy.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/samsung-galaxy/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/seche-cheveux.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/seche-cheveux/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/seche-linge.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/seche-linge/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/side-by-side.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/side-by-side/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/smartphones.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/smartphones/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/soins-du-linge.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/soins-du-linge/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/soins-visage.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/soins-visage/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/solutions-de-froid.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/solutions-de-froid/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/solutions-de-lavage.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/solutions-de-lavage/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/solutions-de-nettoyage.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/solutions-de-nettoyage/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/televiseurs.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/televiseurs/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/tondeuses.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/tondeuses/products.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/ventilateurs.json",
+          "error": "HTTP 404"
+        },
+        {
+          "kind": "endpoint_failure",
+          "url": "https://electroplus.ma/collections/ventilateurs/products.json",
+          "error": "HTTP 404"
+        }
+      ],
+      "priority_counts": {
+        "1": 25,
+        "2": 58,
+        "3": 23
+      },
+      "seed_count": 106
+    },
+    {
+      "retailer_id": "electrokoban",
+      "inventory_count": 1577,
+      "product_inventory_count": 1535,
+      "eligible_count": 548,
+      "new_eligible_count": 536,
+      "requests": 17,
+      "failures": 0,
+      "excluded_query_strings": 9,
+      "stopped_on_403_429": false,
+      "successful_sitemap_documents": 14,
+      "discovered_sitemap_documents": 14,
+      "shopify_evidence": false,
+      "discovered_collections": 0,
+      "traversed_collections": 0,
+      "sitemap_product_handles": 0,
+      "feed_product_handles": 0,
+      "feed_handles_not_in_query_free_sitemaps": [],
+      "endpoint_coverage": "incomplete",
+      "complete_catalogue_claim": false,
+      "gaps": [
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electrokoban.ma/?taxonomy=product_shipping_class&term=gros-electro",
+          "provenance": "https://electrokoban.ma/product_shipping_class-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electrokoban.ma/?taxonomy=product_shipping_class&term=mal-promo",
+          "provenance": "https://electrokoban.ma/product_shipping_class-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electrokoban.ma/?taxonomy=product_shipping_class&term=pack-golden-star",
+          "provenance": "https://electrokoban.ma/product_shipping_class-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electrokoban.ma/?taxonomy=product_shipping_class&term=pack-g",
+          "provenance": "https://electrokoban.ma/product_shipping_class-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electrokoban.ma/?taxonomy=product_shipping_class&term=pack-l",
+          "provenance": "https://electrokoban.ma/product_shipping_class-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electrokoban.ma/?taxonomy=product_shipping_class&term=packtcl",
+          "provenance": "https://electrokoban.ma/product_shipping_class-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electrokoban.ma/?taxonomy=product_shipping_class&term=petit-electro",
+          "provenance": "https://electrokoban.ma/product_shipping_class-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electrokoban.ma/?taxonomy=product_shipping_class&term=pack-white-friday",
+          "provenance": "https://electrokoban.ma/product_shipping_class-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electrokoban.ma/?taxonomy=product_shipping_class&term=tacth",
+          "provenance": "https://electrokoban.ma/product_shipping_class-sitemap.xml"
+        }
+      ],
+      "priority_counts": {
+        "1": 55,
+        "2": 237,
+        "3": 244
+      },
+      "seed_count": 536
+    },
+    {
+      "retailer_id": "electromall",
+      "inventory_count": 10252,
+      "product_inventory_count": 9666,
+      "eligible_count": 1355,
+      "new_eligible_count": 1270,
+      "requests": 33,
+      "failures": 0,
+      "excluded_query_strings": 18,
+      "stopped_on_403_429": false,
+      "successful_sitemap_documents": 30,
+      "discovered_sitemap_documents": 30,
+      "shopify_evidence": false,
+      "discovered_collections": 0,
+      "traversed_collections": 0,
+      "sitemap_product_handles": 0,
+      "feed_product_handles": 0,
+      "feed_handles_not_in_query_free_sitemaps": [],
+      "endpoint_coverage": "incomplete",
+      "complete_catalogue_claim": false,
+      "gaps": [
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electromall.ma/?mas_static_content=smartphones-jumbotron-2",
+          "provenance": "https://electromall.ma/mas_static_content-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electromall.ma/?mas_static_content=pages-megamenu-item-2",
+          "provenance": "https://electromall.ma/mas_static_content-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electromall.ma/?mas_static_content=recommended-products-cards-carousel",
+          "provenance": "https://electromall.ma/mas_static_content-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electromall.ma/?mas_static_content=computers-accessories-megamenu-item",
+          "provenance": "https://electromall.ma/mas_static_content-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electromall.ma/?mas_static_content=telephone-portables",
+          "provenance": "https://electromall.ma/mas_static_content-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electromall.ma/?mas_static_content=accessories-jumbotron-2",
+          "provenance": "https://electromall.ma/mas_static_content-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electromall.ma/?mas_static_content=electromenager-tv-audio",
+          "provenance": "https://electromall.ma/mas_static_content-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electromall.ma/?mas_static_content=jeux-videos-consoles",
+          "provenance": "https://electromall.ma/mas_static_content-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electromall.ma/?mas_static_content=watches-eyewear-megamenu-item-2",
+          "provenance": "https://electromall.ma/mas_static_content-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electromall.ma/?mas_static_content=telephones-tablettes",
+          "provenance": "https://electromall.ma/mas_static_content-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electromall.ma/?mas_static_content=car-motorbike-industrial-2",
+          "provenance": "https://electromall.ma/mas_static_content-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electromall.ma/?mas_static_content=27708",
+          "provenance": "https://electromall.ma/mas_static_content-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electromall.ma/?mas_static_content=electromenager-v7-nouveau",
+          "provenance": "https://electromall.ma/mas_static_content-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electromall.ma/?mas_static_content=cameras-audio-video-megamenu-item-2",
+          "provenance": "https://electromall.ma/mas_static_content-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electromall.ma/?mas_static_content=movies-music-video-games-megamenu-item-3",
+          "provenance": "https://electromall.ma/mas_static_content-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electromall.ma/?mas_static_content=computers-accessories-megamenu-item-2",
+          "provenance": "https://electromall.ma/mas_static_content-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electromall.ma/?mas_static_content=informatique-ancien-non-utilise",
+          "provenance": "https://electromall.ma/mas_static_content-sitemap.xml"
+        },
+        {
+          "kind": "excluded_query_string",
+          "url": "https://electromall.ma/?mas_static_content=electromenager",
+          "provenance": "https://electromall.ma/mas_static_content-sitemap.xml"
+        }
+      ],
+      "priority_counts": {
+        "1": 184,
+        "2": 658,
+        "3": 428
+      },
+      "seed_count": 1270
+    }
+  ]
+}

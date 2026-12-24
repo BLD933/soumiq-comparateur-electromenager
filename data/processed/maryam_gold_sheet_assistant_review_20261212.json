@@ -1,0 +1,250 @@
+{
+  "input": "/home/bld/Courses_Vault/40-Data-and-Databases/Data-Science/project/data/processed/maryam_gold_sheet_20261212.csv",
+  "output_csv": "/home/bld/Courses_Vault/40-Data-and-Databases/Data-Science/project/data/processed/maryam_gold_sheet_assistant_review_20261212.csv",
+  "rows": 80,
+  "network_fetches": 0,
+  "network_note": "No URLs fetched; all verdicts from sheet evidence plus local DB (catalog_expanded_run14.sqlite, mode=ro) raw_brand/raw_model for M066-M080 titles lacking brand/model.",
+  "human_fields_blank_verified": true,
+  "human_fields": [
+    "label",
+    "variant_mismatch",
+    "canonical_group_id",
+    "reviewer",
+    "review_status",
+    "confirmation_basis",
+    "reviewed_at_utc"
+  ],
+  "counts_verdict": {
+    "SAME_PRODUCT": 69,
+    "DIFFERENT_VARIANT": 5,
+    "UNCERTAIN": 6
+  },
+  "counts_confidence": {
+    "high": 34,
+    "low": 46
+  },
+  "counts_agreement": {
+    "AGREE": 50,
+    "DISAGREE": 15,
+    "NA_TBD": 15
+  },
+  "counts_verdict_x_stratum": {
+    "different_variant": {
+      "DIFFERENT_VARIANT": 5,
+      "SAME_PRODUCT": 13,
+      "UNCERTAIN": 2
+    },
+    "missing_reference_tbd": {
+      "SAME_PRODUCT": 11,
+      "UNCERTAIN": 4
+    },
+    "same_high_confidence": {
+      "SAME_PRODUCT": 30
+    },
+    "same_low_confidence_unknown_specs": {
+      "SAME_PRODUCT": 15
+    }
+  },
+  "uncertain_rows": [
+    {
+      "sheet_row_id": "M033",
+      "pair_id": "pair_c820961e5dad4979e324",
+      "stratum": "different_variant",
+      "assistant_verdict2": "UNCERTAIN",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "DISAGREE",
+      "evidence_note": "Refs equal (wtmf601312xna) but capacity 314L vs 317L (near-equal, gross/net or typo plausible) and finish inox vs silver are stainless synonyms; do not call variant on this alone."
+    },
+    {
+      "sheet_row_id": "M050",
+      "pair_id": "pair_b64c790b7d6b22e7e7d0",
+      "stratum": "different_variant",
+      "assistant_verdict2": "UNCERTAIN",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "DISAGREE",
+      "evidence_note": "Refs equal (f120sd) but capacity 90L vs 95L only conflict; gross/net volume definitions plausible for small fridge, no finish conflict."
+    },
+    {
+      "sheet_row_id": "M069",
+      "pair_id": "pair_714799d0faee07b686bb",
+      "stratum": "missing_reference_tbd",
+      "assistant_verdict2": "UNCERTAIN",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "NA_TBD",
+      "evidence_note": "Ref A missing; both Daiko 13-place dishwasher but titles conflict on programmes (6 vs 5) for B model dw1399xdk; programme count may be retailer error or different variant."
+    },
+    {
+      "sheet_row_id": "M070",
+      "pair_id": "pair_6e269e3f4f04f3d8d55a",
+      "stratum": "missing_reference_tbd",
+      "assistant_verdict2": "UNCERTAIN",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "NA_TBD",
+      "evidence_note": "Ref A missing and title A is generic 'Bosch Refrigerateur' with no capacity/finish; B is Bosch inox KDN55NL2M8. Brand/category only - cannot confirm same model."
+    },
+    {
+      "sheet_row_id": "M071",
+      "pair_id": "pair_e6f9497ced4e030bf804",
+      "stratum": "missing_reference_tbd",
+      "assistant_verdict2": "UNCERTAIN",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "NA_TBD",
+      "evidence_note": "Ref A missing and title A generic 'Whirlpool Four Encastrable' (no capacity/finish); B is Whirlpool OMR35HR0X 71L inox. Brand/category only."
+    },
+    {
+      "sheet_row_id": "M078",
+      "pair_id": "pair_d6618fba352271b82daf",
+      "stratum": "missing_reference_tbd",
+      "assistant_verdict2": "UNCERTAIN",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "NA_TBD",
+      "evidence_note": "Ref A missing; same generic Whirlpool built-in oven listing A as M071 vs electromall OMR35HR0X inox (B ref 59926 is not the model in title); brand/category only."
+    }
+  ],
+  "disagree_rows": [
+    {
+      "sheet_row_id": "M032",
+      "pair_id": "pair_59177526c1fcd0f8d05f",
+      "stratum": "different_variant",
+      "assistant_verdict2": "SAME_PRODUCT",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "DISAGREE",
+      "evidence_note": "Refs equal (bm1wfu37200bs), capacity 7kg=7kg and spin 1200=1200; only conflict is finish silver vs grey - stainless shade synonyms, likely retailer wording not a variant."
+    },
+    {
+      "sheet_row_id": "M033",
+      "pair_id": "pair_c820961e5dad4979e324",
+      "stratum": "different_variant",
+      "assistant_verdict2": "UNCERTAIN",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "DISAGREE",
+      "evidence_note": "Refs equal (wtmf601312xna) but capacity 314L vs 317L (near-equal, gross/net or typo plausible) and finish inox vs silver are stainless synonyms; do not call variant on this alone."
+    },
+    {
+      "sheet_row_id": "M034",
+      "pair_id": "pair_bf33b972f6dee40568b7",
+      "stratum": "different_variant",
+      "assistant_verdict2": "SAME_PRODUCT",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "DISAGREE",
+      "evidence_note": "Refs equal (wan2420xme), capacity 8kg=8kg, spin 1200=1200; finish inox|silver vs inox is a token-superset wording difference, not a distinct finish."
+    },
+    {
+      "sheet_row_id": "M036",
+      "pair_id": "pair_f53b00b313b22a2d9bea",
+      "stratum": "different_variant",
+      "assistant_verdict2": "SAME_PRODUCT",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "DISAGREE",
+      "evidence_note": "Refs equal (sms46ni01b); only conflict finish inox vs inox|silver - same stainless finish, one title adds 'silver'; token-superset wording, not a variant."
+    },
+    {
+      "sheet_row_id": "M037",
+      "pair_id": "pair_94fa258126de9e2e7ae2",
+      "stratum": "different_variant",
+      "assistant_verdict2": "SAME_PRODUCT",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "DISAGREE",
+      "evidence_note": "Refs equal (f4v5rgp2t), same 10.5/7kg washer-dryer in both titles; only conflict finish silver vs inox - stainless shade synonyms."
+    },
+    {
+      "sheet_row_id": "M038",
+      "pair_id": "pair_2b1de3f68b150265f8a2",
+      "stratum": "different_variant",
+      "assistant_verdict2": "SAME_PRODUCT",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "DISAGREE",
+      "evidence_note": "Refs equal (gn1406223px), capacity 626L=626L; only conflict finish silver vs inox - stainless shade synonyms, likely retailer wording."
+    },
+    {
+      "sheet_row_id": "M039",
+      "pair_id": "pair_cc50551ff7db40571387",
+      "stratum": "different_variant",
+      "assistant_verdict2": "SAME_PRODUCT",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "DISAGREE",
+      "evidence_note": "Refs equal (rte4100aa); only conflict finish inox vs grey - stainless shade synonyms; no capacity evidence either side."
+    },
+    {
+      "sheet_row_id": "M040",
+      "pair_id": "pair_9c08f2a2704b3e6d0730",
+      "stratum": "different_variant",
+      "assistant_verdict2": "SAME_PRODUCT",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "DISAGREE",
+      "evidence_note": "Refs equal (rt47cg6422s9ma); only conflict finish silver vs grey - stainless shade synonyms; A capacity 460L uncorroborated."
+    },
+    {
+      "sheet_row_id": "M041",
+      "pair_id": "pair_dd9329c9c743bc4f9fd6",
+      "stratum": "different_variant",
+      "assistant_verdict2": "SAME_PRODUCT",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "DISAGREE",
+      "evidence_note": "Refs equal (smp6emi86q), edition Serie 6 both; only conflict finish grey ('acier brosse gris') vs inox anti-traces - same brushed stainless wording family."
+    },
+    {
+      "sheet_row_id": "M044",
+      "pair_id": "pair_44332aacb24e9f4743db",
+      "stratum": "different_variant",
+      "assistant_verdict2": "SAME_PRODUCT",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "DISAGREE",
+      "evidence_note": "Refs equal (rt30a3100sa); only conflict finish grey vs silver - stainless shade synonyms; B capacity 303L uncorroborated."
+    },
+    {
+      "sheet_row_id": "M046",
+      "pair_id": "pair_2655883eaeba9caf986c",
+      "stratum": "different_variant",
+      "assistant_verdict2": "SAME_PRODUCT",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "DISAGREE",
+      "evidence_note": "Refs equal (dw60m5050fs), both 13-place Samsung dishwasher in titles; only conflict finish inox|silver vs grey - stainless shade synonyms."
+    },
+    {
+      "sheet_row_id": "M047",
+      "pair_id": "pair_1a1e9907eb0d67ad69de",
+      "stratum": "different_variant",
+      "assistant_verdict2": "SAME_PRODUCT",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "DISAGREE",
+      "evidence_note": "Refs equal (rt53dg7a10s9), capacity 528L=528L; only conflict finish inox|silver vs grey - stainless shade synonyms."
+    },
+    {
+      "sheet_row_id": "M048",
+      "pair_id": "pair_d4bd4551e04534cb42f7",
+      "stratum": "different_variant",
+      "assistant_verdict2": "SAME_PRODUCT",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "DISAGREE",
+      "evidence_note": "Refs equal (wtms551221xna), capacity 223L=223L; only conflict finish silver vs inox - stainless shade synonyms."
+    },
+    {
+      "sheet_row_id": "M049",
+      "pair_id": "pair_3298e27c5e89523360ca",
+      "stratum": "different_variant",
+      "assistant_verdict2": "SAME_PRODUCT",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "DISAGREE",
+      "evidence_note": "Refs equal (rt58k7000sl), capacity 585L=585L; only conflict finish silver vs grey - stainless shade synonyms."
+    },
+    {
+      "sheet_row_id": "M050",
+      "pair_id": "pair_b64c790b7d6b22e7e7d0",
+      "stratum": "different_variant",
+      "assistant_verdict2": "UNCERTAIN",
+      "assistant_confidence2": "low",
+      "agreement_with_proposal": "DISAGREE",
+      "evidence_note": "Refs equal (f120sd) but capacity 90L vs 95L only conflict; gross/net volume definitions plausible for small fridge, no finish conflict."
+    }
+  ],
+  "method_notes": [
+    "Exact full ref + no spec conflict -> SAME_PRODUCT high (M001-M030).",
+    "Exact full ref + unknown-only specs -> SAME_PRODUCT low (M051-M065), agreeing with proposal.",
+    "Finish-only conflicts among silver/grey/inox (incl. inox|silver superset tokenisation) treated as retailer shade wording for the same stainless SKU, NOT a variant: SAME_PRODUCT low + DISAGREE vs mechanical proposal (M032,M034,M036-M041,M044,M046-M049 except where noted). Maryam: flip these if project convention counts literal finish tokens as variant mismatch.",
+    "Capacity conflicts kept DIFFERENT_VARIANT low (M031,M035,M042 spin,M043,M045); near-equal/gross-net-plausible capacity conflicts -> UNCERTAIN low (M033 314v317L, M050 90v95L).",
+    "Missing-ref rows (M066-M080): verdict from titles/capacity/finish + DB raw_brand/raw_model; generic one-sided titles -> UNCERTAIN (M069 programme conflict 6v5, M070, M071, M078).",
+    "No DIFFERENT_PRODUCT verdicts: no pair showed different brand/category/model families.",
+    "Human fields label/variant_mismatch/canonical_group_id/reviewer/review_status/confirmation_basis/reviewed_at_utc left 100% blank; this file does NOT replace Maryam's independent review."
+  ]
+}

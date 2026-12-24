@@ -1,0 +1,12 @@
+{
+  "targeted_n": 137,
+  "criteria": "struck_discount_pct>0 or price_above_market_pct>=10, primary retailers only, electrokoban quarantined excluded",
+  "by_retailer": {
+    "electroplace": 6,
+    "electromall": 84,
+    "switch_electro": 25,
+    "tangerois": 16,
+    "electro_bousfiha": 4,
+    "electroplus": 2
+  }
+}

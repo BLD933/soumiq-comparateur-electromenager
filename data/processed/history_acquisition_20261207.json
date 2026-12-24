@@ -1,0 +1,104 @@
+{
+  "recorded_at_utc": "2026-12-07T02:29:28.199902+00:00",
+  "scope": "Data only; isolated research and observation acquisition; no models/UI/deployment",
+  "chofprix": {
+    "artifact_dir": "data/processed/chofprix_history_20261207",
+    "retained_chart_points": 38,
+    "product_merchant_series": 18,
+    "date_complete_merchant_windows": {
+      "15": 0,
+      "7": 0,
+      "3": 0
+    },
+    "supported_labels": {
+      "15": 0,
+      "7": 0,
+      "3": 0
+    },
+    "candidate_crosswalk": "data/processed/chofprix_history_20261207/listing_candidate_crosswalk.csv",
+    "confirmed_matches_created": 0
+  },
+  "retailer_refresh": {
+    "snapshot": "data/processed/history_refresh_20261207/catalog_overlap_refresh.sqlite",
+    "selection": "data/processed/history_refresh_20261207/selection.csv",
+    "totals": {
+      "selected_listings": 50,
+      "http_requests": 41,
+      "attempted_listings": 41,
+      "successful_parses": 39,
+      "failed_listings": 2,
+      "skipped_listings": 9
+    },
+    "latest_daily_coverage_of_selected_listings": [
+      {
+        "utc_date": "2026-12-04",
+        "selected_listings_with_check": 9,
+        "selected_listings_missing_check": 41,
+        "latest_daily_status_counts": {
+          "available": 9
+        },
+        "available_positive_prices": 9
+      },
+      {
+        "utc_date": "2026-12-07",
+        "selected_listings_with_check": 41,
+        "selected_listings_missing_check": 9,
+        "latest_daily_status_counts": {
+          "collection_failed": 2,
+          "available": 35,
+          "unavailable": 4
+        },
+        "available_positive_prices": 35
+      }
+    ],
+    "price_label_rows": 0,
+    "frozen_baseline_sha256_preserved": "06aeb9fcffe7d54523c59da99823171fb84401082988fcd6216101b42af5be90",
+    "preservation_evidence": "Child collector measured SHA256 before and after; baseline_sha256_before.txt retained",
+    "http_429_host": "switch_electro",
+    "http_429_action": "Stopped after first request; nine selections skipped, no immediate retry",
+    "scheduler_installed": false,
+    "limits": [
+      "50 provisional overlap listings, not all listings or independently confirmed product identities",
+      "Partial selected-retailer observations; no complete fixed-market histories established",
+      "Raw primary parses do not prove silent tax comparability"
+    ]
+  },
+  "provider_exports": {
+    "findings": "data/processed/history_provider_research_20261207/findings.json",
+    "scope_followup": "data/processed/history_provider_research_20261207/dataset_scope_followup.json",
+    "usable_history_dataset_acquired": false,
+    "request_prepared": true,
+    "request_sent_this_pass": false,
+    "next_action": "Request ChofPrix merchant-level export and stock/timezone semantics; ask HybridEcom maintainer whether an appliance subset exists; request Toko export with written reuse terms. No messages sent."
+  },
+  "horizons": [
+    {
+      "horizon_days": 15,
+      "supported_labels_established_this_pass": 0,
+      "fresh_20261207_baseline_endpoint": "2026-12-22",
+      "role": "required target",
+      "condition": "Calendar endpoint only: needs fixed confirmed identities/retailer set, valid stock and complete daily coverage for negatives; never impute missing dates"
+    },
+    {
+      "horizon_days": 7,
+      "supported_labels_established_this_pass": 0,
+      "fresh_20261207_baseline_endpoint": "2026-12-14",
+      "role": "separate instructor-approved fallback experiment",
+      "condition": "Calendar endpoint only: needs fixed confirmed identities/retailer set, valid stock and complete daily coverage for negatives; never impute missing dates"
+    },
+    {
+      "horizon_days": 3,
+      "supported_labels_established_this_pass": 0,
+      "fresh_20261207_baseline_endpoint": "2026-12-10",
+      "role": "separate instructor-approved fallback experiment",
+      "condition": "Calendar endpoint only: needs fixed confirmed identities/retailer set, valid stock and complete daily coverage for negatives; never impute missing dates"
+    }
+  ],
+  "validation": {
+    "focused_command": ".venv/bin/python -m unittest tests.test_chofprix_history tests.test_refresh -v",
+    "focused_tests": 16,
+    "live_collector_exit_code": 2,
+    "live_exit_meaning": "Partial recorded failures, not complete success",
+    "data_accounting": "Selected cohort daily records reconciled to source reports read-only; 35 available / 4 unavailable / 2 failed / 9 missing today"
+  }
+}

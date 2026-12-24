@@ -1,0 +1,225 @@
+{
+  "status": "passed",
+  "source_db": "data/processed/catalog_topup.sqlite",
+  "output_db": "data/processed/catalog_overlap.sqlite",
+  "output_db_sha256": "06aeb9fcffe7d54523c59da99823171fb84401082988fcd6216101b42af5be90",
+  "baseline": {
+    "recorded_at_utc": "2026-12-04T17:49:54.672176+00:00",
+    "semantics": "Read-only pre-expansion baseline using the prior derived primary-parser export, restricted to the six retailers and four categories; not independently confirmed products or independent TTC proof.",
+    "categories": [
+      "dishwasher",
+      "oven",
+      "refrigerator",
+      "washing_machine"
+    ],
+    "retailers": [
+      "electro_bousfiha",
+      "electrokoban",
+      "electromall",
+      "electroplus",
+      "switch_electro",
+      "tangerois"
+    ],
+    "primary_parser_accepted_listings": 571,
+    "available_positive_priced": 462,
+    "by_retailer": {
+      "electro_bousfiha": 91,
+      "electromall": 100,
+      "electroplus": 108,
+      "tangerois": 83,
+      "switch_electro": 189
+    },
+    "by_category": {
+      "refrigerator": 225,
+      "dishwasher": 150,
+      "oven": 82,
+      "washing_machine": 114
+    },
+    "provisional_exact_key_groups": 85,
+    "exact_key_cross_retailer_pairs": 123,
+    "exact_pairs_with_known_conflicts": 14,
+    "independently_confirmed_products": 0,
+    "known_15_day_outcomes": 0,
+    "preserved_input_sha256": {
+      "data/processed/catalog.sqlite": "4e5eafc6120feb4f692f7b76f3cb9c49267665d221b6e985e1c32adf1429efa7",
+      "data/processed/catalog_expanded.sqlite": "0178b50806155be15af8cdb4807ff23237a904011e202ec68469712d1c5cfba7",
+      "data/processed/catalog_topup.sqlite": "80d060e4b5b85d7b5f20ee2457b1eb77069a92a4fcfa26cde7c31b39c0d6d408",
+      "data/processed/topup_catalog/primary_offer_listings.csv": "dc50743ab558c4875ec371d92e6bb5778596fadb00a6cdfb8b44812041654446",
+      "data/processed/matching_review_topup/scoped_listings.csv": "a6922916f8ae4453ae084ec46be75f16ad72e073da21e549b2d491a76341e24e",
+      "data/processed/matching_review_topup/review_candidates.csv": "9fa4db8634d7088f456e32bdc6beff9ebde9e8bb59ff059b3d38488ebe1ccffa",
+      "data/processed/exact_key_audit_topup/summary.json": "e98d60f7c95ed1047feeb18f6bfb940e793c70467d8e3264e9d69d22f04db3b8"
+    }
+  },
+  "strict_baseline_cohorts": {
+    "input_dir": "data/processed/catalog_overlap_run/baseline_primary_offers",
+    "accepted_listings": 570,
+    "positive_priced_listings": 462,
+    "available_positive_priced_offers": 461,
+    "no_positive_price": 108,
+    "priced_by_retailer": {
+      "electro_bousfiha": 71,
+      "electromall": 99,
+      "electroplus": 89,
+      "switch_electro": 188,
+      "tangerois": 15
+    },
+    "priced_by_category": {
+      "dishwasher": 139,
+      "oven": 77,
+      "refrigerator": 134,
+      "washing_machine": 112
+    },
+    "accepted_groups": {
+      "provisional_exact_key_groups": 85,
+      "listings_in_provisional_groups": 188,
+      "exact_cross_retailer_pairs": 123,
+      "exact_pairs_with_known_conflicts": 14,
+      "independently_confirmed_products": 0
+    },
+    "priced_groups": {
+      "provisional_exact_key_groups": 59,
+      "listings_in_provisional_groups": 126,
+      "exact_cross_retailer_pairs": 76,
+      "exact_pairs_with_known_conflicts": 8,
+      "independently_confirmed_products": 0
+    },
+    "available_priced_groups": {
+      "provisional_exact_key_groups": 58,
+      "listings_in_provisional_groups": 124,
+      "exact_cross_retailer_pairs": 75,
+      "exact_pairs_with_known_conflicts": 8,
+      "independently_confirmed_products": 0
+    }
+  },
+  "strict_final_cohorts": {
+    "input_dir": "data/processed/overlap_catalog",
+    "accepted_listings": 1657,
+    "positive_priced_listings": 1076,
+    "available_positive_priced_offers": 1064,
+    "no_positive_price": 581,
+    "priced_by_retailer": {
+      "electro_bousfiha": 73,
+      "electromall": 533,
+      "electroplus": 124,
+      "switch_electro": 236,
+      "tangerois": 110
+    },
+    "priced_by_category": {
+      "dishwasher": 194,
+      "oven": 211,
+      "refrigerator": 291,
+      "washing_machine": 380
+    },
+    "accepted_groups": {
+      "provisional_exact_key_groups": 345,
+      "listings_in_provisional_groups": 840,
+      "exact_cross_retailer_pairs": 673,
+      "exact_pairs_with_known_conflicts": 88,
+      "independently_confirmed_products": 0
+    },
+    "priced_groups": {
+      "provisional_exact_key_groups": 211,
+      "listings_in_provisional_groups": 477,
+      "exact_cross_retailer_pairs": 337,
+      "exact_pairs_with_known_conflicts": 43,
+      "independently_confirmed_products": 0
+    },
+    "available_priced_groups": {
+      "provisional_exact_key_groups": 209,
+      "listings_in_provisional_groups": 473,
+      "exact_cross_retailer_pairs": 335,
+      "exact_pairs_with_known_conflicts": 43,
+      "independently_confirmed_products": 0
+    }
+  },
+  "table_counts": {
+    "retailers": 7,
+    "stores": 0,
+    "canonical_products": 4,
+    "listings": 1880,
+    "price_observations": 2691,
+    "price_labels": 0,
+    "model_predictions": 0,
+    "collection_runs": 24
+  },
+  "new_listing_count": 1087,
+  "checks": {
+    "preserved_input_hashes": {
+      "data/processed/catalog.sqlite": true,
+      "data/processed/catalog_expanded.sqlite": true,
+      "data/processed/catalog_topup.sqlite": true,
+      "data/processed/topup_catalog/primary_offer_listings.csv": true,
+      "data/processed/matching_review_topup/scoped_listings.csv": true,
+      "data/processed/matching_review_topup/review_candidates.csv": true,
+      "data/processed/exact_key_audit_topup/summary.json": true
+    },
+    "sqlite_integrity": true,
+    "foreign_keys": true,
+    "earlier_rows_preserved": {
+      "retailers": true,
+      "stores": true,
+      "canonical_products": true,
+      "listings": true,
+      "price_observations": true,
+      "price_labels": true,
+      "model_predictions": true,
+      "collection_runs": true
+    },
+    "raw_csv_equal_sqlite": {
+      "retailers": true,
+      "stores": true,
+      "canonical_products": true,
+      "listings": true,
+      "price_observations": true,
+      "price_labels": true,
+      "model_predictions": true,
+      "collection_runs": true
+    },
+    "new_listing_source_scope": true,
+    "raw_response_hashes_checked": 1651,
+    "request_urls_with_query_strings": [],
+    "clean_offer_scope": true,
+    "priced_csv_is_positive_subset": true,
+    "clean_primary_evidence_hashes_checked": 1657
+  },
+  "primary_parser_accepted_listings": 1657,
+  "positive_priced_listings": 1076,
+  "available_positive_priced_offers": 1064,
+  "by_retailer": {
+    "electro_bousfiha": 94,
+    "electromall": 742,
+    "electroplus": 206,
+    "tangerois": 378,
+    "switch_electro": 237
+  },
+  "by_category": {
+    "refrigerator": 485,
+    "dishwasher": 284,
+    "oven": 327,
+    "washing_machine": 561
+  },
+  "matching_counts": {
+    "borderline_variant_queue_pairs": 13779,
+    "canonical_assignments_created": 0,
+    "db_assigned_cross_retailer_groups": 4,
+    "db_assigned_eligible_cross_retailer_groups": 4,
+    "eligible_in_scope_retailer_listings": 1657,
+    "eligible_listings_missing_exact_key": 84,
+    "eligible_review_candidate_pairs": 13779,
+    "exact_key_pairs": 673,
+    "exact_pairs_with_known_conflicts": 88,
+    "exact_pairs_with_unknown_attributes": 673,
+    "excluded_ineligible_candidate_rows": 0,
+    "human_labels_created": 0,
+    "independently_confirmed_cross_retailer_products": 0,
+    "listings_in_provisional_groups": 840,
+    "provisional_exact_key_groups": 345,
+    "scoped_input_listings": 1880
+  },
+  "remaining_to_1200_priced_listings": 124,
+  "limitations": [
+    "Listings and provisional exact-key groups are not independently confirmed products.",
+    "Parser acceptance excludes explicit tax-exclusive offers but is not independent proof of tax treatment where sources are silent.",
+    "No canonical assignments, historical outcomes, model or application changes, permission changes, publication or deployment were created."
+  ]
+}

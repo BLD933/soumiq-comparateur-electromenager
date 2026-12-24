@@ -1,0 +1,2150 @@
+{
+  "schema_version": "assistant_pair_evidence_v1",
+  "warning": "Proposals derived from retailer metadata are NOT independently annotated gold labels. Do not use proposal groups for validation folds. Unknown variant relations remain blank. TF-IDF scores are not used by decision rules.",
+  "candidate_pairs": 274,
+  "proposed_label_counts": {
+    "uncertain": 59,
+    "positive": 20,
+    "negative": 195
+  },
+  "proposed_positive_groups": 14,
+  "independent_human_annotations": 0,
+  "listing_evidence": {
+    "eb_bf5324bad1f0": {
+      "listing_id": "eb_bf5324bad1f0",
+      "product_url": "https://electrobousfiha.com/2-portes/9141-haier-s5-70cm-464l-noir-brosse.html",
+      "raw_title": "REFRIGERATEUR HAIER S5 70CM 464L NOIR BROSSE",
+      "raw_path": "data/raw/electro_bousfiha/2026-12-04/150847_9953c5109c9c4fbf9e2c4425d37684df.html",
+      "observed_at_utc": "2026-12-04T15:08:47.962269Z",
+      "evidence_sha256": "b75014213e875381989895966ba27c4e3062a42edd8aa6bf6bda9c9ef824b772",
+      "primary_products": [
+        {
+          "name": "REFRIGERATEUR HAIER S5 70CM 464L NOIR BROSSE",
+          "sku": "HPR5718ENMB",
+          "mpn": "HPR5718ENMB",
+          "brand": {
+            "@type": "Thing",
+            "name": "Haier"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ek_27e7706e36a6": {
+      "listing_id": "ek_27e7706e36a6",
+      "product_url": "https://electrokoban.ma/product/arthur-martin-lave-vaisselle-asf5206lox/",
+      "raw_title": "Arthur Martin Lave-vaisselle ASF5206LOX",
+      "raw_path": "data/raw/electrokoban/2026-12-04/150844_f8be2c3b0da948f2bec62c32a22bd610.html",
+      "observed_at_utc": "2026-12-04T15:08:44.982485Z",
+      "evidence_sha256": "b18f84673a24c1d68a5698ccc2887074e05611bac9e889c77a8042aa48ff9e8f",
+      "primary_products": [
+        {
+          "name": "Arthur Martin Lave-vaisselle ASF5206LOX",
+          "sku": "ASF5206LOX",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "ARTHUR MARTIN"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ek_4cf958fe7995": {
+      "listing_id": "ek_4cf958fe7995",
+      "product_url": "https://electrokoban.ma/product/arthur-martin-machine-a-laver-13-9kg-1400trs-aww1342r9sc/",
+      "raw_title": "Arthur martin machine à laver 13/9KG 1400TRS AWW1342R9SC",
+      "raw_path": "data/raw/electrokoban/2026-12-04/150853_d7b7780b484d459180e86d21f80063e4.html",
+      "observed_at_utc": "2026-12-04T15:08:53.531656Z",
+      "evidence_sha256": "800c1dec52dc77459dfb82cbb7b6b6ce46c8f09a412ca80e22b0e874b9ef7264",
+      "primary_products": [
+        {
+          "name": "Arthur martin machine à laver 13/9KG 1400TRS AWW1342R9SC",
+          "sku": "AWW1342R9SC",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "ARTHUR MARTIN"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ek_77ad047e7ac0": {
+      "listing_id": "ek_77ad047e7ac0",
+      "product_url": "https://electrokoban.ma/product/candy-lave-vaisselle-16-couverts-cf_6b4s1px-inox/",
+      "raw_title": "CANDY lave vaisselle 16 couverts CF_6B4S1PX INOX",
+      "raw_path": "data/raw/electrokoban/2026-12-04/150915_0b108cdbc3944f5eb2d2c8166b914b16.html",
+      "observed_at_utc": "2026-12-04T15:09:15.038869Z",
+      "evidence_sha256": "82fbe8552ccb87c4a2e6457247ee8ef96f90cec5d8766977ade572b5c24cebfd",
+      "primary_products": [
+        {
+          "name": "CANDY lave vaisselle 16 couverts CF_6B4S1PX INOX",
+          "sku": "CF_6B4S1PX",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "CANDY"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ek_88e9c1f66c69": {
+      "listing_id": "ek_88e9c1f66c69",
+      "product_url": "https://electrokoban.ma/product/bosch-lave-vaisselle-pose-libre-60-cm-acier-brosse-anti-traces/",
+      "raw_title": "BOSCH Lave-vaisselle pose-libre 60 cm Acier brossé anti-traces",
+      "raw_path": "data/raw/electrokoban/2026-12-04/150908_0ee8baea1da14c4db28be0b74481ed90.html",
+      "observed_at_utc": "2026-12-04T15:09:08.802216Z",
+      "evidence_sha256": "79ff48c8e6910ac8ed6f09d07e456bd03bc21c17bd0d3a3edfb3b62da1a853db",
+      "primary_products": [
+        {
+          "name": "BOSCH Lave-vaisselle pose-libre 60 cm Acier brossé anti-traces",
+          "sku": "SMS25AI00V",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "BOSCH"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ek_8a3a626e0a37": {
+      "listing_id": "ek_8a3a626e0a37",
+      "product_url": "https://electrokoban.ma/product/candy-lave-vaisselle-candy-13-couverts-blanc/",
+      "raw_title": "CANDY Lave vaisselle candy 13 couverts blanc",
+      "raw_path": "data/raw/electrokoban/2026-12-04/150918_7c41c21131b04423bbf676c5d7062286.html",
+      "observed_at_utc": "2026-12-04T15:09:18.134356Z",
+      "evidence_sha256": "2dc387d9492433e5bbd35d1bbc769b11c63c1dce96756694125bb701d2fa3978",
+      "primary_products": [
+        {
+          "name": "CANDY Lave vaisselle candy 13 couverts blanc",
+          "sku": 29237,
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "CANDY"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ek_8fdce8e00558": {
+      "listing_id": "ek_8fdce8e00558",
+      "product_url": "https://electrokoban.ma/product/arthur-martin-machine-a-laver-13kg-awf1342r9sc/",
+      "raw_title": "Arthur martin machine à laver 13kg AWF1342R9SC",
+      "raw_path": "data/raw/electrokoban/2026-12-04/150856_c7908c0a29914517b2e9e1fbb272487a.html",
+      "observed_at_utc": "2026-12-04T15:08:56.739874Z",
+      "evidence_sha256": "e34ab3cffb0ac3f3d9e9491b8ed4cea365fcf479299c2b0c4d28636334a3da7f",
+      "primary_products": [
+        {
+          "name": "Arthur martin machine à laver 13kg AWF1342R9SC",
+          "sku": "AWF1342R9SC",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "ARTHUR MARTIN"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ek_9de79542c861": {
+      "listing_id": "ek_9de79542c861",
+      "product_url": "https://electrokoban.ma/product/arthur-martin-machine-a-laver-10kg-1200tr-awf1023p5sc/",
+      "raw_title": "Arthur martin machine à laver 10KG 1200TR AWF1023P5SC",
+      "raw_path": "data/raw/electrokoban/2026-12-04/150847_37c95c6809884684b36cf991f79e4e16.html",
+      "observed_at_utc": "2026-12-04T15:08:47.472420Z",
+      "evidence_sha256": "fbfcd6df752412d4f2d600700d2124f5e04cc2e1980d66eeb9d3fe65aa74027b",
+      "primary_products": [
+        {
+          "name": "Arthur martin machine à laver 10KG 1200TR AWF1023P5SC",
+          "sku": "AWF1023P5SC",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "ARTHUR MARTIN"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ek_b6a9d8e91d05": {
+      "listing_id": "ek_b6a9d8e91d05",
+      "product_url": "https://electrokoban.ma/product/bosch-lave-linge-bosch-8kg-wan2420xme-1200-trs-min-argent-inox/",
+      "raw_title": "BOSCH LAVE LINGE BOSCH 8KG WAN2420XME 1200 trs/min, Argent inox.",
+      "raw_path": "data/raw/electrokoban/2026-12-04/150903_0b0fc05a087c4c83912f500c2d3b701d.html",
+      "observed_at_utc": "2026-12-04T15:09:03.214302Z",
+      "evidence_sha256": "1a94d6290102e400cc7daab90ef9779ffc5fc9b53ee866dd04956ba74dd48442",
+      "primary_products": [
+        {
+          "name": "BOSCH LAVE LINGE BOSCH 8KG WAN2420XME 1200 trs/min, Argent inox.",
+          "sku": "WAN2420XME",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "BOSCH"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ek_cd035593e10f": {
+      "listing_id": "ek_cd035593e10f",
+      "product_url": "https://electrokoban.ma/product/candy-lave-vaisselle-13-couverts-3e9lob-80-noir/",
+      "raw_title": "CANDY lave vaisselle 13 couverts 3E9LOB-80 Noir",
+      "raw_path": "data/raw/electrokoban/2026-12-04/150911_3e1f18040b854db6ba343be9529ef41e.html",
+      "observed_at_utc": "2026-12-04T15:09:11.840386Z",
+      "evidence_sha256": "2f578763c37ad71c0b955d9acf726fa2bad0fdc055ac4a9c2917104ba716ecf7",
+      "primary_products": [
+        {
+          "name": "CANDY lave vaisselle 13 couverts 3E9LOB-80 Noir",
+          "sku": "3E9LOB-80",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "CANDY"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ek_dfc22d952bb6": {
+      "listing_id": "ek_dfc22d952bb6",
+      "product_url": "https://electrokoban.ma/product/bosch-lave-vaisselle-bosch-sms44di01t-12c-serie-4-inox/",
+      "raw_title": "BOSCH Lave Vaisselle Bosch SMS44DI01T 12C Serie 4 Inox",
+      "raw_path": "data/raw/electrokoban/2026-12-04/150905_a77d8041c85c408e9435f1f95d0cbf3f.html",
+      "observed_at_utc": "2026-12-04T15:09:05.904828Z",
+      "evidence_sha256": "d475b5a21b406dc083f75aa6cb402abc13c7b982e57fd277cfce052c51690c81",
+      "primary_products": [
+        {
+          "name": "BOSCH Lave Vaisselle Bosch SMS44DI01T 12C Serie 4 Inox",
+          "sku": "B-SMS44DI01T",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "BOSCH"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ek_e480d5303f81": {
+      "listing_id": "ek_e480d5303f81",
+      "product_url": "https://electrokoban.ma/product/arthur-martin-machine-a-laver-11kg-softwater-wifi/",
+      "raw_title": "Arthur martin machine à laver 11kg Softwater & WIFI",
+      "raw_path": "data/raw/electrokoban/2026-12-04/150850_9ee5aa082e104a56b38a9490cf6482ba.html",
+      "observed_at_utc": "2026-12-04T15:08:50.500423Z",
+      "evidence_sha256": "27c713b3367b4fc25ed289f732ae3725731fbb017d34d4b87e8fc7c755b836f7",
+      "primary_products": [
+        {
+          "name": "Arthur martin machine à laver 11kg Softwater &amp;amp; WIFI",
+          "sku": "AWF1142R9SC",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "ARTHUR MARTIN"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ek_f9493bf06c7b": {
+      "listing_id": "ek_f9493bf06c7b",
+      "product_url": "https://electrokoban.ma/product/arthur-martin-machine-a-laver-7kg-1200tr-silver/",
+      "raw_title": "Arthur martin machine à laver  7kg 1200tr silver",
+      "raw_path": "data/raw/electrokoban/2026-12-04/150859_1203224fa3f94552b07b3930e639fbd6.html",
+      "observed_at_utc": "2026-12-04T15:08:59.820910Z",
+      "evidence_sha256": "6af1f8b5b808a889f85dbb2224f841dca716bf6d657ca2b95d5c98e76dbe80a0",
+      "primary_products": [
+        {
+          "name": "Arthur martin machine à laver  7kg 1200tr silver",
+          "sku": "AWF7024M3SB",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "ARTHUR MARTIN"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "em_026baf25e045": {
+      "listing_id": "em_026baf25e045",
+      "product_url": "https://electromall.ma/produit/lave-vaisselle-bosch-sms6emi62v-14-couverts-inox/",
+      "raw_title": "Lave Vaisselle Bosch SMS6EMI62V 14 couverts Inox",
+      "raw_path": "data/raw/electromall/2026-12-04/151046_78295dde74d943428e5e113f4a00c5ca.html",
+      "observed_at_utc": "2026-12-04T15:10:46.791414Z",
+      "evidence_sha256": "ced4a144cbd385b5b851e08e47891487d1a79051f0a2033cd95e89c3ae2a575e",
+      "primary_products": [
+        {
+          "name": "Lave Vaisselle Bosch SMS6EMI62V 14 couverts Inox",
+          "sku": "SMS6EMI62V",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        },
+        {
+          "name": null,
+          "sku": null,
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "em_14939cc23414": {
+      "listing_id": "em_14939cc23414",
+      "product_url": "https://electromall.ma/produit/lave-vaisselle-bosch-sms46ni20v-60-cm-acier-brosse-anti-traces/",
+      "raw_title": "Lave Vaisselle Bosch SMS46NI20V 60 cm Acier brossé anti-traces",
+      "raw_path": "data/raw/electromall/2026-12-04/150846_de4eec7c6da14ff497070687b37880a6.html",
+      "observed_at_utc": "2026-12-04T15:08:46.930595Z",
+      "evidence_sha256": "2663032ad43873786dec2a4664226073adf67eff9e49cae4d673b313f5aa04fa",
+      "primary_products": [
+        {
+          "name": "Lave Vaisselle Bosch SMS46NI20V 60 cm Acier brossé anti-traces",
+          "sku": "SMS46NI20V",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        },
+        {
+          "name": null,
+          "sku": null,
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "em_38a608ffdbdf": {
+      "listing_id": "em_38a608ffdbdf",
+      "product_url": "https://electromall.ma/produit/lave-vaisselle-candy-cf-6c4f1x-inox-15-couverts/",
+      "raw_title": "Lave-vaisselle Candy CF 6C4F1X Inox 15 Couverts",
+      "raw_path": "data/raw/electromall/2026-12-04/151052_829c5b7ce87147009c44785c45848480.html",
+      "observed_at_utc": "2026-12-04T15:10:52.809775Z",
+      "evidence_sha256": "80dee1407ef8176f0b3824f13ca5a655abb148f25f25e9f7c5f87131d8a8729f",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle Candy CF 6C4F1X Inox 15 Couverts",
+          "sku": "CF 6C4F1X",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        },
+        {
+          "name": null,
+          "sku": null,
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "em_39fea187c876": {
+      "listing_id": "em_39fea187c876",
+      "product_url": "https://electromall.ma/produit/dw70h73ycfr-lave-vaisselle-samsung-silver/",
+      "raw_title": "Lave-vaisselle Samsung DW70H73YCFR 14 couverts Silver",
+      "raw_path": "data/raw/electromall/2026-12-04/151025_820ad72298d54370b6ee7f62f577ccda.html",
+      "observed_at_utc": "2026-12-04T15:10:25.358683Z",
+      "evidence_sha256": "067d31e6c155cc91b237a8821b13860e66b5390378a4ee5335cb5dba5e0780dc",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle Samsung DW70H73YCFR 14 couverts Silver",
+          "sku": "DW70H73YCFR",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Samsung"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        },
+        {
+          "name": null,
+          "sku": null,
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Samsung"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "em_3f0adc69032e": {
+      "listing_id": "em_3f0adc69032e",
+      "product_url": "https://electromall.ma/produit/lave-vaisselle-bosch-smp6emc00v-pose-libre-60-cm/",
+      "raw_title": "Lave-vaisselle BOSCH SMP6EMC00V pose-libre 60 cm",
+      "raw_path": "data/raw/electromall/2026-12-04/151037_78b96fe9c7764bb2b11c50057bd8484a.html",
+      "observed_at_utc": "2026-12-04T15:10:37.590337Z",
+      "evidence_sha256": "b7f9c057e9e00c48f32587c35492706685827f4a4966628802219a125422dedf",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle BOSCH SMP6EMC00V pose-libre 60 cm",
+          "sku": "SMP6EMC00V",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        },
+        {
+          "name": null,
+          "sku": null,
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "em_40f68ddfae97": {
+      "listing_id": "em_40f68ddfae97",
+      "product_url": "https://electromall.ma/produit/candy-lv-13-silver-cf3e7l0s/",
+      "raw_title": "Lave-vaisselle Candy CF3E7L0S 13 couverts 4 programmes Silver",
+      "raw_path": "data/raw/electromall/2026-12-04/151012_583dad6424e6445e9aac8c5c16a052a0.html",
+      "observed_at_utc": "2026-12-04T15:10:12.480589Z",
+      "evidence_sha256": "4d2be1eece0f7bde2e00df73d1b271990313d61dc15f9b2e69b0cd636d53ec83",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle Candy CF3E7L0S 13 couverts 4 programmes Silver",
+          "sku": "CF3E7L0S",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        },
+        {
+          "name": null,
+          "sku": null,
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "em_437e7c723139": {
+      "listing_id": "em_437e7c723139",
+      "product_url": "https://electromall.ma/produit/lave-vaisselle-dfc287hvs-lg-14-cvrt-noir/",
+      "raw_title": "LAVE VAISSELLE LG DFC287HVS 14 CVRT Silver",
+      "raw_path": "data/raw/electromall/2026-12-04/151114_ab56f37e56cd442191fcde7edaa25649.html",
+      "observed_at_utc": "2026-12-04T15:11:14.143892Z",
+      "evidence_sha256": "4d40e5479d66533fe9aae26dd646aae6c0a3024b067b0f6c64e3d29dd3ba5517",
+      "primary_products": [
+        {
+          "name": "LAVE VAISSELLE LG DFC287HVS 14 CVRT Silver",
+          "sku": "DFC287HVS",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "LG"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        },
+        {
+          "name": null,
+          "sku": null,
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "LG"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "em_4afdaa00370c": {
+      "listing_id": "em_4afdaa00370c",
+      "product_url": "https://electromall.ma/produit/lave-vaisselle-dfc287hms-lg-14-cvrt-quadwash-smart-wi-fi-noir/",
+      "raw_title": "LAVE VAISSELLE LG DFC287HMS 14 CVRT QUADWASH SMART WI-FI NOIR",
+      "raw_path": "data/raw/electromall/2026-12-04/151111_2f34fefe497745aba307847f7374e783.html",
+      "observed_at_utc": "2026-12-04T15:11:11.276052Z",
+      "evidence_sha256": "f3dc59add33434364b543da7a4f81d98cc6252fbe20f57dfa15b6f6603b1f10c",
+      "primary_products": [
+        {
+          "name": "LAVE VAISSELLE LG DFC287HMS 14 CVRT QUADWASH SMART WI-FI NOIR",
+          "sku": "DFC287HMS",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "LG"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        },
+        {
+          "name": null,
+          "sku": null,
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "LG"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "em_51ff0d0b76b5": {
+      "listing_id": "em_51ff0d0b76b5",
+      "product_url": "https://electromall.ma/produit/lave-vaisselle-arthur-martin/",
+      "raw_title": "Lave-vaisselle Arthur Martin AFF1360VSA",
+      "raw_path": "data/raw/electromall/2026-12-04/150845_68c7fb3985d74f859ee92638481fb9c2.html",
+      "observed_at_utc": "2026-12-04T15:08:45.346734Z",
+      "evidence_sha256": "cda8c38566921a4b3ea38f3d5258053274f6284fbe1e1292eab98af44cc9e282",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle Arthur Martin AFF1360VSA",
+          "sku": "AFF1360VSA",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Arthur Martin"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        },
+        {
+          "name": null,
+          "sku": null,
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Arthur Martin"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "em_7054202984e7": {
+      "listing_id": "em_7054202984e7",
+      "product_url": "https://electromall.ma/produit/candy-lv-13-noir-cf3e9l0b/",
+      "raw_title": "Lave-vaisselle Candy CF3E9L0B 13 couverts 4 programmes Noir",
+      "raw_path": "data/raw/electromall/2026-12-04/151010_2d1caa0d7b124fbda304694a2d5d9b2e.html",
+      "observed_at_utc": "2026-12-04T15:10:10.191934Z",
+      "evidence_sha256": "1382c7353c831584681f9b367e6c56af3ce6a441443b81e7efe336515b1f5710",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle Candy CF3E9L0B 13 couverts 4 programmes Noir",
+          "sku": "CF3E9L0B",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        },
+        {
+          "name": null,
+          "sku": null,
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "em_8b4e345e56c8": {
+      "listing_id": "em_8b4e345e56c8",
+      "product_url": "https://electromall.ma/produit/lave-vaisselle-bosch-smv26dx00t-6prg/",
+      "raw_title": "Lave Vaisselle Bosch SMV26DX00T 13 couverts  6PRG",
+      "raw_path": "data/raw/electromall/2026-12-04/151049_aba707ca2a344af4925ccbd9358a66ed.html",
+      "observed_at_utc": "2026-12-04T15:10:49.806054Z",
+      "evidence_sha256": "dfd381f9a6c89771a9fc20e55d43d265bf56094daf41ebd8637f15c1d10266dc",
+      "primary_products": [
+        {
+          "name": "Lave Vaisselle Bosch SMV26DX00T 13 couverts  6PRG",
+          "sku": "SMV26DX00T",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        },
+        {
+          "name": null,
+          "sku": null,
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "em_96cc5fe39b84": {
+      "listing_id": "em_96cc5fe39b84",
+      "product_url": "https://electromall.ma/produit/lave-vaisselle-bosch-smp6emi86q/",
+      "raw_title": "Lave-vaisselle BOSCH SMP6EMI86Q",
+      "raw_path": "data/raw/electromall/2026-12-04/151040_56a999172b98449e96fa39b691ab5f7f.html",
+      "observed_at_utc": "2026-12-04T15:10:40.637375Z",
+      "evidence_sha256": "d0824c12328f309679fda3fb7de3d55c26ee407e7303e7ad03d0a6c785b47a8d",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle BOSCH SMP6EMI86Q",
+          "sku": "SMP6EMI86Q",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        },
+        {
+          "name": null,
+          "sku": null,
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "em_a0b5e19d56b3": {
+      "listing_id": "em_a0b5e19d56b3",
+      "product_url": "https://electromall.ma/produit/candy-lv-14-inox-cf4c6f0x/",
+      "raw_title": "Lave-vaisselle Candy CF4C6F0X 14 couverts 8 programmes Inox",
+      "raw_path": "data/raw/electromall/2026-12-04/151016_c30734a302ed4de5bef84fe1d853619f.html",
+      "observed_at_utc": "2026-12-04T15:10:16.208039Z",
+      "evidence_sha256": "252547e857a9f23b84dd31b979dbbfceeea05df8f6d43e59ab632b3afdcac406",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle Candy CF4C6F0X 14 couverts 8 programmes Inox",
+          "sku": "CF4C6F0X",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        },
+        {
+          "name": null,
+          "sku": null,
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "em_c817535dfd86": {
+      "listing_id": "em_c817535dfd86",
+      "product_url": "https://electromall.ma/produit/lave-vaisselle-bosch-sms46nb20v/",
+      "raw_title": "Lave-vaisselle Bosch SMS46NB20V",
+      "raw_path": "data/raw/electromall/2026-12-04/151043_0498c87651db47b2961d2ef16087fc05.html",
+      "observed_at_utc": "2026-12-04T15:10:43.655128Z",
+      "evidence_sha256": "4696f83edabf01338f989b47f8082fbb828c80b3ff5c69049b44ea421609ee55",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle Bosch SMS46NB20V",
+          "sku": "SMS46NB20V",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        },
+        {
+          "name": null,
+          "sku": null,
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "em_ed9948189130": {
+      "listing_id": "em_ed9948189130",
+      "product_url": "https://electromall.ma/produit/dw70h73ycfe-lave-vaisselle-samsung-dark/",
+      "raw_title": "Lave-vaisselle Samsung DW70H73YCFE 14 couverts Dark Silver",
+      "raw_path": "data/raw/electromall/2026-12-04/151022_6061048e5f9b46cea0d474efd2d11dfc.html",
+      "observed_at_utc": "2026-12-04T15:10:22.305331Z",
+      "evidence_sha256": "e041cc916c1595914c98801044352425efb506deabcba33f88462c245bd734d1",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle Samsung DW70H73YCFE 14 couverts Dark Silver",
+          "sku": "DW70H73YCFE",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Samsung"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        },
+        {
+          "name": null,
+          "sku": null,
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Samsung"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_0e1da8125cca": {
+      "listing_id": "ep_0e1da8125cca",
+      "product_url": "https://electroplus.ma/products/candy-lavevaisselle-rapide-16-couverts-inverter-wifibluetooth-cf-6b4s1px",
+      "raw_title": "Candy Lave‑vaisselle Rapide – 16 couverts, Inverter, Wi‑Fi/Bluetooth – CF 6B4S1PX",
+      "raw_path": "data/raw/electroplus/2026-12-04/151119_710fb8e92c1d42c79b8f22d0c2f64cea.html",
+      "observed_at_utc": "2026-12-04T15:11:19.763441Z",
+      "evidence_sha256": "a03e0d4b0b291c0bc1de7f35dde278198b80864ab78b310895e19270ccd72450",
+      "primary_products": [
+        {
+          "name": "Candy Lave‑vaisselle Rapide – 16 couverts, Inverter, Wi‑Fi/Bluetooth – CF 6B4S1PX",
+          "sku": "CF6B4S1PX",
+          "mpn": "CF6B4S1PX",
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_0f16b1db69ca": {
+      "listing_id": "ep_0f16b1db69ca",
+      "product_url": "https://electroplus.ma/products/bosch-refrigerateur-2-portes-pose-libre-485-453-l-total-no-frost-vitafresh-multi-airflow-eclairage-led-kdn55nl2m8",
+      "raw_title": "Bosch Réfrigérateur 2 portes pose libre - 485/453 L, Total No Frost, VitaFresh, Multi Airflow, éclairage LED - KDN55NL2M8",
+      "raw_path": "data/raw/electroplus/2026-12-04/151021_a46ad2ed42424b80b83d544e945219f7.html",
+      "observed_at_utc": "2026-12-04T15:10:21.836681Z",
+      "evidence_sha256": "33f1ee69013f74018490fc6778487fa5ca140a567a4c7e1effde723d80b1f2de",
+      "primary_products": [
+        {
+          "name": "Bosch Réfrigérateur 2 portes pose libre - 485/453 L, Total No Frost, VitaFresh, Multi Airflow, éclairage LED - KDN55NL2M8",
+          "sku": "KDN55NL2M8",
+          "mpn": "KDN55NL2M8",
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_1aca2dab91e9": {
+      "listing_id": "ep_1aca2dab91e9",
+      "product_url": "https://electroplus.ma/products/bosch-four-encastrable-66-l-8-modes-nettoyage-hydrolytique-rails-telescopiques-hij517ys0r",
+      "raw_title": "Bosch Four Encastrable – 66 L, 8 modes, Nettoyage Hydrolytique, Rails Télescopiques – HIJ517YS0R",
+      "raw_path": "data/raw/electroplus/2026-12-04/151126_c35597451a114213a6eb56ccacf38536.html",
+      "observed_at_utc": "2026-12-04T15:11:26.109559Z",
+      "evidence_sha256": "c1e64eb2794434257fd978c03af32209a79521a785e56d36975775fae9fb57da",
+      "primary_products": [
+        {
+          "name": "Bosch Four Encastrable – 66 L, 8 modes, Nettoyage Hydrolytique, Rails Télescopiques – HIJ517YS0R",
+          "sku": "HIJ517YS0R",
+          "mpn": "HIJ517YS0R",
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_2642599284af": {
+      "listing_id": "ep_2642599284af",
+      "product_url": "https://electroplus.ma/products/samsung-lavevaisselle-pose-libre-14-couverts-24-led-aquastop-dw60m5070fs",
+      "raw_title": "Samsung Lave‑vaisselle pose libre – 14 couverts, 24″, LED, Aqua‑Stop – DW60M5070FS",
+      "raw_path": "data/raw/electroplus/2026-12-04/150936_85b3cb948817424aa92e38dfe6da9f13.html",
+      "observed_at_utc": "2026-12-04T15:09:36.851817Z",
+      "evidence_sha256": "110a302313e45d11cde3838f95e969fa6e0c46e69f1bcab0e0546537548b773a",
+      "primary_products": [
+        {
+          "name": "Samsung Lave‑vaisselle pose libre – 14 couverts, 24″, LED, Aqua‑Stop – DW60M5070FS",
+          "sku": "DW60M5070F",
+          "mpn": "DW60M5070F",
+          "brand": {
+            "@type": "Brand",
+            "name": "Samsung"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_2857c9770f94": {
+      "listing_id": "ep_2857c9770f94",
+      "product_url": "https://electroplus.ma/products/bosch-refrigerateurcongelateur-poselibre-serie-6-559-l-xxl-total-no-frost-vitafresh-19370-cm-kgn56lb31u",
+      "raw_title": "Bosch Réfrigérateur‑Congélateur Pose‑Libre Série 6 – 559 L XXL, Total No Frost, Vitafresh, 193×70 cm – KGN56LB31U",
+      "raw_path": "data/raw/electroplus/2026-12-04/151027_128e10946b114b049fa8d1019e89d45f.html",
+      "observed_at_utc": "2026-12-04T15:10:27.980233Z",
+      "evidence_sha256": "6fe7458d7e216704eb6ecefc1534fe87d30f58bb59dfd3661b912af33a2a5f59",
+      "primary_products": [
+        {
+          "name": "Bosch Réfrigérateur‑Congélateur Pose‑Libre Série 6 – 559 L XXL, Total No Frost, Vitafresh, 193×70 cm – KGN56LB31U",
+          "sku": "KGN56LB31U",
+          "mpn": "KGN56LB31U",
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_30b98e52ff27": {
+      "listing_id": "ep_30b98e52ff27",
+      "product_url": "https://electroplus.ma/products/bosch-four-encastrable-multifonction-66-l-7-programmes-nettoyage-hydrolyse-hbf512bb1t",
+      "raw_title": "Bosch Four Encastrable Multifonction – 66 L, 7 programmes, nettoyage hydrolyse – HBF512BB1T",
+      "raw_path": "data/raw/electroplus/2026-12-04/151128_180f5f05bc89464bb8e43f7ee70e0a07.html",
+      "observed_at_utc": "2026-12-04T15:11:28.926361Z",
+      "evidence_sha256": "6bc0cf076cf17cf737d3e5be8cdfca4f9ba54c354bd5da7cedf589d2d421c6ef",
+      "primary_products": [
+        {
+          "name": "Bosch Four Encastrable Multifonction – 66 L, 7 programmes, nettoyage hydrolyse – HBF512BB1T",
+          "sku": "HBF512BB1T",
+          "mpn": "HBF512BB1T",
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_3de2e6e2f00e": {
+      "listing_id": "ep_3de2e6e2f00e",
+      "product_url": "https://electroplus.ma/products/bosch-lave-vaisselle-pose-libre-60-cm-14-couverts-44-db-acier-brosse-anti-traces-homeconnect-variospeed-plus-sms6emi62v",
+      "raw_title": "Bosch Lave-vaisselle pose-libre 60 cm – 14 couverts, 44 dB, Acier brossé anti-traces, HomeConnect & varioSpeed Plus – SMS6EMI62V",
+      "raw_path": "data/raw/electroplus/2026-12-04/151052_14c4e949d5fd4130bf30015c560b2666.html",
+      "observed_at_utc": "2026-12-04T15:10:52.628493Z",
+      "evidence_sha256": "7216e2d10dc4201df8e189ab830d98d080fcecbbdb1a7e8f72c24a415f4cd124",
+      "primary_products": [
+        {
+          "name": "Bosch Lave-vaisselle pose-libre 60 cm – 14 couverts, 44 dB, Acier brossé anti-traces, HomeConnect & varioSpeed Plus – SMS6EMI62V",
+          "sku": "SMS6EMI62V",
+          "mpn": "SMS6EMI62V",
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_3e0f099f9ffa": {
+      "listing_id": "ep_3e0f099f9ffa",
+      "product_url": "https://electroplus.ma/products/bosch-four-encastrable-serie-4-76-l-air-fry-vapeur-3d-chaleur-tournante-hua736er0",
+      "raw_title": "Bosch Four Encastrable Série 4 – 76 L, Air Fry, Vapeur, 3D-Chaleur Tournante – HUA736ER0",
+      "raw_path": "data/raw/electroplus/2026-12-04/151132_74601ff54ffe49d9b11d50a486128914.html",
+      "observed_at_utc": "2026-12-04T15:11:32.172843Z",
+      "evidence_sha256": "5628c2bdf054b65ddc918c838d30f2cdf4ee56b228496eb1d6d65691a4b3de6b",
+      "primary_products": [
+        {
+          "name": "Bosch Four Encastrable Série 4 – 76 L, Air Fry, Vapeur, 3D-Chaleur Tournante – HUA736ER0",
+          "sku": "HUA736ER0",
+          "mpn": "HUA736ER0",
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_44f2671bbb04": {
+      "listing_id": "ep_44f2671bbb04",
+      "product_url": "https://electroplus.ma/products/candy-lavevaisselle-rapide-13-couverts-maxitub-wifibluetooth-cycle-49-min-cf-3e9l0b80",
+      "raw_title": "Candy Lave‑vaisselle Rapide – 13 couverts, Maxi‑tub, Wi‑Fi/Bluetooth, cycle 49 min – CF 3E9L0B‑80",
+      "raw_path": "data/raw/electroplus/2026-12-04/151116_9c7183d6227c48448b9ceb8c6fe79cc6.html",
+      "observed_at_utc": "2026-12-04T15:11:16.598000Z",
+      "evidence_sha256": "e5148974f8fc6f3a22691f6a053f4a7c804d432b6091b763e0fb591d1cbf44ab",
+      "primary_products": [
+        {
+          "name": "Candy Lave‑vaisselle Rapide – 13 couverts, Maxi‑tub, Wi‑Fi/Bluetooth, cycle 49 min – CF 3E9L0B‑80",
+          "sku": "CF3E9L0B",
+          "mpn": "CF3E9L0B",
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_5730e146cca4": {
+      "listing_id": "ep_5730e146cca4",
+      "product_url": "https://electroplus.ma/products/lg-lave-vaisselle-14-couverts-quadwash-steam-easyrack-plus-wi-fi-smartthinq-dfc435fp",
+      "raw_title": "LG Lave-vaisselle 14 Couverts – QuadWash™ Steam, EasyRack™ Plus, Wi-Fi SmartThinQ™ – DFC435FP",
+      "raw_path": "data/raw/electroplus/2026-12-04/150923_bf46ebb2ee5d4d64a2c752100968a914.html",
+      "observed_at_utc": "2026-12-04T15:09:23.856718Z",
+      "evidence_sha256": "86cabca81e92fdbec105198eea2ea3e94d7d77ad0a4e6379fdda6e658611698f",
+      "primary_products": [
+        {
+          "name": "LG Lave-vaisselle 14 Couverts – QuadWash™ Steam, EasyRack™ Plus, Wi-Fi SmartThinQ™ – DFC435FP",
+          "sku": "DFC435FP",
+          "mpn": "DFC435FP",
+          "brand": {
+            "@type": "Brand",
+            "name": "LG"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_6e44eed7bd61": {
+      "listing_id": "ep_6e44eed7bd61",
+      "product_url": "https://electroplus.ma/products/bosch-lave-vaisselle-pose-libre-60-cm-acier-inox-anti-traces-home-connect-13-couverts-sms4emi60v",
+      "raw_title": "Bosch Lave-vaisselle Pose-Libre 60 cm – Acier Inox Anti-Traces, Home Connect, 13 Couverts – SMS4EMI60V",
+      "raw_path": "data/raw/electroplus/2026-12-04/151058_642fa8eeb7414a42a2f7af24edf4e2a7.html",
+      "observed_at_utc": "2026-12-04T15:10:58.495733Z",
+      "evidence_sha256": "9bc0fac24361dce4cded500d9ab3b40e72d215fc2cb0ee03e2264a73644da8b8",
+      "primary_products": [
+        {
+          "name": "Bosch Lave-vaisselle Pose-Libre 60 cm – Acier Inox Anti-Traces, Home Connect, 13 Couverts – SMS4EMI60V",
+          "sku": "SMS4EMI60",
+          "mpn": "SMS4EMI60",
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_6e90193e0296": {
+      "listing_id": "ep_6e90193e0296",
+      "product_url": "https://electroplus.ma/products/bosch-four-encastrable-76-l-3d-hotair-plus-buse-vapeur-ecoclean-direct-hua736ea0t",
+      "raw_title": "Bosch Four encastrable – 76 L, 3D HotAir Plus, buse vapeur EcoClean Direct – HUA736EA0T",
+      "raw_path": "data/raw/electroplus/2026-12-04/150844_29b6e715b2c74119b1484b3de1d8e5c9.html",
+      "observed_at_utc": "2026-12-04T15:08:44.378162Z",
+      "evidence_sha256": "e5d4cbae468c20b7f6077aacdb19b738385da689e0bda5744aaaa1e1bab69247",
+      "primary_products": [
+        {
+          "name": "Bosch Four encastrable – 76 L, 3D HotAir Plus, buse vapeur EcoClean Direct – HUA736EA0T",
+          "sku": "HUA736EA0T",
+          "mpn": "HUA736EA0T",
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_7628c3ded7ea": {
+      "listing_id": "ep_7628c3ded7ea",
+      "product_url": "https://electroplus.ma/products/haier-refrigerateur-2-portes-70-cm-464-l-no-frost-38-db-inox-hpr5718enmx",
+      "raw_title": "Haier Réfrigérateur 2 portes 70 cm – 464 L, No Frost, 38 dB, Inox – HPR5718ENMX",
+      "raw_path": "data/raw/electroplus/2026-12-04/151037_96625ccd52954e9182274276cf28ae61.html",
+      "observed_at_utc": "2026-12-04T15:10:37.094463Z",
+      "evidence_sha256": "6d001a1b6acff1185e721954fbd3e276a91663c3ff3feae1f0ceb645e20f0ffc",
+      "primary_products": [
+        {
+          "name": "Haier Réfrigérateur 2 portes 70 cm – 464 L, No Frost, 38 dB, Inox – HPR5718ENMX",
+          "sku": "HPR5718ENMX",
+          "mpn": "HPR5718ENMX",
+          "brand": {
+            "@type": "Brand",
+            "name": "Haier"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_7794bec3648d": {
+      "listing_id": "ep_7794bec3648d",
+      "product_url": "https://electroplus.ma/products/bosch-lavevaisselle-encastrable-12-couverts-5-programmes-48-db-activewater-rackmatic-smi25ds01t",
+      "raw_title": "Bosch Lave‑Vaisselle Encastrable 12 couverts – 5 programmes, 48 dB, ActiveWater, RackMatic – SMI25DS01T",
+      "raw_path": "data/raw/electroplus/2026-12-04/151110_6f7757ec8bd84cfe97c90f700953b8d2.html",
+      "observed_at_utc": "2026-12-04T15:11:10.918813Z",
+      "evidence_sha256": "bddd9b8e400bd68f3b78f270aebf540d38248b81bc98ca6622901e1ed3feb27b",
+      "primary_products": [
+        {
+          "name": "Bosch Lave‑Vaisselle Encastrable 12 couverts – 5 programmes, 48 dB, ActiveWater, RackMatic – SMI25DS01T",
+          "sku": "SMI25DS01T",
+          "mpn": "SMI25DS01T",
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_7d4026882a3f": {
+      "listing_id": "ep_7d4026882a3f",
+      "product_url": "https://electroplus.ma/products/haier-refrigerateur-2-portes-70-cm-464-l-no-frost-38-db-noir-brosse-hpr5718enmb",
+      "raw_title": "Haier Réfrigérateur 2 portes 70 cm – 464 L, No Frost, 38 dB, Noir brossé – HPR5718ENMB",
+      "raw_path": "data/raw/electroplus/2026-12-04/151040_90184a6284bc4ba7b3cacf2ee345795a.html",
+      "observed_at_utc": "2026-12-04T15:10:40.402449Z",
+      "evidence_sha256": "d22edcb0fc7fb1176137557f327d35bf3f289dcdbe913581e2df841b85626ec6",
+      "primary_products": [
+        {
+          "name": "Haier Réfrigérateur 2 portes 70 cm – 464 L, No Frost, 38 dB, Noir brossé – HPR5718ENMB",
+          "sku": "HPR5718ENMB",
+          "mpn": "HPR5718ENMB",
+          "brand": {
+            "@type": "Brand",
+            "name": "Haier"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_87da71d3a467": {
+      "listing_id": "ep_87da71d3a467",
+      "product_url": "https://electroplus.ma/products/bosch-lave-vaisselle-tout-encastrable-serie-2-60-cm-13-couverts-6-programmes-extra-dry-smv26dx00t",
+      "raw_title": "Bosch Lave-vaisselle tout encastrable Série 2 - 60 cm, 13 couverts, 6 programmes, Extra Dry - SMV26DX00T",
+      "raw_path": "data/raw/electroplus/2026-12-04/151104_1f682a03a2be4236af7096a420b30940.html",
+      "observed_at_utc": "2026-12-04T15:11:04.483672Z",
+      "evidence_sha256": "57a4e3197fd522b581c30c116aaa34c81b650c5091d48079adfe95df7dcabadf",
+      "primary_products": [
+        {
+          "name": "Bosch Lave-vaisselle tout encastrable Série 2 - 60 cm, 13 couverts, 6 programmes, Extra Dry - SMV26DX00T",
+          "sku": "SMV26DX00T",
+          "mpn": "SMV26DX00T",
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_904e8f933938": {
+      "listing_id": "ep_904e8f933938",
+      "product_url": "https://electroplus.ma/products/schneider-lave-vaisselle-de-table-6-couverts-8-programmes-silencieux-49-db-finition-silver-wqp6-3602h",
+      "raw_title": "Schneider Lave-vaisselle de table 6 couverts - 8 programmes, silencieux 49 dB, finition Silver - WQP6-3602H",
+      "raw_path": "data/raw/electroplus/2026-12-04/150942_8af81ded33af448eb4d405acd602e0ea.html",
+      "observed_at_utc": "2026-12-04T15:09:42.126229Z",
+      "evidence_sha256": "e06b641980fc82bfd7af1125b0f77a419eb952ac6a96673e6064d18df0d3eae3",
+      "primary_products": [
+        {
+          "name": "Schneider Lave-vaisselle de table 6 couverts - 8 programmes, silencieux 49 dB, finition Silver - WQP6-3602H",
+          "sku": "WQP6-3602H",
+          "mpn": "WQP6-3602H",
+          "brand": {
+            "@type": "Brand",
+            "name": "Electroplus"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_93c927e6e59c": {
+      "listing_id": "ep_93c927e6e59c",
+      "product_url": "https://electroplus.ma/products/candy-four-encastrable-70-l-chaleur-tournante-aquactiva-fct612x",
+      "raw_title": "Candy Four encastrable – 70 L, chaleur tournante & Aquactiva – FCT612X",
+      "raw_path": "data/raw/electroplus/2026-12-04/150847_c3f6c7e908554e0e85a71976c1fc0c19.html",
+      "observed_at_utc": "2026-12-04T15:08:47.329018Z",
+      "evidence_sha256": "897ae1914763088f7b3367dafe7674c017848b9b55b2f28544d9a1966bdefbac",
+      "primary_products": [
+        {
+          "name": "Candy Four encastrable – 70 L, chaleur tournante & Aquactiva – FCT612X",
+          "sku": "FCT612X",
+          "mpn": "FCT612X",
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_98723a3ebff5": {
+      "listing_id": "ep_98723a3ebff5",
+      "product_url": "https://electroplus.ma/products/candy-four-encastrable-electrique-70l-inox-convection-naturelle-fcid-x100",
+      "raw_title": "Candy Four Encastrable Électrique 70L Inox Convection Naturelle – FCID X100",
+      "raw_path": "data/raw/electroplus/2026-12-04/150951_3816fd2350e4433c9338a0c42d603214.html",
+      "observed_at_utc": "2026-12-04T15:09:51.321073Z",
+      "evidence_sha256": "446d92a32a245479966858dd113d93d2115f2da32c529994551872b12f86854c",
+      "primary_products": [
+        {
+          "name": "Candy Four Encastrable Électrique 70L Inox Convection Naturelle – FCID X100",
+          "sku": "FCID X100",
+          "mpn": "FCID X100",
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_9bfb91f22855": {
+      "listing_id": "ep_9bfb91f22855",
+      "product_url": "https://electroplus.ma/products/candy-four-electrique-encastrable-70-l-chaleur-tournante-nettoyage-vapeur-aquaactiva-fidcp-n615-l",
+      "raw_title": "Candy Four électrique encastrable – 70 L, chaleur tournante, nettoyage vapeur Aquaactiva – FIDCP N615 L",
+      "raw_path": "data/raw/electroplus/2026-12-04/151137_994f7f6c317149b1984869bf18147a11.html",
+      "observed_at_utc": "2026-12-04T15:11:37.961263Z",
+      "evidence_sha256": "57a3929991afbbfa43c1f72d4a2b68f6cacfc9ff11d94a02bbe068865e241fd8",
+      "primary_products": [
+        {
+          "name": "Candy Four électrique encastrable – 70 L, chaleur tournante, nettoyage vapeur Aquaactiva – FIDCP N615 L",
+          "sku": "FIDCP N615 L",
+          "mpn": "FIDCP N615 L",
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_a05b46ef3597": {
+      "listing_id": "ep_a05b46ef3597",
+      "product_url": "https://electroplus.ma/products/candy-four-encastrable-60-cm-70-l-8-fonctions-chaleur-tournante-nettoyage-aquactiva-glissieres-telescopiques-fidc-x625-l",
+      "raw_title": "Candy Four encastrable 60 cm – 70 L, 8 fonctions, chaleur tournante, nettoyage Aquactiva, glissières télescopiques – FIDCP X625 L",
+      "raw_path": "data/raw/electroplus/2026-12-04/151141_b1d7b215d3994c6aa193f1415e06137f.html",
+      "observed_at_utc": "2026-12-04T15:11:41.123977Z",
+      "evidence_sha256": "8cebc4005b8fb37808bf6c849da984de306ae805f18dbe846612a5d4773f166e",
+      "primary_products": [
+        {
+          "name": "Candy Four encastrable 60 cm – 70 L, 8 fonctions, chaleur tournante, nettoyage Aquactiva, glissières télescopiques – FIDCP X625 L",
+          "sku": "FIDCP X625 L",
+          "mpn": "FIDCP X625 L",
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_a6ca73886b13": {
+      "listing_id": "ep_a6ca73886b13",
+      "product_url": "https://electroplus.ma/products/candy-four-encastrable-vapeur-smart-steam-60-cm-70-l-8-fonctions-chaleur-tournante-nettoyage-aquactiva-fcps615x-1-e",
+      "raw_title": "Candy Four encastrable vapeur Smart Steam 60 cm – 70 L, 8 fonctions, chaleur tournante, nettoyage Aquactiva – FCPS615X/1/E",
+      "raw_path": "data/raw/electroplus/2026-12-04/150954_bd1fa67c88754cbc96e0f984e7f73090.html",
+      "observed_at_utc": "2026-12-04T15:09:54.362657Z",
+      "evidence_sha256": "66a5c614c7fba763026f1ae38620770627deed522c7ede50ba7565f143776cc7",
+      "primary_products": [
+        {
+          "name": "Candy Four encastrable vapeur Smart Steam 60 cm – 70 L, 8 fonctions, chaleur tournante, nettoyage Aquactiva – FCPS615X/1/E",
+          "sku": "FCPS615X/1/E",
+          "mpn": "FCPS615X/1/E",
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_a88c89f65a9e": {
+      "listing_id": "ep_a88c89f65a9e",
+      "product_url": "https://electroplus.ma/products/bosch-lave-vaisselle-tout-encastrable-serie-6-60-cm-6-programmes-home-connect-smv4imx62t",
+      "raw_title": "Bosch Lave-vaisselle tout encastrable Série 6 60 cm 6 programmes Home Connect - SMV4IMX62T",
+      "raw_path": "data/raw/electroplus/2026-12-04/151107_cc988b56782e4c75af720eb4f87432a7.html",
+      "observed_at_utc": "2026-12-04T15:11:07.594916Z",
+      "evidence_sha256": "a829b7e20d9cafcabbba3aa4857d1e288b29a3eb2740818e9bd2614d64340f24",
+      "primary_products": [
+        {
+          "name": "Bosch Lave-vaisselle tout encastrable Série 6 60 cm 6 programmes Home Connect - SMV4IMX62T",
+          "sku": "SMV4IMX62T",
+          "mpn": "SMV4IMX62T",
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_a9e5c86129eb": {
+      "listing_id": "ep_a9e5c86129eb",
+      "product_url": "https://electroplus.ma/products/lg-lave-vaisselle-pose-libre-14-places-quadwash-truesteam-sechage-thermique-lg-thinq-dfc287hms",
+      "raw_title": "LG Lave-vaisselle pose libre - 14 places, QuadWash, TrueSteam, séchage thermique, LG ThinQ - DFC287HMS",
+      "raw_path": "data/raw/electroplus/2026-12-04/150926_dc09de696e984a67989437dc1962883e.html",
+      "observed_at_utc": "2026-12-04T15:09:26.950418Z",
+      "evidence_sha256": "59204e83fb51c4e66239ec2f8da38479a1c762f04028390f0bf47a565e9703e9",
+      "primary_products": [
+        {
+          "name": "LG Lave-vaisselle pose libre - 14 places, QuadWash, TrueSteam, séchage thermique, LG ThinQ - DFC287HMS",
+          "sku": "DFC287HMS",
+          "mpn": "DFC287HMS",
+          "brand": {
+            "@type": "Brand",
+            "name": "LG"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_b5333477e4ee": {
+      "listing_id": "ep_b5333477e4ee",
+      "product_url": "https://electroplus.ma/products/candy-four-electrique-encastrable-70-l-chaleur-pulsee-8-fonctions-noir-fcs612ne",
+      "raw_title": "Candy Four Électrique Encastrable – 70 L, Chaleur Pulsée 8 Fonctions, Noir – FCS612N/E",
+      "raw_path": "data/raw/electroplus/2026-12-04/151135_43fc1e3ded6b4a41b2464448c96b7f42.html",
+      "observed_at_utc": "2026-12-04T15:11:35.402070Z",
+      "evidence_sha256": "cb62f3afe00f4fc028886277fe345bda6a1527e9af8488e1d2297cf8feb88b57",
+      "primary_products": [
+        {
+          "name": "Candy Four Électrique Encastrable – 70 L, Chaleur Pulsée 8 Fonctions, Noir – FCS612N/E",
+          "sku": "FCS612N/E",
+          "mpn": "FCS612N/E",
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_cb5d7f8993d8": {
+      "listing_id": "ep_cb5d7f8993d8",
+      "product_url": "https://electroplus.ma/products/schneider-lave-vaisselle-compact-table-top-silver-8-couverts-8-programmes-49-db-auto-open-wqp8-3802h",
+      "raw_title": "Schneider Lave-vaisselle compact Table Top Silver - 8 couverts, 8 programmes, 49 dB, Auto Open - WQP8-3802H",
+      "raw_path": "data/raw/electroplus/2026-12-04/150939_8b3fe9da853d460db0a2e977ca47e830.html",
+      "observed_at_utc": "2026-12-04T15:09:39.108669Z",
+      "evidence_sha256": "6d95f20bb8c6419d3bf422dd0fd1d22c22178259ed5c4fd49f22a1e3228594ab",
+      "primary_products": [
+        {
+          "name": "Schneider Lave-vaisselle compact Table Top Silver - 8 couverts, 8 programmes, 49 dB, Auto Open - WQP8-3802H",
+          "sku": "WQP8-3802H",
+          "mpn": "WQP8-3802H",
+          "brand": {
+            "@type": "Brand",
+            "name": "Electroplus"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_cd72cfb9714b": {
+      "listing_id": "ep_cd72cfb9714b",
+      "product_url": "https://electroplus.ma/products/bosch-lave-vaisselle-pose-libre-60-cm-noir-6-programmes-extra-dry-hygieneplus-aquastop-sms46nb20v",
+      "raw_title": "Bosch Lave-vaisselle pose libre 60 cm noir - 6 programmes, Extra Dry, HygienePlus, AquaStop - SMS46NB20V",
+      "raw_path": "data/raw/electroplus/2026-12-04/151101_578d4eb9a4b04d2dbd0d2f59b8601aaf.html",
+      "observed_at_utc": "2026-12-04T15:11:01.447667Z",
+      "evidence_sha256": "7f9f9e7f1fda5e67e150e67dd515fabfe5e6d3357cca2c21e5b4315d74929a92",
+      "primary_products": [
+        {
+          "name": "Bosch Lave-vaisselle pose libre 60 cm noir - 6 programmes, Extra Dry, HygienePlus, AquaStop - SMS46NB20V",
+          "sku": "SMS46NB20V",
+          "mpn": "SMS46NB20V",
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_db258f308807": {
+      "listing_id": "ep_db258f308807",
+      "product_url": "https://electroplus.ma/products/lg-lave-vaisselle-pose-libre-60-cm-14-couverts-quadwash-truesteam-heat-dry-wi-fi-thinq-dfc287hvs",
+      "raw_title": "LG Lave-vaisselle pose libre 60 cm - 14 couverts, QuadWash, TrueSteam, Heat Dry, Wi-Fi ThinQ - DFC287HVS",
+      "raw_path": "data/raw/electroplus/2026-12-04/150930_4ecb79ef4ce9481baa815f4e47fa7f5b.html",
+      "observed_at_utc": "2026-12-04T15:09:30.023302Z",
+      "evidence_sha256": "294534465cf3f18d91bf44883e4fdd24868030686412deec75ef31788f64f39e",
+      "primary_products": [
+        {
+          "name": "LG Lave-vaisselle pose libre 60 cm - 14 couverts, QuadWash, TrueSteam, Heat Dry, Wi-Fi ThinQ - DFC287HVS",
+          "sku": "DFC287HVS",
+          "mpn": "DFC287HVS",
+          "brand": {
+            "@type": "Brand",
+            "name": "LG"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_e6902afca50c": {
+      "listing_id": "ep_e6902afca50c",
+      "product_url": "https://electroplus.ma/products/bosch-four-encastrable-60-cm-66-l-7-modes-de-cuisson-nettoyage-hydrolyse-hbf512bs1t",
+      "raw_title": "Bosch Four Encastrable – 60 cm, 66 L, 7 modes de cuisson, nettoyage hydrolyse – HBF512BS1T",
+      "raw_path": "data/raw/electroplus/2026-12-04/151122_626a803f5f734bc29538035f772ea606.html",
+      "observed_at_utc": "2026-12-04T15:11:22.709471Z",
+      "evidence_sha256": "967fe4815c139ab008fc56723030a673b5f391a1fa8734170541650d2135dff8",
+      "primary_products": [
+        {
+          "name": "Bosch Four Encastrable – 60 cm, 66 L, 7 modes de cuisson, nettoyage hydrolyse – HBF512BS1T",
+          "sku": "HBF512BS1T",
+          "mpn": "HBF512BS1T",
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_e7cf3e6075ee": {
+      "listing_id": "ep_e7cf3e6075ee",
+      "product_url": "https://electroplus.ma/products/candy-four-encastrable-electrique-60-cm-80-l-multifonction-chaleur-tournante-commandes-tactiles-fcxp825xe0-e",
+      "raw_title": "Candy Four encastrable électrique 60 cm - 80 L - Multifonction chaleur tournante, commandes tactiles - FCXP825XE0/E",
+      "raw_path": "data/raw/electroplus/2026-12-04/151144_674b1b5a10604432b7945922f234bd7b.html",
+      "observed_at_utc": "2026-12-04T15:11:44.404215Z",
+      "evidence_sha256": "f026932e85897d3ae3f19988c0890ae959c849651d32f7aef58061a1aaf8e5af",
+      "primary_products": [
+        {
+          "name": "Candy Four encastrable électrique 60 cm - 80 L - Multifonction chaleur tournante, commandes tactiles - FCXP825XE0/E",
+          "sku": "FCXP825XE0/E",
+          "mpn": "FCXP825XE0/E",
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_f0ac142e5e18": {
+      "listing_id": "ep_f0ac142e5e18",
+      "product_url": "https://electroplus.ma/products/bosch-refrigerateur-poselibre-serie-4-346-l-inox-led-vitafresh-super-cooling-ksv36vl30u",
+      "raw_title": "Bosch Réfrigérateur Pose‑Libre Série 4 – 346 L, Inox, LED, VitaFresh, Super Cooling – KSV36VL30U",
+      "raw_path": "data/raw/electroplus/2026-12-04/151024_ebb8df8f5f6d45cc9053fef601579222.html",
+      "observed_at_utc": "2026-12-04T15:10:24.831979Z",
+      "evidence_sha256": "347a32492f656fc96dbe1d36f8a2ca9f8bbe716cf40b4b0ad504430f8d3f67e0",
+      "primary_products": [
+        {
+          "name": "Bosch Réfrigérateur Pose‑Libre Série 4 – 346 L, Inox, LED, VitaFresh, Super Cooling – KSV36VL30U",
+          "sku": "KSV36VL30U",
+          "mpn": "KSV36VL30U",
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "ep_fed1560d9d04": {
+      "listing_id": "ep_fed1560d9d04",
+      "product_url": "https://electroplus.ma/products/bosch-lave-vaisselle-pose-libre-60-cm-14-couverts-44-db-inox-anti-traces-variodrawer-rackmatic-sms46ni20v",
+      "raw_title": "Bosch Lave-vaisselle pose-libre 60 cm - 14 couverts, 44 dB, inox anti-traces, VarioDrawer & RackMatic - SMS46NI20V",
+      "raw_path": "data/raw/electroplus/2026-12-04/151055_86df79a2da6d43aab276aa57db0e2b37.html",
+      "observed_at_utc": "2026-12-04T15:10:55.257609Z",
+      "evidence_sha256": "9e516ce9ed6ce0eab35ba12575333ac258667f92ddb7e40e520c0058932871b2",
+      "primary_products": [
+        {
+          "name": "Bosch Lave-vaisselle pose-libre 60 cm - 14 couverts, 44 dB, inox anti-traces, VarioDrawer & RackMatic - SMS46NI20V",
+          "sku": "SMS46NI20V",
+          "mpn": "SMS46NI20V",
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_0086cf8611e3": {
+      "listing_id": "sw_0086cf8611e3",
+      "product_url": "https://switchelectro.ma/products/lave-vaisselle-lg-14-couverts-quadwash-smart-a-inox-dfb512fp",
+      "raw_title": "Lave-vaisselle LG 14 couverts Quadwash Smart A++ inox DFB512FP",
+      "raw_path": "data/raw/switch_electro/2026-12-04/151034_24e734b9491146919941d8a27466be28.html",
+      "observed_at_utc": "2026-12-04T15:10:34.165996Z",
+      "evidence_sha256": "aa35a694bb412e045cf8d25fdb87d2ba6ff4e57f902f2658e622b61befc580f2",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle LG 14 couverts Quadwash Smart A++ inox DFB512FP",
+          "sku": "DFB512FP",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "LG"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_060587ca8591": {
+      "listing_id": "sw_060587ca8591",
+      "product_url": "https://switchelectro.ma/products/lave-vaisselle-lg-14-couverts-quadwash-dfc532fp",
+      "raw_title": "Lave-vaisselle LG 14 couverts Quadwash DFC532FP",
+      "raw_path": "data/raw/switch_electro/2026-12-04/151031_eebc190cc3b2431a9e14f91890021d28.html",
+      "observed_at_utc": "2026-12-04T15:10:31.133832Z",
+      "evidence_sha256": "07cf3e061ffd9758cea6ebcca1b846601c15263334b74c03fb97f367ca17e369",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle LG 14 couverts Quadwash DFC532FP",
+          "sku": "DFC532FP",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "LG"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_1b57d4bb8c41": {
+      "listing_id": "sw_1b57d4bb8c41",
+      "product_url": "https://switchelectro.ma/products/lave-vaisselle-bosch-12c-sms25ai00v-inox",
+      "raw_title": "Lave-vaisselle Bosch 12 couverts inox SMS25AI00V",
+      "raw_path": "data/raw/switch_electro/2026-12-04/151015_befccedb8f36452f80b15c6d350681ba.html",
+      "observed_at_utc": "2026-12-04T15:10:15.919321Z",
+      "evidence_sha256": "44a1ffc95f20e8795f4a5810f4a17226be840d4a361c2da658bf5e36b23a498f",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle Bosch 12 couverts inox SMS25AI00V",
+          "sku": "SMS25AI00V",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_1be0aa1d35c3": {
+      "listing_id": "sw_1be0aa1d35c3",
+      "product_url": "https://switchelectro.ma/products/lave-vaisselle-bosch-inox-13c-sms4emi60",
+      "raw_title": "Lave-vaisselle Bosch inox 13C SMS4EMI60",
+      "raw_path": "data/raw/switch_electro/2026-12-04/151018_8f4a44fdc2974e289c44664fc38c277d.html",
+      "observed_at_utc": "2026-12-04T15:10:18.973597Z",
+      "evidence_sha256": "62395a5429555376cd99b511a306eb3d5b8804ab6c7acdcec8560538a8b5bae3",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle Bosch inox 13C SMS4EMI60",
+          "sku": "SMS4EMI60",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_226b099d3240": {
+      "listing_id": "sw_226b099d3240",
+      "product_url": "https://switchelectro.ma/products/lave-vaisselle-lg-quadwash%E2%84%A2-truesteam%E2%84%A2-14-couverts-dfc435fp",
+      "raw_title": "Lave-vaisselle LG QuadWash™ TrueSteam™ 14 couverts (DFC435FP)",
+      "raw_path": "data/raw/switch_electro/2026-12-04/151040_3227e4988c7644d08ccb032cdfd79002.html",
+      "observed_at_utc": "2026-12-04T15:10:40.270502Z",
+      "evidence_sha256": "e5d2a2e3e712040c2a2bb33a120785cd0eaec364ce2ba36409ee2694753fe871",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle LG QuadWash™ TrueSteam™ 14 couverts (DFC435FP)",
+          "sku": "DFC435FP",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "LG"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_2888bfa7bbac": {
+      "listing_id": "sw_2888bfa7bbac",
+      "product_url": "https://switchelectro.ma/products/lave-vaisselle-bosch-serie-6-14-couverts-sms6emi62v",
+      "raw_title": "Lave-vaisselle Bosch Série 6 14 couverts SMS6EMI62V",
+      "raw_path": "data/raw/switch_electro/2026-12-04/151024_999b8f7bb93342a8a359a7a4d6385e75.html",
+      "observed_at_utc": "2026-12-04T15:10:24.987867Z",
+      "evidence_sha256": "ab5d2280bfb13f4aee3857ee5bcb7bce66b62001d0a2d72e8b10361ac02d749f",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle Bosch Série 6 14 couverts SMS6EMI62V",
+          "sku": "SMS6EMI62V",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_2a1ab7a16332": {
+      "listing_id": "sw_2a1ab7a16332",
+      "product_url": "https://switchelectro.ma/products/lave-vaisselle-arthur-martin-pose-libre-13-couverts-inox-aff1360vsa",
+      "raw_title": "Lave-vaisselle Arthur Martin pose libre 60 cm 13 couverts inox (AFF1360VSA)",
+      "raw_path": "data/raw/switch_electro/2026-12-04/150845_4a718ae9f77641eca7e6d1e625c568a1.html",
+      "observed_at_utc": "2026-12-04T15:08:45.332486Z",
+      "evidence_sha256": "3ec8ef3e506ec5edf207de3cc3fa757d48f944d905e17fdccfd96cc6f8bd2608",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle Arthur Martin pose libre 60 cm 13 couverts inox (AFF1360VSA)",
+          "sku": "AFF1360VSA",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Arthur Martin"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_36193d3c637a": {
+      "listing_id": "sw_36193d3c637a",
+      "product_url": "https://switchelectro.ma/products/four-candy-electrique-multifonction-60cm-noir-fidcpn615l-1",
+      "raw_title": "Four électrique Candy 60 cm noir FIDCPN615L",
+      "raw_path": "data/raw/switch_electro/2026-12-04/151107_efdfd9b7c63a4448a8f272e2f4977aa7.html",
+      "observed_at_utc": "2026-12-04T15:11:07.912931Z",
+      "evidence_sha256": "eddbb962145fb7c73a0082bf50b89500bcb5eb12bf48d68a834170afde71b609",
+      "primary_products": [
+        {
+          "name": "Four électrique Candy 60 cm noir FIDCPN615L",
+          "sku": "FIDCP N615 L",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_3c0bf5e76dd0": {
+      "listing_id": "sw_3c0bf5e76dd0",
+      "product_url": "https://switchelectro.ma/products/lave-vaisselle-lg-inox-14c-dfb325hs",
+      "raw_title": "Lave-vaisselle LG 14 couverts silver DFB325HS",
+      "raw_path": "data/raw/switch_electro/2026-12-04/151037_574722904879463791e59b93dcb6e100.html",
+      "observed_at_utc": "2026-12-04T15:10:37.242269Z",
+      "evidence_sha256": "9f8c299b533bfc9af738fe8b5ba53e5c0c2ca28828dfc0543c9c562669b0f7e8",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle LG 14 couverts silver DFB325HS",
+          "sku": "DFB325HS",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "LG"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_40bb60771036": {
+      "listing_id": "sw_40bb60771036",
+      "product_url": "https://switchelectro.ma/products/lave-vaisselle-bosch-serie-4-14-couverts-noir-6-programmes-sms46nb20v",
+      "raw_title": "Lave-vaisselle Bosch Série 4 14 couverts noir 6 Programmes (SMS46NB20V)",
+      "raw_path": "data/raw/switch_electro/2026-12-04/151022_e91b28bbf2ae4105bdc26d6659f5b0df.html",
+      "observed_at_utc": "2026-12-04T15:10:22.219646Z",
+      "evidence_sha256": "202fae9195abb3b6d17535f62bfaaa9c7bc464518a1d84c4d6118bc22a87c95e",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle Bosch Série 4 14 couverts noir 6 Programmes (SMS46NB20V)",
+          "sku": "SMS46NB20V",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_40bc1703655f": {
+      "listing_id": "sw_40bc1703655f",
+      "product_url": "https://switchelectro.ma/products/four-bosch-electrique-multifonction-inox-hbf512bs1t",
+      "raw_title": "Four électrique multifonction Bosch 71 L inox HBF512BS1T",
+      "raw_path": "data/raw/switch_electro/2026-12-04/151104_bd315be7937542f7918b613671c80bda.html",
+      "observed_at_utc": "2026-12-04T15:11:04.669886Z",
+      "evidence_sha256": "1dfb86f0f96d1d89e5ca4a4610846ed7a954318bfd35e502154ba5ef4870f7da",
+      "primary_products": [
+        {
+          "name": "Four électrique multifonction Bosch 71 L inox HBF512BS1T",
+          "sku": "HBF512BS1T",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_45f4d689fc30": {
+      "listing_id": "sw_45f4d689fc30",
+      "product_url": "https://switchelectro.ma/products/four-encastrable-bosch-serie-4-76-l-noir-avec-fonction-vapeur-et-air-fry-hua736ea0t",
+      "raw_title": "Four encastrable Bosch Série 4 76 L noir avec Fonction Vapeur et Air Fry (HUA736EA0T)",
+      "raw_path": "data/raw/switch_electro/2026-12-04/150850_f29b3f283b78476ba1447a71e7109df9.html",
+      "observed_at_utc": "2026-12-04T15:08:50.741074Z",
+      "evidence_sha256": "9aa056832902bed569cb9a006192fdcd44bef8c7b3861fe1beadbc920c7a1670",
+      "primary_products": [
+        {
+          "name": "Four encastrable Bosch Série 4 76 L noir avec Fonction Vapeur et Air Fry (HUA736EA0T)",
+          "sku": "HUA736EA0T",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_66e6203bc53f": {
+      "listing_id": "sw_66e6203bc53f",
+      "product_url": "https://switchelectro.ma/products/four-electrique-candy-multifonction-60cm-inox-fidcpx625l",
+      "raw_title": "Four électrique Candy multifonction 70 L 60 cm inox FIDCPX625L",
+      "raw_path": "data/raw/switch_electro/2026-12-04/151116_112a11c57873494381cf8536a09259fd.html",
+      "observed_at_utc": "2026-12-04T15:11:16.898685Z",
+      "evidence_sha256": "b42f0127f4c076c79d92d9cf2e85faa38c6647cfca3137b1591a9f985c49ec7e",
+      "primary_products": [
+        {
+          "name": "Four électrique Candy multifonction 70 L 60 cm inox FIDCPX625L",
+          "sku": "FIDCP X625 L",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_6c12d88b1b0f": {
+      "listing_id": "sw_6c12d88b1b0f",
+      "product_url": "https://switchelectro.ma/products/lave-vaisselle-bosch-acier-brosse-anti-traces-60cm-sms46ni20v",
+      "raw_title": "Lave-vaisselle Bosch Acier Brossé Anti-Traces 60cm SMS46NI20V",
+      "raw_path": "data/raw/switch_electro/2026-12-04/150847_c9528813f4d64355a5c94a3339a10b5c.html",
+      "observed_at_utc": "2026-12-04T15:08:47.506391Z",
+      "evidence_sha256": "c6a6ae401b3fec0a7ae685c9921ce6b6d83f6956dc0f49624e32fce52639aa35",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle Bosch Acier Brossé Anti-Traces 60cm SMS46NI20V",
+          "sku": "SMS46NI20V",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_9197abe64da9": {
+      "listing_id": "sw_9197abe64da9",
+      "product_url": "https://switchelectro.ma/products/lave-vaisselle-samsung-13-couverts-5-programmes-gris-dw60m5050fs",
+      "raw_title": "Lave-vaisselle Samsung 13 couverts 5 Programmes gris DW60M5050FS",
+      "raw_path": "data/raw/switch_electro/2026-12-04/151046_26bfb5d9a2154e72bb7143b58c9b9fd1.html",
+      "observed_at_utc": "2026-12-04T15:10:46.379284Z",
+      "evidence_sha256": "c6c4627eaf95e7aea76d48a4d03405d01117d8f058aaa6e51bc9caee61b8715a",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle Samsung 13 couverts 5 Programmes gris DW60M5050FS",
+          "sku": "DW60M5050FS",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Samsung"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_992f819830c2": {
+      "listing_id": "sw_992f819830c2",
+      "product_url": "https://switchelectro.ma/products/lave-vaisselle-schneider-6-couverts-8-programmes-table-top-silver-wqp6-3602h",
+      "raw_title": "Lave-vaisselle table top Schneider 8 couverts 8 programmes silver WQP8-3802H",
+      "raw_path": "data/raw/switch_electro/2026-12-04/151052_88eaa0c3fd9d417b82292ae83297007d.html",
+      "observed_at_utc": "2026-12-04T15:10:52.441808Z",
+      "evidence_sha256": "301514a1ca2a4183953ba77d7290f1f7028aa085e3f15704c6a6e9a8dc0e3367",
+      "primary_products": []
+    },
+    "sw_a0db5d03d0a0": {
+      "listing_id": "sw_a0db5d03d0a0",
+      "product_url": "https://switchelectro.ma/products/machine-a-laver-bosch-8kg-1200trs-serie-4-silver-wlz2421sma",
+      "raw_title": "Machine à laver Bosch 8 kg 1200 tr/min Série 4 silver WLZ2421SMA",
+      "raw_path": "data/raw/switch_electro/2026-12-04/150923_d766db2413d94c70b62c02a2db4e2d6c.html",
+      "observed_at_utc": "2026-12-04T15:09:23.964071Z",
+      "evidence_sha256": "32e52036ccb583656eab5aca7794d9a769375bd9d9c3f420640fc9fb30d9510d",
+      "primary_products": [
+        {
+          "name": "Machine à laver Bosch 8 kg 1200 tr/min Série 4 silver WLZ2421SMA",
+          "sku": "WLZ2421SMA",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_a768be00ad51": {
+      "listing_id": "sw_a768be00ad51",
+      "product_url": "https://switchelectro.ma/products/four-candy-electrique-multifonction-60cm-inox-fct612x",
+      "raw_title": "Four encastrable Candy multifonction 70 L FCT612X",
+      "raw_path": "data/raw/switch_electro/2026-12-04/150853_9fc6d16a460c4139807d1cac6f1972e4.html",
+      "observed_at_utc": "2026-12-04T15:08:53.530360Z",
+      "evidence_sha256": "628980a1f6949086392a2f39adde9d4d5f66f7174e87b9f895e46779ec0f878f",
+      "primary_products": [
+        {
+          "name": "Four encastrable Candy multifonction 70 L FCT612X",
+          "sku": "FCT612X",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_aa60039eb0bf": {
+      "listing_id": "sw_aa60039eb0bf",
+      "product_url": "https://switchelectro.ma/products/lave-vaisselle-samsung-14-couverts-dw60m5070fs",
+      "raw_title": "Lave-vaisselle Samsung 14 couverts inox DW60M5070FS",
+      "raw_path": "data/raw/switch_electro/2026-12-04/151049_b03798bf8c26419cbc019033d072800a.html",
+      "observed_at_utc": "2026-12-04T15:10:49.638384Z",
+      "evidence_sha256": "09b79197a4ab6ea7eb7730d9ef72e422a014a5e96bd0f4ff69548a4e016790f6",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle Samsung 14 couverts inox DW60M5070FS",
+          "sku": "DW60M5070FS",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Samsung"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_b6e4d67a8b63": {
+      "listing_id": "sw_b6e4d67a8b63",
+      "product_url": "https://switchelectro.ma/products/four-candy-encastrable-70l-fct615x",
+      "raw_title": "Four encastrable Candy 70 L inox FCT615X",
+      "raw_path": "data/raw/switch_electro/2026-12-04/151110_adc2fd7f37d2424f8f4040561e31c6aa.html",
+      "observed_at_utc": "2026-12-04T15:11:10.748295Z",
+      "evidence_sha256": "1c5dccb39413099ac81937c7c13d8e3b0b98477e2b1715e4afa663e7528dcf71",
+      "primary_products": [
+        {
+          "name": "Four encastrable Candy 70 L inox FCT615X",
+          "sku": "FCT615X",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_d8a557ec18e7": {
+      "listing_id": "sw_d8a557ec18e7",
+      "product_url": "https://switchelectro.ma/products/lave-vaisselle-candy-rapido-5-programmes-13-couverts-noir-cf3e9l0b",
+      "raw_title": "Lave-vaisselle Candy Rapido 13 couverts noir CF3E9L0B",
+      "raw_path": "data/raw/switch_electro/2026-12-04/151028_38897b453697426bac43baa669e34983.html",
+      "observed_at_utc": "2026-12-04T15:10:28.035198Z",
+      "evidence_sha256": "414c8c2fdabaa9ede1c9de8ddcc53e8d6e7027d2a1f81695bb0bbd9939c29cd7",
+      "primary_products": [
+        {
+          "name": "Lave-vaisselle Candy Rapido 13 couverts noir CF3E9L0B",
+          "sku": "CF3E9L0B",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_ea4354ee89de": {
+      "listing_id": "sw_ea4354ee89de",
+      "product_url": "https://switchelectro.ma/products/four-encastrable-bosch-hbf512bb1t-noir-mat-simplicite-et-performance",
+      "raw_title": "Four encastrable Bosch HBF512BB1T - noir Mat, Simplicité et Performance",
+      "raw_path": "data/raw/switch_electro/2026-12-04/151123_0a620c90a9e848f9843f6375eec76473.html",
+      "observed_at_utc": "2026-12-04T15:11:23.000959Z",
+      "evidence_sha256": "0995d06e62ccef585f8e21ffd9e58a6f6b925fbe18000023a092a6e5f930bbc6",
+      "primary_products": [
+        {
+          "name": "Four encastrable Bosch HBF512BB1T - noir Mat, Simplicité et Performance",
+          "sku": "HBF512BB1T",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Bosch"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_fb20bac18eaf": {
+      "listing_id": "sw_fb20bac18eaf",
+      "product_url": "https://switchelectro.ma/products/machine-a-laver-arthur-martin-6kg-1200tr-dark-grey-awf6028m6ga",
+      "raw_title": "Machine à laver Arthur Martin 6 kg 1200 tr/min Dark Grey (AWF6028M6GA)",
+      "raw_path": "data/raw/switch_electro/2026-12-04/150914_7d2466e2d8ca496a9098181b55936bdc.html",
+      "observed_at_utc": "2026-12-04T15:09:14.868255Z",
+      "evidence_sha256": "b352b79d566abe1140d338973c3c7aec6256949a0895ef5c21a0cdab5beb000d",
+      "primary_products": [
+        {
+          "name": "Machine à laver Arthur Martin 6 kg 1200 tr/min Dark Grey (AWF6028M6GA)",
+          "sku": "AWF6028M6GA",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Arthur Martin"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "sw_fb4461a650e8": {
+      "listing_id": "sw_fb4461a650e8",
+      "product_url": "https://switchelectro.ma/products/four-candy-encastrable-fcs612n-e-70l",
+      "raw_title": "Four Candy encastrable FCS612N/E 70 L",
+      "raw_path": "data/raw/switch_electro/2026-12-04/151113_0d0d96274df644d6b62dd540326d6645.html",
+      "observed_at_utc": "2026-12-04T15:11:13.774323Z",
+      "evidence_sha256": "fed3ccfa4aceadd27329cdaa3af68460e96111193fe4cea17716bb81231d7041",
+      "primary_products": [
+        {
+          "name": "Four Candy encastrable FCS612N/E 70 L",
+          "sku": "FCS612N/E",
+          "mpn": null,
+          "brand": {
+            "@type": "Brand",
+            "name": "Candy"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    },
+    "tg_fc1462a31560": {
+      "listing_id": "tg_fc1462a31560",
+      "product_url": "https://tangerois.ma/2portes/95352-refrigerateur-1p-186x60x65-silver-serie-4-bosch.html",
+      "raw_title": "REFRIGERATEUR 1P 186X60X65 SILVER SERIE 4 BOSCH",
+      "raw_path": "data/raw/tangerois/2026-12-04/150846_bc3741415a7d4cb3a54fcf94b57ec358.html",
+      "observed_at_utc": "2026-12-04T15:08:46.008459Z",
+      "evidence_sha256": "59dd29975023103cc9f9a8cefc30aedd6fbd80ec708c7654bd7ca0af5d7a1d5b",
+      "primary_products": [
+        {
+          "name": "REFRIGERATEUR 1P 186X60X65 SILVER SERIE 4 BOSCH",
+          "sku": "KSV36VL30U",
+          "mpn": "KSV36VL30U",
+          "brand": {
+            "@type": "Brand",
+            "name": "BOSCH"
+          },
+          "color": null,
+          "size": null,
+          "model": null,
+          "additionalProperty": null
+        }
+      ]
+    }
+  }
+}
