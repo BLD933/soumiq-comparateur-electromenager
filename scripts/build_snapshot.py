@@ -49,7 +49,10 @@ def validate_snapshot(path: Path, *, create_if_missing: bool = False) -> list[st
                 raise ValueError(f"{observation_id}: prices must be positive integer MAD cents")
             if status not in {"available", "unavailable", "unknown", "collection_failed"} or not parser:
                 raise ValueError(f"{observation_id}: invalid status or missing parser version")
-            if (status == "available" and price is None) or (status in {"unavailable", "collection_failed"} and price is not None):
+            # A positive observed price may be retained on an unavailable page for
+            # traceability (it is not a usable offer). Only an available check
+            # without a price, or a failed check with a price, is contradictory.
+            if (status == "available" and price is None) or (status == "collection_failed" and price is not None):
                 raise ValueError(f"{observation_id}: price contradicts availability")
         for table, key in (("retailers", "retailer_id"), ("stores", "store_id"), ("listings", "listing_id"), ("canonical_products", "canonical_product_id"), ("price_observations", "observation_id")):
             if db.execute(f"SELECT COUNT(*) FROM {table} WHERE {key} IS NULL OR TRIM({key}) = ''").fetchone()[0]:

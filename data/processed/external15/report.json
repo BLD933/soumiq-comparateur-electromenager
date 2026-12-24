@@ -5,55 +5,53 @@
   "horizon_days": 15,
   "drop_fraction": 0.1,
   "selected_model": "rf_et_lr_soft_vote_reg",
-  "selected_threshold": 0.21000000000000002,
+  "selected_threshold": 0.2,
   "panel": {
     "path": "data/processed/external15/panel.csv",
-    "sha256": "8bbfa181f504b04ba5f983f38c1e7b2502d2152861c3d562a4161ed6bebb8c5f",
-    "rows": 16395,
+    "sha256": "ed4b5155c18f3c2ec587c92041d63778ad88581a00da91feed14cf8d0b0bda55",
+    "rows": 15850,
     "products": 19,
     "countries": [
       "Maroc"
     ],
     "currencies": [
-      "EUR",
-      "GBP",
-      "USD"
+      "MAD"
     ],
     "date_min": "2018-05-03",
     "date_max": "2026-11-01",
-    "valid_rows": 16395,
-    "daily_minimum_rows": 16395
+    "valid_rows": 15850,
+    "daily_minimum_rows": 15850
   },
   "labels": {
-    "complete_windows": 15997,
-    "positives": 2448,
-    "negatives": 13549,
-    "prevalence": 0.153028692879915,
+    "complete_windows": 15470,
+    "positives": 2418,
+    "negatives": 13052,
+    "prevalence": 0.15630252100840336,
     "positive_products": 18
   },
   "splits": {
-    "test_start": "2026-03-03",
-    "calibration_start": "2025-06-22",
+    "test_start": "2026-02-26",
+    "calibration_start": "2025-06-12",
     "test": {
-      "n": 4484
+      "n": 4345
     }
   },
   "holdout_metrics": {
-    "n": 4498,
-    "positives": 774,
-    "prevalence": 0.17207647843485993,
-    "accuracy": 0.7912405513561583,
-    "average_precision": 0.39399394388273923,
-    "roc_auc": 0.7564609891284135,
-    "precision": 0.40963855421686746,
-    "recall": 0.48320413436692505,
-    "f1": 0.44339063426200354,
-    "brier": 0.12215874161313524,
+    "n": 4359,
+    "positives": 797,
+    "prevalence": 0.1828401009405827,
+    "accuracy": 0.7818306951135582,
+    "average_precision": 0.40884017031864905,
+    "roc_auc": 0.709934855370751,
+    "precision": 0.4155701754385965,
+    "recall": 0.4755332496863237,
+    "f1": 0.4435342305441779,
+    "brier": 0.12934302645211498,
     "confusion": {
-      "TP": 374,
-      "FP": 539,
-      "FN": 400,
-      "TN": 3185
+      "TP": 379,
+      "FP": 533,
+      "FN": 418,
+      "TN": 3029
     }
   },
   "numeric_features": [
@@ -107,9 +105,9 @@
   "scope_note": "Historical household-appliance price subset.",
   "artifacts": {
     "model": "models/external15_price_drop_v5.joblib",
-    "model_sha256": "55073f4f13caf1057b47b8ebf86dd92e2e1bdcc34f74a2b6bade08dd52d3c1d6",
+    "model_sha256": "86c9018e8423679eb7a8bb6f9836c63dc0abb75a0c4da75b658fac435be87105",
     "replay": "data/processed/external15/replay.csv",
-    "replay_sha256": "95abeca330de9db9ff5cb46d3343f393d6b29ce88023fe5332926b733ebf2168",
+    "replay_sha256": "73228e824f4140f121158b6d059bb35acb32fac033a8eee127c225660b747c21",
     "report": "data/processed/external15/report.json"
   }
 }

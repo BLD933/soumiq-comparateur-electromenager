@@ -15,6 +15,21 @@ class SnapshotTests(unittest.TestCase):
                 validate_snapshot(path)
             self.assertFalse(path.exists())
 
+    def test_availability_price_rules(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "snapshot.sqlite"
+            initialize_database(path)
+            with sqlite3.connect(path) as db:
+                db.execute("INSERT INTO retailers VALUES ('r', 'Fixture', 'https://example.test', 'retailer', NULL)")
+                db.execute("INSERT INTO listings (listing_id, retailer_id, source_product_id, product_url, first_seen_at_utc, last_seen_at_utc) VALUES ('l', 'r', 'source-l', 'https://example.test/l', '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z')")
+                # An unavailable page may retain its observed displayed price for traceability.
+                db.execute("INSERT INTO price_observations VALUES ('o_ok', 'l', '2026-01-01T00:00:00Z', 10000, NULL, NULL, 'unavailable', 'https://example.test/l', NULL, '2026-01-01T00:00:00Z', 'fixture-v1')")
+                # The schema itself rejects contradictory available/collection_failed rows.
+                for oid, price, status in [("o_bad1", None, "available"), ("o_bad2", 1000, "collection_failed")]:
+                    with self.subTest(oid=oid), self.assertRaises(sqlite3.IntegrityError):
+                        db.execute("INSERT INTO price_observations VALUES (?, 'l', '2026-01-02T00:00:00Z', ?, NULL, NULL, ?, 'https://example.test/l', NULL, '2026-01-02T00:00:00Z', 'fixture-v1')", (oid, price, status))
+            self.assertIn("price_observations=1", validate_snapshot(path))
+
     def test_snapshot_preserves_data_and_rejects_bad_provenance(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "snapshot.sqlite"

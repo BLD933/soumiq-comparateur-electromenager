@@ -18,7 +18,9 @@
       "Country/currency are fixed harmonizations; category uses category_search.",
       "One panel row per country+product+day+shop; conflicting shop-day duplicates keep the minimum price and are counted in the audit.",
       "Missing dates are never filled; invalid/orphan rows are rejected and counted, never silently dropped.",
-      "Implausible transitions are flagged in extreme_transitions_flagged_not_excluded, not excluded from the panel."
+      "Implausible transitions are flagged in extreme_transitions_flagged_not_excluded, not excluded from the panel.",
+      "All prices were converted to MAD on 2025-02-07 using fixed Frankfurter rates (scaled by 10,000: {'EUR': 103835, 'GBP': 124575, 'USD': 100109, 'MAD': 10000}); only MAD is retained.",
+      "All prices were converted to MAD on 2025-02-07 using fixed Frankfurter rates (scaled by 10,000: {'EUR': 103835, 'GBP': 124575, 'USD': 100109, 'MAD': 10000}); only MAD is retained."
     ]
   },
   "provider_reported_terms": {
@@ -30,15 +32,13 @@
     "marketplace_sellers": "provider states lowest prices include marketplace sellers, so a low can occasionally be a marketplace offer"
   },
   "panel_summary": {
-    "rows": 45054,
-    "products": 60,
+    "rows": 44509,
+    "products": 59,
     "countries": {
-      "Maroc": 5930
+      "Maroc": 44509
     },
     "currencies": {
-      "EUR": 26530,
-      "GBP": 12594,
-      "USD": 5930
+      "MAD": 44509
     },
     "categories": {
       "55 inch tv": 501,
@@ -48,7 +48,7 @@
       "bluetooth speaker": 774,
       "car seat": 647,
       "coffee maker": 648,
-      "cordless vacuum": 1151,
+      "cordless vacuum": 606,
       "digital camera": 657,
       "dishwasher": 872,
       "e-reader": 673,
@@ -91,8 +91,8 @@
       "2018-05-03",
       "2026-11-01"
     ],
-    "complete_15day_windows": 43719,
-    "products_with_complete_15day_windows": 60
+    "complete_15day_windows": 43224,
+    "products_with_complete_15day_windows": 59
   },
   "appliance_coverage": {
     "project_categories_exact_match": {
@@ -165,5 +165,16 @@
       "wireless headphones": 1026
     }
   },
-  "panel_sha256": "c69eb2e4be4eb5cbc87275f748c99f3cd1f30c5eeb6364e1671a9087c07614f7"
+  "panel_sha256": "894b5c8edaf42d658233195d40313d8ebe26d940609f2da79820af28d89fa709",
+  "currency_conversion": {
+    "target": "MAD",
+    "fx_date": "2025-02-07",
+    "rates_scaled_10000": {
+      "EUR": 103835,
+      "GBP": 124575,
+      "USD": 100109,
+      "MAD": 10000
+    },
+    "rounding": "integer cents, round half up"
+  }
 }

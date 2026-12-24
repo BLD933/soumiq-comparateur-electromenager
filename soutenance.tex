@@ -32,7 +32,7 @@
 \newcommand{\foot}[1]{{\footnotesize\color{gray}#1\par}}
 \newcommand{\warnbox}[1]{\par\smallskip\noindent\colorbox{warnbg}{\parbox{0.985\textwidth}{\small\textbf{\color{coral}Ne pas conclure~:} #1}}\par\smallskip}
 \newcommand{\keybox}[1]{\par\smallskip\noindent\colorbox{lightbg}{\parbox{0.985\textwidth}{\small\textbf{\color{navy}Lecture~:} #1}}\par\smallskip}
-\newcommand{\slidefoot}[1]{\vspace*{\fill}{\footnotesize\color{gray}EHTP — SoumIQ, capstone Data Science GIS \hfill #1 / 12\par}}
+\newcommand{\slidefoot}[1]{\vspace*{\fill}{\footnotesize\color{gray}EHTP — SoumIQ, capstone Data Science GIS \hfill #1 / 13\par}}
 \newcommand{\appurl}{\href{https://comparateur-electromenager-jagerwbzvziutucregdalv.streamlit.app/}{\texttt{comparateur-electromenager-jagerwbzvziutucregdalv.streamlit.app}}}
 
 \begin{document}
@@ -51,7 +51,7 @@
 \vspace{0.7cm}
 {\large\sffamily Mohammed Bouloud \quad·\quad Maryam EL HAJJY\par}
 \vspace{0.25cm}
-{\small Application déployée et vérifiée le 20 décembre 2026 : \appurl\par}
+{\small Application vérifiée en navigateur le 20 décembre 2026 ; sonde HTTP 200 le 24 décembre 2026 : \appurl\par}
 \vspace{0.65cm}
 {\color{teal}\rule{0.45\textwidth}{2pt}\par}
 \vspace{0.3cm}
@@ -77,10 +77,10 @@
 % ---------- 3 Catalogue actuel ----------
 \clearpage
 \kicker{CRISP-DM 2 · COMPRÉHENSION DES DONNÉES — ÉTAT COURANT}
-\stitle{Catalogue marocain run14~: 2\,303 acceptées, 1\,487 utilisables}
+\stitle{Catalogue marocain run14~: 2\,303 acceptées, 1\,486 utilisables}
 \begin{tabularx}{\textwidth}{@{}X X X X@{}}
 \toprule
-\textcolor{navy}{\bfseries 3\,165} & \textcolor{navy}{\bfseries 2\,909} & \textcolor{navy}{\bfseries 2\,303} & \textcolor{navy}{\bfseries 1\,487} \\
+\textcolor{navy}{\bfseries 3\,165} & \textcolor{navy}{\bfseries 2\,909} & \textcolor{navy}{\bfseries 2\,303} & \textcolor{navy}{\bfseries 1\,486} \\
 Fiches brutes & Dans le périmètre & Acceptées (analyseur principal) & \textbf{Utilisables} : disponible + prix $>$ 0 \\
 \bottomrule
 \end{tabularx}
@@ -88,7 +88,7 @@ Fiches brutes & Dans le périmètre & Acceptées (analyseur principal) & \textbf
 {\fontsize{15}{20}\selectfont
 Réfrigérateurs 526 \quad·\quad Lave-linge 472 \quad·\quad Fours 285 \quad·\quad Lave-vaisselle 204\par}
 \vspace{0.25cm}
-\warnbox{acceptée par un parseur $\neq$ produit validé, $\neq$ appariement prouvé. 1\,487 offres utilisables $\neq$ 1\,487 produits distincts.}
+\warnbox{acceptée par un parseur $\neq$ produit validé, $\neq$ appariement prouvé. 1\,486 offres utilisables $\neq$ 1\,486 produits distincts ; 9\,678 observations au 22/12.}
 \src{\texttt{run14\_catalog/summary.json} — export courant hash-vérifié}
 \slidefoot{3}
 
@@ -121,47 +121,69 @@ Réfrigérateurs 526 \quad·\quad Lave-linge 472 \quad·\quad Fours 285 \quad·\
 % ---------- 6 Protocole ----------
 \clearpage
 \kicker{CRISP-DM 4–5 · APPARIEMENT — PROTOCOLE}
-\stitle{Run14 v2~: 442 groupes déclarés, 1\,218 paires, familles disjointes}
+\stitle{535 produits validés par règle~: 4\,166 paires, familles disjointes}
 \begin{itemize}
 \fontsize{16}{21}\selectfont
-\item Étude run14 v2~: \textbf{442 groupes déclarés · 1\,218 paires} (1\,018 positives / 200 négatives), 29 traits de paire.
+\item Jeu final : \textbf{535 produits validés par règle} (534 utilisés) $\rightarrow$ \textbf{4\,166 paires} : 2\,083 positives / 2\,083 négatives dures, 29 traits de paire.
 \item Validation croisée \textbf{groupée par familles de produits} + test tenu sur familles disjointes~; TF-IDF et seuils ajustés dans l'entraînement seulement.
-\item \textbf{529 groupes provisoires exact-key (run11)} : candidats historiques par clé exacte — une autre population, à ne pas additionner.
+\item Étude historique run14 v2 : 442 groupes déclarés, 1\,218 paires — autre population, à ne pas additionner.
 \end{itemize}
-\warnbox{ni 529 provisoires ni 442 déclarés ne prouvent 500 produits multi-enseignes avec prix.}
+\warnbox{la validation par règle n'est pas une confirmation humaine indépendante (125 produits confirmés séparément).}
 \slidefoot{6}
 
 % ---------- 7 Trois modèles ----------
 \clearpage
 \kicker{CRISP-DM 4–5 · APPARIEMENT — RÉSULTATS}
-\stitle{Trois modèles, un raccourci~: le F1 parfait est construit}
+\stitle{Trois modèles sur le jeu final~: un raccourci à contrôler}
 \vspace{-0.15cm}
 {\small
 \begin{tabularx}{\textwidth}{@{}Xccc@{}}
 \toprule
 \textbf{Méthode} & \textbf{CV F1 ($\times$3 plis)} & \textbf{Test F1} & \textbf{Test P / R} \\
 \midrule
-TF-IDF cosinus & 0,945 (0,924 / 0,958 / 0,954) & 0,952 & 0,918 / 0,989 \\
-Régression logistique & \textbf{1,000} ($\times$3) & 1,000 & 1,000 / 1,000 \\
-HistGradientBoosting & \textbf{0,999} (1,000 / 0,998 / 1,000) & 1,000 & 1,000 / 1,000 \\
+TF-IDF cosinus & 0,830 & 0,739 & 0,879 / 0,638 \\
+Régression logistique & \textbf{0,985} & \textbf{0,970} & 0,993 / 0,949 \\
+HistGradientBoosting & 0,984 & 0,970 & 0,988 / 0,952 \\
 \bottomrule
 \end{tabularx}\par}
-\vspace{0.3cm}
-{\fontsize{15}{20}\selectfont
-Les positives partagent la référence complète \emph{par construction}, les négatives la diffèrent~: \texttt{reference\_equal} sépare les classes.\par}
-\vspace{0.2cm}
-{\small \textbf{SHAP (logistique, en échantillon)} : \texttt{reference\_equal} 1\textsuperscript{er} en |SHAP| moyen (1,28~; 18,1~\%), puis \texttt{finish\_conflict} (1,02), \texttt{reference\_char\_jaccard} (0,87), \texttt{capacity\_conflict} (0,86).\par}
-\warnbox{ce SHAP explique le modèle sur ses propres paires d'entraînement — il ne prouve aucune généralisation. Ne jamais dire «~100~\% d'exactitude~».}
-\vspace{0.2cm}
-{\small \textbf{Ablation (15/12)} : règle \texttt{reference\_equal} seule, F1 test \textbf{0,976} (0,964 sur les 1\,218 paires déclarées~; positifs à référence égale 1\,018/1\,018, négatifs 76/200). Tranches du test (285 paires, 23 négatifs) : LR et HistGB rejettent 23/23 (13 à référence égale, 10 différente), TF-IDF seul 0/23 (spécificité 0, son F1 0,952 vient de la prévalence 262/285). Rappel sur références fautives ou absentes non mesuré : aucun positif du test n'est dans ce cas.\par}
-\vspace{0.2cm}
-\src{\texttt{training\_run14\_v2\_14/report.json}~; \texttt{shap\_analysis\_v2\_20261212.json}}
+\vspace{0.25cm}
+{\fontsize{15}{19}\selectfont
+4\,166 paires construites par règle ; la référence exacte (\texttt{reference\_equal}) sépare les classes \emph{par construction}.\par}
+\vspace{0.15cm}
+{\small \textbf{Interprétation du modèle expédié} (\texttt{interpretation\_shipped\_models\_20261224.json}) : décomposition linéaire exacte + permutation — \texttt{reference\_equal} 1\textsuperscript{er} (4,81 en |log-odds| ; 1,27 de perte log-loss), puis \texttt{tfidf\_cosine} (2,37). Sous-ensemble reconstruit (2\,858 paires, 441 produits) faute d'exports scoped complets ; le SHAP historique des modèles run11/run14 reste conservé.\par}
+\warnbox{ces scores mesurent l'accord avec la règle automatisée, pas une gold humaine ; ne jamais dire «~100~\% d'exactitude~».}
+\vspace{0.1cm}
+\src{\texttt{training\_rule\_based\_535\_v1/report.json}~; \texttt{interpretation\_shipped\_models\_20261224.json}}
 \slidefoot{7}
+
+% ---------- 8 Modèle prix ----------
+\clearpage
+\kicker{CRISP-DM 4–5 · PRÉVISION DE BAISSE 15 JOURS}
+\stitle{Modèle 15 jours v5 : panneau MAD, holdout chronologique}
+\vspace{-0.1cm}
+{\small
+\begin{tabularx}{\textwidth}{@{}Xccc@{}}
+\toprule
+\textbf{Étape} & \textbf{Données} & \textbf{Positifs} & \textbf{Lecture} \\
+\midrule
+Panneau MAD & 15\,850 minima (19 produits) & 2\,418 / 15\,470 fenêtres & 2018-05-03 $\rightarrow$ 2026-11-01 \\
+Holdout & 4\,359 lignes & 797 (18,3~\%) & seuil 0,20 \\
+Métriques & Préc. 0,416 · Rappel 0,476 & F1 \textbf{0,444} · AP \textbf{0,409} & ROC-AUC \textbf{0,710} · Brier 0,129 \\
+\bottomrule
+\end{tabularx}\par}
+\vspace{0.2cm}
+{\fontsize{14.5}{18}\selectfont
+Vote régularisé RF+ET+LR calibré, choisi parmi 6 candidats (AP CV 0,332). Importance par permutation (holdout, 1\,500 lignes) : \texttt{price\_vs\_alltime\_max} (0,016), \texttt{prev\_drop\_depth\_15} (0,013), \texttt{price\_vs\_ewma21} (0,009).\par}
+\vspace{0.15cm}
+{\small Devise unique \textbf{MAD} : EUR/GBP/USD convertis aux taux fixes du 7 février 2025, doublons produit-jour réduits au minimum quotidien, modèle et rejeu (4\,345 cas) régénérés. Score par fiche affiché dans la page produit, séparé des prix observés ; rejeu historique dans Prévisions.\par}
+\warnbox{19 produits seulement, prix sans stock ni taxe, panneau harmonisé distinct des observations enseignes ; aucune recommandation achat/attente.}
+\src{\texttt{models/external15\_price\_drop\_v5\_manifest.json}~; \texttt{data/processed/interpretation\_shipped\_models\_20261224.json}}
+\slidefoot{8}
 
 % ---------- 8 Cas durs ----------
 \clearpage
 \kicker{CRISP-DM 5 · APPARIEMENT — CAS DURS}
-\stitle{Les cas durs bornent l'affirmation}
+\stitle{Les cas durs (étude modèle run14 v2) bornent l'affirmation}
 \begin{itemize}
 \fontsize{16}{21}\selectfont
 \item \textbf{A — même référence, spécification en conflit} (capacité/finition/édition…)~: \textbf{92/94} corrects, 2 faux positifs à probabilité $\approx$ 0,99.
@@ -170,8 +192,8 @@ Les positives partagent la référence complète \emph{par construction}, les n�
 \item \textbf{D — format de référence seul différent}~: 9/9.
 \end{itemize}
 \keybox{étiquettes de cas durs \textbf{provisoires, construites par règles} — elles bornent le modèle, elles ne le valident pas indépendamment.}
-\src{\texttt{hard\_matching\_test\_v2\_20261212.json}}
-\slidefoot{8}
+\src{\texttt{hard\_matching\_test\_v2\_20261212.json} (modèle historique)}
+\slidefoot{9}
 
 % ---------- 11 Démo ----------
 \clearpage
@@ -181,14 +203,14 @@ Les positives partagent la référence complète \emph{par construction}, les n�
 \fontsize{14.5}{18}\selectfont
 \item \textbf{Accueil} — six espaces (Accueil, Catalogue, Comparateur, Prévisions, Magasins, Favoris), recherche unique et aperçu réel du catalogue.
 \item \textbf{Catalogue} — «~SMS46NI20V~»~: 1 résultat, 4\,499~DH (Electromall) et 5\,599~DH (SWITCH Electro)~; l'offre non confirmée est marquée «~Offre similaire~» sur la fiche et \textbf{exclue} du meilleur prix et de l'écart.
-\item \textbf{Fiche produit} — offres datées, lien source, option «~Inclure les offres similaires~», historique factuel par enseigne et simulateur de baisse (arithmétique, \textbf{pas une prévision}).
-\item \textbf{Prévisions} — historique factuel et simulateur arithmétique sur chaque fiche produit.
+\item \textbf{Fiche produit} — offres datées, lien source, option «~Inclure les offres similaires~», historique factuel, simulateur de baisse (arithmétique) et \textbf{prévision 15 jours v5 séparée des prix observés}.
+\item \textbf{Prévisions / Démo 15 jours} — rejeu historique du panneau MAD (4\,345 cas) avec probabilités et seuil 0,20.
 \item \textbf{Comparateur} — jusqu'à 3 appareils d'une même catégorie, priorités prix / prix par unité / capacité / énergie comparable / critères personnalisés~; recommandation expliquée par des règles transparentes, pas un modèle de qualité.
 \item \textbf{Magasins} — 74 adresses (couverture partielle), repères numérotés et regroupés, liste synchronisée, géolocalisation et rayon~; provenance publiée ou approximative étiquetée.
 \end{enumerate}
 \vspace{0.15cm}
-{\small Déploiement public vérifié le 16/12/2026 (Python 3.12, desktop 1\,365$\times$768 et mobile 390$\times$844) : \appurl\par}
-\slidefoot{9}
+{\small Vérifié en navigateur le 20/12/2026 ; sonde HTTP 200 le 24/12/2026 (Python 3.12, desktop et mobile) : \appurl\par}
+\slidefoot{10}
 
 % ---------- 12 Carte ----------
 \clearpage
@@ -203,22 +225,22 @@ Les positives partagent la référence complète \emph{par construction}, les n�
 \item \textbf{Adresse géocodée — approximatif} — candidats officiels seulement, estimation au niveau de la rue, jamais un relevé sur place~; annuaires non vérifiés exclus.
 \item Candidats sans coordonnées vérifiables : \textbf{non placés}~; 74 adresses publiques sur 74 (couverture partielle), 77 fiches avec preuves locales dont 74 affichables sans \texttt{data/raw}.
 \end{itemize}
-\warnbox{«~Ces relevés concernent l'offre en ligne de l'enseigne ; ils ne prouvent ni le prix, ni la disponibilité dans cette agence.~» Le nombre de repères est calculé à l'exécution — aucun total codé en dur.}
-\slidefoot{10}
+\warnbox{«~Ces relevés concernent l'offre en ligne de l'enseigne ; ils ne prouvent ni le prix, ni la disponibilité dans cette agence.~» Le nombre de repères est calculé à l'exécution — aucun total codé en dur. Marqueur vérifié conservé sans \texttt{data/raw} via \texttt{verified\_store\_frozen.json}.}
+\slidefoot{11}
 
 % ---------- 13 Limites ----------
 \clearpage
 \kicker{ÉVALUATION GLOBALE · LIMITES}
-\stitle{Bilan au 22 décembre 2026 : résultats et limites}
+\stitle{Bilan au 24 décembre 2026 : données terminées, modèles livrés}
 \begin{itemize}
 \fontsize{14.5}{18.5}\selectfont
-\item \textbf{Déploiement public : vérifié le 20/12/2026} (Python 3.12, desktop et mobile) — Accueil, Catalogue, Comparateur, Prévisions, Magasins, Favoris ; carte 74 adresses, couverture partielle.
-\item \textbf{Données multi-enseignes : seuil atteint selon le critère automatisé accepté} — 535 groupes validés par règle ; pas une confirmation humaine indépendante, ni intégrés au catalogue public vérifié.
-\item \textbf{Workflows de collecte} — le run post-correctif \#50561381236 est vert : collecte, export, commit et garde de couverture validés ; les comptes courants sont 2\,303 acceptées / 1\,487 utilisables.
-\item \textbf{Modèles et limites} — test rule-based : F1 0,970 ; ancien modèle : 0,939 sur les mêmes paires. Labels automatisés ; gold humaine bloquée ; nouveau modèle inclus dans le paquet.
+\item \textbf{Phase données terminée} — 3\,165 listings, 9\,678 observations, 13 enseignes ; 2\,303 acceptées / 1\,486 utilisables ; \textbf{535 produits validés par règle}, sans confirmation humaine indépendante.
+\item \textbf{Appariement} — modèle expédié sur 4\,166 paires : CV F1 0,985, test F1 0,970 ; interprétation décomposition linéaire + permutation (\texttt{reference\_equal} en tête) ; validation snapshot OK.
+\item \textbf{Prix 15 jours} — panneau MAD 15\,850 lignes / 15\,470 fenêtres ; holdout AP 0,409, ROC-AUC 0,710, F1 0,444 ; score par fiche dans l'app + rejeu ; devise unique MAD.
+\item \textbf{Qualité et automatisation} — CI ajoutée, tables run14 exportées, marqueur vérifié gelé, scripts restaurés. Réserves : dépôt distant à trancher, recheck ciblé en échec, dépôt Teams et minutage 15 min non vérifiés.
 \end{itemize}
-\keybox{Les scores mesurent la concordance avec les règles automatisées ; le CSV des 535 groupes reste séparé du snapshot catalogue.}
-\slidefoot{11}
+\keybox{Les scores de matching mesurent la concordance avec les règles automatisées ; le CSV des 535 groupes reste séparé du snapshot catalogue.}
+\slidefoot{12}
 
 % ---------- 14 Conclusion ----------
 \clearpage
@@ -228,10 +250,10 @@ Les positives partagent la référence complète \emph{par construction}, les n�
 \textbf{Nous affirmons~:}\par}
 \begin{itemize}
 \fontsize{14.5}{18.5}\selectfont
-\item une application déployée et vérifiée (6 espaces, comparateur transparent, carte 74 adresses, simulateur non prédictif)~;
-\item un catalogue run14 audité (2\,303 acceptées / 1\,487 utilisables) ; le jeu séparé compte 535 groupes validés par règle, sans confirmation humaine indépendante~;
-\item un appariement évalué en CV groupée par familles — TF-IDF 0,945 — et des scores parfaits \emph{attribués au raccourci de référence}~;
-\item une application capable de répondre «~inconnu~».
+\item une application déployée et vérifiée (6 espaces acheteur + Démo 15 jours et Méthodologie en mode recherche, comparateur transparent, carte 74 adresses, prévision 15 jours exploratoire séparée des prix observés)~;
+\item un catalogue run14 audité (2\,303 acceptées / 1\,486 utilisables ; 9\,678 observations) ; le jeu séparé compte 535 groupes validés par règle, sans confirmation humaine indépendante~;
+\item un appariement évalué en CV groupée par familles — TF-IDF 0,739, LR 0,970 au test — et une interprétation du modèle expédié où \texttt{reference\_equal} domine~;
+\item un modèle prix 15 jours sur panneau MAD (holdout AP 0,409, ROC-AUC 0,710, F1 0,444) et une application capable de répondre «~inconnu~».
 \end{itemize}
 \vspace{0.2cm}
 {\fontsize{16}{21}\selectfont
@@ -245,6 +267,6 @@ Les positives partagent la référence complète \emph{par construction}, les n�
 {\large\sffamily\color{navy}Garder la preuve brute, vérifier les étiquettes contre elle — et savoir dire «~je ne sais pas~».\par}
 \vspace{0.3cm}
 {\large Merci — vos questions sont les bienvenues.\par}
-\slidefoot{12}
+\slidefoot{13}
 
 \end{document}

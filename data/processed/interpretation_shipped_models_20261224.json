@@ -1,0 +1,666 @@
+{
+  "generated_at_utc": "2026-12-24",
+  "matching": {
+    "model": "data/processed/training_rule_based_535_v1/models/matcher_pipeline.joblib",
+    "label_provenance": "automated_rule_validated_v1_not_human_gold",
+    "dataset": {
+      "validated_products": 535,
+      "products_used": 441,
+      "products_skipped_insufficient_identity_endpoints": 94,
+      "positive_pairs": 1429,
+      "negative_pairs": 1429,
+      "pairs_total": 2858,
+      "negative_sampling": "up to 3 same-brand/category hard negatives per validated product + quota"
+    },
+    "missing_scoped_inputs": [
+      "data/processed/second_retailer_acquisition_20261221/rule_validation/matching_review_batch4/scoped_listings.csv",
+      "data/processed/second_retailer_acquisition_20261221/matching_review_sitemap/scoped_listings.csv",
+      "data/processed/second_retailer_acquisition_20261221/rule_validation/electroplanet_marjane_integrated/scoped_listings.csv",
+      "data/processed/second_retailer_acquisition_20261221/rule_validation/matching_review_v3/scoped_listings.csv",
+      "data/processed/second_retailer_acquisition_20261221/rule_validation/matching_review_v2/scoped_listings.csv"
+    ],
+    "exact_training_split_reconstructed": false,
+    "evaluation_pairs": "all reconstructed rule-validated pairs (subset)",
+    "test_pairs": 2858,
+    "test_positive": 1429,
+    "test_average_precision": 1.0,
+    "test_roc_auc": 1.0,
+    "method": "exact linear log-odds decomposition (LinearExplainer-equivalent, shap library not required) plus permutation importance (scoring neg_log_loss) on the evaluation pairs",
+    "linear_decomposition_additivity_max_abs_error": 7.105427357601002e-15,
+    "top_features": [
+      {
+        "feature": "reference_equal",
+        "mean_abs_linear_contribution_log_odds": 4.814566007014367,
+        "permutation_importance_neg_log_loss_mean": 1.2663068251722078,
+        "permutation_importance_neg_log_loss_std": 0.025747865275286205,
+        "missing_rate_test": 0.0,
+        "rank": 1
+      },
+      {
+        "feature": "tfidf_cosine",
+        "mean_abs_linear_contribution_log_odds": 2.3701576497908228,
+        "permutation_importance_neg_log_loss_mean": 0.12194698355003349,
+        "permutation_importance_neg_log_loss_std": 0.0021507213352208116,
+        "missing_rate_test": 0.0,
+        "rank": 2
+      },
+      {
+        "feature": "title_token_jaccard",
+        "mean_abs_linear_contribution_log_odds": 0.7608972030334257,
+        "permutation_importance_neg_log_loss_mean": 0.0087979412253045,
+        "permutation_importance_neg_log_loss_std": 0.0005585457689535302,
+        "missing_rate_test": 0.0,
+        "rank": 3
+      },
+      {
+        "feature": "reference_char_jaccard",
+        "mean_abs_linear_contribution_log_odds": 0.6720791540964552,
+        "permutation_importance_neg_log_loss_mean": 0.004787711355398907,
+        "permutation_importance_neg_log_loss_std": 0.0002367860734835454,
+        "missing_rate_test": 0.0,
+        "rank": 4
+      },
+      {
+        "feature": "relative_capacity_difference",
+        "mean_abs_linear_contribution_log_odds": 0.4559445363548425,
+        "permutation_importance_neg_log_loss_mean": 7.7340469399537e-05,
+        "permutation_importance_neg_log_loss_std": 7.902923096260756e-05,
+        "missing_rate_test": 0.5118964310706788,
+        "rank": 5
+      },
+      {
+        "feature": "capacity_equal",
+        "mean_abs_linear_contribution_log_odds": 0.4438572984489034,
+        "permutation_importance_neg_log_loss_mean": -0.00019325459106072038,
+        "permutation_importance_neg_log_loss_std": 0.0003055066736959908,
+        "missing_rate_test": 0.0,
+        "rank": 6
+      },
+      {
+        "feature": "capacity_conflict",
+        "mean_abs_linear_contribution_log_odds": 0.35573205738718305,
+        "permutation_importance_neg_log_loss_mean": -0.0005011764107466574,
+        "permutation_importance_neg_log_loss_std": 0.00014552598442340537,
+        "missing_rate_test": 0.0,
+        "rank": 7
+      },
+      {
+        "feature": "capacity_unit_equal",
+        "mean_abs_linear_contribution_log_odds": 0.15174047720730988,
+        "permutation_importance_neg_log_loss_mean": 5.804471606088204e-05,
+        "permutation_importance_neg_log_loss_std": 6.192718845746854e-05,
+        "missing_rate_test": 0.5118964310706788,
+        "rank": 8
+      },
+      {
+        "feature": "finish_conflict",
+        "mean_abs_linear_contribution_log_odds": 0.12535424072843523,
+        "permutation_importance_neg_log_loss_mean": -7.325807108178306e-05,
+        "permutation_importance_neg_log_loss_std": 0.00018811822818144008,
+        "missing_rate_test": 0.0,
+        "rank": 9
+      },
+      {
+        "feature": "spin_speed_equal",
+        "mean_abs_linear_contribution_log_odds": 0.09605409804426762,
+        "permutation_importance_neg_log_loss_mean": -8.529861006635782e-05,
+        "permutation_importance_neg_log_loss_std": 6.898387127995358e-05,
+        "missing_rate_test": 0.0,
+        "rank": 10
+      },
+      {
+        "feature": "finish_equal",
+        "mean_abs_linear_contribution_log_odds": 0.09517577328247814,
+        "permutation_importance_neg_log_loss_mean": 8.875722030779176e-05,
+        "permutation_importance_neg_log_loss_std": 9.432953646717262e-05,
+        "missing_rate_test": 0.0,
+        "rank": 11
+      },
+      {
+        "feature": "spin_speed_conflict",
+        "mean_abs_linear_contribution_log_odds": 0.0889266083533852,
+        "permutation_importance_neg_log_loss_mean": -1.8767287913756467e-05,
+        "permutation_importance_neg_log_loss_std": 0.00036016453919236264,
+        "missing_rate_test": 0.0,
+        "rank": 12
+      },
+      {
+        "feature": "capacity_unknown",
+        "mean_abs_linear_contribution_log_odds": 0.07587023860365494,
+        "permutation_importance_neg_log_loss_mean": -1.2073973689016165e-05,
+        "permutation_importance_neg_log_loss_std": 2.857528325749931e-05,
+        "missing_rate_test": 0.0,
+        "rank": 13
+      },
+      {
+        "feature": "edition_conflict",
+        "mean_abs_linear_contribution_log_odds": 0.05649832495211155,
+        "permutation_importance_neg_log_loss_mean": 0.00018335051399436265,
+        "permutation_importance_neg_log_loss_std": 2.3538782804926692e-05,
+        "missing_rate_test": 0.0,
+        "rank": 14
+      },
+      {
+        "feature": "spin_speed_unknown",
+        "mean_abs_linear_contribution_log_odds": 0.036149645455265,
+        "permutation_importance_neg_log_loss_mean": 9.93232297601734e-05,
+        "permutation_importance_neg_log_loss_std": 3.6542735542620935e-05,
+        "missing_rate_test": 0.0,
+        "rank": 15
+      }
+    ],
+    "all_features": [
+      {
+        "feature": "reference_equal",
+        "mean_abs_linear_contribution_log_odds": 4.814566007014367,
+        "permutation_importance_neg_log_loss_mean": 1.2663068251722078,
+        "permutation_importance_neg_log_loss_std": 0.025747865275286205,
+        "missing_rate_test": 0.0,
+        "rank": 1
+      },
+      {
+        "feature": "tfidf_cosine",
+        "mean_abs_linear_contribution_log_odds": 2.3701576497908228,
+        "permutation_importance_neg_log_loss_mean": 0.12194698355003349,
+        "permutation_importance_neg_log_loss_std": 0.0021507213352208116,
+        "missing_rate_test": 0.0,
+        "rank": 2
+      },
+      {
+        "feature": "title_token_jaccard",
+        "mean_abs_linear_contribution_log_odds": 0.7608972030334257,
+        "permutation_importance_neg_log_loss_mean": 0.0087979412253045,
+        "permutation_importance_neg_log_loss_std": 0.0005585457689535302,
+        "missing_rate_test": 0.0,
+        "rank": 3
+      },
+      {
+        "feature": "reference_char_jaccard",
+        "mean_abs_linear_contribution_log_odds": 0.6720791540964552,
+        "permutation_importance_neg_log_loss_mean": 0.004787711355398907,
+        "permutation_importance_neg_log_loss_std": 0.0002367860734835454,
+        "missing_rate_test": 0.0,
+        "rank": 4
+      },
+      {
+        "feature": "relative_capacity_difference",
+        "mean_abs_linear_contribution_log_odds": 0.4559445363548425,
+        "permutation_importance_neg_log_loss_mean": 7.7340469399537e-05,
+        "permutation_importance_neg_log_loss_std": 7.902923096260756e-05,
+        "missing_rate_test": 0.5118964310706788,
+        "rank": 5
+      },
+      {
+        "feature": "capacity_equal",
+        "mean_abs_linear_contribution_log_odds": 0.4438572984489034,
+        "permutation_importance_neg_log_loss_mean": -0.00019325459106072038,
+        "permutation_importance_neg_log_loss_std": 0.0003055066736959908,
+        "missing_rate_test": 0.0,
+        "rank": 6
+      },
+      {
+        "feature": "capacity_conflict",
+        "mean_abs_linear_contribution_log_odds": 0.35573205738718305,
+        "permutation_importance_neg_log_loss_mean": -0.0005011764107466574,
+        "permutation_importance_neg_log_loss_std": 0.00014552598442340537,
+        "missing_rate_test": 0.0,
+        "rank": 7
+      },
+      {
+        "feature": "capacity_unit_equal",
+        "mean_abs_linear_contribution_log_odds": 0.15174047720730988,
+        "permutation_importance_neg_log_loss_mean": 5.804471606088204e-05,
+        "permutation_importance_neg_log_loss_std": 6.192718845746854e-05,
+        "missing_rate_test": 0.5118964310706788,
+        "rank": 8
+      },
+      {
+        "feature": "finish_conflict",
+        "mean_abs_linear_contribution_log_odds": 0.12535424072843523,
+        "permutation_importance_neg_log_loss_mean": -7.325807108178306e-05,
+        "permutation_importance_neg_log_loss_std": 0.00018811822818144008,
+        "missing_rate_test": 0.0,
+        "rank": 9
+      },
+      {
+        "feature": "spin_speed_equal",
+        "mean_abs_linear_contribution_log_odds": 0.09605409804426762,
+        "permutation_importance_neg_log_loss_mean": -8.529861006635782e-05,
+        "permutation_importance_neg_log_loss_std": 6.898387127995358e-05,
+        "missing_rate_test": 0.0,
+        "rank": 10
+      },
+      {
+        "feature": "finish_equal",
+        "mean_abs_linear_contribution_log_odds": 0.09517577328247814,
+        "permutation_importance_neg_log_loss_mean": 8.875722030779176e-05,
+        "permutation_importance_neg_log_loss_std": 9.432953646717262e-05,
+        "missing_rate_test": 0.0,
+        "rank": 11
+      },
+      {
+        "feature": "spin_speed_conflict",
+        "mean_abs_linear_contribution_log_odds": 0.0889266083533852,
+        "permutation_importance_neg_log_loss_mean": -1.8767287913756467e-05,
+        "permutation_importance_neg_log_loss_std": 0.00036016453919236264,
+        "missing_rate_test": 0.0,
+        "rank": 12
+      },
+      {
+        "feature": "capacity_unknown",
+        "mean_abs_linear_contribution_log_odds": 0.07587023860365494,
+        "permutation_importance_neg_log_loss_mean": -1.2073973689016165e-05,
+        "permutation_importance_neg_log_loss_std": 2.857528325749931e-05,
+        "missing_rate_test": 0.0,
+        "rank": 13
+      },
+      {
+        "feature": "edition_conflict",
+        "mean_abs_linear_contribution_log_odds": 0.05649832495211155,
+        "permutation_importance_neg_log_loss_mean": 0.00018335051399436265,
+        "permutation_importance_neg_log_loss_std": 2.3538782804926692e-05,
+        "missing_rate_test": 0.0,
+        "rank": 14
+      },
+      {
+        "feature": "spin_speed_unknown",
+        "mean_abs_linear_contribution_log_odds": 0.036149645455265,
+        "permutation_importance_neg_log_loss_mean": 9.93232297601734e-05,
+        "permutation_importance_neg_log_loss_std": 3.6542735542620935e-05,
+        "missing_rate_test": 0.0,
+        "rank": 15
+      },
+      {
+        "feature": "edition_unknown",
+        "mean_abs_linear_contribution_log_odds": 0.03267069783408894,
+        "permutation_importance_neg_log_loss_mean": 9.53796361026632e-05,
+        "permutation_importance_neg_log_loss_std": 5.197089946227578e-05,
+        "missing_rate_test": 0.0,
+        "rank": 16
+      },
+      {
+        "feature": "finish_unknown",
+        "mean_abs_linear_contribution_log_odds": 0.02332721055853075,
+        "permutation_importance_neg_log_loss_mean": -1.985966177004671e-05,
+        "permutation_importance_neg_log_loss_std": 1.250621135737264e-05,
+        "missing_rate_test": 0.0,
+        "rank": 17
+      },
+      {
+        "feature": "edition_equal",
+        "mean_abs_linear_contribution_log_odds": 0.012823071096943984,
+        "permutation_importance_neg_log_loss_mean": -2.7620069646594237e-05,
+        "permutation_importance_neg_log_loss_std": 2.0553938211258393e-05,
+        "missing_rate_test": 0.0,
+        "rank": 18
+      },
+      {
+        "feature": "dimensions_unknown",
+        "mean_abs_linear_contribution_log_odds": 0.0044946606497920346,
+        "permutation_importance_neg_log_loss_mean": -1.546724225573795e-05,
+        "permutation_importance_neg_log_loss_std": 1.721626793443035e-05,
+        "missing_rate_test": 0.0,
+        "rank": 19
+      },
+      {
+        "feature": "dimensions_equal",
+        "mean_abs_linear_contribution_log_odds": 0.004494660649791938,
+        "permutation_importance_neg_log_loss_mean": -1.546724225573795e-05,
+        "permutation_importance_neg_log_loss_std": 1.721626793443035e-05,
+        "missing_rate_test": 0.0,
+        "rank": 20
+      },
+      {
+        "feature": "power_conflict",
+        "mean_abs_linear_contribution_log_odds": 0.003493790533296106,
+        "permutation_importance_neg_log_loss_mean": 1.789322399562791e-06,
+        "permutation_importance_neg_log_loss_std": 9.869549752604921e-07,
+        "missing_rate_test": 0.0,
+        "rank": 21
+      },
+      {
+        "feature": "power_unknown",
+        "mean_abs_linear_contribution_log_odds": 0.0015819606920908509,
+        "permutation_importance_neg_log_loss_mean": -1.3322412101620985e-06,
+        "permutation_importance_neg_log_loss_std": 1.1826593701852373e-06,
+        "missing_rate_test": 0.0,
+        "rank": 22
+      },
+      {
+        "feature": "power_equal",
+        "mean_abs_linear_contribution_log_odds": 0.0006551498240868635,
+        "permutation_importance_neg_log_loss_mean": 1.1898461793226113e-06,
+        "permutation_importance_neg_log_loss_std": 1.3013244985464098e-06,
+        "missing_rate_test": 0.0,
+        "rank": 23
+      },
+      {
+        "feature": "energy_class_conflict",
+        "mean_abs_linear_contribution_log_odds": 5.5201376106578654e-17,
+        "permutation_importance_neg_log_loss_mean": 0.0,
+        "permutation_importance_neg_log_loss_std": 0.0,
+        "missing_rate_test": 0.0,
+        "rank": 24
+      },
+      {
+        "feature": "energy_class_unknown",
+        "mean_abs_linear_contribution_log_odds": 3.2718422238353233e-17,
+        "permutation_importance_neg_log_loss_mean": 0.0,
+        "permutation_importance_neg_log_loss_std": 0.0,
+        "missing_rate_test": 0.0,
+        "rank": 25
+      },
+      {
+        "feature": "energy_class_equal",
+        "mean_abs_linear_contribution_log_odds": 2.1007098165995188e-17,
+        "permutation_importance_neg_log_loss_mean": 0.0,
+        "permutation_importance_neg_log_loss_std": 0.0,
+        "missing_rate_test": 0.0,
+        "rank": 26
+      },
+      {
+        "feature": "brand_equal",
+        "mean_abs_linear_contribution_log_odds": 0.0,
+        "permutation_importance_neg_log_loss_mean": 0.0,
+        "permutation_importance_neg_log_loss_std": 0.0,
+        "missing_rate_test": 0.0,
+        "rank": 27
+      },
+      {
+        "feature": "category_equal",
+        "mean_abs_linear_contribution_log_odds": 0.0,
+        "permutation_importance_neg_log_loss_mean": 0.0,
+        "permutation_importance_neg_log_loss_std": 0.0,
+        "missing_rate_test": 0.0,
+        "rank": 28
+      },
+      {
+        "feature": "dimensions_conflict",
+        "mean_abs_linear_contribution_log_odds": 0.0,
+        "permutation_importance_neg_log_loss_mean": 0.0,
+        "permutation_importance_neg_log_loss_std": 0.0,
+        "missing_rate_test": 0.0,
+        "rank": 29
+      }
+    ]
+  },
+  "price": {
+    "model": "models/external15_price_drop_v5.joblib",
+    "panel": "data/processed/external15/panel.csv",
+    "panel_sha256": "ed4b5155c18f3c2ec587c92041d63778ad88581a00da91feed14cf8d0b0bda55",
+    "selected_model": "rf_et_lr_soft_vote_reg",
+    "holdout_rows_used": 1500,
+    "holdout_rows_total": 1500,
+    "holdout_average_precision_sample": 0.4274717475003639,
+    "holdout_roc_auc_sample": 0.714459255647283,
+    "method": "permutation importance (scoring neg_log_loss, n_repeats=3) on a deterministic chronological holdout sample (max 1500 rows)",
+    "top_features": [
+      {
+        "feature": "price_vs_alltime_max",
+        "permutation_importance_neg_log_loss_mean": 0.016153387110191136,
+        "permutation_importance_neg_log_loss_std": 0.0019216316825393376,
+        "rank": 1
+      },
+      {
+        "feature": "prev_drop_depth_15",
+        "permutation_importance_neg_log_loss_mean": 0.012962472237545763,
+        "permutation_importance_neg_log_loss_std": 0.0013529509043731713,
+        "rank": 2
+      },
+      {
+        "feature": "price_vs_ewma21",
+        "permutation_importance_neg_log_loss_mean": 0.009023449195765624,
+        "permutation_importance_neg_log_loss_std": 0.001905303073690907,
+        "rank": 3
+      },
+      {
+        "feature": "category",
+        "permutation_importance_neg_log_loss_mean": 0.008384431363764969,
+        "permutation_importance_neg_log_loss_std": 0.0009586632775433958,
+        "rank": 4
+      },
+      {
+        "feature": "volatility30",
+        "permutation_importance_neg_log_loss_mean": 0.0056862366032842115,
+        "permutation_importance_neg_log_loss_std": 8.460214192094009e-05,
+        "rank": 5
+      },
+      {
+        "feature": "price_vs_mean14",
+        "permutation_importance_neg_log_loss_mean": 0.004488653054010472,
+        "permutation_importance_neg_log_loss_std": 0.0015763403231061847,
+        "rank": 6
+      },
+      {
+        "feature": "price_vs_min7",
+        "permutation_importance_neg_log_loss_mean": 0.004258309958720674,
+        "permutation_importance_neg_log_loss_std": 0.001435869713385941,
+        "rank": 7
+      },
+      {
+        "feature": "price_vs_mean30",
+        "permutation_importance_neg_log_loss_mean": 0.0033231944502423913,
+        "permutation_importance_neg_log_loss_std": 0.0012428995225167402,
+        "rank": 8
+      },
+      {
+        "feature": "price_vs_max30",
+        "permutation_importance_neg_log_loss_mean": 0.0032511267828010393,
+        "permutation_importance_neg_log_loss_std": 0.0005994964858669653,
+        "rank": 9
+      },
+      {
+        "feature": "momentum_14d",
+        "permutation_importance_neg_log_loss_mean": 0.002661540758607417,
+        "permutation_importance_neg_log_loss_std": 0.0006432351875242491,
+        "rank": 10
+      },
+      {
+        "feature": "range_position_alltime",
+        "permutation_importance_neg_log_loss_mean": 0.002624632970145461,
+        "permutation_importance_neg_log_loss_std": 0.001176313295710084,
+        "rank": 11
+      },
+      {
+        "feature": "volatility7",
+        "permutation_importance_neg_log_loss_mean": 0.0010453271064753873,
+        "permutation_importance_neg_log_loss_std": 0.0007199058590997981,
+        "rank": 12
+      },
+      {
+        "feature": "weekday_sin",
+        "permutation_importance_neg_log_loss_mean": 0.0008959574059678918,
+        "permutation_importance_neg_log_loss_std": 0.0004211514033089619,
+        "rank": 13
+      },
+      {
+        "feature": "momentum_7d",
+        "permutation_importance_neg_log_loss_mean": 0.0006833708421091952,
+        "permutation_importance_neg_log_loss_std": 0.0006000933833597308,
+        "rank": 14
+      },
+      {
+        "feature": "last_change_pct",
+        "permutation_importance_neg_log_loss_mean": 0.0006505108595702599,
+        "permutation_importance_neg_log_loss_std": 0.0025669603180753556,
+        "rank": 15
+      }
+    ],
+    "all_features": [
+      {
+        "feature": "price_vs_alltime_max",
+        "permutation_importance_neg_log_loss_mean": 0.016153387110191136,
+        "permutation_importance_neg_log_loss_std": 0.0019216316825393376,
+        "rank": 1
+      },
+      {
+        "feature": "prev_drop_depth_15",
+        "permutation_importance_neg_log_loss_mean": 0.012962472237545763,
+        "permutation_importance_neg_log_loss_std": 0.0013529509043731713,
+        "rank": 2
+      },
+      {
+        "feature": "price_vs_ewma21",
+        "permutation_importance_neg_log_loss_mean": 0.009023449195765624,
+        "permutation_importance_neg_log_loss_std": 0.001905303073690907,
+        "rank": 3
+      },
+      {
+        "feature": "category",
+        "permutation_importance_neg_log_loss_mean": 0.008384431363764969,
+        "permutation_importance_neg_log_loss_std": 0.0009586632775433958,
+        "rank": 4
+      },
+      {
+        "feature": "volatility30",
+        "permutation_importance_neg_log_loss_mean": 0.0056862366032842115,
+        "permutation_importance_neg_log_loss_std": 8.460214192094009e-05,
+        "rank": 5
+      },
+      {
+        "feature": "price_vs_mean14",
+        "permutation_importance_neg_log_loss_mean": 0.004488653054010472,
+        "permutation_importance_neg_log_loss_std": 0.0015763403231061847,
+        "rank": 6
+      },
+      {
+        "feature": "price_vs_min7",
+        "permutation_importance_neg_log_loss_mean": 0.004258309958720674,
+        "permutation_importance_neg_log_loss_std": 0.001435869713385941,
+        "rank": 7
+      },
+      {
+        "feature": "price_vs_mean30",
+        "permutation_importance_neg_log_loss_mean": 0.0033231944502423913,
+        "permutation_importance_neg_log_loss_std": 0.0012428995225167402,
+        "rank": 8
+      },
+      {
+        "feature": "price_vs_max30",
+        "permutation_importance_neg_log_loss_mean": 0.0032511267828010393,
+        "permutation_importance_neg_log_loss_std": 0.0005994964858669653,
+        "rank": 9
+      },
+      {
+        "feature": "momentum_14d",
+        "permutation_importance_neg_log_loss_mean": 0.002661540758607417,
+        "permutation_importance_neg_log_loss_std": 0.0006432351875242491,
+        "rank": 10
+      },
+      {
+        "feature": "range_position_alltime",
+        "permutation_importance_neg_log_loss_mean": 0.002624632970145461,
+        "permutation_importance_neg_log_loss_std": 0.001176313295710084,
+        "rank": 11
+      },
+      {
+        "feature": "volatility7",
+        "permutation_importance_neg_log_loss_mean": 0.0010453271064753873,
+        "permutation_importance_neg_log_loss_std": 0.0007199058590997981,
+        "rank": 12
+      },
+      {
+        "feature": "weekday_sin",
+        "permutation_importance_neg_log_loss_mean": 0.0008959574059678918,
+        "permutation_importance_neg_log_loss_std": 0.0004211514033089619,
+        "rank": 13
+      },
+      {
+        "feature": "momentum_7d",
+        "permutation_importance_neg_log_loss_mean": 0.0006833708421091952,
+        "permutation_importance_neg_log_loss_std": 0.0006000933833597308,
+        "rank": 14
+      },
+      {
+        "feature": "last_change_pct",
+        "permutation_importance_neg_log_loss_mean": 0.0006505108595702599,
+        "permutation_importance_neg_log_loss_std": 0.0025669603180753556,
+        "rank": 15
+      },
+      {
+        "feature": "price_vs_mean7",
+        "permutation_importance_neg_log_loss_mean": 0.00043315373398011836,
+        "permutation_importance_neg_log_loss_std": 0.0005285566327708364,
+        "rank": 16
+      },
+      {
+        "feature": "month_cos",
+        "permutation_importance_neg_log_loss_mean": 0.0003132676978357951,
+        "permutation_importance_neg_log_loss_std": 0.00038995160519480625,
+        "rank": 17
+      },
+      {
+        "feature": "price_vs_max7",
+        "permutation_importance_neg_log_loss_mean": 0.0002550340497603683,
+        "permutation_importance_neg_log_loss_std": 0.0003048947921081837,
+        "rank": 18
+      },
+      {
+        "feature": "trend30",
+        "permutation_importance_neg_log_loss_mean": 0.00020741157502255728,
+        "permutation_importance_neg_log_loss_std": 0.000545199824951053,
+        "rank": 19
+      },
+      {
+        "feature": "momentum_1d",
+        "permutation_importance_neg_log_loss_mean": 1.8326199631379936e-05,
+        "permutation_importance_neg_log_loss_std": 0.0002922921178206321,
+        "rank": 20
+      },
+      {
+        "feature": "n_obs_7",
+        "permutation_importance_neg_log_loss_mean": 0.0,
+        "permutation_importance_neg_log_loss_std": 0.0,
+        "rank": 21
+      },
+      {
+        "feature": "country",
+        "permutation_importance_neg_log_loss_mean": 0.0,
+        "permutation_importance_neg_log_loss_std": 0.0,
+        "rank": 22
+      },
+      {
+        "feature": "weekday_cos",
+        "permutation_importance_neg_log_loss_mean": -5.7067820465087994e-05,
+        "permutation_importance_neg_log_loss_std": 0.00030657230117249327,
+        "rank": 23
+      },
+      {
+        "feature": "max_down_15",
+        "permutation_importance_neg_log_loss_mean": -0.002304011479424606,
+        "permutation_importance_neg_log_loss_std": 0.0013326907225993973,
+        "rank": 24
+      },
+      {
+        "feature": "change_freq_7",
+        "permutation_importance_neg_log_loss_mean": -0.0023415446627069367,
+        "permutation_importance_neg_log_loss_std": 0.0008077864712144356,
+        "rank": 25
+      },
+      {
+        "feature": "price_vs_alltime_min",
+        "permutation_importance_neg_log_loss_mean": -0.0024405323250799396,
+        "permutation_importance_neg_log_loss_std": 0.0007307224154119936,
+        "rank": 26
+      },
+      {
+        "feature": "days_since_last_change",
+        "permutation_importance_neg_log_loss_mean": -0.0027664972021619696,
+        "permutation_importance_neg_log_loss_std": 0.001042144720362253,
+        "rank": 27
+      },
+      {
+        "feature": "price_vs_min30",
+        "permutation_importance_neg_log_loss_mean": -0.00765217459396685,
+        "permutation_importance_neg_log_loss_std": 0.0009304037419240607,
+        "rank": 28
+      },
+      {
+        "feature": "month_sin",
+        "permutation_importance_neg_log_loss_mean": -0.008354932051014933,
+        "permutation_importance_neg_log_loss_std": 0.0012086108516199848,
+        "rank": 29
+      }
+    ]
+  }
+}

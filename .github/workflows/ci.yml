@@ -1,0 +1,30 @@
+name: CI tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned runtime requirements
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - name: Compile Python sources
+        run: python -m compileall -q appliance_compare app.py scripts
+      - name: Validate snapshot schema
+        run: python scripts/build_snapshot.py --check
+      - name: Run unit tests
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: python -m unittest discover -s tests -p 'test_*.py' -q
+      - name: Verify deployment staging
+        run: python scripts/package_app.py /tmp/soumiq-stage --snapshot run14

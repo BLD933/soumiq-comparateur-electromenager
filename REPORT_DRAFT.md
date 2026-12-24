@@ -1,5 +1,13 @@
 # Comparateur intelligent des prix d'électroménager — Rapport final (brouillon)
 
+> **DOCUMENT HISTORIQUE — ne pas utiliser comme état courant (24 décembre 2026).**
+> Les chiffres de ce brouillon sont datés ; les livrables canoniques sont `Rapport_EHTP_2026.pdf`,
+> `Soutenance_EHTP_2026.pdf` et `Soutenance_EHTP_2026.pptx`, et l'état courant est dans `README.md` /
+> `AGENTS.md` : phase données terminée (3 165 listings, 9 678 observations, 535 produits validés par règle),
+> panneau `external15` en MAD unique (15 850 minima, 15 470 fenêtres, modèle v5 holdout AP 0,409 /
+> ROC-AUC 0,710 / F1 0,444), matcher 535 entraîné et interprété, prévision par fiche branchée dans l'app.
+
+
 **Projet :** Capstone Data Science — 2ᵉ année GIS, EHTP
 **Équipe :** Mohammed Bouloud, Maryam EL HAJJY
 **Remise :** 18 décembre 2026 (prolongation de l'enseignant communiquée le 7 décembre ;

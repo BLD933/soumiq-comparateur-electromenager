@@ -1,0 +1,54 @@
+{
+  "audit_version": "review_alignment_v1",
+  "snapshot": "run13",
+  "counts": {
+    "in_scope_listings": 2292,
+    "primary_parser_accepted": 2292,
+    "available_priced_offers": 1480,
+    "provisional_exact_groups": 406,
+    "confirmed_products": 0
+  },
+  "declared_group_coverage": {
+    "usable_multi_retailer_sets": 0,
+    "gap_to_500_multi_usable_products": 500
+  },
+  "annotations": {
+    "paires_confirmees.csv": {
+      "present": true,
+      "accepted": false,
+      "error": "confirmation group CAN-hpr5718enmx has contradictory identity/variant evidence: ['dimensions_unknown_both', 'edition_unknown_both', 'energy_class_unknown_both', 'finish_conflict', 'power_unknown_both', 'spin_speed_unknown_both', 'title_inferred_reference']"
+    },
+    "data/processed/matching_review_needed_20261211/confirmed_annotations_merged.csv": {
+      "present": true,
+      "accepted": true,
+      "groups_count": 121,
+      "positive_pairs": 154,
+      "negative_pairs": 207,
+      "reviewers": [
+        "Maryam EL HAJJY",
+        "Mohammed Bouloud"
+      ]
+    },
+    "data/processed/matching_review_needed_20261211/confirmed_annotations_merged_run11.csv": {
+      "present": true,
+      "accepted": false,
+      "error": "invalid confirmation /home/bld/Courses_Vault/40-Data-and-Databases/Data-Science/soumiq-comparateur-electromenager/data/processed/matching_review_needed_20261211/confirmed_annotations_merged_run11.csv:2: pair must contain two distinct eligible retailer listings"
+    },
+    "data/processed/matching_review_needed_20261211/confirmed_annotations_merged_run11_fullsign.csv": {
+      "present": true,
+      "accepted": false,
+      "error": "invalid confirmation /home/bld/Courses_Vault/40-Data-and-Databases/Data-Science/soumiq-comparateur-electromenager/data/processed/matching_review_needed_20261211/confirmed_annotations_merged_run11_fullsign.csv:2: pair must contain two distinct eligible retailer listings"
+    },
+    "data/processed/matching_review_needed_20261211/confirmed_annotations_merged_run14_v2.csv": {
+      "present": true,
+      "accepted": false,
+      "error": "invalid confirmation /home/bld/Courses_Vault/40-Data-and-Databases/Data-Science/soumiq-comparateur-electromenager/data/processed/matching_review_needed_20261211/confirmed_annotations_merged_run14_v2.csv:2: pair must contain two distinct eligible retailer listings"
+    }
+  },
+  "annotations_enabled": false,
+  "15_day_labels_supported": false,
+  "notes": [
+    "Confirmation gates validate declarations, not reviewer identity.",
+    "No annotation file, snapshot, or raw evidence is modified; no label is promoted."
+  ]
+}

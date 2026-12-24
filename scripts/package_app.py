@@ -30,6 +30,8 @@ BASE_FILES = (
     'paires_confirmees.csv',
     'data/processed/morocco_store_candidates.csv',
     'data/processed/store_coordinates_resolved.json',
+    'data/processed/verified_store_locations.csv',
+    'data/processed/verified_store_frozen.json',
     'data/processed/matching_review_run11/scoped_listings.csv',
     'data/processed/matching_review_needed_20261211/confirmed_annotations_merged.csv',
     'data/processed/matching_review_needed_20261211/confirmed_annotations_merged_run11.csv',

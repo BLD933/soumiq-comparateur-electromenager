@@ -28,15 +28,14 @@ LAB_STATE_KEYS = ("round_state", "examples", "lab_share", "lab_url_signature",
                   "lab_deck_seed")
 MAX_REVEALED_DAYS = 14
 
-# Frankfurter rates on the first replay date, scaled by 10,000. A fixed
-# rate keeps exchange-rate movements out of the displayed price history.
-FX_DATE = "2025-02-07"
-MAD_RATE_10000 = {"EUR": 103835, "GBP": 124575, "USD": 100109}
+SUPPORTED_CURRENCY = "MAD"
 
 
-def _mad_cents(cents, currency):
-    """Convert positive source cents (scalar or Series), preserving chart gaps."""
-    return (cents * MAD_RATE_10000[currency] + 5000) // 10000
+def _mad_cents(cents, currency="MAD"):
+    """Return MAD cents unchanged; the replay panel is MAD-only."""
+    if str(currency).upper() != SUPPORTED_CURRENCY:
+        raise ValueError(f"Only MAD prices are supported, got {currency!r}")
+    return cents
 
 
 @st.cache_data(show_spinner=False, max_entries=2)
@@ -487,8 +486,7 @@ def show_replay(root: Path) -> None:
         revealed_flags = st.session_state.get("lab_revealed") or [False] * len(deck)
         deck_info = dict(index=idx, total=len(deck),
                          scores=deck_scores(deck, answers, revealed_flags, rows_by_key, cutoff))
-    source = f"https://api.frankfurter.dev/v2/rate/{row.currency}/MAD?date={FX_DATE}"
-    st.caption(f"Prix convertis en MAD au [taux fixe du {french_date(FX_DATE)}]({source}).")
+    st.caption("Prix en MAD (dirham marocain).")
     play_round(row, window, cutoff, challenge, st.session_state.round_state, deck_info)
     if deck_mode and all(st.session_state.get("lab_revealed") or []):
         _show_deck_final(deck, st.session_state.lab_answers, st.session_state.lab_revealed,

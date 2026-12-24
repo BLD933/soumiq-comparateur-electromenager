@@ -1,3 +1,5 @@
+> **AUDIT HISTORIQUE (@ da9d68c, avant les correctifs du 24/12/2026).** Plusieurs constats sont déjà corrigés : `scripts/panel_run.py`, `.python-version`, CI, validateur snapshot, marqueur vérifié gelé, devise MAD, interprétation des modèles expédiés. Lire `README.md` et `AGENTS.md` pour l'état courant.
+
 # Audit — 72 findings — `BLD933/comparateur-electromenager` @ `da9d68c`
 
 Read-only audit by 5 parallel agents: Hygiene/CI (9) · App/UI (18) · Data pipeline (21) · ML (16) · Security (8) = **72 raw, ~65 unique** after dedup (overlaps flagged inline: F08≈F10, F11≈F51, F43≈F66, F68≈F08). Env note: audit ran under Python 3.13 without pandas; repo pins Python 3.12 — test suite itself was not executed.

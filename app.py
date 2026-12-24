@@ -25,7 +25,7 @@ from appliance_compare.app_data import (
     provisional_prices, capacity_label, catalog_cards, filter_offers, shopper_offers,
     format_price, listing_history, market_position, market_position_display,
     listing_price_stats, listing_price_stats_display, load_catalog, offer_table, promotion_depth_display,
-    resolve_catalog_snapshot, search_results,
+    resolve_catalog_snapshot, search_results, external15_v5_score, external15_v5_display,
 )
 from appliance_compare.presentation import (
     CATEGORY_NAMES, add_prices, cents, draw, french_date, identity, observation, retailer_label,
@@ -577,6 +577,18 @@ def show_detail(catalog: dict, selected: dict) -> None:
     st.header("Historique des prix", anchor="historique-prix")
     with st.expander("Prix relevés chez " + retailer_label(selected["retailer_id"])):
         show_history(selected, snapshot)
+    with st.expander("Prévision de baisse à 15 jours (modèle v5 — exploratoire)"):
+        try:
+            forecast = external15_v5_display(external15_v5_score(ROOT, selected, snapshot=snapshot))
+        except Exception:
+            forecast = external15_v5_display(None)
+        if forecast["available"]:
+            st.write(forecast["text"])
+            st.caption("Prévision affichée séparément des prix observés. "
+                       "Modèle exploratoire entraîné sur le panneau marocain en MAD ; "
+                       "une fenêtre de 15 jours complète reste inconnue sans historique suffisant.")
+        else:
+            st.caption(forecast["text"])
     if research_enabled() and st.checkbox("Indicateurs expérimentaux", key="show_experiments"):
         show_price_outlook(selected, snapshot)
         show_market_position(selected["listing_id"], snapshot)

@@ -53,3 +53,12 @@ readme_sha256 = ""
 # Source category is category_search (the product-type search term, matching the
 # Moroccan `category` semantics); categoryName is retained in raw products.csv.
 mapping = { products_product_id = "productId", products_name = "name", products_category = "category_search", products_currency = "", products_country = "", products_country_fixed = "Maroc", products_currency_fixed = "USD", daily_product_id = "productId", daily_country = "", daily_country_fixed = "Maroc", daily_price = "price_usd", daily_day = "day", daily_shop = "shop" }
+
+# Currency policy: the delivered panel/replay are MAD-only (country=Maroc).
+# Raw source currencies EUR/GBP/USD were converted once on 2025-02-07 rates
+# (scaled by 10,000: EUR=103835, GBP=124575, USD=100109) and duplicate
+# product-day rows were reduced to the daily minimum before retraining.
+[currency]
+target = "MAD"
+fx_date = "2025-02-07"
+rates_scaled_10000 = { EUR = 103835, GBP = 124575, USD = 100109 }

@@ -120,6 +120,12 @@ def main(argv=None) -> int:
     filtered = source.loc[source.category.isin(APPLIANCE_CATEGORIES)].copy()
     if filtered.empty:
         raise RuntimeError("No appliance categories found in the source panel")
+    if set(filtered.currency.astype(str).str.upper()) != {"MAD"}:
+        raise RuntimeError("external15 panel must be MAD-only; run scripts/normalize_external15_currency.py first")
+    # One daily minimum per product and day after currency harmonization.
+    filtered = (filtered.sort_values(["country", "product_id", "currency", "day", "price_cents", "shop"], kind="mergesort")
+                        .drop_duplicates(["country", "product_id", "currency", "day"], keep="first")
+                        .reset_index(drop=True))
     filtered.to_csv(panel_path, index=False)
 
     with tempfile.TemporaryDirectory() as tmp:

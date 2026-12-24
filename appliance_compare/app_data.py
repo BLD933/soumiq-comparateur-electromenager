@@ -575,9 +575,10 @@ def external15_v5_score(root: Path, row: dict, snapshot: str | None = None) -> d
         model, threshold, modes, balanced = bundle
         from scripts.train_external15 import features_from_daily_series
         history = listing_history(root, row, snapshot=snapshot)
+        category = str(row.get("prepared_category") or row.get("raw_category") or "unknown")
         feats = features_from_daily_series([day for day, _ in history],
                                            [cents / 100 for _, cents in history],
-                                           "Maroc", str(row.get("raw_category") or "unknown"))
+                                           "Maroc", category)
         if feats is None:
             return None
         frame = pd.DataFrame([feats], columns=list(model.feature_names_in_))
@@ -619,6 +620,13 @@ def load_verified_stores(root: Path) -> list[dict]:
         return []
     accepted = []
     seen = set()
+    frozen_path = root / "data/processed/verified_store_frozen.json"
+    frozen = {}
+    if frozen_path.is_file():
+        try:
+            frozen = json.loads(frozen_path.read_text(encoding="utf-8")).get("stores", {})
+        except (OSError, ValueError, TypeError):
+            frozen = {}
     for row in read_rows(path):
         if row["location_verified"] != "1":
             continue
@@ -629,10 +637,18 @@ def load_verified_stores(root: Path) -> list[dict]:
         marker = re.search(r"!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)", row["source_map_url"])
         source, map_url = urlsplit(row["source_url"]), urlsplit(row["source_map_url"])
         evidence_path = (root / row["evidence_path"]).resolve()
-        if (not evidence_path.is_relative_to(root.resolve() / "data/raw")
-                or not evidence_path.is_file()
-                or sha256(evidence_path.read_bytes()).hexdigest() != row["evidence_sha256"]):
+        if not evidence_path.is_relative_to(root.resolve() / "data/raw"):
             raise ValueError("Verified store evidence is missing, changed, or outside raw evidence")
+        if evidence_path.is_file():
+            if sha256(evidence_path.read_bytes()).hexdigest() != row["evidence_sha256"]:
+                raise ValueError("Verified store evidence is missing, changed, or outside raw evidence")
+        else:
+            entry = frozen.get(row["store_id"]) if isinstance(frozen, dict) else None
+            if (not isinstance(entry, dict)
+                    or entry.get("evidence_sha256") != row["evidence_sha256"]
+                    or entry.get("evidence_path") != row["evidence_path"]
+                    or entry.get("source_url") != row["source_url"]):
+                raise ValueError("Verified store evidence is missing, changed, or outside raw evidence")
         if (row["verification_basis"] != "official_branch_marker" or source.scheme != "https"
                 or source.hostname != row["official_host"] or map_url.scheme != "https"
                 or map_url.hostname != "www.google.com" or not marker
@@ -820,7 +836,7 @@ def load_replay(root: Path) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     report = json.loads((folder / "report.json").read_text(encoding="utf-8"))
     cutoff = report["selected_threshold"]
     expected_countries = {"Maroc"}
-    expected_currencies = {"EUR", "GBP", "USD"}
+    expected_currencies = {"MAD"}
     panel_meta = report.get("panel") if isinstance(report.get("panel"), dict) else {}
     labels = report.get("labels") if isinstance(report.get("labels"), dict) else {}
     artifacts = report.get("artifacts") if isinstance(report.get("artifacts"), dict) else {}

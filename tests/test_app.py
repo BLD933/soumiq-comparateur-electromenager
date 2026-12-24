@@ -125,6 +125,25 @@ class InputValidationTests(unittest.TestCase):
             write_csv(root / "data/processed/verified_store_locations.csv", [row])
             self.assertEqual(load_verified_stores(root)[0]["latitude"], 33.5377206)
 
+    def test_frozen_verified_evidence_accepts_clean_deployment(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            evidence, row = self.store_fixture(root)
+            evidence.unlink()
+            write_csv(root / "data/processed/verified_store_locations.csv", [row])
+            frozen = {"stores": {row["store_id"]: {
+                "evidence_path": row["evidence_path"],
+                "evidence_sha256": row["evidence_sha256"],
+                "source_url": row["source_url"],
+            }}}
+            (root / "data/processed/verified_store_frozen.json").write_text(json.dumps(frozen), encoding="utf-8")
+            self.assertEqual(len(load_verified_stores(root)), 1)
+            # A changed CSV hash must not be trusted from the frozen record.
+            row["evidence_sha256"] = "0" * 64
+            write_csv(root / "data/processed/verified_store_locations.csv", [row])
+            with self.assertRaises(ValueError):
+                load_verified_stores(root)
+
 class CatalogSnapshotTests(unittest.TestCase):
     def write_snapshot(self, root, snapshot="smart17", rows=None, db_bytes=b"smart-fixture", *,
                        input_db=None, digest=None, omit_summary=False, omit_db=False):
@@ -487,16 +506,18 @@ show_products(catalog)
         with self.assertRaises(ValueError):
             replay_window(panel, case)
 
-    def test_replay_conversion_preserves_missing_days_and_rounds_half_up(self):
+    def test_replay_currency_is_mad_only(self):
         import pandas as pd
         from appliance_compare.laboratory import _mad_cents
 
-        self.assertEqual(_mad_cents(10000, "USD"), 100109)
+        self.assertEqual(_mad_cents(10000, "MAD"), 10000)
         prices = pd.Series([200, None, 10000])
-        converted = _mad_cents(prices, "GBP")
-        self.assertEqual(converted.iloc[0], 2492)
+        converted = _mad_cents(prices, "MAD")
+        self.assertEqual(converted.iloc[0], 200)
         self.assertTrue(pd.isna(converted.iloc[1]))
-        self.assertEqual(converted.iloc[2], 124575)
+        self.assertEqual(converted.iloc[2], 10000)
+        with self.assertRaises(ValueError):
+            _mad_cents(10000, "EUR")
 
     def test_live_replay_ignores_future_and_archived_probability(self):
         from appliance_compare.app_data import score_replay_v5
@@ -507,7 +528,7 @@ show_products(catalog)
                            & (panel.currency == row.currency)].copy()
         probability, cutoff = score_replay_v5(root, series, row)
         self.assertTrue(0 <= probability <= 1)
-        self.assertAlmostEqual(cutoff, 0.21)
+        self.assertAlmostEqual(cutoff, 0.20)
         row["probability"] = -1
         row["min_future_cents"] = 1
         series.loc[series.day > row.day, "price_cents"] = 1
@@ -558,30 +579,30 @@ show_products(catalog)
         app.radio(key="nav").set_value("Prédictions").run()
         app.radio(key="mode").set_value("Testez votre intuition").run()
         product = app.selectbox(key="market_product")
-        product.set_value(("Maroc", "3369165710", "EUR")).run()
+        product.set_value(("Maroc", "3369165710", "MAD")).run()
         self.assertEqual(len(app.metric), 2)
         self.assertTrue(all(m.value.endswith("MAD") for m in app.metric))
         chart = json.loads(app.get("plotly_chart")[0].proto.spec)
         self.assertEqual(chart["layout"]["yaxis"]["title"]["text"], "MAD")
         self.assertEqual(len(chart["data"]), 1)
-        self.assertEqual(chart["data"][0]["x"][-1][:10], "2026-03-03")
+        self.assertEqual(chart["data"][0]["x"][-1][:10], "2026-02-26")
         self.assertNotIn("reveal_next_day", [b.key for b in app.button])
         app.button(key="drop").click().run()
         self.assertTrue(app.metric[-1].value.endswith("%"))
         self.assertFalse(app.success)
-        self.assertEqual(str(app.selectbox(key="forecast_day").value)[:10], "2026-03-03")
+        self.assertEqual(str(app.selectbox(key="forecast_day").value)[:10], "2026-02-26")
         app.button(key="reveal_next_day").click().run()
         chart = json.loads(app.get("plotly_chart")[0].proto.spec)
         self.assertEqual(len(chart["data"]), 2)
-        self.assertEqual(chart["data"][1]["x"][-1][:10], "2026-03-04")
+        self.assertEqual(chart["data"][1]["x"][-1][:10], "2026-02-27")
         self.assertFalse(any("Minimum le" in m.value for m in app.markdown))
         app.button(key="reveal_next_day").click().run()
         chart = json.loads(app.get("plotly_chart")[0].proto.spec)
-        self.assertEqual(chart["data"][1]["x"][-1][:10], "2026-03-05")
-        self.assertEqual(str(app.selectbox(key="forecast_day").value)[:10], "2026-03-03")
+        self.assertEqual(chart["data"][1]["x"][-1][:10], "2026-02-28")
+        self.assertEqual(str(app.selectbox(key="forecast_day").value)[:10], "2026-02-26")
         app.button(key="reveal").click().run()
         self.assertTrue(app.success or app.warning)
-        app.selectbox(key="market_product").set_value(("Maroc", "3405094270", "EUR")).run()
+        app.selectbox(key="market_product").set_value(("Maroc", "3405094270", "MAD")).run()
         self.assertEqual(len(app.metric), 2)
         self.assertTrue(all(m.value.endswith("MAD") for m in app.metric))
         self.assertFalse(app.success)
@@ -597,15 +618,15 @@ show_products(catalog)
         from streamlit.testing.v1 import AppTest
         app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=30).run()
         app.radio(key="nav").set_value("Prédictions").run()
-        app.selectbox(key="market_product").set_value(("Maroc", "3369165710", "EUR")).run()
+        app.selectbox(key="market_product").set_value(("Maroc", "3369165710", "MAD")).run()
         forecast_day = str(app.selectbox(key="forecast_day").value)[:10]
-        self.assertEqual(forecast_day, "2026-03-03")
+        self.assertEqual(forecast_day, "2026-02-26")
         app.button(key="reveal_next_day").click().run()
         chart = json.loads(app.get("plotly_chart")[0].proto.spec)
         self.assertEqual(len(chart["data"]), 2)
-        self.assertEqual(chart["data"][1]["x"][-1][:10], "2026-03-04")
+        self.assertEqual(chart["data"][1]["x"][-1][:10], "2026-02-27")
         self.assertFalse(any("Minimum le" in m.value for m in app.markdown))
-        self.assertEqual(str(app.selectbox(key="forecast_day").value)[:10], "2026-03-03")
+        self.assertEqual(str(app.selectbox(key="forecast_day").value)[:10], "2026-02-26")
         app.button(key="reveal").click().run()
         self.assertTrue(any("Minimum le" in m.value for m in app.markdown))
         self.assertFalse(any("reste masqué" in c.value or "restent masqués" in c.value for c in app.caption))
@@ -681,7 +702,7 @@ class AppSurfaceTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertTrue(app.metric[0].value.endswith(" MAD"))
         self.assertTrue(app.metric[1].value.endswith(" MAD"))
-        self.assertTrue(any("Prix convertis en MAD" in c.value for c in app.caption))
+        self.assertTrue(any("Prix en MAD" in c.value for c in app.caption))
 
     def test_replacement_search_releases_inferred_facets_but_keeps_manual_budget(self):
         from streamlit.testing.v1 import AppTest

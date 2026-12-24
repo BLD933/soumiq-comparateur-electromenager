@@ -1,0 +1,14 @@
+{
+  "frozen_at_utc": "2026-12-24T10:00:00Z",
+  "reason": "Raw HTML evidence is retained locally under ignored data/raw; the clean deployment carries the hash-verified processed row so the official branch marker remains usable without redistributing raw captures.",
+  "stores": {
+    "ma_store_73ee3bad978f": {
+      "retailer_id": "electro_bousfiha",
+      "evidence_path": "data/raw/store_coordinate_review/2026-12-04/electro_bousfiha_locator.html",
+      "evidence_sha256": "a9b965dbc5fce9159075a3da6cf6b3569b4a546fe4277dfc7d7051cb6f2c544f",
+      "source_url": "https://electrobousfiha.com/content/7-nos-magasins",
+      "checked_at_utc": "2026-12-04T17:03:50.676867Z",
+      "public_redistribution": "not_established"
+    }
+  }
+}
