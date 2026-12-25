@@ -2,7 +2,7 @@
   {
     "retailer_id": "electromall",
     "source_url": "https://electromall.ma/",
-    "run_at_utc": "2026-12-24T23:54:03Z",
+    "run_at_utc": "2026-12-25T23:40:24Z",
     "request_status": "success",
     "availability_status": "unknown",
     "listing_count": 76,
@@ -13,7 +13,7 @@
   {
     "retailer_id": "electromax",
     "source_url": "https://electromax.ma/",
-    "run_at_utc": "2026-12-24T23:54:03Z",
+    "run_at_utc": "2026-12-25T23:40:24Z",
     "request_status": "success",
     "availability_status": "unknown",
     "listing_count": 3,
@@ -24,7 +24,7 @@
   {
     "retailer_id": "electroplace",
     "source_url": "https://electroplace.ma/",
-    "run_at_utc": "2026-12-24T23:54:03Z",
+    "run_at_utc": "2026-12-25T23:40:24Z",
     "request_status": "success",
     "availability_status": "unknown",
     "listing_count": 6,
@@ -35,7 +35,7 @@
   {
     "retailer_id": "tangerois",
     "source_url": "https://tangerois.ma/",
-    "run_at_utc": "2026-12-24T23:54:03Z",
+    "run_at_utc": "2026-12-25T23:40:24Z",
     "request_status": "success",
     "availability_status": "unknown",
     "listing_count": 3,
