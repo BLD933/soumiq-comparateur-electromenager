@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from base64 import b64encode
 import json
 import math
 import random
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -66,7 +68,144 @@ def threshold_summary(cases, cutoff):
     n = len(cases)
     return dict(n=n, positives=int(actual.sum()), base_rate=float(actual.mean()) if n else None,
                 alerts=int(alert.sum()), precision=tp / (tp + fp) if tp + fp else None,
-                recall=tp / (tp + fn) if tp + fn else None)
+                recall=tp / (tp + fn) if tp + fn else None,
+                tp=tp, fp=fp, fn=fn, tn=int((~actual & ~alert).sum()))
+
+
+def calibration_summary(cases, bins=6):
+    """Reliability bins and Brier score over holdout outcomes."""
+    probabilities = cases["probability"].astype(float).to_numpy()
+    actual = (cases["min_future_cents"].astype("int64") * 10
+              <= cases["price_cents"].astype("int64") * 9).to_numpy()
+    edges = np.linspace(0.0, 1.0, bins + 1)
+    records = []
+    for index in range(bins):
+        selected = ((probabilities >= edges[index]) & (probabilities < edges[index + 1]
+                    if index < bins - 1 else probabilities <= edges[index + 1]))
+        count = int(selected.sum())
+        if count:
+            records.append(dict(
+                lower=float(edges[index]), upper=float(edges[index + 1]), count=count,
+                predicted=float(probabilities[selected].mean()),
+                observed=float(actual[selected].mean())))
+    if not len(actual):
+        return dict(brier=None, baseline_brier=None, bins=[])
+    prevalence = float(actual.mean())
+    return dict(brier=float(np.mean((probabilities - actual) ** 2)),
+                baseline_brier=prevalence * (1 - prevalence), bins=records)
+
+
+def calibration_chart_html(cases):
+    summary = calibration_summary(cases)
+    if not summary["bins"]:
+        return ""
+    width, height, left, right, top, bottom = 660, 240, 52, 18, 22, 38
+    x0, x1, y0, y1 = left, width - right, top, height - bottom
+
+    def x_at(value):
+        return x0 + value * (x1 - x0)
+
+    def y_at(value):
+        return y1 - value * (y1 - y0)
+
+    grid = ""
+    for tick in (0.0, 0.25, 0.5, 0.75, 1.0):
+        grid += (f'<line x1="{x0}" y1="{y_at(tick):.1f}" x2="{x1}" y2="{y_at(tick):.1f}" '
+                 f'stroke="#DBE3EF" stroke-width="1"/>'
+                 f'<text x="{x0 - 8}" y="{y_at(tick) + 4:.1f}" text-anchor="end" '
+                 f'fill="#64748B" font-size="10">{int(tick * 100)} %</text>'
+                 f'<text x="{x_at(tick):.1f}" y="{height - 14}" text-anchor="middle" '
+                 f'fill="#64748B" font-size="10">{int(tick * 100)} %</text>')
+    dots = "".join(
+        f'<circle cx="{x_at(record["predicted"]):.1f}" cy="{y_at(record["observed"]):.1f}" '
+        f'r="{max(4, min(8, math.sqrt(record["count"]))):.1f}" fill="#2563EB" '
+        f'stroke="white" stroke-width="2"/>'
+        f'<text x="{x_at(record["predicted"]) + 8:.1f}" y="{y_at(record["observed"]) - 7:.1f}" '
+        f'fill="#53627A" font-size="10">{record["count"]}</text>'
+        for record in summary["bins"])
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+        f'role="img" aria-label="Calibration du modèle : probabilité prédite contre fréquence observée">'
+        f'<rect width="{width}" height="{height}" rx="10" fill="#F8FAFD"/>'
+        f'{grid}'
+        f'<line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y1}" stroke="#94A3B8" stroke-width="1"/>'
+        f'<line x1="{x0}" y1="{y1}" x2="{x1}" y2="{y1}" stroke="#94A3B8" stroke-width="1"/>'
+        f'<line x1="{x0}" y1="{y1}" x2="{x1}" y2="{y0}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 3"/>'
+        f'<polyline fill="none" stroke="#2563EB" stroke-width="2.5" '
+        f'points="{" ".join(f"{x_at(r['predicted']):.1f},{y_at(r['observed']):.1f}" for r in summary["bins"])}"/>'
+        f'{dots}'
+        f'<text x="{x0}" y="13" fill="#53627A" font-size="10">Fréquence observée</text>'
+        f'<text x="{x1}" y="{height - 2}" text-anchor="end" fill="#53627A" font-size="10">'
+        f'Probabilité prédite · pointillé : idéal</text>'
+        '</svg>')
+    encoded = b64encode(svg.encode("utf-8")).decode("ascii")
+    return (f'<div class="calibration-curve"><img width="660" height="240" '
+            f'src="data:image/svg+xml;base64,{encoded}" '
+            f'alt="Courbe de calibration : probabilité prédite contre fréquence observée">'
+            '</div>')
+
+
+def threshold_curve(cases):
+    """Precision and recall across the replay thresholds, using holdout outcomes."""
+    thresholds = [round(0.05 + i * 0.05, 2) for i in range(18)]
+    return [(cutoff, threshold_summary(cases, cutoff)) for cutoff in thresholds]
+
+
+def threshold_curve_html(cases, cutoff):
+    if cases.empty:
+        return ""
+    points = threshold_curve(cases)
+    width, height, left, right, top, bottom = 660, 230, 48, 18, 20, 36
+    x0, x1, y0, y1 = left, width - right, top, height - bottom
+
+    def x_at(value):
+        return x0 + (value - 0.05) / 0.85 * (x1 - x0)
+
+    def y_at(value):
+        return y1 - value * (y1 - y0)
+
+    def line(metric):
+        return " ".join(f"{x_at(cutoff):.1f},{y_at(summary[metric]):.1f}"
+                        for cutoff, summary in points if summary[metric] is not None)
+
+    grid = ""
+    for value in (0.0, 0.25, 0.5, 0.75, 1.0):
+        grid += (f'<line x1="{x0}" y1="{y_at(value):.1f}" x2="{x1}" y2="{y_at(value):.1f}" '
+                 f'stroke="#DBE3EF" stroke-width="1"/>'
+                 f'<text x="{x0 - 8}" y="{y_at(value) + 4:.1f}" text-anchor="end" '
+                 f'fill="#64748B" font-size="10">{int(value * 100)} %</text>')
+    for value in (0.05, 0.30, 0.60, 0.90):
+        grid += (f'<text x="{x_at(value):.1f}" y="{height - 14}" text-anchor="middle" '
+                 f'fill="#64748B" font-size="10">seuil {value:.2f}</text>')
+    selected = threshold_summary(cases, cutoff)
+    dots = ""
+    for metric, color in (("precision", "#2563EB"), ("recall", "#087F5B")):
+        if selected[metric] is not None:
+            dots += (f'<circle cx="{x_at(cutoff):.1f}" cy="{y_at(selected[metric]):.1f}" r="4" '
+                     f'fill="{color}" stroke="white" stroke-width="2"/>')
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+        f'role="img" aria-label="Précision et rappel du modèle selon le seuil d’alerte">'
+        f'<rect width="{width}" height="{height}" rx="10" fill="#F8FAFD"/>'
+        f'{grid}'
+        f'<line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y1}" stroke="#94A3B8" stroke-width="1"/>'
+        f'<line x1="{x0}" y1="{y1}" x2="{x1}" y2="{y1}" stroke="#94A3B8" stroke-width="1"/>'
+        f'<line x1="{x_at(cutoff):.1f}" y1="{y0}" x2="{x_at(cutoff):.1f}" y2="{y1}" '
+        f'stroke="#B45309" stroke-width="1.5" stroke-dasharray="4 3"/>'
+        f'<polyline fill="none" stroke="#2563EB" stroke-width="2.5" points="{line("precision")}"/>'
+        f'<polyline fill="none" stroke="#087F5B" stroke-width="2.5" points="{line("recall")}"/>'
+        f'{dots}'
+        f'<rect x="{x0}" y="8" width="9" height="9" rx="2" fill="#2563EB"/>'
+        f'<text x="{x0 + 14}" y="16" fill="#172338" font-size="11">Précision</text>'
+        f'<rect x="{x0 + 92}" y="8" width="9" height="9" rx="2" fill="#087F5B"/>'
+        f'<text x="{x0 + 106}" y="16" fill="#172338" font-size="11">Rappel</text>'
+        f'<text x="{x1}" y="16" text-anchor="end" fill="#53627A" font-size="10">'
+        f'seuil actuel : {cutoff:.2f}</text>'
+        '</svg>')
+    encoded = b64encode(svg.encode("utf-8")).decode("ascii")
+    return (f'<div class="threshold-curve"><img width="660" height="230" '
+            f'src="data:image/svg+xml;base64,{encoded}" '
+            f'alt="Précision et rappel selon le seuil d’alerte sur les fenêtres holdout du rejeu"></div>')
 
 
 def build_deck(cases: pd.DataFrame, rng: random.Random | None = None,
@@ -352,12 +491,19 @@ def play_round(row, window, cutoff, challenge, current, deck_info=None):
             st.button("Recommencer", on_click=reset_round, use_container_width=True)
     if revealed:
         verdict(row, window.iloc[30:], alert, answer)
-    with st.expander("Situer le prix de départ"):
-        avg = percent(price / window.iloc[16:30].mean() - 1, signed=True)
-        week = percent(price / window.iloc[23:30].min() - 1, signed=True)
-        st.write(f"Écart à la moyenne des 14 derniers jours : **{avg}**. Écart au minimum sur 7 jours : **{week}**.")
-        st.caption("Contexte issu des relevés bruts disponibles, date de départ incluse. Ces écarts ne sont pas "
-                   "des contributions individuelles au score.")
+    with st.expander("Contexte de prix du cas"):
+        before = window.iloc[:30]
+        if len(before) >= 15:
+            recent = before.iloc[-15:]
+            drawdown = 1 - recent.min() / recent.max() if recent.max() > 0 else 0
+            volatility = before.pct_change().std()
+            context = st.columns(4)
+            context[0].metric("Écart moyenne 30 j", percent(price / before.mean() - 1, signed=True))
+            context[1].metric("Écart au maximum 30 j", percent(price / before.max() - 1, signed=True))
+            context[2].metric("Baisse max 15 j", percent(drawdown))
+            context[3].metric("Volatilité 30 j", percent(volatility))
+        st.caption("Contexte de prix disponible à la date de départ, date incluse. Ces mesures décrivent le passé "
+                   "et ne sont pas des contributions individuelles au score.")
 
 
 def _ensure_deck(cases):
@@ -380,6 +526,90 @@ def _rows_by_key(cases, deck):
     index = pd.MultiIndex.from_frame(cases[keys])
     positions = index.get_indexer([(*key[:3], pd.Timestamp(key[3])) for key in deck])
     return {key: cases.iloc[pos] for key, pos in zip(deck, positions) if pos >= 0}
+
+
+def _context_table(panel):
+    """Recent price-trajectory features for finding similar historical cases."""
+    frame = panel.sort_values(["country", "product_id", "currency", "day"]).copy()
+    columns = ["country", "product_id", "currency", "day", "category",
+               "price_vs_mean30", "price_vs_max30", "prev_drop_depth_15",
+               "volatility30", "momentum_7d"]
+    for _, group in frame.groupby(["country", "product_id", "currency"], sort=False):
+        price = group["price_cents"].astype(float)
+        frame.loc[group.index, "price_vs_mean30"] = price / price.rolling(30, min_periods=1).mean() - 1
+        frame.loc[group.index, "price_vs_max30"] = price / price.rolling(30, min_periods=1).max() - 1
+        span = price.rolling(15, min_periods=1).max() - price.rolling(15, min_periods=1).min()
+        frame.loc[group.index, "prev_drop_depth_15"] = span / price.rolling(15, min_periods=1).max()
+        frame.loc[group.index, "volatility30"] = price.pct_change().rolling(30, min_periods=2).std()
+        frame.loc[group.index, "momentum_7d"] = price / price.shift(7) - 1
+    return frame[columns]
+
+
+def _historical_analogues(cases, panel, row, limit=3):
+    context = _context_table(panel)
+    target = context.loc[(context.country == row.country) & (context.product_id == row.product_id)
+                         & (context.currency == row.currency) & (context.day == row.day)]
+    if target.empty:
+        return context.iloc[0:0].assign(actual=[], probability=[], name=[])
+    current = target.iloc[0]
+    pool = cases.merge(context, on=["country", "product_id", "currency", "day"], how="inner")
+    pool = pool.loc[(pool.country == row.country) & (pool.product_id != row.product_id)]
+    same_category = pool.loc[pool.category == current.category]
+    if len(same_category) >= 2:
+        pool = same_category
+    features = ["price_vs_mean30", "price_vs_max30", "prev_drop_depth_15", "volatility30", "momentum_7d"]
+    pool = pool.dropna(subset=features).copy()
+    if pool.empty:
+        return pool
+    mean = pool[features].mean()
+    scale = pool[features].std(ddof=0).replace(0, 1)
+    target_values = (current[features].astype(float) - mean) / scale
+    pool["_distance"] = (((pool[features].astype(float) - mean) / scale - target_values) ** 2).sum(axis=1)
+    pool["actual"] = pool["min_future_cents"] * 10 <= pool["price_cents"] * 9
+    pool["_same_category"] = pool["category"] == current.category
+    return pool.sort_values("_distance").drop_duplicates(
+        ["country", "product_id", "currency"]).head(limit)
+
+
+def _show_analogues(cases, panel, row):
+    analogues = _historical_analogues(cases, panel, row)
+    with st.expander("Cas historiques proches", expanded=False):
+        st.caption("Même pays et trajectoire de prix proche avant le départ, parmi les autres cas du holdout. "
+                   "Priorité à la même catégorie lorsqu’elle est assez représentée. "
+                   "Similitude descriptive, pas une preuve pour ce cas.")
+        if analogues.empty:
+            st.info("Pas assez de cas historiques comparables pour ce produit.")
+            return
+        columns = st.columns(len(analogues))
+        for column, (_, analogue) in zip(columns, analogues.iterrows()):
+            column.markdown(f"**{analogue['name']}**")
+            context_note = "" if analogue["_same_category"] else f" · {analogue['category']}"
+            column.caption(f"{french_date(analogue['day'])} · probabilité {percent(analogue['probability'])}"
+                           + context_note)
+            column.markdown("**Baisse observée**" if analogue["actual"] else "Pas de baisse observée")
+
+
+def _show_error_gallery(cases, cutoff, summary, current):
+    alert = cases["probability"] >= cutoff
+    actual = cases["min_future_cents"] * 10 <= cases["price_cents"] * 9
+    current_key = ((cases.country == current.country) & (cases.product_id == current.product_id)
+                   & (cases.currency == current.currency) & (cases.day == current.day))
+    false_positives = cases.loc[alert & ~actual & ~current_key].nlargest(3, "probability")
+    false_negatives = cases.loc[~alert & actual & ~current_key].nsmallest(3, "probability")
+    with st.expander("Erreurs du modèle au seuil courant", expanded=False):
+        st.caption("Exemples du holdout, hors cas affiché. Un seuil plus bas augmente les alertes et les fausses alertes.")
+        columns = st.columns(2)
+        for column, title, count, records in (
+            (columns[0], "Fausses alertes", summary["fp"], false_positives),
+            (columns[1], "Baisses manquées", summary["fn"], false_negatives),
+        ):
+            column.markdown(f"**{title} · {count}**")
+            if records.empty:
+                column.caption("Aucun exemple disponible.")
+                continue
+            for _, record in records.iterrows():
+                column.write(f"{record['name']} · {french_date(record['day'])} · "
+                             f"probabilité {percent(record['probability'])}")
 
 
 def _show_deck_final(deck, answers, revealed, rows_by_key, panel, cutoff):
@@ -437,6 +667,7 @@ def show_replay(root: Path) -> None:
             st.info(DEMO_ERROR)
             return
         st.caption("Score calculé à la demande avec les prix connus à la date choisie. Les jours suivants servent au verdict.")
+    all_cases = cases
     with st.expander("Seuil d’alerte et performance historique", expanded=False):
         cutoff = st.slider("Seuil d’alerte du modèle", 0.05, 0.90,
                            float(report["selected_threshold"]), 0.01, format="%.2f", key="model_cutoff")
@@ -446,13 +677,35 @@ def show_replay(root: Path) -> None:
         metric_columns[1].metric("Taux de baisse", percent(summary["base_rate"]) if summary["base_rate"] is not None else "—")
         metric_columns[2].metric("Précision au seuil", percent(summary["precision"]) if summary["precision"] is not None else "—")
         metric_columns[3].metric("Rappel au seuil", percent(summary["recall"]) if summary["recall"] is not None else "—")
+        if summary["n"]:
+            share = percent(summary["alerts"] / summary["n"])
+            one_in = (f"{summary['n'] / summary['alerts']:.1f}".replace(".", ",")
+                      if summary["alerts"] else "—")
+            st.html('<div class="alert-economy">'
+                    f'<span><b>{share}</b>des fenêtres donnent une alerte</span>'
+                    f'<span><b>1 sur {one_in}</b>en moyenne</span>'
+                    f'<span><b>{summary["fp"]}</b>fausses alertes</span>'
+                    f'<span><b>{summary["fn"]}</b>baisses manquées</span>'
+                    '</div>')
         held = report.get("holdout_metrics", {})
-        st.caption(f"Alertes déclenchées : {summary['alerts']} sur {summary['n']} fenêtres holdout. "
-                   "Le taux de baisse est la fréquence observée, pas une probabilité du modèle. "
+        st.caption("Le taux de baisse est la fréquence observée, pas une probabilité du modèle. "
                    f"Précision moyenne {percent(held['average_precision'])} · ROC-AUC {percent(held['roc_auc'])} "
                    "sur le holdout complet." if held.get("average_precision") is not None
                    and held.get("roc_auc") is not None else
                    "Le taux de baisse est la fréquence observée, pas une probabilité du modèle.")
+        st.html(threshold_curve_html(cases, cutoff))
+        st.caption("Précision et rappel recalculés sur les fenêtres holdout du rejeu. "
+                   "La ligne orange marque le seuil choisi.")
+    with st.expander("Calibration du score", expanded=False):
+        calibration = calibration_summary(cases)
+        if calibration["brier"] is not None:
+            columns = st.columns(2)
+            columns[0].metric("Score de Brier", f"{calibration['brier']:.3f}")
+            columns[1].metric("Référence naïve", f"{calibration['baseline_brier']:.3f}")
+            st.caption("Plus bas est mieux. La référence naïve prédit toujours le taux moyen de baisse. "
+                       "Sur le graphique, la diagonale est la calibration idéale ; le nombre près d’un point "
+                       "indique combien de fenêtres holdout le composent.")
+            st.html(calibration_chart_html(cases))
     deck_mode = mode == DECK_MODE
     challenge = mode not in ("Explorer", LIVE_MODE)
     if challenge or live:
@@ -527,6 +780,9 @@ def show_replay(root: Path) -> None:
                          scores=deck_scores(deck, answers, revealed_flags, rows_by_key, cutoff))
     st.caption("Prix en MAD (dirham marocain).")
     play_round(row, window, cutoff, challenge, st.session_state.round_state, deck_info)
+    if not challenge:
+        _show_analogues(all_cases, panel, row)
+        _show_error_gallery(all_cases, cutoff, summary, row)
     if deck_mode and all(st.session_state.get("lab_revealed") or []):
         _show_deck_final(deck, st.session_state.lab_answers, st.session_state.lab_revealed,
                          rows_by_key, panel, cutoff)

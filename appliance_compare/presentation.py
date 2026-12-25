@@ -78,6 +78,31 @@ def product_picture(category, image_url=None):
             f'loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>')
 
 
+def freshness_dot(row):
+    """Coloured age signal; dates stay in the offer detail."""
+    age = observation_age(row)
+    if age is None:
+        state, label = "unknown", "Ancienneté du relevé inconnue"
+    elif age <= 1:
+        state, label = "fresh", "Relevé récent"
+    elif age <= 7:
+        state, label = "recent", "Relevé de moins de 7 jours"
+    else:
+        state, label = "old", "Relevé de plus de 7 jours"
+    return (f'<span class="freshness-dot {state}" role="img" '
+            f'aria-label="{label}" title="{label}"></span>')
+
+
+def category_mosaic(category, image_urls):
+    """Small source-photo mosaic for category navigation; falls back to illustration."""
+    urls = [url for url in (image_urls or []) if url][:4]
+    if not urls:
+        return illustration(category)
+    photos = "".join(f'<img src="{escape(url, quote=True)}" alt="" loading="lazy" decoding="async">'
+                     for url in urls)
+    return f'<div class="category-mosaic count-{len(urls)}" aria-hidden="true">{photos}</div>'
+
+
 def unit_price_text(row):
     """Per-litre or per-kg price only when capacity and availability are explicit."""
     try:

@@ -881,6 +881,42 @@
     .drop-ticker-copy small {font-size:11px}
 }
 
+/* Category product-photo mosaics and freshness dots */
+[data-testid="stMainBlockContainer"] .st-key-categories [class*="st-key-tile_"] {grid-template-columns:76px minmax(0,1fr); gap:0 12px}
+[data-testid="stMainBlockContainer"] .category-mosaic {display:grid; grid-template-columns:repeat(2,1fr); gap:3px; width:76px; height:76px; margin:auto}
+[data-testid="stMainBlockContainer"] .category-mosaic img {width:100%; height:100%; object-fit:contain; background:#fff; border:1px solid var(--rule); border-radius:8px}
+[data-testid="stMainBlockContainer"] .category-mosaic.count-1 {grid-template-columns:1fr}
+[data-testid="stMainBlockContainer"] .freshness-dot {display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:6px; vertical-align:1px; background:#94a3b8}
+[data-testid="stMainBlockContainer"] .freshness-dot.fresh {background:var(--green)}
+[data-testid="stMainBlockContainer"] .freshness-dot.recent {background:var(--blue)}
+[data-testid="stMainBlockContainer"] .freshness-dot.old {background:var(--amber)}
+[data-testid="stMainBlockContainer"] .price-histogram {margin:4px 0 18px}
+[data-testid="stMainBlockContainer"] .price-bars {display:flex; align-items:flex-end; gap:4px; height:54px; padding:5px 8px 0; border-bottom:1px solid var(--rule)}
+[data-testid="stMainBlockContainer"] .price-bar {flex:1; min-height:2px; border-radius:4px 4px 0 0; background:#b6cdf7}
+[data-testid="stMainBlockContainer"] .price-bar-range {display:flex; justify-content:space-between; padding:4px 8px 0; color:var(--muted); font-size:11.5px}
+[data-testid="stMainBlockContainer"] .compare-bars {display:grid; gap:14px; margin:14px 0 18px; padding:16px 18px; border:1px solid var(--rule); border-radius:12px; background:#fff}
+[data-testid="stMainBlockContainer"] .compare-bars-title {font-size:13px; font-weight:700; color:var(--ink)}
+[data-testid="stMainBlockContainer"] .compare-bar-group > strong {display:block; margin-bottom:6px; font-size:12.5px; color:var(--muted)}
+[data-testid="stMainBlockContainer"] .compare-bar-row {display:grid; grid-template-columns:minmax(130px,1.1fr) minmax(80px,1fr) auto; align-items:center; gap:10px; margin:5px 0}
+[data-testid="stMainBlockContainer"] .compare-bar-label {overflow-wrap:anywhere; font-size:12.5px; color:var(--ink)}
+[data-testid="stMainBlockContainer"] .compare-bar-track {display:block; height:8px; border-radius:999px; background:var(--rule); overflow:hidden}
+[data-testid="stMainBlockContainer"] .compare-bar-track i {display:block; height:100%; border-radius:inherit; background:var(--blue)}
+[data-testid="stMainBlockContainer"] .compare-bar-track i.best {background:var(--green)}
+[data-testid="stMainBlockContainer"] .compare-bar-value {min-width:72px; text-align:right; font-size:12px; font-weight:650; font-variant-numeric:tabular-nums}
+.threshold-curve {margin:10px 0 4px}
+.threshold-curve img, .calibration-curve img {display:block; width:100%; max-width:660px; height:auto; border-radius:10px}
+.calibration-curve {margin:10px 0 4px}
+[data-testid="stMainBlockContainer"] .alert-economy {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:10px 0 4px}
+[data-testid="stMainBlockContainer"] .alert-economy span {padding:8px 10px; border:1px solid var(--rule); border-radius:8px; background:#F8FAFD; color:var(--muted); font-size:11.5px}
+[data-testid="stMainBlockContainer"] .alert-economy b {display:block; color:var(--ink); font-size:15px; font-variant-numeric:tabular-nums}
+@media(max-width:640px) {
+    [data-testid="stMainBlockContainer"] .alert-economy {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px) {
+    [data-testid="stMainBlockContainer"] .compare-bar-row {grid-template-columns:minmax(0,1fr) auto; gap:6px 10px}
+    [data-testid="stMainBlockContainer"] .compare-bar-track {grid-column:1 / -1; grid-row:2}
+}
+
 /* Product cards: semantic heading, one strong CTA, quiet secondary actions */
 [data-testid="stMainBlockContainer"] .name {
     padding:0; margin:0 0 3px; font-size:16.5px; font-weight:700; letter-spacing:-.02em;

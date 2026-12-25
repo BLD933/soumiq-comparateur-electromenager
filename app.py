@@ -30,15 +30,15 @@ from appliance_compare.app_data import (
     load_product_images,
 )
 from appliance_compare.presentation import (
-    AVAILABILITY_LABELS, CATEGORY_NAMES, add_prices, cents, draw, french_date, identity, observation, observation_age,
-    product_picture, product_title, retailer_label, unit_price_text,
+    AVAILABILITY_LABELS, CATEGORY_NAMES, add_prices, category_mosaic, cents, draw, french_date, freshness_dot,
+    identity, observation, observation_age, product_picture, product_title, retailer_label, unit_price_text,
 )
 from appliance_compare.branches import show_stores
 from appliance_compare.laboratory import LAB_URL_PARAMS, reset_lab_state, show_replay
 from appliance_compare.review_audit import discovery_score, show_review_audit
 from appliance_compare.shopping_search import parse_search, suggest_search
 from appliance_compare.shortlist import list_ids, prepare_lists, restore_lists, show_actions, show_lists
-from appliance_compare.storefront import illustration, vector
+from appliance_compare.storefront import vector
 
 ROOT = Path(__file__).resolve().parent
 
@@ -471,7 +471,7 @@ def hero_preview(card, image_url=None):
         badge = f'<span class="hero-best">{price_heading(prices)}</span>' if best else ""
         offers.append(
             f'<div class="hero-offer {"recent" if recent_price(offer) else "old"}"><div><strong>{escape(retailer_label(offer["retailer_id"]))}</strong>'
-            f'<span class="meta">{AVAILABILITY_LABELS[offer["availability_status"]]}</span></div>'
+            f'<span class="meta">{freshness_dot(offer)}{AVAILABILITY_LABELS[offer["availability_status"]]}</span></div>'
             f'<div class="hero-offer-price"><strong class="{"good" if best and recent_price(offer) else ""}">{amount}</strong>{badge}</div></div>'
         )
     return (
@@ -532,13 +532,20 @@ def show_home(catalog: dict) -> None:
     with st.container(key="browse"):
         st.header("Explorer par catégorie", anchor=False)
         st.button("Tout le catalogue", key="all_products", on_click=start_search)
+    image_groups = {}
+    for offer in catalog["offers"]:
+        url = catalog.get("images", {}).get(offer["listing_id"])
+        if url and offer["usable_available_offer"] == "1" and offer["prepared_category"] in CATEGORY_NAMES:
+            group = image_groups.setdefault(offer["prepared_category"], [])
+            if url not in group and len(group) < 4:
+                group.append(url)
     with st.container(key="categories"):
         for category, name in CATEGORY_NAMES.items():
             count = sum(r["prepared_category"] == category for r in available)
             if not count:
                 continue
             with st.container(key=f"tile_{category}"):
-                st.html(illustration(category))
+                st.html(category_mosaic(category, image_groups.get(category, [])))
                 st.button(name, key=f"category_{category}", use_container_width=True,
                           on_click=start_search, kwargs={"category": category})
                 st.html(f'<div class="meta">{count} offre{"s" if count != 1 else ""}</div>')
@@ -601,12 +608,36 @@ def price_line(row, *, best=False):
     state = "recent" if recent_price(row) else "old"
     return (f'<div class="price-line {state}{" best" if best else ""}"><strong>{escape(retailer_label(row["retailer_id"]))}</strong>'
             f'<strong class="amount{" good" if best and state == "recent" else ""}">{amount}</strong>'
-            f'<div class="meta">{AVAILABILITY_LABELS[row["availability_status"]]}</div></div>')
+            f'<div class="meta">{freshness_dot(row)}{AVAILABILITY_LABELS[row["availability_status"]]}</div></div>')
 
 
 def price_gap(prices):
     spread = cents(prices[-1]) - cents(prices[0])
     return "Écart entre les offres : " + (format_price(spread) if spread else "prix identiques")
+
+
+def price_histogram_html(cards):
+    """Distribution of the displayed cards' lowest observed prices."""
+    prices = sorted(value for card in cards
+                    if card["selected"]["usable_available_offer"] == "1"
+                    and (value := cents(card["selected"])) is not None)
+    if len(prices) < 4 or prices[0] == prices[-1]:
+        return None
+    count = min(8, len(prices))
+    width = (prices[-1] - prices[0]) / count
+    bins = [0] * count
+    for value in prices:
+        bins[min(count - 1, int((value - prices[0]) / width))] += 1
+    peak = max(bins) or 1
+    bars = "".join(
+        f'<span class="price-bar" style="height:{max(3, round(n / peak * 54))}px" '
+        f'title="{n} fiche{"s" if n != 1 else ""}"></span>' for n in bins)
+    return ('<div class="price-histogram" role="img" aria-label="Distribution de '
+            f'{len(prices)} prix, de {format_price(prices[0])} à {format_price(prices[-1])}">'
+            f'<div class="price-bars">{bars}</div>'
+            f'<div class="price-bar-range"><span>{format_price(prices[0])}</span>'
+            f'<span>{format_price(prices[-1])}</span></div>'
+            '<div class="meta">Prix des fiches affichées, offre la moins chère par fiche.</div></div>')
 
 
 def show_price_card(card, section, catalog):
@@ -668,6 +699,9 @@ def show_products(catalog: dict) -> None:
     if selected_count:
         st.button(f"Voir mon comparatif ({selected_count}/3)", on_click=navigate, args=("Comparateur",))
     results = search_results(catalog, state.filters)
+    histogram = price_histogram_html(results)
+    if histogram:
+        st.html(histogram)
     last = max(0, (len(results) - 1) // 12)
     state.page = page = max(0, min(last, state.page))
     if not results:
@@ -716,7 +750,7 @@ def show_detail(catalog: dict, selected: dict) -> None:
             st.html(f'<div class="best-price {state}"><div>{price_heading(usable)}'
                     f'<div class="price{" good" if state == "recent" else ""}">{format_price(cents(best))}</div>'
                     f'<strong>{escape(retailer_label(best["retailer_id"]))}</strong>'
-                    f'<div class="meta">{AVAILABILITY_LABELS[best["availability_status"]]}</div></div>'
+                    f'<div class="meta">{freshness_dot(best)}{AVAILABILITY_LABELS[best["availability_status"]]}</div></div>'
                     + (f'<div>{price_gap(usable)}</div>' if retailer_count > 1 else "") + '</div>')
         else:
             st.caption("Aucun prix disponible pour cette fiche au dernier relevé.")
@@ -801,7 +835,7 @@ def show_offer(row):
         state = "similar" if provisional else "recent" if recent_price(row) else "old"
         info.html(f'<div class="quote {state}"><strong>{escape(retailer_label(row["retailer_id"]))}</strong>'
                   f'<strong class="amount">{format_price(cents(row)) if available else "Prix indisponible"}</strong></div>'
-                  f'<div class="meta">{AVAILABILITY_LABELS[row["availability_status"]]}</div>'
+                  f'<div class="meta">{freshness_dot(row)}{AVAILABILITY_LABELS[row["availability_status"]]}</div>'
                   f'<span class="{"caution" if provisional else "meta"}">{status}</span>')
         action.link_button("Voir chez " + retailer_label(row["retailer_id"]), row["product_url"], use_container_width=True,
                            type="primary" if not provisional and available else "secondary")
@@ -892,7 +926,19 @@ def show_history(selected, snapshot: str | None = None):
         series = pd.Series(dict(points))
         series.index = pd.to_datetime(series.index)
         fig = go.Figure()
+        low, high = min(value for _, value in points) / 100, max(value for _, value in points) / 100
+        fig.add_hrect(y0=low, y1=high, fillcolor="#EDF3FF", opacity=0.55, line_width=0, layer="below")
+        fig.add_hline(y=low, line_dash="dot", line_color="#94a3b8",
+                      annotation_text=f"Min {format_price(int(low * 100))}",
+                      annotation_position="bottom left", annotation_font=dict(size=11, color="#53627a"))
+        fig.add_hline(y=high, line_dash="dot", line_color="#94a3b8",
+                      annotation_text=f"Max {format_price(int(high * 100))}",
+                      annotation_position="top left", annotation_font=dict(size=11, color="#53627a"))
         add_prices(fig, series.asfreq("D"), "MAD")
+        last_day, last_value = points[-1]
+        fig.add_scatter(x=[last_day], y=[last_value / 100], mode="markers+text", text=["Dernier"],
+                        textposition="top center", marker=dict(size=9, color="#2563EB"),
+                        textfont=dict(size=11, color="#2563EB"), showlegend=False, hoverinfo="skip")
         if (max(days) - min(days)).days < 6:
             fig.update_xaxes(dtick=86400000)
         draw(fig)

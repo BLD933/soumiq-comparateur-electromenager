@@ -7,6 +7,7 @@ same or equivalent models. The application URL stores list IDs when present.
 from __future__ import annotations
 
 import base64
+from html import escape
 import re
 from fractions import Fraction
 
@@ -306,6 +307,52 @@ def _unit_price(row, unit):
     return f"{format_price(round(cents(row) / _amount(row)))}/{unit}"
 
 
+def _bar_group(title, labels, values, shown, lower_is_better=True):
+    present = [value for value in values if value is not None]
+    if len(present) < 2:
+        return ""
+    maximum = max(present)
+    if maximum <= 0:
+        return ""
+    minimum = min(present)
+    rows = []
+    for label, value, text in zip(labels, values, shown):
+        width = 0 if value is None else max(3, round(float(value) / float(maximum) * 100))
+        best = value is not None and lower_is_better and value == minimum
+        rows.append(
+            f'<div class="compare-bar-row"><span class="compare-bar-label">{escape(label)}</span>'
+            f'<span class="compare-bar-track"><i class="{"best" if best else ""}" '
+            f'style="width:{width}%"></i></span>'
+            f'<span class="compare-bar-value">{escape(text)}</span></div>')
+    return (f'<div class="compare-bar-group"><strong>{escape(title)}</strong>'
+            + "".join(rows) + '</div>')
+
+
+def _comparison_bars(rows):
+    if len(rows) < 2:
+        return ""
+    labels = _unique_labels(rows)
+    prices = [cents(row) if _priced(row) else None for row in rows]
+    groups = [_bar_group("Prix observé", labels, prices,
+                         [format_price(value) if value is not None else _MISSING for value in prices])]
+    unit = _unit(rows)
+    if unit:
+        amounts = [_amount(row) if _priced(row) else None for row in rows]
+        groups.append(_bar_group(f"Capacité ({unit})", labels, amounts,
+                                 [_capacity(row) if amount is not None else _MISSING
+                                  for row, amount in zip(rows, amounts)], lower_is_better=False))
+        unit_prices = [cents(row) / float(_amount(row)) if _priced(row) and _amount(row) else None
+                       for row in rows]
+        groups.append(_bar_group(f"Prix par {unit}", labels, unit_prices,
+                                 [_unit_price(row, unit) if value is not None else _MISSING
+                                  for row, value in zip(rows, unit_prices)]))
+    body = "".join(group for group in groups if group)
+    if not body:
+        return ""
+    return ('<div class="compare-bars"><div class="compare-bars-title">Lecture visuelle</div>'
+            + body + '<div class="meta">Barres relatives aux valeurs disponibles ; aucune valeur inventée.</div></div>')
+
+
 def _recommend(rows):
     if len({r["prepared_category"] for r in rows}) != 1:
         st.info("Choisissez des appareils de la même catégorie pour obtenir un conseil.")
@@ -408,6 +455,9 @@ def show_lists(catalog, open_listing):
             _show_card(row, "compare", _remove_compare, open_listing, images.get(row["listing_id"]))
     if len(rows) < 2:
         return
+    bars = _comparison_bars(rows)
+    if bars:
+        st.html(bars)
     differences = st.checkbox("Afficher uniquement les différences", key="shortlist_differences_only")
     specs = _spec_rows(rows, differences)
     unit = _unit(rows)
