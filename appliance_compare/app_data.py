@@ -120,6 +120,26 @@ def catalog_snapshot_paths(root: Path, snapshot: str | None = None) -> dict:
             "categories": spec["categories"]}
 
 
+def load_product_images(root: Path, snapshot: str | None = None) -> dict[str, str]:
+    """Accepted source-page photo references, keyed by listing; never fetches the web."""
+    path = catalog_snapshot_paths(root, snapshot)["catalog_dir"] / "product_images.csv"
+    try:
+        rows = read_rows(path)
+    except (OSError, csv.Error):
+        return {}
+    images = {}
+    for row in rows:
+        listing_id, url = row.get("listing_id", ""), row.get("image_url", "")
+        try:
+            source = urlsplit(url)
+        except ValueError:
+            continue
+        if (listing_id and source.scheme == "https" and source.hostname
+                and not source.username and not source.password and len(url) <= 2048):
+            images[listing_id] = url
+    return images
+
+
 def _file_sha256(path: Path) -> str:
     digest = sha256()
     with path.open("rb") as stream:
@@ -707,6 +727,16 @@ def _filtered_offers(offers, filters):
         yield row
 
 
+def _unit_price_cents(row):
+    try:
+        amount = Decimal(str(row.get("prepared_capacity", "")).strip())
+    except (ValueError, ArithmeticError):
+        return None
+    if amount <= 0 or row.get("capacity_unit") not in {"l", "kg"} or not _positive_cents(row["price_mad_cents"]):
+        return None
+    return Decimal(_positive_cents(row["price_mad_cents"])) / amount
+
+
 def catalog_cards(catalog: dict, filters: dict) -> list[dict]:
     """Filter before grouping; declarations never override variant conflicts."""
     memberships = catalog["confirmed_memberships"]
@@ -739,6 +769,8 @@ def catalog_cards(catalog: dict, filters: dict) -> list[dict]:
         row = card["selected"]
         value = _positive_cents(row["price_mad_cents"])
         sort = filters.get("sort")
+        if sort == "Prix par unité":
+            return None, _unit_price_cents(row) is None, _unit_price_cents(row) or 0, row["listing_id"]
         retailers = -card["retailer_count"] if sort == "Plus d’enseignes" else 0
         price = -(value or 0) if sort == "Prix décroissant" else value or 0
         return value is None, retailers, price, row["listing_id"]

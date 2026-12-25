@@ -1,10 +1,12 @@
 """Shared French labels and price charts for SoumIQ."""
-from datetime import date
+from datetime import date, datetime, timezone
+from html import escape
 
 import pandas as pd
 import streamlit as st
 
-from appliance_compare.app_data import format_price
+from appliance_compare.app_data import capacity_label, format_price
+from appliance_compare.storefront import illustration
 
 RETAILER_LABELS = {
     "electromall": "Electromall", "electro_bousfiha": "Electro Bousfiha", "electroplus": "Electroplus",
@@ -46,8 +48,70 @@ def identity(row):
     return " ".join([brand, row["prepared_reference"].upper() or row["raw_title"]]).strip()
 
 
+CATEGORY_TITLES = {
+    "refrigerator": "Réfrigérateur", "washing_machine": "Lave-linge",
+    "dishwasher": "Lave-vaisselle", "oven": "Four", "cooker": "Cuisinière",
+    "air_fryer": "Friteuse sans huile", "coffee_machine": "Machine à café",
+    "vacuum_cleaner": "Aspirateur", "microwave": "Micro-ondes", "blender": "Blender",
+    "iron": "Fer à repasser", "cooktop": "Table de cuisson",
+    "air_conditioner": "Climatiseur", "freezer": "Congélateur",
+}
+
+
+def product_title(row):
+    category = CATEGORY_TITLES.get(row.get("prepared_category"))
+    if not category:
+        return identity(row)
+    brand = row.get("normalized_brand") or row.get("raw_brand", "")
+    title = f"{brand.upper()} — {category}" if brand else category
+    capacity = capacity_label(row)
+    return f"{title} · {capacity}" if capacity else title
+
+
+def product_picture(category, image_url=None):
+    """Source-page product photo over the original category illustration fallback."""
+    fallback = illustration(category)
+    if not image_url:
+        return f'<div class="picture {category}">{fallback}</div>'
+    return (f'<div class="picture {category}">{fallback}'
+            f'<img class="product-photo" src="{escape(image_url, quote=True)}" alt="" '
+            f'loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>')
+
+
+def unit_price_text(row):
+    """Per-litre or per-kg price only when capacity and availability are explicit."""
+    try:
+        amount = float(str(row.get("prepared_capacity", "")).replace(",", "."))
+        price = int(row.get("price_mad_cents") or 0)
+    except (TypeError, ValueError):
+        return ""
+    unit = row.get("capacity_unit")
+    if amount <= 0 or price <= 0 or row.get("usable_available_offer") != "1" or unit not in ("l", "kg"):
+        return ""
+    return f"{format_price(round(price / amount))}/{'L' if unit == 'l' else 'kg'}"
+
+
+def observation_age(row, today=None):
+    try:
+        observed = date.fromisoformat(str(row.get("observed_at_utc") or "")[:10])
+    except ValueError:
+        return None
+    age = ((today or datetime.now(timezone.utc).date()) - observed).days
+    return age if age >= 0 else None
+
+
 def observation(row):
-    return f'{AVAILABILITY_LABELS[row["availability_status"]]} · {french_date(row["observed_at_utc"])} UTC'
+    age = observation_age(row)
+    when = f'Relevé le {french_date(row.get("observed_at_utc"))} UTC'
+    if age is None:
+        when += " · ancienneté inconnue"
+    elif age == 0:
+        when += " · aujourd’hui"
+    elif age == 1:
+        when += " · il y a 1 jour"
+    else:
+        when += f" · il y a {age} jours"
+    return f'{when} · {AVAILABILITY_LABELS[row["availability_status"]]}'
 
 
 def percent(value, digits=1, signed=False):

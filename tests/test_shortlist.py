@@ -41,7 +41,7 @@ class SpecRowTests(unittest.TestCase):
 
     def test_differences_only_hides_shared_characteristics(self):
         labels = [label for label, _ in _spec_rows(self.rows(), True)]
-        self.assertEqual(labels, ["Enseigne", "Prix observé", "Disponibilité"])
+        self.assertEqual(labels, ["Enseigne", "Prix observé"])
 
     def test_all_specs_shown_by_default(self):
         labels = [label for label, _ in _spec_rows(self.rows())]

@@ -10,6 +10,7 @@ import json
 import math
 import os
 import re
+from urllib.parse import quote
 
 from pathlib import Path
 import sqlite3
@@ -21,20 +22,22 @@ from streamlit.components.v1 import html as browser_html
 
 from appliance_compare.app_data import (
     PROVISIONAL_STATUS, catalog_snapshot_paths, declared_group_coverage, load_matching_advisor,
-    MATCHING_ARTIFACT_RELATIVE, MATCHING_MANIFEST_RELATIVE, match_order,
+    MATCHING_ARTIFACT_RELATIVE, MATCHING_MANIFEST_RELATIVE,
     provisional_prices, capacity_label, catalog_cards, filter_offers, shopper_offers,
     format_price, listing_history, market_position, market_position_display,
     listing_price_stats, listing_price_stats_display, load_catalog, offer_table, promotion_depth_display,
     resolve_catalog_snapshot, search_results, external15_v5_score, external15_v5_display,
+    load_product_images,
 )
 from appliance_compare.presentation import (
-    CATEGORY_NAMES, add_prices, cents, draw, french_date, identity, observation, retailer_label,
+    AVAILABILITY_LABELS, CATEGORY_NAMES, add_prices, cents, draw, french_date, identity, observation, observation_age,
+    product_picture, product_title, retailer_label, unit_price_text,
 )
 from appliance_compare.branches import show_stores
 from appliance_compare.laboratory import LAB_URL_PARAMS, reset_lab_state, show_replay
 from appliance_compare.review_audit import discovery_score, show_review_audit
 from appliance_compare.shopping_search import parse_search, suggest_search
-from appliance_compare.shortlist import prepare_lists, show_actions, show_lists
+from appliance_compare.shortlist import list_ids, prepare_lists, restore_lists, show_actions, show_lists
 from appliance_compare.storefront import illustration, vector
 
 ROOT = Path(__file__).resolve().parent
@@ -45,9 +48,11 @@ def research_enabled():
     return os.environ.get("APPLIANCE_RESEARCH_UI") == "1"
 
 
-SORTS = ("Plusieurs prix d’abord", "Prix croissant", "Prix décroissant", "Plus d’enseignes")
+SORTS = ("Plusieurs prix d’abord", "Prix croissant", "Prix décroissant", "Prix par unité", "Plus d’enseignes")
 DEFAULTS = dict(query="", category="", brand="", capacity="", energy="", available_only=True,
                 bounds=None, min_retailers=1, sort=SORTS[0])
+CATALOG_URL_PARAMS = ("q", "cat", "brand", "cap", "energy", "avail", "min", "max", "minret",
+                      "sort", "page", "fav", "cmp")
 
 
 def file_stamp(path):
@@ -62,6 +67,7 @@ def file_stamp(path):
 def cached_catalog(root, annotations, stamps, snapshot, sorts):
     catalog = load_catalog(root, annotations, snapshot=snapshot)
     catalog["provisional_prices"] = provisional_prices(dict(catalog, matching_advisor=load_matching_advisor(str(root))))
+    catalog["images"] = load_product_images(root, snapshot)
     catalog["facets"] = facets(catalog, sorts)
     return catalog
 
@@ -70,10 +76,107 @@ def safe_fiche_parameter(value):
     return isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", value) is not None
 
 
+def _query_value(name):
+    value = st.query_params.get(name)
+    return value[0] if isinstance(value, (list, tuple)) else value
+
+
+def _catalog_url_signature():
+    return tuple((key, str(_query_value(key))) for key in CATALOG_URL_PARAMS if key in st.query_params)
+
+
+def _split_ids(value):
+    return [item for item in str(value or "").split(",") if safe_fiche_parameter(item)]
+
+
+def restore_catalog_from_url():
+    """Reconstruct filters and shortlist from a shared catalogue URL once per change."""
+    state = st.session_state
+    signature = _catalog_url_signature()
+    if signature == state.get("_catalog_url_seen"):
+        return
+    state["_catalog_url_seen"] = signature
+    if not signature:
+        return
+    params = dict(signature)
+    if (any(key in params for key in ("q", "cat", "brand", "cap", "energy", "avail", "min", "max",
+                                      "minret", "sort", "page")) and not params.get("fiche")
+            and "mode" not in st.query_params):
+        st.session_state.nav = "Produits"
+    filters = DEFAULTS.copy()
+    filters.update({
+        "query": params.get("q", ""),
+        "category": params.get("cat", ""),
+        "brand": params.get("brand", ""),
+        "capacity": params.get("cap", ""),
+        "energy": params.get("energy", ""),
+        "available_only": params.get("avail", "1") != "0",
+    })
+    try:
+        low, high = (float(params[k]) if k in params and params[k] != "" else None for k in ("min", "max"))
+        filters["bounds"] = None if low is None and high is None else (low, high)
+    except ValueError:
+        pass
+    if "minret" in params:
+        try:
+            filters["min_retailers"] = max(1, int(params["minret"]))
+        except ValueError:
+            pass
+    if params.get("sort") in SORTS:
+        filters["sort"] = params["sort"]
+    state.filters = filters
+    state.manual_filters = filters.copy()
+    state.last_search = filters["query"]
+    try:
+        state.page = max(0, int(params.get("page", "0")))
+    except ValueError:
+        state.page = 0
+    if "fav" in params or "cmp" in params:
+        restore_lists(_split_ids(params.get("cmp")), _split_ids(params.get("fav")))
+
+
+def write_catalog_url():
+    """Keep the URL shareable while preserving product and replay route parameters."""
+    state = st.session_state
+    filters = state.get("filters", DEFAULTS)
+    values = {}
+    for key, name in (("q", "query"), ("cat", "category"), ("brand", "brand"),
+                      ("cap", "capacity"), ("energy", "energy")):
+        if filters.get(name):
+            values[key] = str(filters[name])
+    if not filters.get("available_only", True):
+        values["avail"] = "0"
+    bounds = filters.get("bounds")
+    if bounds:
+        if bounds[0] is not None:
+            values["min"] = str(bounds[0])
+        if bounds[1] is not None:
+            values["max"] = str(bounds[1])
+    if filters.get("min_retailers", 1) > 1:
+        values["minret"] = str(filters["min_retailers"])
+    if filters.get("sort") != SORTS[0]:
+        values["sort"] = str(filters.get("sort", SORTS[0]))
+    if state.get("page", 0) > 0:
+        values["page"] = str(state["page"])
+    compare, favorites = list_ids()
+    if favorites:
+        values["fav"] = ",".join(favorites)
+    if compare:
+        values["cmp"] = ",".join(compare)
+    for key in CATALOG_URL_PARAMS:
+        if key in values:
+            if _query_value(key) != values[key]:
+                st.query_params[key] = values[key]
+        elif key in st.query_params:
+            del st.query_params[key]
+    state["_catalog_url_seen"] = _catalog_url_signature()
+
+
 def current_catalog(annotations):
     snapshot = resolve_catalog_snapshot(os.environ.get("APPLIANCE_CATALOG_SNAPSHOT") or "run14")
     paths = catalog_snapshot_paths(ROOT, snapshot)
-    files = [paths["primary_offer_listings"], paths["scoped_listings"], paths["summary"], paths["db"]]
+    files = [paths["primary_offer_listings"], paths["scoped_listings"], paths["summary"], paths["db"],
+             paths["catalog_dir"] / "product_images.csv"]
     files.extend([ROOT / MATCHING_ARTIFACT_RELATIVE, ROOT / MATCHING_MANIFEST_RELATIVE])
     if annotations:
         files.append(annotations)
@@ -105,6 +208,7 @@ def prepare_shopping(catalog):
             state.filters[name] = DEFAULTS[name]
             state.page = 0
             state.detail_id = None
+    write_catalog_url()
 
 
 def start_search(query="", category="", bounds=None):
@@ -187,7 +291,7 @@ def show_filters(catalog):
             choose(left, "capacity", "Capacité")
             choose(right, "energy", "Classe énergétique")
             choose(left, "min_retailers", "Nombre minimum d’enseignes confirmées")
-            right.checkbox("En stock avec un prix", **widget("available_only"))
+            right.checkbox("Disponible au relevé avec un prix", **widget("available_only"))
             low, high = filters["bounds"] or (None, None)
             for col, key, label, value in ((left, "min_dh", "Prix minimum", low), (right, "max_dh", "Prix maximum", high)):
                 st.session_state[key] = value
@@ -287,51 +391,95 @@ def observed_drops(db, stamp):
         return []
 
 
+def _drop_ticker_item(change, key, row, before, after, start, end, duplicate=False):
+    tabindex = ' tabindex="-1"' if duplicate else ""
+    pct = f"−{change:.1%}".replace(".", ",")
+    return (f'<a class="drop-ticker-item" href="?fiche={quote(key)}"{tabindex}>'
+            f'<span class="drop-ticker-pct">{pct}</span>'
+            f'<span class="drop-ticker-copy"><strong>{escape(product_title(row))}</strong>'
+            f'<small>{escape(retailer_label(row["retailer_id"]))} · '
+            f'{escape(format_price(before))} → {escape(format_price(after))} · '
+            f'{french_date(start)} → {french_date(end)}</small></span></a>')
+
+
+def _promo_ticker_item(row, discount, duplicate=False):
+    tabindex = ' tabindex="-1"' if duplicate else ""
+    pct = f"−{discount:.1f}".replace(".", ",") + " %"
+    before = int(float(row["struck_price_mad_cents"]))
+    return (f'<a class="drop-ticker-item" href="?fiche={quote(row["listing_id"])}"{tabindex}>'
+            f'<span class="drop-ticker-pct">{pct}</span>'
+            f'<span class="drop-ticker-copy"><strong>{escape(product_title(row))}</strong>'
+            f'<small>{escape(retailer_label(row["retailer_id"]))} · '
+            f'{escape(format_price(before))} barré → {escape(format_price(cents(row)))} · '
+            f'relevé {french_date(row["observed_at_utc"])}</small></span></a>')
+
+
+def _ticker(items, repeat, label):
+    st.html(f'<div class="drop-ticker" role="region" aria-label="{escape(label, quote=True)}">'
+            f'<div class="drop-ticker-track"><div class="drop-ticker-group">{items}</div>'
+            f'<div class="drop-ticker-group" aria-hidden="true">{repeat}</div></div></div>')
+
+
 def show_drops(catalog, by_id):
     db = catalog_snapshot_paths(ROOT, catalog.get("snapshot"))["db"]
-    shown = 0
+    drops = []
     for change, key, before, after, start, end in observed_drops(db, file_stamp(db)):
         row = by_id.get(key)
         if not row or row["usable_available_offer"] != "1" or cents(row) != after:
             continue
         if pd.to_datetime(row["observed_at_utc"], utc=True).date() != end:
             continue
-        if not shown:
-            st.header("Les plus fortes baisses observées", anchor=False)
-            st.caption("Deux derniers prix disponibles chez la même enseigne, sans interpolation.")
-        pct = f"−{change:.1%}".replace(".", ",")
-        with st.container(key=f"drop_{shown}"):
-            st.html(f'<strong class="good">{pct}</strong> &nbsp; {escape(identity(row))}'
-                    f'<div class="meta">{escape(retailer_label(row["retailer_id"]))} · '
-                    f'{format_price(before)} le {french_date(start)} → {format_price(after)} le {french_date(end)}</div>')
-            st.button("Voir la fiche", key=f"drop_open_{key}", on_click=open_listing, args=(key,))
-        shown += 1
-        if shown == 3:
+        drops.append((change, key, row, before, after, start, end))
+        if len(drops) == 5:
             break
+    if drops:
+        st.header("Les plus fortes baisses observées", anchor=False)
+        st.caption("Deux derniers prix disponibles chez la même enseigne, sans interpolation. "
+                   "Survolez pour mettre en pause.")
+        items = "".join(_drop_ticker_item(*drop) for drop in drops)
+        repeat = "".join(_drop_ticker_item(*drop, duplicate=True) for drop in drops)
+        _ticker(items, repeat, "Baisses de prix récemment observées")
+        return
+    promotions = []
+    for row in catalog["offers"]:
+        if row["usable_available_offer"] != "1" or not row.get("struck_price_mad_cents"):
+            continue
+        depth = promotion_depth_display(row)
+        if depth["present"] and depth["discount_pct"] > 0:
+            promotions.append((depth["discount_pct"], row))
+    promotions.sort(key=lambda item: item[0], reverse=True)
+    if not promotions:
+        return
+    promotions = promotions[:5]
+    st.header("Remises affichées par les enseignes", anchor=False)
+    st.caption("Prix barré comparé au prix affiché au relevé. Promesse commerciale, pas une baisse historique. "
+               "Survolez pour mettre en pause.")
+    items = "".join(_promo_ticker_item(row, discount) for discount, row in promotions)
+    repeat = "".join(_promo_ticker_item(row, discount, duplicate=True) for discount, row in promotions)
+    _ticker(items, repeat, "Remises affichées par les enseignes")
 
 
-def hero_preview(card):
+def hero_preview(card, image_url=None):
     """Compact snapshot using real catalog prices, not a decorative mock-up."""
     row = card["selected"]
     category = row["prepared_category"]
-    specs = [CATEGORY_NAMES.get(category, category), capacity_label(row)]
     prices = priced_rows(card["members"])[:2] or [row]
     offers = []
     for index, offer in enumerate(prices):
         amount = format_price(cents(offer)) if offer["usable_available_offer"] == "1" and cents(offer) else "Prix indisponible"
         best = index == 0 and len(prices) > 1
-        badge = '<span class="hero-best">Meilleur prix</span>' if best else ""
+        badge = f'<span class="hero-best">{price_heading(prices)}</span>' if best else ""
         offers.append(
-            f'<div class="hero-offer"><div><strong>{escape(retailer_label(offer["retailer_id"]))}</strong>'
-            f'<span class="meta">{escape(observation(offer))}</span></div>'
-            f'<div class="hero-offer-price"><strong class="{"good" if best else ""}">{amount}</strong>{badge}</div></div>'
+            f'<div class="hero-offer {"recent" if recent_price(offer) else "old"}"><div><strong>{escape(retailer_label(offer["retailer_id"]))}</strong>'
+            f'<span class="meta">{AVAILABILITY_LABELS[offer["availability_status"]]}</span></div>'
+            f'<div class="hero-offer-price"><strong class="{"good" if best and recent_price(offer) else ""}">{amount}</strong>{badge}</div></div>'
         )
     return (
         '<div class="hero-preview">'
         '<div class="hero-card-top"><span>Aperçu du catalogue</span><span>Prix relevés en ligne</span></div>'
-        f'<div class="model"><div class="picture {category}">{illustration(category)}</div>'
-        f'<div><div class="hero-title">{escape(identity(row))}</div>'
-        f'<div class="meta">{escape(" · ".join(filter(None, specs)))}</div></div></div>'
+        f'<div class="model">{product_picture(category, image_url)}'
+        f'<div><div class="hero-title">{escape(product_title(row))}</div>'
+        f'<div class="meta model-reference">{escape(identity(row))}</div></div></div>'
         f'<div class="hero-offers">{"".join(offers)}</div></div>'
     )
 
@@ -378,7 +526,7 @@ def show_home(catalog: dict) -> None:
         )
     if preview is not None:
         with preview:
-            st.html(hero_preview(example))
+            st.html(hero_preview(example, catalog.get("images", {}).get(example["selected"]["listing_id"])))
             st.button("Voir les offres", key="hero_example_open", type="primary", use_container_width=True,
                       on_click=open_listing, args=(example["selected"]["listing_id"],))
     with st.container(key="browse"):
@@ -436,11 +584,24 @@ def priced_rows(rows):
                   key=lambda r: (cents(r), r["listing_id"]))
 
 
+def recent_price(row):
+    # ponytail: seven days is a visual warning only; change eligibility after freshness-policy validation.
+    age = observation_age(row)
+    return age is not None and age <= 7
+
+
+def price_heading(prices):
+    if len(prices) < 2:
+        return "Prix de cette fiche" if prices and recent_price(prices[0]) else "Dernier prix observé"
+    return "Meilleur prix observé" if recent_price(prices[0]) else "Plus bas prix au relevé"
+
+
 def price_line(row, *, best=False):
     amount = format_price(cents(row)) if row["usable_available_offer"] == "1" else "Prix indisponible"
-    return (f'<div class="price-line"><strong>{escape(retailer_label(row["retailer_id"]))}</strong>'
-            f'<strong class="amount{" good" if best else ""}">{amount}</strong>'
-            f'<div class="meta">{observation(row)}</div></div>')
+    state = "recent" if recent_price(row) else "old"
+    return (f'<div class="price-line {state}{" best" if best else ""}"><strong>{escape(retailer_label(row["retailer_id"]))}</strong>'
+            f'<strong class="amount{" good" if best and state == "recent" else ""}">{amount}</strong>'
+            f'<div class="meta">{AVAILABILITY_LABELS[row["availability_status"]]}</div></div>')
 
 
 def price_gap(prices):
@@ -452,26 +613,24 @@ def show_price_card(card, section, catalog):
     row = card["selected"]
     listing_id = row["listing_id"]
     category = row["prepared_category"]
-    specs = [CATEGORY_NAMES.get(category, category), capacity_label(row)]
     prices = priced_rows(card["members"])
     possible = card.get("possible", catalog["provisional_prices"].get(listing_id, [])[:1])
-    confirmed_label = f'{len(prices)} prix confirmé' + ("s" if len(prices) != 1 else "")
-    lead_label = "Piste à vérifier" if possible else (
-        "Plusieurs enseignes" if len(prices) > 1 else "Offre repérée"
-    )
-    card_kicker = (f'<div class="card-kicker"><span>{confirmed_label}</span>'
-                   f'<span>{lead_label}</span></div>')
-    heading = (f'<div class="model"><div class="picture {category}">{illustration(category)}</div>'
-               f'<div><h3 class="name">{escape(identity(row))}</h3>'
-               f'<div class="meta">{escape(" · ".join(filter(None, specs)))}</div></div></div>')
+    count = f'{len(prices)} offre' + ("s disponibles" if len(prices) != 1 else " disponible") + " au relevé"
+    card_kicker = f'<div class="card-kicker"><span>{count}</span></div>'
+    heading = (f'<div class="model">{product_picture(category, catalog.get("images", {}).get(listing_id))}'
+               f'<div><h3 class="name">{escape(product_title(row))}</h3>'
+               f'<div class="meta model-reference">{escape(identity(row))}</div></div></div>')
+    lines = f'<div class="price-heading">{price_heading(prices)}</div>' if prices else ""
+    lines += "".join(price_line(r, best=i == 0) for i, r in enumerate(prices)) if prices else price_line(row)
     if len(prices) > 1:
-        lines = f'<strong class="good">Meilleur prix observé sur {len(prices)} enseignes</strong>'
-        lines += "".join(price_line(r, best=cents(r) == cents(prices[0])) for r in prices)
         lines += f'<div class="meta">{price_gap(prices)}</div>'
-    else:
-        lines = price_line(row)
+    if prices:
+        unit_price = unit_price_text(prices[0])
+        if unit_price:
+            lines += f'<div class="unit-price">{escape(unit_price)}</div>'
     if possible:
-        lines += "".join(price_line(lead) for lead in possible)
+        lines += ('<section class="similar-prices"><span class="meta">Offre similaire</span>'
+                  + "".join(price_line(lead) for lead in priced_rows(possible)) + '</section>')
     st.html(card_kicker + heading + lines)
     filters = None
     if section == "results":
@@ -541,25 +700,24 @@ def show_detail(catalog: dict, selected: dict) -> None:
     category = selected["prepared_category"]
     snapshot = catalog.get("snapshot")
     with st.container(key="product_intro"):
-        specs = [CATEGORY_NAMES.get(category, category), capacity_label(selected)]
-        if selected.get("raw_energy_class"):
-            specs.append("Classe " + selected["raw_energy_class"])
-        st.html(f'<div class="model"><div class="picture {category}">{illustration(category)}</div>'
-                f'<div><h1>{escape(identity(selected))}</h1>'
-                f'<div class="meta">{escape(" · ".join(filter(None, specs)))}</div>'
+        energy = "Classe " + selected["raw_energy_class"] if selected.get("raw_energy_class") else "Classe énergétique non renseignée"
+        st.html(f'<div class="model">{product_picture(category, catalog.get("images", {}).get(selected["listing_id"]))}'
+                f'<div><h1>{escape(product_title(selected))}</h1>'
+                f'<div class="meta model-reference">{escape(identity(selected))}</div>'
+                f'<div class="meta">{escape(energy)}</div>'
                 '<a class="history-link" href="#historique-prix">Historique des prix</a></div></div>')
         st.button("Voir la carte des magasins", key="nearby", on_click=navigate,
                   args=("Magasins",), use_container_width=True)
     offers = st.container(key="decision")
     with offers:
         st.header("Où acheter ?", anchor=False)
-        if retailer_count > 1:
-            st.html(f'<div class="best-price"><div>Meilleur prix observé sur {retailer_count} enseignes'
-                    f'<div class="price good">{format_price(cents(best))}</div>'
-                    f'<strong>{escape(retailer_label(best["retailer_id"]))}</strong></div>'
-                    f'<div>{price_gap(usable)}</div></div>')
-        elif usable:
-            st.caption("Une seule offre correspond à cette fiche avec un prix disponible au relevé.")
+        if usable:
+            state = "recent" if recent_price(best) else "old"
+            st.html(f'<div class="best-price {state}"><div>{price_heading(usable)}'
+                    f'<div class="price{" good" if state == "recent" else ""}">{format_price(cents(best))}</div>'
+                    f'<strong>{escape(retailer_label(best["retailer_id"]))}</strong>'
+                    f'<div class="meta">{AVAILABILITY_LABELS[best["availability_status"]]}</div></div>'
+                    + (f'<div>{price_gap(usable)}</div>' if retailer_count > 1 else "") + '</div>')
         else:
             st.caption("Aucun prix disponible pour cette fiche au dernier relevé.")
         if filtered:
@@ -577,7 +735,7 @@ def show_detail(catalog: dict, selected: dict) -> None:
     st.header("Historique des prix", anchor="historique-prix")
     with st.expander("Prix relevés chez " + retailer_label(selected["retailer_id"])):
         show_history(selected, snapshot)
-    with st.expander("Prévision de baisse à 15 jours (modèle v5 — exploratoire)"):
+    with st.expander("Signal de baisse dans les 15 jours · exploratoire"):
         try:
             forecast = external15_v5_display(external15_v5_score(ROOT, selected, snapshot=snapshot))
         except Exception:
@@ -622,11 +780,9 @@ def show_offer_rows(rows: list[dict]) -> None:
         if provisional and group:
             if not st.checkbox(f"Inclure les offres similaires ({len(group)})",
                                value=st.session_state.get("initial_possible", True), key="show_provisional_offers",
-                               help="Ces offres ont la même référence mais peuvent différer par leurs caractéristiques. Leurs prix sont exclus du calcul des écarts."):
+                               help="Même référence, mais équivalence non confirmée. Ces prix ne déterminent jamais le meilleur prix de cette fiche."):
                 break
         ranked = priced_rows(group)
-        if provisional:
-            ranked.sort(key=match_order)
         for row in ranked:
             show_offer(row)
         unavailable.extend(r for r in group if r["usable_available_offer"] != "1")
@@ -640,13 +796,14 @@ def show_offer(row):
     provisional = row["match_status"] == PROVISIONAL_STATUS
     available = row["usable_available_offer"] == "1"
     with st.container(key=f'offer_{row["listing_id"]}'):
-        info, action = st.columns([4, 1])
+        info, action = st.columns([3, 2])
         status = STATUS_LABELS[row["match_status"]]
-        info.html(f'<div class="quote"><strong>{escape(retailer_label(row["retailer_id"]))}</strong>'
+        state = "similar" if provisional else "recent" if recent_price(row) else "old"
+        info.html(f'<div class="quote {state}"><strong>{escape(retailer_label(row["retailer_id"]))}</strong>'
                   f'<strong class="amount">{format_price(cents(row)) if available else "Prix indisponible"}</strong></div>'
-                  f'<div class="meta">{observation(row)}</div>'
+                  f'<div class="meta">{AVAILABILITY_LABELS[row["availability_status"]]}</div>'
                   f'<span class="{"caution" if provisional else "meta"}">{status}</span>')
-        action.link_button("Voir l’offre", row["product_url"], use_container_width=True,
+        action.link_button("Voir chez " + retailer_label(row["retailer_id"]), row["product_url"], use_container_width=True,
                            type="primary" if not provisional and available else "secondary")
         if row["match_status"] != "Selected listing":
             info.button("Voir l’historique chez " + retailer_label(row["retailer_id"]),
@@ -655,6 +812,7 @@ def show_offer(row):
         # Unavailable rows already sit in a disclosure; Streamlit cannot nest expanders.
         details = st.expander("Détails de l’offre") if available else st.container()
         with details:
+            st.caption(observation(row))
             st.html(f'<div>{escape(row["raw_title"])}</div>')
             flags = " | ".join(filter(None, [row["match_flags"], row["review_flags"]]))
             st.caption(f"Référence : {row['prepared_reference'].upper() or 'Inconnue'}")
@@ -947,8 +1105,9 @@ def navigate(page=None):
         state.pop("store_origin", None)
     state.detail_id = None
     reset_lab_state()
-    if st.query_params:
-        st.query_params.clear()
+    for key in ("fiche", *LAB_URL_PARAMS):
+        if key in st.query_params:
+            del st.query_params[key]
     state.route_fiche = None
 
 
@@ -1003,6 +1162,7 @@ if (target) {
 def render_app() -> None:
     st.html(f"<style>{(ROOT / 'app.css').read_text(encoding='utf-8')}</style>")
     sync_product_route()
+    restore_catalog_from_url()
     if "nav" not in st.session_state:
         if research_enabled() and st.query_params.get("mode") == "explorer":
             st.session_state.nav = "Prédictions"

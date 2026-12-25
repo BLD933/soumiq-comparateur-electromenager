@@ -1,7 +1,7 @@
-"""Session-only shortlist: up to 3 distinct listings compared side by side, plus favorites.
+"""Shortlist of up to 3 distinct listings compared side by side, plus URL-saved favorites.
 
 Listings stay separate offers — being compared here never claims they are the
-same or equivalent models. Nothing is persisted beyond the current session.
+same or equivalent models. The application URL stores list IDs when present.
 """
 
 from __future__ import annotations
@@ -15,15 +15,26 @@ import streamlit as st
 
 from appliance_compare.app_data import capacity_label, format_price
 from appliance_compare.presentation import (
-    CATEGORY_NAMES, cents, identity, observation, retailer_label,
+    AVAILABILITY_LABELS, CATEGORY_NAMES, cents, identity, product_picture, product_title, retailer_label,
 )
-
-__all__ = ["MAX_COMPARISON", "prepare_lists", "show_actions", "show_lists"]
+__all__ = ["MAX_COMPARISON", "list_ids", "prepare_lists", "restore_lists", "show_actions", "show_lists"]
 
 MAX_COMPARISON = 3
 _COMPARE_KEY = "shortlist_compare_ids"
 _FAVORITES_KEY = "shortlist_favorite_ids"
-_MISSING = "—"
+_MISSING = "Non renseigné"
+
+
+def restore_lists(compare_ids, favorite_ids):
+    state = st.session_state
+    state[_COMPARE_KEY] = list(dict.fromkeys(str(i) for i in compare_ids if i))[:MAX_COMPARISON]
+    state[_FAVORITES_KEY] = list(dict.fromkeys(str(i) for i in favorite_ids if i))
+
+
+def list_ids():
+    _ensure()
+    state = st.session_state
+    return list(state[_COMPARE_KEY]), list(state[_FAVORITES_KEY])
 
 
 def _prune(ids, valid, limit=None):
@@ -139,9 +150,7 @@ def _retailer(row):
 
 
 def _availability(row):
-    if row.get("availability_status") and row.get("observed_at_utc"):
-        return observation(row)
-    return _MISSING
+    return AVAILABILITY_LABELS.get(row.get("availability_status"), _MISSING)
 
 
 _SPECS = [
@@ -194,10 +203,12 @@ def _empty_state(kind, title, message):
             f'<div><h3>{title}</h3><p>{message}</p></div></div>')
 
 
-def _show_card(row, prefix, remove, open_listing):
+def _show_card(row, prefix, remove, open_listing, image_url=None):
     listing_id = row["listing_id"]
     with st.container(key=f"shortlist_{prefix}_card_{listing_id}"):
-        st.markdown("**" + _md(identity(row)) + "**")
+        st.html(product_picture(row.get("prepared_category", ""), image_url))
+        st.markdown("**" + _md(product_title(row)) + "**")
+        st.caption(identity(row))
         st.markdown("**" + format_price(cents(row) if row.get("usable_available_offer") == "1" else None) + "**")
         st.caption(f"{_retailer(row)} · {_availability(row)}")
         st.button("Voir les offres", key=f"shortlist_open_{prefix}_{listing_id}", type="primary",
@@ -360,16 +371,17 @@ def _add_selection():
 def show_lists(catalog, open_listing):
     """Keep the comparison and the saved listings independent across pages."""
     rows, favorites = prepare_lists(catalog)
+    images = catalog.get("images") or {}
     if st.session_state.get("nav") == "Favoris":
         if not favorites:
             _empty_state("heart", "Aucun favori pour le moment",
-                         "Cliquez sur « Favori » sur un appareil pour le retrouver ici pendant votre visite.")
+                         "Cliquez sur « Favori » sur un appareil pour le retrouver ici.")
             return
-        _section_header("shortlist_favorites_header", f"Cette session · {len(favorites)} favoris",
+        _section_header("shortlist_favorites_header", f"Favoris enregistrés · {len(favorites)}",
                         "shortlist_clear_favorites", _clear_favorites)
         with st.container(key="shortlist_favorites_grid"):
             for row in favorites:
-                _show_card(row, "favorite", _remove_favorite, open_listing)
+                _show_card(row, "favorite", _remove_favorite, open_listing, images.get(row["listing_id"]))
         return
     if len(rows) < MAX_COMPARISON:
         choices = {r["listing_id"]: r for r in catalog["offers"]
@@ -393,7 +405,7 @@ def show_lists(catalog, open_listing):
         st.caption("Ajoutez un deuxième appareil pour obtenir un conseil.")
     with st.container(key="shortlist_compare_grid"):
         for row in rows:
-            _show_card(row, "compare", _remove_compare, open_listing)
+            _show_card(row, "compare", _remove_compare, open_listing, images.get(row["listing_id"]))
     if len(rows) < 2:
         return
     differences = st.checkbox("Afficher uniquement les différences", key="shortlist_differences_only")
@@ -419,4 +431,5 @@ def show_lists(catalog, open_listing):
                          index=[label for label, _ in specs])
     frame.index.name = "Caractéristique"
     st.dataframe(frame, use_container_width=True)
-    st.caption("★ Meilleure valeur parmi les offres comparables. La classe énergétique n’est classée qu’à échelle commune.")
+    st.caption("Non renseigné : donnée absente, jamais une valeur nulle. "
+               "★ Meilleure valeur parmi les offres comparables. La classe énergétique n’est classée qu’à échelle commune.")

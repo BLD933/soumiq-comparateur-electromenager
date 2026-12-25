@@ -158,7 +158,8 @@
 :is([class*="st-key-card_"],.st-key-model_actions) [data-testid="stColumn"] {width:100%; min-width:0}
 :is([class*="st-key-card_"],.st-key-model_actions) [data-testid="stColumn"] button p {font-size:14px}
 .model {display:flex; gap:14px; align-items:center; margin-bottom:12px}
-.picture {background:#F1F5FA; border-radius:12px; padding:6px; flex:none}
+.picture {position:relative; display:grid; place-items:center; width:88px; height:88px; background:#F1F5FA; border-radius:12px; padding:6px; flex:none; overflow:hidden}
+.picture .product-photo {position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:5px; border-radius:12px; background:#fff}
 .picture.refrigerator {background:#E8F4F4}
 .picture.dishwasher {background:#F1EFFB}
 .picture.oven,.picture.cooker {background:#FFF1E7}
@@ -193,7 +194,10 @@
     .st-key-map_nav button p {font-size:14px}
     [data-testid="stMainBlockContainer"] .st-key-decision > [data-testid="stHorizontalBlock"] {display:flex; flex-wrap:wrap; gap:12px}
     [data-testid="stMainBlockContainer"] .st-key-decision [class*="st-key-offer_"] [data-testid="stHorizontalBlock"] {
-        display:grid; grid-template-columns:minmax(0,1fr) 104px; gap:8px;
+        display:grid; grid-template-columns:minmax(0,1fr); gap:8px;
+    }
+    [data-testid="stMainBlockContainer"] .st-key-decision [class*="st-key-offer_"] [data-testid="stColumn"] {
+        width:100%; min-width:0;
     }
     .st-key-decision [class*="st-key-offer_"] a[kind] {padding:6px}
     .st-key-decision [class*="st-key-choose_"] button p {font-size:14px}
@@ -348,7 +352,6 @@
 }
 [data-testid="stMainBlockContainer"] .st-key-recommendation h3 {padding:0; color:var(--green)}
 .st-key-recommendation [data-testid="stLinkButton"] {margin-top:8px}
-[data-testid="stMainBlockContainer"] [class*="st-key-shortlist_compare_card_"] > div:nth-child(3) {margin-bottom:auto}
 @media(min-width:801px) and (max-width:1000px) {
     .st-key-masthead [role=radiogroup] label {padding:9px 7px}
     .st-key-masthead label p {font-size:14px}
@@ -845,6 +848,39 @@
 .st-key-destinations button[kind]:hover {background:none; color:var(--blue)}
 .st-key-destinations button[kind]:hover p {text-decoration:underline; text-underline-offset:3px}
 
+/* Observed price-drop ticker: movement is real data, never a prediction. */
+[data-testid="stMainBlockContainer"] .drop-ticker {
+    overflow:hidden; margin:6px 0 24px; padding:7px 0; border-block:1px solid var(--rule);
+    mask-image:linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+.drop-ticker-track {display:flex; width:max-content; animation:drop-ticker-scroll 42s linear infinite}
+.drop-ticker:hover .drop-ticker-track,
+.drop-ticker:focus-within .drop-ticker-track {animation-play-state:paused}
+.drop-ticker-group {display:flex; gap:10px; padding-right:10px; flex:none}
+.drop-ticker-item {
+    display:flex; align-items:center; gap:10px; min-height:54px; padding:8px 14px 8px 9px;
+    border:1px solid var(--rule); border-radius:999px; background:#fff; color:var(--ink);
+    text-decoration:none!important; white-space:nowrap;
+}
+.drop-ticker-item:hover {border-color:#b8cdf5; background:var(--pale)}
+.drop-ticker-pct {
+    padding:4px 8px; border-radius:999px; background:#ddf6eb; color:var(--green);
+    font-size:13px; font-weight:800; font-variant-numeric:tabular-nums;
+}
+.drop-ticker-copy {display:flex; flex-direction:column; line-height:1.3}
+[data-testid="stMainBlockContainer"] .drop-ticker-copy strong {font-size:13px; font-weight:700; color:var(--ink)}
+.drop-ticker-copy small {font-size:11.5px; color:var(--muted)}
+@keyframes drop-ticker-scroll {to {transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce) {
+    [data-testid="stMainBlockContainer"] .drop-ticker {overflow-x:auto; mask-image:none}
+    .drop-ticker-track {animation:none; transform:none}
+    .drop-ticker-group[aria-hidden="true"] {display:none}
+}
+@media(max-width:640px) {
+    .drop-ticker-item {max-width:82vw}
+    .drop-ticker-copy small {font-size:11px}
+}
+
 /* Product cards: semantic heading, one strong CTA, quiet secondary actions */
 [data-testid="stMainBlockContainer"] .name {
     padding:0; margin:0 0 3px; font-size:16.5px; font-weight:700; letter-spacing:-.02em;
@@ -1186,14 +1222,25 @@
     font-weight:650;
     letter-spacing:.01em;
 }
-[data-testid="stMainBlockContainer"] [class*="st-key-card_"] .card-kicker span:last-child {
-    color:var(--soum-cobalt);
-    background:var(--soum-cobalt-soft);
-    border:1px solid #d5e2fb;
-    border-radius:999px;
-    padding:3px 8px;
-    white-space:nowrap;
+.model-reference {font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+[data-testid="stMainBlockContainer"] .unit-price {font-size:12.5px; color:var(--muted); padding:2px 0 5px}
+[data-testid="stMainBlockContainer"] [class*="st-key-shortlist_compare_card_"] .picture,
+[data-testid="stMainBlockContainer"] [class*="st-key-shortlist_favorite_card_"] .picture {margin:0 auto 4px}
+[data-testid="stMainBlockContainer"] .price-heading {font-size:13px; font-weight:650; color:var(--ink)}
+[data-testid="stMainBlockContainer"] .price-line.best .amount {font-size:26px}
+[data-testid="stMainBlockContainer"] .price-line.old .amount,
+[data-testid="stMainBlockContainer"] .hero-offer.old .hero-offer-price strong,
+[data-testid="stMainBlockContainer"] .quote.old .amount {color:var(--muted)}
+[data-testid="stMainBlockContainer"] .best-price.old {background:var(--soft); border-left-color:var(--rule)}
+[data-testid="stMainBlockContainer"] .best-price.old .price {color:var(--ink)}
+[data-testid="stMainBlockContainer"] .similar-prices {
+    margin-top:12px; padding:12px; border:1px dashed var(--rule); border-radius:8px; background:var(--soft);
 }
+[data-testid="stMainBlockContainer"] .similar-prices .price-line .amount {font-size:16px; color:var(--muted)}
+[data-testid="stMainBlockContainer"] [class*="st-key-offer_"]:has(.quote.similar) {
+    background:var(--soft); border-style:dashed;
+}
+[data-testid="stMainBlockContainer"] .quote.similar .amount {font-size:18px; color:var(--muted)}
 [data-testid="stMainBlockContainer"] .retailer-row {
     display:flex;
     flex-wrap:wrap;

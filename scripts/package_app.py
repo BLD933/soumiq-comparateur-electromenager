@@ -78,6 +78,9 @@ def main():
     except ValueError as exc:
         parser.error(str(exc))
     files = BASE_FILES + snapshot_files(snapshot)
+    optional_images = f'data/processed/{SNAPSHOTS[snapshot][1]}/product_images.csv'
+    if (ROOT / optional_images).is_file() and optional_images not in files:
+        files += (optional_images,)
     missing = [name for name in files if not (ROOT / name).is_file()]
     if missing:
         parser.error('Missing runtime files: ' + ', '.join(missing))

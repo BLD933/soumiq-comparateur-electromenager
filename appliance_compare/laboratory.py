@@ -55,6 +55,20 @@ def _alert(row, cutoff) -> bool:
     return bool(row.probability >= cutoff)
 
 
+def threshold_summary(cases, cutoff):
+    """Basic holdout outcomes at the currently selected alert threshold."""
+    actual = (cases["min_future_cents"].astype("int64") * 10
+              <= cases["price_cents"].astype("int64") * 9)
+    alert = cases["probability"].astype(float) >= cutoff
+    tp = int((actual & alert).sum())
+    fp = int((~actual & alert).sum())
+    fn = int((actual & ~alert).sum())
+    n = len(cases)
+    return dict(n=n, positives=int(actual.sum()), base_rate=float(actual.mean()) if n else None,
+                alerts=int(alert.sum()), precision=tp / (tp + fp) if tp + fp else None,
+                recall=tp / (tp + fn) if tp + fn else None)
+
+
 def build_deck(cases: pd.DataFrame, rng: random.Random | None = None,
                rounds: int = 5) -> list[tuple[str, str, str, str]]:
     """Sample ``rounds`` distinct products, one random forecast day each."""
@@ -241,18 +255,25 @@ def _preselect_from_url(groups):
 
 def replay_chart(window, target, currency, revealed, day=0):
     fig = go.Figure()
-    add_prices(fig, window.iloc[:30], currency)
-    fig.add_hline(y=target / 100, line_dash="dash", line_color="#B45309", line_width=2)
+    add_prices(fig, window.iloc[:30], currency, "Prix observé avant")
+    fig.add_hline(y=target / 100, line_dash="dash", line_color="#B45309", line_width=2,
+                  annotation_text="Objectif : -10 %", annotation_position="top left",
+                  annotation_font=dict(color="#92400E", size=11))
     fig.add_vline(x=window.index[29], line_color="#52627A", line_width=1)
-    fig.add_vrect(x0=window.index[30], x1=window.index[44], fillcolor="#EDF3FF", layer="below", line_width=0)
-    fig.update_xaxes(range=[window.index[0], window.index[44]])
+    fig.add_annotation(x=window.index[29], y=1, yref="paper", text="Départ", showarrow=False,
+                       xanchor="right", yanchor="bottom", font=dict(color="#52627A", size=11))
+    fig.add_vrect(x0=window.index[30], x1=window.index[44], fillcolor="#EDF3FF", layer="below", line_width=0,
+                  annotation_text="15 jours suivants", annotation_position="top left",
+                  annotation_font=dict(color="#53627A", size=10))
     if revealed or day:
         visible = window.iloc[29:] if revealed else future_slice(window, day)
-        add_prices(fig, visible, currency, "Jours suivants", "#087F5B")
+        add_prices(fig, visible, currency, "Prix observé après", "#087F5B")
     if revealed:
         future = window.iloc[30:]
         fig.add_scatter(x=[future.idxmin()], y=[future.min() / 100], marker=dict(size=13, color="#087F5B"),
-                        name="Minimum", mode="markers", hoverinfo="skip")
+                        name="Minimum réel", mode="markers", hoverinfo="skip")
+    fig.update_xaxes(title_text="Date", range=[window.index[0], window.index[44]])
+    fig.update_yaxes(title_text=f"Prix ({currency})")
     draw(fig)
 
 
@@ -278,15 +299,18 @@ def play_round(row, window, cutoff, challenge, current, deck_info=None):
     answer, revealed = current["answer"], current["revealed"]
     plot, summary = st.columns([2.2, 1])
     with plot:
+        st.subheader("Prix réellement observés", anchor=False)
         baseline, goal = st.columns(2)
         baseline.metric("Prix de départ", format_price(_mad_cents(price, row.currency)))
-        goal.metric("Prix cible", format_price(target_mad))
+        goal.metric("Objectif : −10 %", format_price(target_mad))
         replay_chart(_mad_cents(window, row.currency), target_mad, "MAD", revealed,
                      0 if revealed else clamp_reveal_days(current.get("revealed_days", 0)))
-        st.caption("Pointillés : objectif de baisse de 10 %. Trait vertical : date de prévision. "
-                   "Zone bleue : les 15 jours suivants. "
-                   + ("Les 15 jours et le verdict sont maintenant révélés." if revealed else
-                      "Le graphique révèle les jours intermédiaires pas à pas ; le dernier jour et le verdict restent masqués."))
+        st.caption("Les courbes montrent des prix réels, pas des prix prédits. "
+                   "Le modèle estime une probabilité de baisse, affichée séparément. "
+                   "Une baisse d’au moins 10 % est atteinte si le prix touche ou passe sous les pointillés orange "
+                   "dans les 15 jours suivants (zone bleue). "
+                   + ("Courbe verte : les 15 jours observés après le départ sont révélés." if revealed else
+                      "Les prix après le départ sont masqués jusqu’à leur révélation."))
         if not revealed and (not challenge or answer is not None):
             days = clamp_reveal_days(current.get("revealed_days", 0))
             st.button(f"Afficher le jour intermédiaire suivant ({days}/{MAX_REVEALED_DAYS})", key="reveal_next_day",
@@ -306,8 +330,8 @@ def play_round(row, window, cutoff, challenge, current, deck_info=None):
         if challenge:
             locked = " verrouillée" if deck_info else ""
             st.caption("Votre réponse" + locked + " : " + ("baisse d’au moins 10 %" if answer else "pas de baisse de 10 %"))
-        st.subheader(row.get("model_name", "Random Forest v1"), anchor=False)
-        st.metric("Probabilité de baisse", percent(row.probability))
+        st.subheader("Probabilité d’une baisse d’au moins 10 %", anchor=False)
+        st.metric("Dans les 15 jours", percent(row.probability))
         st.html(f'<div class="meter"><div style="width:{row.probability * 100}%"></div>'
                 f'<i style="left:{cutoff * 100}%"></i></div><div class="scale"><span>0 %</span><span>100 %</span></div>')
         st.write(f"**{'Alerte' if alert else 'Pas d’alerte'}** · Seuil : {percent(cutoff, 2)}")
@@ -413,6 +437,22 @@ def show_replay(root: Path) -> None:
             st.info(DEMO_ERROR)
             return
         st.caption("Score calculé à la demande avec les prix connus à la date choisie. Les jours suivants servent au verdict.")
+    with st.expander("Seuil d’alerte et performance historique", expanded=False):
+        cutoff = st.slider("Seuil d’alerte du modèle", 0.05, 0.90,
+                           float(report["selected_threshold"]), 0.01, format="%.2f", key="model_cutoff")
+        summary = threshold_summary(cases, cutoff)
+        metric_columns = st.columns(4)
+        metric_columns[0].metric("Fenêtres holdout", summary["n"])
+        metric_columns[1].metric("Taux de baisse", percent(summary["base_rate"]) if summary["base_rate"] is not None else "—")
+        metric_columns[2].metric("Précision au seuil", percent(summary["precision"]) if summary["precision"] is not None else "—")
+        metric_columns[3].metric("Rappel au seuil", percent(summary["recall"]) if summary["recall"] is not None else "—")
+        held = report.get("holdout_metrics", {})
+        st.caption(f"Alertes déclenchées : {summary['alerts']} sur {summary['n']} fenêtres holdout. "
+                   "Le taux de baisse est la fréquence observée, pas une probabilité du modèle. "
+                   f"Précision moyenne {percent(held['average_precision'])} · ROC-AUC {percent(held['roc_auc'])} "
+                   "sur le holdout complet." if held.get("average_precision") is not None
+                   and held.get("roc_auc") is not None else
+                   "Le taux de baisse est la fréquence observée, pas une probabilité du modèle.")
     deck_mode = mode == DECK_MODE
     challenge = mode not in ("Explorer", LIVE_MODE)
     if challenge or live:
@@ -469,8 +509,7 @@ def show_replay(root: Path) -> None:
         window = replay_window(panel, row)
         if live:
             row = row.copy()
-            row["probability"], cutoff = score_replay_v5(root, panel, row)
-            row["model_name"] = "Ensemble v5"
+            row["probability"], _ = score_replay_v5(root, panel, row)
     except (ValueError, TypeError, KeyError, OverflowError):
         st.info(DEMO_ERROR)
         return
