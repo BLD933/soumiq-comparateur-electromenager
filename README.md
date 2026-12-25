@@ -1,6 +1,6 @@
 # Comparateur intelligent des prix d’électroménager
 
-**URL Streamlit Community Cloud :** https://comparateur-electromenager-jagerwbzvziutucregdalv.streamlit.app/ (branche `main`, fichier `app.py`). Accès public, catalogue, prévisions, carte et parcours d'accueil vérifiés dans un navigateur le 20 décembre 2026 après réveil de l'application.
+**URL Streamlit Community Cloud :** https://soumiq-comparateur-electromenager-hdtececaeoqe82ew5yva6e.streamlit.app/ (branche `main`, fichier `app.py`). Accès public.
 
 **Prévisions — devise unique MAD :** tous les prix sont exprimés en **dirham marocain (MAD)**. Le panneau historique `external15` a été converti une fois en MAD aux taux fixes du 7 février 2025 (EUR 10,3835 ; GBP 12,4575 ; USD 10,0109 MAD, arrondi au centime), les doublons produit-jour ont été réduits au minimum quotidien, puis le modèle v5 a été réentraîné et le rejeu régénéré ; aucun EUR, GBP ou USD ne subsiste dans les données livrées.
 
