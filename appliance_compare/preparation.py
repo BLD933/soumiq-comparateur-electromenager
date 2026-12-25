@@ -42,7 +42,12 @@ _CATEGORIES = (
 _CATEGORY_PATTERNS = [(name, re.compile(pattern)) for name, pattern in _CATEGORIES]
 _CONDITION = re.compile(r"\b(?:reconditionne\w*|occasion|open box|refurbished|deball\w*|exposition)\b")
 _BUNDLE = re.compile(r"\b(?:pack|bundle|lot de|ensemble de)\b|\s\+\s")
-_ACCESSORY = re.compile(r"^(?:accessoires?|filtres?|joints?|housses?|paniers?|tuyaux|kits?|resistances?|moteurs?|pompes?|pieces?|supports?|tablettes?|portes?)\b")
+_ACCESSORY = re.compile(r"^(?:accessoires?|filtres?|joints?|housses?|paniers?|tuyaux|kits?|resistances?|moteurs?|pompes?|pieces?|supports?|tablettes?|portes?|raccords?)(?:$| )")
+
+
+def is_accessory_title(value: str | None) -> bool:
+    """Recognize clearly accessory-led titles before they enter the appliance UI."""
+    return bool(_ACCESSORY.match(normalize_text(value) or ""))
 _MICROWAVE = re.compile(r"\b(?:micro ondes?|microwaves?)\b")
 _BRANDS = (
     "arthur martin", "la germania", "golden star", "general electric",
@@ -110,7 +115,7 @@ def prepare_listing(row: dict[str, Any], *, expanded: bool = False) -> dict[str,
         status, reason = "excluded", "used_refurbished_or_open_box"
     elif _BUNDLE.search(title) or _BUNDLE.search(raw_title):
         status, reason = "excluded", "bundle"
-    elif _ACCESSORY.search(title) or (expanded and re.search(
+    elif is_accessory_title(title) or (expanded and re.search(
             r"\b(?:pour (?:aspirateur|micro ondes|cafetiere|fer a repasser)|sacs? aspirateurs?|accessoires?|pieces detachees)\b", title)):
         status, reason = "excluded", "accessory"
     elif not expanded and _MICROWAVE.search(title):

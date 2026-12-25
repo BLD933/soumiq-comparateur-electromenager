@@ -19,7 +19,8 @@ import warnings
 import joblib
 import pandas as pd
 
-from appliance_compare.normalize import normalize_text
+from appliance_compare.normalize import normalize_energy_class, normalize_text
+from appliance_compare.preparation import is_accessory_title
 from scripts.audit_matching import comparison, confirmed_counts, exact_key, load_inputs
 
 CATEGORIES = {"refrigerator", "washing_machine", "dishwasher", "oven", "cooker"}
@@ -222,12 +223,16 @@ def load_catalog(root: Path, annotations: Path | None = None, snapshot: str | No
             raise ValueError(f"Contradictory usable-offer flag: {listing_id}")
         if urlsplit(row["product_url"]).scheme != "https":
             raise ValueError(f"Non-HTTPS product source: {listing_id}")
+    accepted_count = len(offers)
+    excluded_accessory_ids = {row["listing_id"] for row in offers if is_accessory_title(row.get("raw_title"))}
+    offers = [row for row in offers if row["listing_id"] not in excluded_accessory_ids]
+    eligible = {listing_id: row for listing_id, row in eligible.items() if listing_id not in excluded_accessory_ids}
     confirmed = {}
     if annotations is not None:
         _, checked_eligible, _, _ = load_inputs(paths["db"], paths["scoped_listings"])
         _, audit = confirmed_counts(annotations, checked_eligible)
         confirmed = {listing_id: group["canonical_group_id"]
-                     for group in audit["groups"] for listing_id in group["listing_ids"]}
+                     for group in audit["groups"] for listing_id in group["listing_ids"] if listing_id in eligible}
     struck_by_listing = _latest_struck_by_listing(paths["db"])
     for row in offers:
         row.setdefault("struck_price_mad_cents", "")
@@ -240,7 +245,8 @@ def load_catalog(root: Path, annotations: Path | None = None, snapshot: str | No
             buckets.setdefault(key, set()).add(row["retailer_id"])
     return {"offers": offers, "eligible": eligible, "confirmed_memberships": confirmed,
             "snapshot": snapshot_name, "snapshot_label": snapshot_name,
-            "counts": {"in_scope_listings": len(eligible), "primary_parser_accepted": len(offers),
+            "counts": {"in_scope_listings": len(eligible), "primary_parser_accepted": accepted_count,
+                       "excluded_accessories": len(excluded_accessory_ids),
                        "available_priced_offers": sum(row["usable_available_offer"] == "1" for row in offers),
                        "provisional_exact_groups": sum(len(retailers) >= 2 for retailers in buckets.values()),
                        "confirmed_products": len(set(confirmed.values()))}}
@@ -718,7 +724,7 @@ def _filtered_offers(offers, filters):
     for row in rows:
         if filters.get("capacity") and capacity_label(row) != filters["capacity"]:
             continue
-        if filters.get("energy") and row.get("raw_energy_class") != filters["energy"]:
+        if filters.get("energy") and normalize_energy_class(row.get("raw_energy_class")) != normalize_energy_class(filters["energy"]):
             continue
         if bounds:
             price = _positive_cents(row["price_mad_cents"])

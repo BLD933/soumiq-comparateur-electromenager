@@ -40,6 +40,14 @@ class ThresholdSummaryTests(unittest.TestCase):
 
 
 class SharedStateTests(unittest.TestCase):
+
+    def test_shared_comparator_url_opens_comparator(self):
+        from streamlit.testing.v1 import AppTest
+        app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=30)
+        app.query_params["cmp"] = "seed_015ea8042b6e92c1c630"
+        app.run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.radio(key="nav").value, "Comparateur")
     def test_shared_catalogue_url_restores_filters_and_shortlist(self):
         from streamlit.testing.v1 import AppTest
         app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=30)
@@ -49,7 +57,7 @@ class SharedStateTests(unittest.TestCase):
         app.query_params["cmp"] = "seed_015ea8042b6e92c1c630"
         app.run()
         self.assertFalse(app.exception)
-        self.assertEqual(app.radio(key="nav").value, "Produits")
+        self.assertEqual(app.radio(key="nav").value, "Comparateur")
         self.assertEqual(app.session_state["filters"]["sort"], "Prix par unité")
         self.assertIn("seed_015ea8042b6e92c1c630", app.session_state["shortlist_favorite_ids"])
         self.assertIn("seed_015ea8042b6e92c1c630", app.session_state["shortlist_compare_ids"])

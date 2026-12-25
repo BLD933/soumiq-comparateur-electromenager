@@ -16,7 +16,7 @@ from unittest import mock
 from appliance_compare.app_data import (
     catalog_snapshot_paths, resolve_catalog_snapshot,
     catalog_cards, format_price, listing_history, load_replay, replay_window, search_results, shopper_offers,
-    comparable_offers, filter_offers, market_position, market_position_display, provisional_prices,
+    comparable_offers, filter_offers, market_position, market_position_display, provisional_prices, _filtered_offers,
     listing_price_stats, listing_price_stats_display, load_catalog, load_verified_stores, offer_table, promotion_depth_display,
 )
 
@@ -73,11 +73,33 @@ class ComparisonTests(unittest.TestCase):
 
 
 class InputValidationTests(unittest.TestCase):
+
+    def test_accessory_listing_is_excluded_from_appliance_catalog(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            appliance = listing("machine", "one")
+            accessory = listing("raccord", "two", raw_title="RACCORD POUR MACHINE A LAVER WPRO",
+                                price_mad_cents="5000")
+            self.write_catalog(root, appliance)
+            write_csv(root / "data/processed/run13_catalog/scoped_listings.csv",
+                      [dict(appliance, scope_status="in_scope", source_type="retailer"),
+                       dict(accessory, scope_status="in_scope", source_type="retailer")])
+            write_csv(root / "data/processed/run13_catalog/primary_offer_listings.csv", [appliance, accessory])
+            catalog = load_catalog(root)
+            self.assertEqual([row["listing_id"] for row in catalog["offers"]], ["machine"])
+            self.assertEqual(catalog["counts"]["excluded_accessories"], 1)
+
     def write_catalog(self, root, offer, scope_status="in_scope"):
         processed = root / "data/processed"
         scoped = dict(offer, scope_status=scope_status, source_type="retailer")
         write_csv(processed / "run13_catalog/scoped_listings.csv", [scoped])
         write_csv(processed / "run13_catalog/primary_offer_listings.csv", [offer])
+
+    def test_energy_filter_matches_normalized_values(self):
+        rows = [listing("a", "one", raw_energy_class=" A "),
+                listing("b", "two", raw_energy_class="A+")]
+        selected = list(_filtered_offers(rows, {"energy": "a", "available_only": True}))
+        self.assertEqual([row["listing_id"] for row in selected], ["a"])
 
     def test_tax_quarantine_and_scope_exclusions_cannot_enter_clean_offers(self):
         for changes, scope in [({"primary_offer_status": "quarantined"}, "in_scope"), ({}, "excluded")]:

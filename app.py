@@ -99,9 +99,11 @@ def restore_catalog_from_url():
     if not signature:
         return
     params = dict(signature)
-    if (any(key in params for key in ("q", "cat", "brand", "cap", "energy", "avail", "min", "max",
-                                      "minret", "sort", "page")) and not params.get("fiche")
-            and "mode" not in st.query_params):
+    if params.get("cmp") and "mode" not in st.query_params:
+        st.session_state.nav = "Comparateur"
+    elif (any(key in params for key in ("q", "cat", "brand", "cap", "energy", "avail", "min", "max",
+                                        "minret", "sort", "page")) and not params.get("fiche")
+          and "mode" not in st.query_params):
         st.session_state.nav = "Produits"
     filters = DEFAULTS.copy()
     filters.update({
@@ -690,6 +692,7 @@ def show_products(catalog: dict) -> None:
         return
     total = f"{len(results):,}".replace(",", " ")
     st.header(f"{total} résultat{'s' if len(results) > 1 else ''}", anchor=f"results-page-{page}")
+    st.caption("Le compteur Accueil porte sur les offres détaillants avec prix ; ici, chaque résultat est une fiche, qui peut regrouper plusieurs offres confirmées.")
     show_cards(results[page * 12:(page + 1) * 12], "results", catalog)
     if not last:
         return
@@ -992,7 +995,8 @@ def show_methodology(catalog: dict | None) -> None:
         annotation_env = os.environ.get("APPLIANCE_CONFIRMED_ANNOTATIONS")
         st.write(f"Déclarations actives : {Path(annotation_env).name}." if annotation_env
                  else "Aucune déclaration de groupe n’est active dans cette instance.")
-        st.write(f"{counts['primary_parser_accepted']} fiches acceptées par l’analyseur principal. "
+        st.write(f"{counts['primary_parser_accepted']} fiches acceptées par l’analyseur principal ; "
+                 f"{counts.get('excluded_accessories', 0)} accessoires retirés de l’affichage grand public. "
                  "Les anciens prix hors taxes ou ambigus restent en quarantaine.")
         coverage = declared_group_coverage(catalog)
         st.write(f"Ensembles déclarés multi-enseignes utilisables : {coverage['usable_multi_retailer_sets']} ; "
