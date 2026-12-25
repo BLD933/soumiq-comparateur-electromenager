@@ -46,7 +46,7 @@ class ShopperPresentationTests(unittest.TestCase):
             show_price_card(card, "fixture", {"provisional_prices": {}})
         html = BeautifulSoup(ui.html.call_args.args[0], "html.parser")
         self.assertEqual(html.select_one(".price-line.best .amount").text, "1 500 MAD")
-        self.assertEqual(html.select_one(".price-heading").text, "Plus bas prix au relevé")
+        self.assertIsNone(html.select_one(".price-heading"))
         self.assertEqual(html.select_one(".similar-prices .amount").text, "100 MAD")
         self.assertNotIn("good", html.select_one(".price-line.best .amount").get("class", []))
         self.assertIn(identity(cheap), html.select_one(".model-reference").text)
@@ -59,14 +59,11 @@ class ShopperPresentationTests(unittest.TestCase):
 
     @mock.patch("appliance_compare.presentation.datetime")
     def test_warning_starts_after_seven_days_without_hiding_price(self, clock):
-        from app import price_heading, price_line
+        from app import price_line
         clock.now.return_value.date.return_value = date(2026, 12, 25)
         row = listing("a", "one", observed_at_utc="2026-12-18T12:00:00Z")
-        self.assertEqual(price_heading([row, row]), "Meilleur prix observé")
         self.assertIn("good", BeautifulSoup(price_line(row, best=True), "html.parser").select_one(".amount")["class"])
         row["observed_at_utc"] = "2026-12-17T12:00:00Z"
-        self.assertEqual(price_heading([row, row]), "Plus bas prix au relevé")
-        self.assertEqual(price_heading([row]), "Dernier prix observé")
         self.assertIn("1 234,50 MAD", price_line(row, best=True))
         self.assertNotIn("good", BeautifulSoup(price_line(row, best=True), "html.parser").select_one(".amount")["class"])
 

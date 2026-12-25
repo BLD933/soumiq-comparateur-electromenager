@@ -391,33 +391,12 @@ def observed_drops(db, stamp):
         return []
 
 
-def _drop_ticker_item(change, key, row, before, after, start, end, duplicate=False):
-    tabindex = ' tabindex="-1"' if duplicate else ""
-    pct = f"−{change:.1%}".replace(".", ",")
-    return (f'<a class="drop-ticker-item" href="?fiche={quote(key)}"{tabindex}>'
-            f'<span class="drop-ticker-pct">{pct}</span>'
-            f'<span class="drop-ticker-copy"><strong>{escape(product_title(row))}</strong>'
-            f'<small>{escape(retailer_label(row["retailer_id"]))} · '
-            f'{escape(format_price(before))} → {escape(format_price(after))} · '
-            f'{french_date(start)} → {french_date(end)}</small></span></a>')
-
-
-def _promo_ticker_item(row, discount, duplicate=False):
-    tabindex = ' tabindex="-1"' if duplicate else ""
-    pct = f"−{discount:.1f}".replace(".", ",") + " %"
-    before = int(float(row["struck_price_mad_cents"]))
-    return (f'<a class="drop-ticker-item" href="?fiche={quote(row["listing_id"])}"{tabindex}>'
-            f'<span class="drop-ticker-pct">{pct}</span>'
-            f'<span class="drop-ticker-copy"><strong>{escape(product_title(row))}</strong>'
-            f'<small>{escape(retailer_label(row["retailer_id"]))} · '
-            f'{escape(format_price(before))} barré → {escape(format_price(cents(row)))} · '
-            f'relevé {french_date(row["observed_at_utc"])}</small></span></a>')
-
-
-def _ticker(items, repeat, label):
-    st.html(f'<div class="drop-ticker" role="region" aria-label="{escape(label, quote=True)}">'
-            f'<div class="drop-ticker-track"><div class="drop-ticker-group">{items}</div>'
-            f'<div class="drop-ticker-group" aria-hidden="true">{repeat}</div></div></div>')
+def _deal_row(href, pct, title, meta):
+    return (
+        f'<a class="home-deal-row" href="{href}">'
+        f'<span class="home-deal-pct">{pct}</span>'
+        f'<span class="home-deal-copy"><strong>{escape(title)}</strong><small>{escape(meta)}</small></span>'
+        '<span class="home-deal-arrow" aria-hidden="true">→</span></a>')
 
 
 def show_drops(catalog, by_id):
@@ -433,12 +412,15 @@ def show_drops(catalog, by_id):
         if len(drops) == 5:
             break
     if drops:
-        st.header("Les plus fortes baisses observées", anchor=False)
-        st.caption("Deux derniers prix disponibles chez la même enseigne, sans interpolation. "
-                   "Survolez pour mettre en pause.")
-        items = "".join(_drop_ticker_item(*drop) for drop in drops)
-        repeat = "".join(_drop_ticker_item(*drop, duplicate=True) for drop in drops)
-        _ticker(items, repeat, "Baisses de prix récemment observées")
+        pct = f"−{change:.1%}".replace(".", ",")
+        rows = [_deal_row(f'?fiche={quote(key)}', f'−{change:.1%}'.replace(".", ","),
+                          product_title(row), f"{retailer_label(row['retailer_id'])} · "
+                          f"{format_price(before)} → {format_price(after)} · "
+                          f"{french_date(start)} → {french_date(end)}")
+                for change, key, row, before, after, start, end in drops]
+        st.header("Baisses observées", anchor=False)
+        st.caption("Deux derniers prix disponibles chez la même enseigne, sans interpolation.")
+        st.html('<div class="home-deal-list">' + "".join(rows) + '</div>')
         return
     promotions = []
     for row in catalog["offers"]:
@@ -450,85 +432,89 @@ def show_drops(catalog, by_id):
     promotions.sort(key=lambda item: item[0], reverse=True)
     if not promotions:
         return
-    promotions = promotions[:5]
-    st.header("Remises affichées par les enseignes", anchor=False)
-    st.caption("Prix barré comparé au prix affiché au relevé. Promesse commerciale, pas une baisse historique. "
-               "Survolez pour mettre en pause.")
-    items = "".join(_promo_ticker_item(row, discount) for discount, row in promotions)
-    repeat = "".join(_promo_ticker_item(row, discount, duplicate=True) for discount, row in promotions)
-    _ticker(items, repeat, "Remises affichées par les enseignes")
+    retailers_seen, diverse = set(), []
+    for depth, row in promotions:
+        if row["retailer_id"] in retailers_seen:
+            continue
+        retailers_seen.add(row["retailer_id"])
+        diverse.append((depth, row))
+        if len(diverse) == 5:
+            break
+    promotions = diverse
+    rows = [_deal_row(f'?fiche={quote(row["listing_id"])}',
+                      f"−{discount:.1f}".replace(".", ",") + " %", product_title(row),
+                      f"{retailer_label(row['retailer_id'])} · "
+                      f"{format_price(int(float(row['struck_price_mad_cents'])))} barré → "
+                      f"{format_price(cents(row))} · relevé {french_date(row['observed_at_utc'])}")
+            for discount, row in promotions]
+    if len(retailers_seen) == 1:
+        retailer = retailer_label(promotions[0][1]["retailer_id"])
+        heading = f"Remises {retailer}"
+    else:
+        heading = "Remises affichées"
+    st.header(heading, anchor=False)
+    st.caption("Prix barré comparé au prix affiché au relevé. Promesse commerciale, pas une baisse historique.")
+    st.html('<div class="home-deal-list">' + "".join(rows) + '</div>')
 
 
-def hero_preview(card, image_url=None):
-    """Compact snapshot using real catalog prices, not a decorative mock-up."""
+def home_spotlight(card, catalog):
     row = card["selected"]
-    category = row["prepared_category"]
-    prices = priced_rows(card["members"])[:2] or [row]
-    offers = []
-    for index, offer in enumerate(prices):
-        amount = format_price(cents(offer)) if offer["usable_available_offer"] == "1" and cents(offer) else "Prix indisponible"
-        best = index == 0 and len(prices) > 1
-        badge = f'<span class="hero-best">{price_heading(prices)}</span>' if best else ""
-        offers.append(
-            f'<div class="hero-offer {"recent" if recent_price(offer) else "old"}"><div><strong>{escape(retailer_label(offer["retailer_id"]))}</strong>'
-            f'<span class="meta">{freshness_dot(offer)}{AVAILABILITY_LABELS[offer["availability_status"]]}</span></div>'
-            f'<div class="hero-offer-price"><strong class="{"good" if best and recent_price(offer) else ""}">{amount}</strong>{badge}</div></div>'
-        )
+    image = catalog.get("images", {}).get(row["listing_id"])
+    priced = row["usable_available_offer"] == "1" and cents(row) is not None
+    amount = format_price(cents(row)) if priced else "Prix indisponible"
+    offers = len(priced_rows(card["members"]))
+    offer_label = "1 offre" if offers == 1 else f"{offers} offres comparées"
     return (
-        '<div class="hero-preview">'
-        '<div class="hero-card-top"><span>Aperçu du catalogue</span><span>Prix relevés en ligne</span></div>'
-        f'<div class="model">{product_picture(category, image_url)}'
-        f'<div><div class="hero-title">{escape(product_title(row))}</div>'
-        f'<div class="meta model-reference">{escape(identity(row))}</div></div></div>'
-        f'<div class="hero-offers">{"".join(offers)}</div></div>'
-    )
+        '<div class="home-spotlight">'
+        f'<div class="home-spotlight-media">{product_picture(row["prepared_category"], image)}</div>'
+        '<div class="home-spotlight-body"><span class="home-spotlight-kicker">Offre à la une</span>'
+        f'<h2>{escape(product_title(row))}</h2><p class="meta">{escape(identity(row))}</p>'
+        f'<div class="home-spotlight-price">{escape(amount)}</div>'
+        f'<p class="meta home-spotlight-meta">{freshness_dot(row)}{escape(retailer_label(row["retailer_id"]))} · '
+        f'{escape(AVAILABILITY_LABELS[row["availability_status"]])} · {escape(offer_label)}</p>'
+        f'<a class="home-spotlight-cta" href="?fiche={quote(row["listing_id"])}">Voir les offres</a></div></div>')
 
 
 def show_home(catalog: dict) -> None:
     available = filter_offers(catalog["offers"])
     picks = list(recommended(catalog))
-    example = picks.pop(0) if picks else None
-    project_steps = (
-        ("Trouver un appareil", "Cherchez par marque, catégorie ou référence.",
-         "Ouvrir le catalogue", start_search, ()),
-        ("Comparer les offres en ligne", "Comparez jusqu’à trois appareils d’une même catégorie.",
-         "Ouvrir le comparateur", navigate, ("Comparateur",)),
-        ("Localiser les magasins", "Repérez les adresses; les prix et stocks par agence ne sont pas vérifiés.",
-         "Ouvrir la carte", navigate, ("Magasins",)),
-        ("Tester le modèle sur des prix historiques", "Observez le score, puis révélez les jours suivants et le verdict.",
-         "Tester le modèle", navigate, ("Prévisions",)),
-    )
-    with st.container(key="showcase"):
-        hero = st.container(key="hero")
-        preview = st.container(key="hero_preview") if example else None
-    with hero:
-        st.html('<h1>Le bon appareil.<br><span>Au meilleur prix.</span></h1>'
-                '<p>Comparez les prix de l’électroménager au Maroc.</p>')
-        with st.form("home_search", border=False):
-            field, submit = st.columns([4, 1])
-            field.text_input("Rechercher un appareil", key="home_query", label_visibility="collapsed",
-                             placeholder="Marque ou modèle…")
-            submit.form_submit_button("Rechercher", type="primary", on_click=submit_home,
-                                      use_container_width=True)
-        with st.container(key="suggestions"):
-            st.caption("Essayez")
-            for term in ("SMS46NI20V", "Four Bosch", "تلاجة"):
-                st.button(term, key=f"quick_{term}", on_click=start_search, args=(term,))
-        retailer_count = len({row["retailer_id"] for row in available})
-        category_count = len({row["prepared_category"] for row in available if row["prepared_category"]})
-        available_count = f"{len(available):,}".replace(",", " ")
-        st.html(
-            '<div class="hero-signals">'
-            f'<div class="hero-signal"><strong>{available_count}</strong><span>offres avec prix</span></div>'
-            f'<div class="hero-signal"><strong>{retailer_count}</strong><span>enseignes visibles</span></div>'
-            f'<div class="hero-signal"><strong>{category_count}</strong><span>catégories</span></div>'
-            '</div>'
-        )
-    if preview is not None:
-        with preview:
-            st.html(hero_preview(example, catalog.get("images", {}).get(example["selected"]["listing_id"])))
-            st.button("Voir les offres", key="hero_example_open", type="primary", use_container_width=True,
-                      on_click=open_listing, args=(example["selected"]["listing_id"],))
+    by_id = {row["listing_id"]: row for row in catalog["offers"]}
+    retailer_count = len({row["retailer_id"] for row in available})
+    category_count = len({row["prepared_category"] for row in available if row["prepared_category"]})
+    available_count = f"{len(available):,}".replace(",", " ")
+    observed_dates = []
+    for row in available:
+        try:
+            observed_dates.append(pd.Timestamp(row.get("observed_at_utc")))
+        except (TypeError, ValueError):
+            continue
+    trust = []
+    if observed_dates:
+        trust.append("Dernier relevé le " + french_date(max(observed_dates).date()))
+    trust.append("Prix relevés en ligne au Maroc · vérifiez les frais et le stock chez l’enseigne")
+    with st.container(key="home_intro"):
+        intro_column, spotlight_column = st.columns([1.32, 0.68], gap="large")
+        with intro_column:
+            st.html('<div class="home-masthead"><h1>Comparateur de prix d’électroménager au Maroc</h1>'
+                    f'<p class="home-trust">{escape(" · ".join(trust))}</p></div>')
+            with st.form("home_search", border=False):
+                field, submit = st.columns([5, 1])
+                field.text_input("Rechercher un appareil", key="home_query", label_visibility="collapsed",
+                                 placeholder="Marque, modèle ou référence…")
+                submit.form_submit_button("Rechercher", type="primary", on_click=submit_home,
+                                          use_container_width=True)
+            with st.container(key="suggestions"):
+                st.caption("Essayez")
+                for term in ("SMS46NI20V", "Four Bosch", "تلاجة"):
+                    st.button(term, key=f"quick_{term}", on_click=start_search, args=(term,))
+            st.html('<div class="home-stats">'
+                    f'<span><strong>{available_count}</strong>offres avec prix</span>'
+                    f'<span><strong>{retailer_count}</strong>enseignes visibles</span>'
+                    f'<span><strong>{category_count}</strong>catégories avec prix</span>'
+                    '</div>')
+        if picks:
+            with spotlight_column:
+                st.html(home_spotlight(picks[0], catalog))
     with st.container(key="browse"):
         st.header("Explorer par catégorie", anchor=False)
         st.button("Tout le catalogue", key="all_products", on_click=start_search)
@@ -548,19 +534,24 @@ def show_home(catalog: dict) -> None:
                 st.html(category_mosaic(category, image_groups.get(category, [])))
                 st.button(name, key=f"category_{category}", use_container_width=True,
                           on_click=start_search, kwargs={"category": category})
-                st.html(f'<div class="meta">{count} offre{"s" if count != 1 else ""}</div>')
+                prices = [cents(r) for r in available
+                          if r["prepared_category"] == category and cents(r) is not None]
+                price_text = ""
+                if prices:
+                    price_text = (f" · {format_price(min(prices)).replace(' MAD', '')}"
+                                  f"–{format_price(max(prices))}")
+                st.html(f'<div class="meta">{count} offre{"s" if count != 1 else ""}{price_text}</div>')
     if not catalog["offers"]:
         st.info("Aucune offre disponible pour le moment.")
         return
-    by_id = {row["listing_id"]: row for row in catalog["offers"]}
+    if picks[1:4]:
+        st.header("Notre sélection", anchor=False)
+        show_cards(picks[1:4], "discover", catalog)
     show_drops(catalog, by_id)
     if st.session_state.recent_ids:
         st.header("Consultés récemment", anchor=False)
         recent = [by_id[i] for i in st.session_state.recent_ids]
         show_cards([{"selected": r, "members": [r]} for r in recent], "recent", catalog)
-    if picks:
-        st.header("Notre sélection", anchor=False)
-        show_cards(picks[:3], "discover", catalog)
     st.header("Par budget", anchor=False)
     with st.container(key="budgets"):
         for index, (label, bounds) in enumerate([("Moins de 2 000 MAD", (None, 1999.99)),
@@ -569,21 +560,6 @@ def show_home(catalog: dict) -> None:
                                                 ("Plus de 7 000 MAD", (7000.01, None))]):
             st.button(label, key=f"budget_{index}", on_click=start_search, kwargs={"bounds": bounds},
                       use_container_width=True)
-    with st.container(key="project_path"):
-        st.header("Parcours du projet", anchor=False)
-        st.caption("Du repérage d’un appareil à l’exploration de son historique de prix.")
-        for index, (title, description, action, callback, args) in enumerate(project_steps, start=1):
-            with st.container(key=f"project_step_{index}"):
-                st.html('<div class="project-step-head">'
-                        f'<span class="project-step-number">{index}</span>'
-                        f'<h3>{escape(title)}</h3></div>'
-                        f'<p>{escape(description)}</p>')
-                st.button(action, key=f"project_step_action_{index}", on_click=callback, args=args)
-    st.header("Enseignes comparées", anchor=False)
-    retailers = sorted({retailer_label(r["retailer_id"]) for r in available})
-    st.html('<div class="retailer-row">' + ''.join(
-        f'<span class="retailer-chip">{escape(name)}</span>' for name in retailers
-    ) + '</div>')
 
 
 def priced_rows(rows):
@@ -603,12 +579,15 @@ def price_heading(prices):
     return "Meilleur prix observé" if recent_price(prices[0]) else "Plus bas prix au relevé"
 
 
-def price_line(row, *, best=False):
+def price_line(row, *, best=False, extra=""):
     amount = format_price(cents(row)) if row["usable_available_offer"] == "1" else "Prix indisponible"
     state = "recent" if recent_price(row) else "old"
+    meta = f'{freshness_dot(row)}{AVAILABILITY_LABELS[row["availability_status"]]}'
+    if extra:
+        meta += f" · {escape(extra)}"
     return (f'<div class="price-line {state}{" best" if best else ""}"><strong>{escape(retailer_label(row["retailer_id"]))}</strong>'
             f'<strong class="amount{" good" if best and state == "recent" else ""}">{amount}</strong>'
-            f'<div class="meta">{freshness_dot(row)}{AVAILABILITY_LABELS[row["availability_status"]]}</div></div>')
+            f'<div class="meta">{meta}</div></div>')
 
 
 def price_gap(prices):
@@ -651,14 +630,11 @@ def show_price_card(card, section, catalog):
     heading = (f'<div class="model">{product_picture(category, catalog.get("images", {}).get(listing_id))}'
                f'<div><h3 class="name">{escape(product_title(row))}</h3>'
                f'<div class="meta model-reference">{escape(identity(row))}</div></div></div>')
-    lines = f'<div class="price-heading">{price_heading(prices)}</div>' if prices else ""
-    lines += "".join(price_line(r, best=i == 0) for i, r in enumerate(prices)) if prices else price_line(row)
+    lines = ("".join(price_line(r, best=i == 0, extra=(unit_price_text(r) if i == 0 else ""))
+                     for i, r in enumerate(prices))
+             if prices else price_line(row))
     if len(prices) > 1:
         lines += f'<div class="meta">{price_gap(prices)}</div>'
-    if prices:
-        unit_price = unit_price_text(prices[0])
-        if unit_price:
-            lines += f'<div class="unit-price">{escape(unit_price)}</div>'
     if possible:
         lines += ('<section class="similar-prices"><span class="meta">Offre similaire</span>'
                   + "".join(price_line(lead) for lead in priced_rows(possible)) + '</section>')

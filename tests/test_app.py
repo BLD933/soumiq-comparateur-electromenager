@@ -681,24 +681,14 @@ class AppSurfaceTests(unittest.TestCase):
         app = AppTest.from_file(str(root / "app.py"), default_timeout=30).run()
         visible = "\n".join([el.proto.body for el in app.get("html")] +
                              [el.value for el in (*app.header, *app.markdown, *app.caption)])
-        self.assertIn("Parcours du projet", visible)
-        self.assertIn("Tester le modèle sur des prix historiques", visible)
-        self.assertIn("les prix et stocks par agence ne sont pas vérifiés", visible)
-        self.assertEqual([b.key for b in app.button if (b.key or "").startswith("project_step_action_")],
-                         ["project_step_action_1", "project_step_action_2", "project_step_action_3",
-                          "project_step_action_4"])
+        self.assertIn("Offre à la une", visible)
+        self.assertIn("Explorer par catégorie", visible)
+        self.assertNotIn("Parcours du projet", visible)
 
-        app.button(key="project_step_action_1").click().run()
-        self.assertEqual(app.radio(key="nav").value, "Produits")
-        app.radio(key="nav").set_value("Accueil").run()
-        app.button(key="project_step_action_2").click().run()
-        self.assertEqual(app.radio(key="nav").value, "Comparateur")
-        app.radio(key="nav").set_value("Accueil").run()
-        app.button(key="project_step_action_3").click().run()
-        self.assertEqual(app.radio(key="nav").value, "Magasins")
-        app.radio(key="nav").set_value("Accueil").run()
-        app.button(key="project_step_action_4").click().run()
-        self.assertEqual(app.radio(key="nav").value, "Prévisions")
+        for page in ("Produits", "Comparateur", "Magasins", "Prévisions"):
+            app.radio(key="nav").set_value(page).run()
+            self.assertEqual(app.radio(key="nav").value, page)
+            self.assertFalse(app.exception)
         self.assertFalse(app.exception)
         self.assertEqual(len([m for m in app.metric if m.value.endswith(" MAD")]), 2)
         self.assertTrue(any("Prix en MAD" in c.value for c in app.caption))
