@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T08:39:34Z",
+  "generated_at_utc": "2026-12-25T08:42:45Z",
   "expected_file": "data/processed/refresh_runs/panel_daily_expected.json",
   "source_report_dir": "data/processed/refresh_runs/panel_daily_sources",
   "retailers": {
@@ -10,7 +10,7 @@
       "request_status": "partial",
       "successful_parses": 7,
       "successful_today_listings": 7,
-      "error": "https://electrobousfiha.com/accueil/20434-casque-logitech-h340-pour-pc-avec-microphone.html: HTTPError: 404 Client Error: Not Found for url: https://electrobousfiha.com/accueil/20434-casque-logitech-h340-pour-pc-avec-microphone.html; https://electrobousfiha.com/2-portes/3513-refrigerateur-beko-2-portes-223l-defrost-gris.html: ValueError: no unambiguous primary product offer; https://electrobousfiha.com/accueil/20392-tefal-poele-inox-20cm.html: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+      "error": "https://electrobousfiha.com/accueil/20434-casque-logitech-h340-pour-pc-avec-microphone.html: HTTPError: 404 Client Error: Not Found for url: https://electrobousfiha.com/accueil/20434-casque-logitech-h340-pour-pc-avec-microphone.html; https://electrobousfiha.com/2-portes/3513-refrigerateur-beko-2-portes-223l-defrost-gris.html: ValueError: no unambiguous primary product offer; https://electrobousfiha.com/4-portes/7777-refrigerateur-schneider-quatro-507l-inox.html: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
       "ok": true
     },
     "electromall": {
@@ -27,10 +27,10 @@
       "mode": "primary_refresh",
       "expected_listings": 68,
       "report_present": true,
-      "request_status": "partial",
-      "successful_parses": 63,
-      "successful_today_listings": 63,
-      "error": "https://electromax.ma/product/refrigerateur-double-porte-nf-18870-vcm-inox-look-rte4600aa/: ReadTimeout: HTTPSConnectionPool(host='electromax.ma', port=443): Read timed out. (read timeout=20); https://electromax.ma/product/refrigerateur-arthur-martin-combine-total-no-frost-18860-afficheur-inox-rbe3100aa/: ReadTimeout: HTTPSConnectionPool(host='electromax.ma', port=443): Read timed out. (read timeout=20); https://electromax.ma/product/refrigerateur-venezia-m360/: ReadTimeout: HTTPSConnectionPool(host='electromax.ma', port=443): Read timed out. (read timeout=20); https://electromax.ma/product/refrigerateur-samsung-rb34c600es9/: ReadTimeout: HTTPSConnectionPool(host='electromax.ma', port=443): Read timed out. (read timeout=20); https://electromax.ma/product/refrigerateur-schneider-table-top-91l-noir-sch-ks92rhlbl/: ReadTimeout: HTTPSConnectionPool(host='electromax.ma', port=443): Read timed out. (read timeout=20)",
+      "request_status": "success",
+      "successful_parses": 68,
+      "successful_today_listings": 68,
+      "error": null,
       "ok": true
     },
     "electroplace": {
