@@ -1,6 +1,6 @@
 {
   "panel_csv": "data/processed/refresh_panel_300.csv",
-  "generated_at_utc": "2026-12-25T08:34:03Z",
+  "generated_at_utc": "2026-12-26T08:09:08Z",
   "primary": {
     "electro_bousfiha": {
       "expected_listings": 10,

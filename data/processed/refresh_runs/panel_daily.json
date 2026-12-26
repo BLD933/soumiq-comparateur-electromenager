@@ -2,18 +2,18 @@
   {
     "retailer_id": "electro_bousfiha",
     "source_url": "https://electrobousfiha.com/",
-    "run_at_utc": "2026-12-25T08:34:03Z",
+    "run_at_utc": "2026-12-26T08:09:08Z",
     "request_status": "partial",
     "availability_status": "unknown",
-    "listing_count": 7,
+    "listing_count": 8,
     "observation_count": 10,
-    "error": "https://electrobousfiha.com/accueil/20434-casque-logitech-h340-pour-pc-avec-microphone.html: HTTPError: 404 Client Error: Not Found for url: https://electrobousfiha.com/accueil/20434-casque-logitech-h340-pour-pc-avec-microphone.html; https://electrobousfiha.com/2-portes/3513-refrigerateur-beko-2-portes-223l-defrost-gris.html: ValueError: no unambiguous primary product offer; https://electrobousfiha.com/4-portes/7777-refrigerateur-schneider-quatro-507l-inox.html: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "error": "https://electrobousfiha.com/accueil/20434-casque-logitech-h340-pour-pc-avec-microphone.html: HTTPError: 404 Client Error: Not Found for url: https://electrobousfiha.com/accueil/20434-casque-logitech-h340-pour-pc-avec-microphone.html; https://electrobousfiha.com/2-portes/3513-refrigerateur-beko-2-portes-223l-defrost-gris.html: ValueError: no unambiguous primary product offer",
     "raw_path": null
   },
   {
     "retailer_id": "electromall",
     "source_url": "https://electromall.ma/",
-    "run_at_utc": "2026-12-25T08:34:03Z",
+    "run_at_utc": "2026-12-26T08:09:08Z",
     "request_status": "partial",
     "availability_status": "unknown",
     "listing_count": 122,
@@ -24,7 +24,7 @@
   {
     "retailer_id": "electromax",
     "source_url": "https://electromax.ma/",
-    "run_at_utc": "2026-12-25T08:34:03Z",
+    "run_at_utc": "2026-12-26T08:09:08Z",
     "request_status": "success",
     "availability_status": "unknown",
     "listing_count": 68,
@@ -35,7 +35,7 @@
   {
     "retailer_id": "electroplace",
     "source_url": "https://electroplace.ma/",
-    "run_at_utc": "2026-12-25T08:34:03Z",
+    "run_at_utc": "2026-12-26T08:09:08Z",
     "request_status": "success",
     "availability_status": "unknown",
     "listing_count": 30,
@@ -46,7 +46,7 @@
   {
     "retailer_id": "electroplus",
     "source_url": "https://electroplus.ma/",
-    "run_at_utc": "2026-12-25T08:34:03Z",
+    "run_at_utc": "2026-12-26T08:09:08Z",
     "request_status": "success",
     "availability_status": "unknown",
     "listing_count": 20,
@@ -57,7 +57,7 @@
   {
     "retailer_id": "tangerois",
     "source_url": "https://tangerois.ma/",
-    "run_at_utc": "2026-12-25T08:34:03Z",
+    "run_at_utc": "2026-12-26T08:09:08Z",
     "request_status": "success",
     "availability_status": "unknown",
     "listing_count": 20,

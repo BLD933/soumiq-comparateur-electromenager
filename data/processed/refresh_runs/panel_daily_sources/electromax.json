@@ -1,7 +1,7 @@
 {
   "retailer_id": "electromax",
   "source_url": "https://electromax.ma/",
-  "run_at_utc": "2026-12-25T08:34:03Z",
+  "run_at_utc": "2026-12-26T08:09:08Z",
   "selected_listings": 68,
   "http_requests": 68,
   "attempted_listings": 68,
@@ -12,7 +12,7 @@
   "request_status": "success",
   "error": null,
   "observed_date_range_this_run": [
-    "2026-12-25",
-    "2026-12-25"
+    "2026-12-26",
+    "2026-12-26"
   ]
 }
