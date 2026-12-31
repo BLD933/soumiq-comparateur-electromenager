@@ -1,7 +1,7 @@
 {
   "retailer_id": "electro_bousfiha",
   "source_url": "https://electrobousfiha.com/",
-  "run_at_utc": "2026-12-30T08:58:52Z",
+  "run_at_utc": "2026-12-31T08:57:23Z",
   "selected_listings": 10,
   "http_requests": 13,
   "attempted_listings": 10,
@@ -12,7 +12,7 @@
   "request_status": "partial",
   "error": "https://electrobousfiha.com/2-portes/3513-refrigerateur-beko-2-portes-223l-defrost-gris.html: ValueError: no unambiguous primary product offer",
   "observed_date_range_this_run": [
-    "2026-12-30",
-    "2026-12-30"
+    "2026-12-31",
+    "2026-12-31"
   ]
 }

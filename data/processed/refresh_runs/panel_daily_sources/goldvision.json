@@ -1,7 +1,7 @@
 {
   "retailer_id": "goldvision",
   "source_url": "https://goldvision.store/",
-  "run_at_utc": "2026-12-30T09:05:05Z",
+  "run_at_utc": "2026-12-31T09:03:36Z",
   "mode": "dedicated_discovery",
   "max_per_category": 10,
   "panel_listings": 20,
