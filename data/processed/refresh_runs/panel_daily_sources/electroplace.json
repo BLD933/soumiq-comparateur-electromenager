@@ -1,7 +1,7 @@
 {
   "retailer_id": "electroplace",
   "source_url": "https://electroplace.ma/",
-  "run_at_utc": "2026-12-31T08:57:23Z",
+  "run_at_utc": "2027-01-01T09:17:53Z",
   "selected_listings": 30,
   "http_requests": 30,
   "attempted_listings": 30,
@@ -12,7 +12,7 @@
   "request_status": "success",
   "error": null,
   "observed_date_range_this_run": [
-    "2026-12-31",
-    "2026-12-31"
+    "2027-01-01",
+    "2027-01-01"
   ]
 }
