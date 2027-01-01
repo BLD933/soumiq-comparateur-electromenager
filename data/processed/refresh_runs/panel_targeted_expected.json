@@ -1,6 +1,6 @@
 {
   "panel_csv": "data/processed/refresh_panel_targeted.csv",
-  "generated_at_utc": "2026-12-31T00:50:47Z",
+  "generated_at_utc": "2027-01-01T01:08:22Z",
   "primary": {
     "electromall": {
       "expected_listings": 76,
