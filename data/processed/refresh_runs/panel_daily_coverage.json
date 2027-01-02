@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2027-01-01T09:26:38Z",
+  "generated_at_utc": "2027-01-02T08:56:48Z",
   "expected_file": "data/processed/refresh_runs/panel_daily_expected.json",
   "source_report_dir": "data/processed/refresh_runs/panel_daily_sources",
   "retailers": {
@@ -8,9 +8,9 @@
       "expected_listings": 10,
       "report_present": true,
       "request_status": "partial",
-      "successful_parses": 9,
-      "successful_today_listings": 9,
-      "error": "https://electrobousfiha.com/2-portes/3513-refrigerateur-beko-2-portes-223l-defrost-gris.html: ValueError: no unambiguous primary product offer",
+      "successful_parses": 7,
+      "successful_today_listings": 7,
+      "error": "https://electrobousfiha.com/2-portes/3513-refrigerateur-beko-2-portes-223l-defrost-gris.html: ValueError: no unambiguous primary product offer; https://electrobousfiha.com/froid/24084-ref-franke-combine-encastrable-fcb-320-s-ne.html: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')); https://electrobousfiha.com/froid/24074-refrigerateur-beko-side-by-side-nf-564l-inox.html: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
       "ok": true
     },
     "electromall": {
